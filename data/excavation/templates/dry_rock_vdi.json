@@ -212,7 +212,19 @@
    {"min_tier": 3, "item": "item.mineral.lumenita", "quantity": [1, 2], "per_tier": 0.34, "chance": 0.7},
    {"min_tier": 4, "item": "item.component.servo_core", "quantity": [1, 1], "chance": 0.4},
    {"min_tier": 4, "item": "item.relic_fragment", "quantity": [1, 1], "chance": 0.35},
-   {"min_tier": 6, "item": "item.relic_fragment", "quantity": [1, 2], "chance": 0.6}
+   {"min_tier": 6, "item": "item.relic_fragment", "quantity": [1, 2], "chance": 0.6},
+   {"min_tier": 3, "max_tier": 4, "item": "item.battery.cell_ii", "quantity": [1, 1], "chance": 0.25},
+   {"min_tier": 3, "max_tier": 4, "item": "item.battery.quickcell_ii", "quantity": [1, 1], "chance": 0.1},
+   {"min_tier": 4, "max_tier": 5, "item": "item.battery.cell_iii", "quantity": [1, 1], "chance": 0.2},
+   {"min_tier": 4, "max_tier": 5, "item": "item.battery.stable_cell_iii", "quantity": [1, 1], "chance": 0.08},
+   {"min_tier": 5, "max_tier": 6, "item": "item.battery.bulk_cell_iii", "quantity": [1, 1], "chance": 0.06},
+   {"min_tier": 5, "max_tier": 6, "item": "item.battery.canister_iv", "quantity": [1, 1], "chance": 0.15},
+   {"min_tier": 6, "max_tier": 7, "item": "item.battery.quick_canister_iv", "quantity": [1, 1], "chance": 0.06},
+   {"min_tier": 6, "max_tier": 8, "item": "item.battery.canister_v", "quantity": [1, 1], "chance": 0.12},
+   {"min_tier": 7, "max_tier": 8, "item": "item.battery.bulk_canister_v", "quantity": [1, 1], "chance": 0.05},
+   {"min_tier": 8, "item": "item.battery.canister_vi", "quantity": [1, 1], "chance": 0.1},
+   {"min_tier": 9, "item": "item.battery.stable_canister_vi", "quantity": [1, 1], "chance": 0.04},
+   {"min_tier": 9, "item": "item.battery.quick_canister_vi", "quantity": [1, 1], "chance": 0.04}
   ]
  }
 }

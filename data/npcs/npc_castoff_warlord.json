@@ -154,6 +154,14 @@
         1
       ],
       "chance": 0.25
+    },
+    {
+      "item": "item.battery.cell_ii",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.12
     }
   ]
 }

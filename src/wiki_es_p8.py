@@ -1,6 +1,19 @@
 # Textos en español (voseo rioplatense) para el contenido de las Fases 1-7 del juego (2026-10-23, Fase 8 del sitio).
 # Se fusionan sobre ITEM_ES / MOB_ES / FACTION_ES / QUEST_ES en wiki.py. Mismo formato que esos diccionarios.
 ITEM_ES_P8 = {
+    # Baterias de rango 2 a 6 (juego 2026-10-27)
+    "item.battery.cell_ii": "Una celda más densa del patrón de Dustline: cerca de un tercio más de reserva que la primera.",
+    "item.battery.quickcell_ii": "Una celda de ciclo rápido: guarda menos, pero se recupera tres veces más rápido sola, sigue recuperándose en una pelea y da una carga rápida más grande.",
+    "item.battery.cell_iii": "Una celda de ciclo profundo, hecha para turnos largos allá abajo.",
+    "item.battery.bulk_cell_iii": "Una celda apilada y pesada: un cuarto más de reserva que su rango, al triple de peso.",
+    "item.battery.stable_cell_iii": "Una celda acolchada y encapsulada: guarda un poco menos, pero no pierde carga cuando te golpean.",
+    "item.battery.canister_iv": "Un cartucho de energía sellado de las obras profundas.",
+    "item.battery.quick_canister_iv": "Un cartucho de ciclo rápido: guarda menos, pero se recupera tres veces más rápido solo, sigue recuperándose en una pelea y da una carga rápida más grande.",
+    "item.battery.canister_v": "Un cartucho de alta densidad con carcasa reforzada.",
+    "item.battery.bulk_canister_v": "Un cartucho pesado de doble núcleo: un cuarto más de reserva que su rango, al triple de peso.",
+    "item.battery.canister_vi": "El mejor cartucho sellado que los Deepkin todavía saben hacer.",
+    "item.battery.stable_canister_vi": "Un cartucho con montaje antichoque: guarda un poco menos, pero no pierde carga cuando te golpean.",
+    "item.battery.quick_canister_vi": "Un cartucho de ciclo rápido: guarda menos, pero se recupera tres veces más rápido solo, sigue recuperándose en una pelea y da una carga rápida más grande.",
     # Municion de esporas y de sinapsis
     "item.ammunition.spore_cartridge": "Una carga de esporas sellada para Spore Projectors. Pega menos que una bala y después envenena al blanco unos segundos.",
     "item.ammunition.synapse_dart": "Un dardo vivo para Synapse Carbines. Hiere a un enemigo y cura a un operador: apuntalo a un aliado para curarlo.",
@@ -245,7 +258,7 @@ FACTION_ES_P8 = {
 QUEST_ES_P8 = {
     "quest.vdi_expedition": {
         "issue": "Retirá el Expedition Service de prueba con el agente de VDI",
-        "call_out": "Llamá al drillship en el claro de relevamiento de VDI sobre Frontier Road, al sur de Dustline",
+        "call_out": "Llamá al drillship en suelo abierto fuera de las ciudades (el más cercano es el claro de relevamiento de VDI sobre Frontier Road, al sur de Dustline)",
         "report": "Contale el llamado al agente de VDI en Dustline",
     },
     "quest.contract_warlord": {

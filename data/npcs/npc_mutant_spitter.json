@@ -109,19 +109,34 @@
     "size": 1.95,
     "fit": "height",
     "yaw": 180,
-    "gait": "shamble",
+    "rig": "humanoid",
+    "attack": "unarmed",
     "roughness": 0.7,
-    "gait_legs": {
-      "height": 0.45,
-      "stride": 0.18,
-      "lift": 0.05,
-      "pattern": "biped",
-      "cycle": 1.2
+    "posture": {
+      "mixamorig_Hips": -2.0,
+      "mixamorig_Spine": 4.0,
+      "mixamorig_Spine1": 10.0,
+      "mixamorig_Spine2": 16.0,
+      "mixamorig_Neck": 22.0
     },
+    "ability_poses": {
+      "spit": [
+        "gather",
+        "spit"
+      ],
+      "spray": [
+        "gather",
+        "spray"
+      ]
+    },
+    "mouth_bone": "mixamorig_Head",
     "mouth": [
       0.0,
-      1.65,
-      -0.3
-    ]
+      0.08,
+      -0.13
+    ],
+    "hit_clip": "Hit_Chest",
+    "death_clip": "Death01",
+    "lunge": 0.15
   }
 }

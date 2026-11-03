@@ -11,6 +11,16 @@
         "Raiders watch the last stretch of Frontier Road. If you made it this far, they let you. Ask yourself why."
       ]
     },
+    "npc.dustline_outer_gate_guard": {
+      "name": "MARGO  ·  OUTER GATE",
+      "lines": [
+        "Outer gate. You're between two walls now — the city's in front, the road's behind. Nobody lingers in here.",
+        "The boom stays down. Tell me where you're headed and it goes up, same as for everyone.",
+        "Bikes go through like you do. Mind the caravan — that truck has been about to leave for a week.",
+        "The camp's through the gap in the west wall. Brenn keeps an eye on it. Don't make him use both.",
+        "Frontier Road runs west to the Saltpan. Fill up at GATE FUEL before you ride out; the next pump is a rumour."
+      ]
+    },
     "npc.dustline_inspector": {
       "name": "MARGO  ·  CARGO INSPECTOR",
       "lines": [

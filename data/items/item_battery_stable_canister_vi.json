@@ -1,0 +1,13 @@
+{
+  "id": "item.battery.stable_canister_vi",
+  "display_name": "Stable Canister VI",
+  "equipment_slot": "battery",
+  "description": "A shock-mounted canister: holds a little less, but loses no charge when you are hit.",
+  "visual_id": "visual.battery.canister",
+  "gear_tier": 6,
+  "properties": {
+    "battery_capacity": 334,
+    "hit_shielding": 1.0
+  },
+  "weight": 2.4
+}

@@ -1,0 +1,12 @@
+{
+  "id": "item.battery.canister_vi",
+  "display_name": "Power Canister VI",
+  "equipment_slot": "battery",
+  "description": "The best sealed canister the Deepkin can still make.",
+  "visual_id": "visual.battery.canister",
+  "gear_tier": 6,
+  "properties": {
+    "battery_capacity": 371
+  },
+  "weight": 2.0
+}

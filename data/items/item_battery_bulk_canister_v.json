@@ -1,0 +1,12 @@
+{
+  "id": "item.battery.bulk_canister_v",
+  "display_name": "Bulk Canister V",
+  "equipment_slot": "battery",
+  "description": "A heavy twin-core canister: a quarter more reserve than its tier, at three times the weight.",
+  "visual_id": "visual.battery.canister",
+  "gear_tier": 5,
+  "properties": {
+    "battery_capacity": 357
+  },
+  "weight": 5.4
+}

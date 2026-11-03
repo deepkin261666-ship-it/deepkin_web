@@ -16,7 +16,8 @@
     "attack_range": 9.0,
     "battery_capacity": 0,
     "illumination_radius": 0.0,
-    "attack_interval": 1.0
+    "attack_interval": 1.0,
+    "aim_width": 1.2
   },
   "weight": 4.0
 }

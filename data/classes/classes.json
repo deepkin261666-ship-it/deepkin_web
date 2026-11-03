@@ -21,6 +21,11 @@
    "base_resistance": 12,
    "movement_speed": 4.5,
    "energy_capacity": 70.0,
+   "energy_skills": [
+    "skill.shielding",
+    "skill.blunt",
+    "skill.edge"
+   ],
    "ability_id": "ability.bastion",
    "ability_name": "Bastion",
    "passive_id": "passive.momentum",
@@ -76,6 +81,10 @@
    "base_resistance": 8,
    "movement_speed": 7.0,
    "energy_capacity": 110.0,
+   "energy_skills": [
+    "skill.precision",
+    "skill.firearms"
+   ],
    "ability_id": "ability.long_shot",
    "ability_name": "Long Shot",
    "passive_id": "passive.trailblazer",
@@ -129,6 +138,10 @@
    "base_resistance": 20,
    "movement_speed": 5.0,
    "energy_capacity": 150.0,
+   "energy_skills": [
+    "skill.vitalism",
+    "skill.spores"
+   ],
    "ability_id": "ability.bloom",
    "ability_name": "Bloom",
    "passive_id": "passive.regrowth",
@@ -181,6 +194,9 @@
    "base_resistance": 18,
    "movement_speed": 6.2,
    "energy_capacity": 130.0,
+   "energy_skills": [
+    "skill.tech"
+   ],
    "ability_id": "ability.overload",
    "ability_name": "Overload",
    "passive_id": "passive.relay",

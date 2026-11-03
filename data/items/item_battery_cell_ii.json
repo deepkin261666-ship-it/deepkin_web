@@ -1,0 +1,12 @@
+{
+  "id": "item.battery.cell_ii",
+  "display_name": "Battery Cell II",
+  "equipment_slot": "battery",
+  "description": "A denser cell of the Dustline pattern: about a third more reserve than the first.",
+  "visual_id": "visual.battery.cell",
+  "gear_tier": 2,
+  "properties": {
+    "battery_capacity": 130
+  },
+  "weight": 1.2
+}

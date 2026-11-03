@@ -34,7 +34,6 @@
  "NETWORK_ADDRESS": "261.6.66",
  "POUCH_CELLS": 4,
  "PUMP_REACH": 3.6,
- "RATE": 1.0,
  "REACH": 2.5,
  "SCRAP_COMPONENT_ID": "item.scrap_component",
  "SHARE_RANGE": 30.0,

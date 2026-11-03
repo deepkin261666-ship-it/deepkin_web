@@ -1,0 +1,12 @@
+{
+  "id": "item.battery.canister_iv",
+  "display_name": "Power Canister IV",
+  "equipment_slot": "battery",
+  "description": "A sealed power canister from the deep workings.",
+  "visual_id": "visual.battery.canister",
+  "gear_tier": 4,
+  "properties": {
+    "battery_capacity": 220
+  },
+  "weight": 1.6
+}

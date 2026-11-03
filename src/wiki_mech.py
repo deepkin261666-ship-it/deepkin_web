@@ -51,6 +51,14 @@ def mlink(slug, lang, anchor=""):
     return f'<a href="{slug}.html{("#" + anchor) if anchor else ""}">{e(t(MECH_NEW.get(slug, K.MECH.get(slug, slug)), lang))}</a>'
 
 
+def shots_html(shots):
+    """Game screenshots (assets/img/shots/<base>.webp + _800.webp) as the wiki's figure row: [(base, caption)]."""
+    figs = "".join(f'<figure><a href="../../assets/img/{b}.webp"><img src="../../assets/img/{b}_800.webp" srcset="../../assets/img/{b}_800.webp 800w, ../../assets/img/{b}.webp 1280w" '
+                   f'sizes="(max-width: 720px) 100vw, 50vw" alt="{e(c)}" width="800" height="450" loading="lazy" decoding="async"></a><figcaption>{e(c)}</figcaption></figure>'
+                   for b, c in shots)
+    return f'<div class="wyrm-shots">{figs}</div>'
+
+
 def steps(items):
     return '<ol class="wk-steps wk-plain">' + "".join(f"<li>{x}</li>" for x in items) + "</ol>"
 
@@ -85,24 +93,24 @@ TX = {
     "mx_trades": L("Trades", "Comercio"), "mx_traders_t": L("Bought and sold by", "Lo compran y venden"),
     "mx_none": L("Nothing", "Nada"),
     # comercio
-    "tr_lead": L("Every trader in DEEPKIN uses the same counter: talk to them, pick BUY or SELL and the trade window opens. You pay with the coins you carry, never with the bank.",
-                 "Todos los comerciantes de DEEPKIN usan el mismo mostrador: hablales, elegí BUY o SELL y se abre la ventana de comercio. Pagás con las monedas que llevás encima, nunca con el banco."),
+    "tr_lead": L("Every trader in DEEPKIN uses the same counter: talk to them, pick BUY or SELL and the trade window opens. Every trader is a bank shop: you pay with the coins you carry first and your bank balance covers the rest, and what you sell is paid into the bank.",
+                 "Todos los comerciantes de DEEPKIN usan el mismo mostrador: hablales, elegí BUY o SELL y se abre la ventana de comercio. Todos los comerciantes son tiendas con banco: pagás primero con las monedas que llevás encima y tu saldo del banco cubre el resto, y lo que vendés se deposita en el banco."),
     "tr_rules": L([
         "Talk to a trader (E) and choose BUY or SELL. BUY lists what they sell with price and stock; SELL lists what you carry that they buy. − / + set the quantity (Shift ×10) and MAX jumps to the most you can take.",
-        "A BUY never goes past what you can actually take: the coins you carry, the stock left, the room in your cells and your carry limit. The status line says what stops one more (NOT ENOUGH METAL, NO MORE ROOM, TOO HEAVY, THAT'S ALL THE STOCK).",
+        "A BUY never goes past what you can actually take: your coins plus your bank balance, the stock left, the room in your cells and your carry limit. The status line says what stops one more (NOT ENOUGH METAL, NO MORE ROOM, TOO HEAVY, THAT'S ALL THE STOCK).",
         "SELL ALL (on the SELL tab) sells every unit of every good that trader buys from your top-level cargo in one trade, at their prices. A first press lists the goods and the total; CONFIRM sells. Kit stays: bags, Reading Logs, contract drives, capsules and food, batteries and gas cans, drones, Expedition Services and the ammunition your equipped weapon fires are never sold this way (a single SELL still can).",
         "You must stand within 3.5 m of the trader, in the same zone. Walk away and the window closes.",
-        "Purchases are paid in carried coins only: the pouch and your worn backpack. Coins in a spare bag or in the bank do not count; withdraw at a 261.6.66 terminal first.",
+        "Paying: carried coins go first (the pouch and your worn backpack; a spare bag does not count), then your bank balance pays the rest. The window shows PAYS FROM BANK · BALANCE n, counts coins plus bank for prices and MAX, and the receipt says how much came from the bank. Sales, SELL ALL included, are paid into your bank, up to its maximum balance (a full bank refuses the sale).",
         "Change comes back in the largest coins. A trade that would not fit your cells or carry limit is refused and nothing moves.",
         "You can only sell what sits in your top-level cargo cells; a bag must be empty to be sold.",
         "A trader never buys something back for more than they sell it. Limited stock is per server run and resets when the server restarts.",
         "The server keeps its own copy of every price: the window only shows them.",
     ], [
         "Hablale a un comerciante (E) y elegí BUY o SELL. BUY lista lo que vende con precio y stock; SELL lista lo que llevás que él compra. − / + cambian la cantidad (Shift ×10) y MAX salta a lo máximo que podés llevarte.",
-        "Una compra nunca pasa de lo que de verdad podés llevarte: las monedas que tenés encima, el stock que queda, el lugar en tus celdas y tu límite de carga. La línea de estado dice qué te frena (NOT ENOUGH METAL, NO MORE ROOM, TOO HEAVY, THAT'S ALL THE STOCK).",
+        "Una compra nunca pasa de lo que de verdad podés llevarte: tus monedas más tu saldo del banco, el stock que queda, el lugar en tus celdas y tu límite de carga. La línea de estado dice qué te frena (NOT ENOUGH METAL, NO MORE ROOM, TOO HEAVY, THAT'S ALL THE STOCK).",
         "SELL ALL (en la pestaña SELL) vende de una sola vez todas las unidades de todo lo que ese comerciante compra y está en las celdas de primer nivel de tu carga, a sus precios. El primer toque lista la mercadería y el total; CONFIRM vende. El equipo se queda: bolsas, Reading Logs, pendrives de contrato, cápsulas y comida, baterías y bidones, drones, Expedition Services y la munición que dispara tu arma equipada nunca se venden así (con un SELL suelto sí).",
         "Tenés que estar a menos de 3,5 m del comerciante, en la misma zona. Si te alejás, la ventana se cierra.",
-        "Las compras se pagan sólo con monedas encima: la bolsa y tu mochila puesta. Las monedas de una bolsa de repuesto o del banco no cuentan; sacalas antes en una terminal 261.6.66.",
+        "Cómo se paga: primero van las monedas encima (la bolsa y tu mochila puesta; una bolsa de repuesto no cuenta) y después tu saldo del banco paga el resto. La ventana muestra PAYS FROM BANK · BALANCE n, cuenta monedas más banco para los precios y para MAX, y el recibo dice cuánto salió del banco. Las ventas, SELL ALL incluido, se depositan en tu banco, hasta su saldo máximo (con el banco lleno, la venta se rechaza).",
         "El vuelto vuelve en las monedas más grandes. Si la compra no entra en tus celdas o en tu límite de carga, se rechaza y no se mueve nada.",
         "Sólo podés vender lo que está en las celdas de primer nivel de tu inventario; una bolsa tiene que estar vacía para venderla.",
         "Un comerciante nunca te recompra algo más caro de lo que lo vende. El stock limitado es por sesión del servidor y se repone cuando el servidor reinicia.",
@@ -189,8 +197,64 @@ TX = {
     "exec_p": L("Any Short Blades hit (Twin Blades, Relay Knife) on a humanoid creature at or below {p} of its health finishes it: the hit deals at least its remaining health and plays an execution. The server decides it; dragons, Burrowborn and other non-humanoids are never executed.",
                 "Cualquier golpe de Hojas cortas (Twin Blades, Relay Knife) a una criatura humanoide con {p} de vida o menos la remata: el golpe hace por lo menos la vida que le queda y se ve una ejecución. Lo decide el servidor; los dragones, los Burrowborn y otros no humanoides nunca se ejecutan."),
     # baterias
-    "bat_lead": L("Your battery cell is your energy: lights, drones, energy weapons and class powers all draw from the cell you wear.",
-                  "Tu celda de batería es tu energía: las luces, los drones, las armas de energía y los poderes de clase sacan de la celda que llevás puesta."),
+    "bat_lead": L("Your battery is your energy pool: lights, drones, energy weapons, Dash and class powers all draw from the cell you wear. How big the pool is depends on your class, your level and the cell.",
+                  "Tu batería es tu reserva de energía: las luces, los drones, las armas de energía, el Dash y los poderes de clase sacan de la celda que llevás puesta. Qué tan grande es depende de tu clase, tu nivel y la celda."),
+    "bat_pool_t": L("Your energy pool", "Tu reserva de energía"),
+    "bat_pool": L("Max energy = your class's energy × (1 + {g} per level above 1) × the cell's rating / 100. Battery Cell I (rating 100) is the reference, so at level 1 with it each class has exactly its own energy. Every term multiplies, so Foundry < Drift < Relay < Verdant holds at every level and with every cell. No cell, no pool. Spare cells hold energy the same way, so moving charge never makes or loses any; every login refills the worn cell.",
+                  "Energía máxima = la energía de tu clase × (1 + {g} por nivel arriba del 1) × la potencia de la celda / 100. La Battery Cell I (potencia 100) es la referencia: en nivel 1 con ella cada clase tiene exactamente su energía. Todo se multiplica, así que Foundry < Drift < Relay < Verdant se cumple en todo nivel y con toda celda. Sin celda no hay reserva. Las celdas de repuesto guardan energía igual, así que pasar carga nunca crea ni pierde nada; cada inicio de sesión llena la celda puesta."),
+    "bat_pool_tbl": L("Max energy with each tier's standard cell, at the level that unlocks the tier", "Energía máxima con la celda estándar de cada rango, en el nivel que desbloquea el rango"),
+    "bat_cell": L("Cell", "Celda"), "bat_rating": L("Rating", "Potencia"), "bat_trait": L("Trait", "Rasgo"),
+    "bat_tiers_t": L("Battery tiers I–VI", "Rangos de batería I–VI"),
+    "bat_tiers": L("Batteries are gated by character level like weapons (Tier 2 from level 8, then 15, 22, 29 and 36). The standard cell of each tier holds about {step} more than the one before; the others trade along one axis, so none is simply best inside its tier:",
+                   "Las baterías se habilitan por nivel de personaje como las armas (rango 2 desde el nivel 8, después 15, 22, 29 y 36). La celda estándar de cada rango guarda cerca de un {step} más que la anterior; las otras cambian una cosa por otra, así que ninguna es la mejor sin más dentro de su rango:"),
+    "bat_traits": L([
+        "Bulk: a quarter more capacity, three times the weight.",
+        "Quick: 80% capacity, but its natural trickle runs three times faster and keeps running in combat, and a quick-charge from it gives {qb} of the pool instead of {q}.",
+        "Stable: 90% capacity and a little heavier, but you lose no energy when you are hit.",
+    ], [
+        "Bulk (pesada): un cuarto más de capacidad, al triple de peso.",
+        "Quick (rápida): 80% de capacidad, pero su goteo natural va tres veces más rápido y sigue en combate, y una carga rápida con ella da {qb} de la reserva en vez de {q}.",
+        "Stable (estable): 90% de capacidad y un poco más pesada, pero no perdés energía cuando te golpean.",
+    ]),
+    "bat_tr_std": L("standard", "estándar"), "bat_tr_bulk": L("bulk: +25% capacity, ×3 weight", "pesada: +25% de capacidad, ×3 de peso"),
+    "bat_tr_quick": L("quick: fast trickle, in combat too; bigger quick-charge", "rápida: goteo rápido, también en combate; carga rápida más grande"),
+    "bat_tr_stable": L("stable: no energy lost when hit", "estable: no pierde energía al recibir golpes"),
+    "bat_where_note": L("VDI caches are the reward crates on VDI excavation floors; each battery only rolls on floors of its tier band, and a cache holds about one battery at most. Pell in Dustline stocks Tier 2 only.",
+                        "Los cofres VDI son las cajas de recompensa de los pisos de una excavación VDI; cada batería sólo sale en pisos de su franja de rango, y un cofre trae a lo sumo una batería, más o menos. Pell, en Dustline, sólo tiene rango 2."),
+    "bat_regen_t": L("Regen: spares and the natural trickle", "Regeneración: repuestos y goteo natural"),
+    "bat_regen": L([
+        "Spare cells in your pouch or worn backpack (never inside a spare bag) feed the worn cell out of combat at {feed} of your pool a second, with no loss: a full refill takes about two minutes at any size. Combat pauses it (5 s after the last hit given or taken).",
+        "The least-charged spare that still holds charge feeds first, until it is empty, then the next; full spares stay full until they are the only ones left.",
+        "With no spare feeding, every class still recovers {trickle} of its pool a second out of combat (a quarter of the spare feed, full from empty in about eight minutes), so nobody is stuck at zero. The trickle is off while your lantern is on or a drone flies; quick cells run it three times faster and keep it in combat.",
+        "A hit that takes a share of your health drains {drain} of that share from your energy (losing half your health costs 7.5% of the pool). Stable cells lose nothing. Heals never drain.",
+        "Spares keep their charge across logins. The Outpost Gear Crate gives three cells.",
+    ], [
+        "Las celdas de repuesto en la bolsa o en la mochila puesta (nunca dentro de una bolsa de repuesto) alimentan a la celda puesta fuera de combate a {feed} de tu reserva por segundo, sin pérdida: llenarla toda lleva unos dos minutos, sea del tamaño que sea. El combate la pausa (5 s después del último golpe dado o recibido).",
+        "Primero alimenta el repuesto menos cargado que todavía tenga carga, hasta vaciarlo, y después el siguiente; los repuestos llenos se quedan llenos hasta que sean los únicos que quedan.",
+        "Sin repuestos alimentando, toda clase igual recupera {trickle} de su reserva por segundo fuera de combate (un cuarto de lo que dan los repuestos; de vacía a llena en unos ocho minutos), así nadie se queda en cero. El goteo se corta mientras tu linterna está prendida o vuela un dron; las celdas rápidas lo hacen tres veces más rápido y lo mantienen en combate.",
+        "Un golpe que te saca una parte de la vida te drena {drain} de esa parte en energía (perder media vida cuesta el 7,5% de la reserva). Las celdas estables no pierden nada. Las curas nunca drenan.",
+        "Los repuestos conservan la carga entre sesiones. El Gear Crate del Outpost trae tres celdas.",
+    ]),
+    "bat_quick_t": L("Quick-charge: a battery like a mana potion", "Carga rápida: una batería como poción de maná"),
+    "bat_quick": L([
+        "Use a spare cell from its hotkey (put it on 1–9), with a double-click in the cargo or QUICK-CHARGE in its right-click menu: {q} of your pool moves into the worn cell at once, in combat too. Quick cells give {qb}.",
+        "It draws from the cells of that item you carry in the cargo, least-charged first, so a nearly empty cell finishes before a full one is opened. The dose is capped by the room in the pool and the charge left; nothing is lost, the cell keeps the rest (a full Cell I gives three and a third doses).",
+        "After a quick-charge every battery waits {ex} s (the exhaust), separate from the health capsules' cooldown: a capsule and a quick-charge can go in the same second.",
+        "The battery key shows how many of those cells you carry, a gauge of their charge and the exhaust sweep; an accepted charge floats a blue +N EN over you. A full pool, no cell left or no worn battery refuses it with nothing spent.",
+        "To swap the worn cell, equip it in the loadout (or drag it onto the battery slot): a battery on a number key now quick-charges instead.",
+    ], [
+        "Usá una celda de repuesto con su tecla rápida (ponela en 1–9), con doble clic en la carga o con QUICK-CHARGE en su menú del clic derecho: {q} de tu reserva pasa de golpe a la celda puesta, también en combate. Las celdas rápidas dan {qb}.",
+        "Saca de las celdas de ese objeto que llevás en la carga, la menos cargada primero, así una celda casi vacía se termina antes de abrir una llena. La dosis tiene el tope del lugar libre en la reserva y de la carga que queda; no se pierde nada, la celda se queda con el resto (una Cell I llena da tres dosis y un tercio).",
+        "Después de una carga rápida toda batería espera {ex} s (el agotamiento), aparte del tiempo de espera de las cápsulas de vida: una cápsula y una carga rápida pueden ir en el mismo segundo.",
+        "La tecla de la batería muestra cuántas de esas celdas llevás, un indicador de su carga y el barrido del agotamiento; una carga aceptada hace flotar un +N EN azul sobre vos. Con la reserva llena, sin celdas o sin batería puesta se rechaza sin gastar nada.",
+        "Para cambiar la celda puesta, equipala en el equipo (o arrastrala a la ranura de batería): una batería en una tecla numérica ahora hace carga rápida.",
+    ]),
+    "bat_eff_t": L("Skill efficiency", "Eficiencia por habilidad"),
+    "bat_eff": L("Your class's key skill cuts every energy cost it pays (Dash, power, energy-weapon shots) by up to {mx}, linearly from skill 1 to skill {sk}; the best of its key skills counts. Lantern and drone drains are not discounted.",
+                 "La habilidad clave de tu clase baja todo costo de energía que paga (Dash, poder, disparos de armas de energía) hasta un {mx}, de forma lineal desde habilidad 1 hasta habilidad {sk}; cuenta la mejor de sus habilidades clave. Lo que gastan la linterna y los drones no se descuenta."),
+    "bat_key_skills": L("Key skills", "Habilidades clave"),
+    "bat_costs_note": L("Dash and class powers grow with your level (and the tier you are expected to wear), so a power costs about the same share of the pool at every level; the costs above are the base costs at level 1 and skill 1 (your Technology moves them a few percent). A better cell than your level expects buys more casts, an outdated one fewer. Lantern, drones and energy shots are flat item costs, so a bigger pool runs them longer.",
+                        "El Dash y los poderes de clase suben con tu nivel (y con el rango que se espera que lleves), así que un poder cuesta más o menos la misma parte de la reserva en todo nivel; los costos de arriba son los de base en nivel 1 y habilidad 1 (tu Tecnología los mueve unos pocos puntos). Una celda mejor de lo que espera tu nivel da más usos, una vieja menos. La linterna, los drones y los disparos de energía tienen un costo fijo del objeto, así que una reserva más grande los aguanta más."),
     "bat_drains": L("What drains it", "Qué la consume"), "bat_source": L("Source", "Fuente"), "bat_cost": L("Cost", "Costo"),
     "bat_lasts": L("A full cell lasts", "Una celda llena dura"),
     "per_s": L("{v} per second", "{v} por segundo"), "per_shot_v": L("{v} per shot", "{v} por disparo"), "per_use": L("{v} per use", "{v} por uso"),
@@ -199,10 +263,11 @@ TX = {
     "bat_spares": L("Carry spare cells in your pouch or worn backpack (never inside a spare bag) and the server moves charge from the fullest spare into the worn cell at {r} energy a second, with no loss. Regen pauses in combat (5 s after the last hit given or taken): the spares are a reserve between fights, not a heal. Spares keep their charge across logins. The Outpost Gear Crate gives three cells.",
                      "Llevá celdas de repuesto en la bolsa o en la mochila puesta (nunca dentro de una bolsa de repuesto) y el servidor pasa carga de la más llena a la celda puesta a {r} de energía por segundo, sin pérdida. La regeneración se pausa en combate (5 s después del último golpe dado o recibido): los repuestos son una reserva entre peleas, no una cura. Los repuestos conservan la carga entre sesiones. El Gear Crate del Outpost trae tres celdas."),
     "bat_recharge_t": L("Recharge at the Alchemist", "Recarga en el Alquimista"),
-    "bat_recharge": L("{who} refills one empty cell (charge at or below {empty}) for {price} carried Metal + {q} × {reagent}; the same cell comes back full. It shows as a blue service row under BUY that names what is missing.",
-                      "{who} recarga una celda vacía (carga de {empty} o menos) por {price} Metal encima + {q} × {reagent}; la misma celda vuelve llena. Aparece como una fila azul de servicio bajo BUY que te dice qué te falta."),
+    "bat_recharge": L("{who} refills one empty cell (charge at or below {empty}) for {price} Metal (coins first, then the bank) + {q} × {reagent}; the same cell comes back full. It shows as a blue service row under BUY that names what is missing.",
+                      "{who} recarga una celda vacía (carga de {empty} o menos) por {price} Metal (primero monedas, después el banco) + {q} × {reagent}; la misma celda vuelve llena. Aparece como una fila azul de servicio bajo BUY que te dice qué te falta."),
     "bat_buy": L("A new cell costs {price} Metal at {who}: more than eight recharges, so recharging is the cheap way to keep a cell and a new one is for when you have no Lumenita or want another spare.",
                  "Una celda nueva cuesta {price} Metal en {who}: más que ocho recargas, así que recargar es la forma barata de mantener una celda y una nueva es para cuando no tenés Lumenita o querés otro repuesto."),
+    "bat_caches": L("VDI caches", "Cofres VDI"), "bat_tier": L("tier", "rango"),
     "bat_vdi": L("Empty cells are also what you pour into a VDI drillship's energy reserve (load energy).", "Las celdas también se vuelcan en la reserva de energía de un buque perforador VDI (load energy)."),
     "lumenita_src": L("Where Lumenita comes from", "De dónde sale la Lumenita"),
     # grupo
@@ -289,12 +354,12 @@ TX = {
     # casas
     "ho_lead": L("A private container apartment in Dustline, bought from the house agent and walked in first person.", "Un departamento contenedor privado en Dustline, que le comprás a la agente inmobiliaria y recorrés en primera persona."),
     "ho_play": L([
-        "Buy it from {agent} by the CONTAINER HOMES board, east of the Lower Warrens shacks near the East Gate road. Her dialog leads with BUY; the trade window lists the house and its upgrade. Paid in carried coins.",
+        "Buy it from {agent} by the CONTAINER HOMES board, east of the Lower Warrens shacks near the East Gate road. Her dialog leads with BUY; the trade window lists the house and its upgrade. Paid like any trade: carried coins first, then the bank.",
         "The steel door (UNIT 7) only opens for its owner (\"LOCKED · OWNER ONLY\"); on foot only. Inside, the view switches to first person: WASD to move, the mouse to look, E to use, G for the door.",
         "Every owner stands in a private copy of the room: two owners at home at the same time never see each other.",
         "No combat inside: attacks, powers and drone launches are refused.",
     ], [
-        "Comprala a {agent}, junto al cartel CONTAINER HOMES, al este de las casillas de los Lower Warrens, cerca del camino de la East Gate. Su diálogo empieza con BUY; la ventana de comercio lista la casa y su mejora. Se paga con monedas encima.",
+        "Comprala a {agent}, junto al cartel CONTAINER HOMES, al este de las casillas de los Lower Warrens, cerca del camino de la East Gate. Su diálogo empieza con BUY; la ventana de comercio lista la casa y su mejora. Se paga como cualquier compra: primero las monedas encima y después el banco.",
         "La puerta de acero (UNIT 7) sólo se abre para su dueño (\"LOCKED · OWNER ONLY\"); sólo a pie. Adentro la vista pasa a primera persona: WASD para moverte, el mouse para mirar, E para usar, G para la puerta.",
         "Cada dueño está en una copia privada del cuarto: dos dueños en casa al mismo tiempo nunca se ven.",
         "Adentro no hay combate: se rechazan ataques, poderes y lanzamientos de drones.",
@@ -322,6 +387,18 @@ TX = {
         "Los miembros de la lista apretan E en la puerta: adentro está la sala de control en primera persona (sin combate). E en la terminal abre el software VDI Excavation; E en la puerta te deja en el piso donde está el buque.",
         "El dueño la cierra (close, después close confirm): todos vuelven a la superficie, los pisos y todo lo que hay en ellos desaparece y el suelo queda libre otra vez.",
     ]),
+    "ex_room_t": L("The control room", "La sala de control"),
+    "ex_room": L("You arrive facing the window consoles. The window shows the DEEPKIN feed (bore telemetry and the dead 261.6.66 network) instead of space, the end wall a live cross-section of the bore (the ship, every floor and the party), and the side wall another network feed. The VDI terminal stands against that wall, well away from the door, so the two E prompts never compete: E at the terminal opens the software, E at the door steps out. Every screen is an old CRT, with scanlines, glow and a slow roll (simpler on the Low graphics preset).",
+                 "Llegás mirando a las consolas de la ventana. La ventana muestra el canal de DEEPKIN (telemetría de la perforación y la red 261.6.66 muerta) en vez del espacio, la pared del fondo un corte en vivo de la perforación (el buque, cada piso y el grupo) y la pared lateral otro canal de la red. La terminal VDI está contra esa pared, bien lejos de la puerta, así que los dos avisos de E nunca se pisan: E en la terminal abre el software, E en la puerta te deja salir. Cada pantalla es un CRT viejo, con líneas de barrido, brillo y un leve desplazamiento (más simple con el ajuste gráfico Low)."),
+    "ex_scanner": L("In the middle of the room, in front of the right-hand console, the ship's retro radar scanner stands on its own pedestal: 1.35 m tall, standing on its grip in a collar, leaned back toward where you arrive, its sweep turning on the screen while the head swivels slowly. A green light strip runs round the base and a cable bundle goes off under the console. It is decoration (no prompt) with a collision box, kept clear of the walk between the arrival, the terminal and the door, and low enough that it never hides the cross-section or the window feed from the arrival point.",
+                    "En el medio de la sala, delante de la consola de la derecha, el escáner de radar retro del buque está sobre su propio pedestal: 1,35 m de alto, parado sobre su empuñadura en un collar, inclinado hacia donde llegás, con el barrido girando en la pantalla mientras el cabezal gira despacio. Una tira de luz verde rodea la base y un mazo de cables se va por debajo de la consola. Es decoración (sin aviso de E) con caja de colisión, fuera del camino entre la llegada, la terminal y la puerta, y lo bastante bajo para no tapar nunca el corte ni el canal de la ventana desde el punto de llegada."),
+    "ex_room_shot1": L("The control room from the arrival point: the scanner on its pedestal, the bore cross-section behind it.",
+                       "La sala de control desde el punto de llegada: el escáner sobre su pedestal y el corte de la perforación detrás."),
+    "ex_room_shot2": L("The scanner's radar up close, on the room's CRT screen material.", "El radar del escáner de cerca, con el material de pantalla CRT de la sala."),
+    "ex_caches_t": L("Reward caches", "Cofres de recompensa"),
+    "ex_caches": L("Each floor has reward rooms with a VDI cache. What a cache can hold depends on the floor's tier: the host map's danger plus the floor's depth minus one (floor −3 on a danger-1 map is tier 3), up to tier {mx}. Every entry rolls on its own chance; quantities grow with the tier.",
+                   "Cada piso tiene salas de recompensa con un cofre VDI. Lo que puede traer depende del rango del piso: el peligro del mapa más la profundidad del piso menos uno (el piso −3 en un mapa de peligro 1 es rango 3), hasta el rango {mx}. Cada entrada sale con su propia chance; las cantidades suben con el rango."),
+    "ex_tiers": L("Floor tiers", "Rangos de piso"),
     "ex_soft_t": L("The VDI Excavation software", "El software VDI Excavation"),
     "ex_cmd": L("Command", "Comando"), "ex_does": L("What it does", "Qué hace"),
     "ex_cmds": [("status", L("the ship, its floor, reserves and roster", "el buque, su piso, reservas y lista")),
@@ -368,11 +445,11 @@ TX = {
     "ve_shop": L("MOTO · DUSTLINE is a small garage against the Caravan Yard's north fence. {who} sells the bikes and runs the crane; sold and craned bikes park on the painted bay in front ({spots} spots).",
                  "MOTO · DUSTLINE es un garaje chico contra el alambrado norte del Caravan Yard. {who} vende las motos y maneja la grúa; las motos vendidas y rescatadas se estacionan en la bahía pintada de enfrente ({spots} lugares)."),
     "ve_shop_rules": L([
-        "Buying: stand within reach of the dealer, pay in carried coins (not the bank), own fewer than {max} vehicles and leave a free spot in the bay. The new bike arrives with its starting fuel, a full frame and an empty hold.",
+        "Buying: stand within reach of the dealer, pay with carried coins and then the bank, own fewer than {max} vehicles and leave a free spot in the bay. The new bike arrives with its starting fuel, a full frame and an empty hold.",
         "Crane: hauls one of your stranded bikes of that kind (empty tank or wrecked frame, not ridden) from anywhere to the bay for {p} of its list price. It does not refuel: buy a can at the gate station.",
         "No sale back to the shop; the crane picks the first stranded bike of the kind.",
     ], [
-        "Comprar: parate cerca del vendedor, pagá con monedas encima (no con el banco), tené menos de {max} vehículos y dejá un lugar libre en la bahía. La moto nueva llega con su combustible inicial, el chasis entero y el baúl vacío.",
+        "Comprar: parate cerca del vendedor, pagá con monedas encima y después con el banco, tené menos de {max} vehículos y dejá un lugar libre en la bahía. La moto nueva llega con su combustible inicial, el chasis entero y el baúl vacío.",
         "Grúa: trae a la bahía, desde donde esté, una de tus motos varadas de ese tipo (tanque vacío o chasis destruido, sin nadie arriba) por el {p} de su precio de lista. No carga combustible: comprá un bidón en la estación de la puerta.",
         "El taller no recompra; la grúa elige la primera moto varada de ese tipo.",
     ]),
@@ -599,9 +676,78 @@ def execution_section(it, lang):
 
 
 # --- Baterias ------------------------------------------------------------------------------------------------------
+# 2026-11-03 (juego 2026-10-27 a 11-02, docs/design/ENERGY.md): reserva por clase y nivel, rangos I-VI con variantes,
+# goteo natural, repuestos del menos cargado al mas cargado, carga rapida como pocion de mana, eficiencia por habilidad.
+STANDARD_CELLS = ["item.battery.provisional_relay_cell", "item.battery.cell_ii", "item.battery.cell_iii",
+                  "item.battery.canister_iv", "item.battery.canister_v", "item.battery.canister_vi"]
+ROMAN = ["I", "II", "III", "IV", "V", "VI"]
+
+
+def battery_items():
+    return sorted((i for i in ITEMS.values() if i.get("equipment_slot") == "battery" and not i.get("planned")),
+                  key=lambda i: (int(i.get("gear_tier") or 1), i["id"] not in STANDARD_CELLS, -i["properties"].get("battery_capacity", 0)))
+
+
+def battery_trait(it, lang):
+    p = it.get("properties", {})
+    tier = int(it.get("gear_tier") or 1)
+    std = 100 * C("TIER_CAPACITY_STEP", 1.3) ** (tier - 1)
+    if p.get("trickle_bonus") or p.get("combat_trickle"):
+        return t("bat_tr_quick", lang)
+    if p.get("hit_shielding"):
+        return t("bat_tr_stable", lang)
+    if p.get("battery_capacity", 0) > std * 1.1:
+        return t("bat_tr_bulk", lang)
+    return t("bat_tr_std", lang)
+
+
+def battery_sources(iid, lang):
+    out = []
+    for npc, buy, _sell, _st in shop_rows_for(iid):
+        if buy is not None:
+            out.append(f"{lk(npc)} ({price(buy, lang)})")
+    for kind, a, q, extra in K.FOUND.get(iid, []):
+        if kind == "crate":
+            out.append(lk(a))
+        elif kind == "cache":
+            out.append(f'<a href="excavations.html#caches">{e(t("bat_caches", lang))}</a> ({e(t("bat_tier", lang))} {K.cache_tiers(extra, lang)}, {pct(q, lang)})')
+    for m, ch, _a, _b in sorted(K.DROPPED.get(iid, []), key=lambda x: -x[1]):
+        out.append(f"{lk(m)} ({pct(ch, lang)})")
+    return ", ".join(dict.fromkeys(out)) or "—"
+
+
 def page_batteries(lang):
     cell = ITEMS.get(CELL_ID, {})
     cap = cell.get("properties", {}).get("battery_capacity", 100)
+    growth = C("LEVEL_GROWTH", 0.015)
+    gates = K.G.RPG.get("GEAR_TIER_MIN_LEVELS", [1, 8, 15, 22, 29, 36])
+    # La reserva: clase x nivel x celda.
+    order = sorted(K.CLASSES, key=lambda c: c["energy_capacity"])
+    rows_p = []
+    for tier, cid in enumerate(STANDARD_CELLS):
+        it = ITEMS.get(cid)
+        if not it:
+            continue
+        rating = it["properties"]["battery_capacity"]
+        for lv in ([gates[tier]] if tier < 5 else [gates[tier], 100]):
+            rows_p.append([f"T{tier + 1}", ilink(cid), n(rating, lang), n(lv, lang)]
+                          + [n(round(c["energy_capacity"] * (1 + growth * (lv - 1)) * rating / 100), lang) for c in order])
+    body = sec("pool", t("bat_pool_t", lang), f'<p>{e(t("bat_pool", lang, g=pct(growth, lang, 1)))}</p><h3>{e(t("bat_pool_tbl", lang))}</h3>'
+               + table([(t("tier", lang), "text"), (t("bat_cell", lang), "text"), (t("bat_rating", lang), "num"), (t("level", lang), "num")]
+                       + [(c["name"], "num") for c in order], rows_p, sortable=False))
+    # Rangos y variantes.
+    q, qb = C("QUICK_CHARGE_FRACTION", 0.3), C("QUICK_CHARGE_FRACTION", 0.3) + 0.05
+    rows_t = []
+    for it in battery_items():
+        tier = int(it.get("gear_tier") or 1)
+        rows_t.append([f"T{tier}", ilink(it["id"]), n(it["properties"]["battery_capacity"], lang), n(it.get("weight", 1), lang) + " kg",
+                       e(battery_trait(it, lang)), n(gates[min(tier, len(gates)) - 1], lang), battery_sources(it["id"], lang)])
+    body += sec("tiers", t("bat_tiers_t", lang), f'<p>{e(t("bat_tiers", lang, step=pct(C("TIER_CAPACITY_STEP", 1.3) - 1, lang)))}</p>'
+                + ul([e(x) for x in lst("bat_traits", lang, q=pct(q, lang), qb=pct(qb, lang))])
+                + table([(t("tier", lang), "text"), (t("bat_cell", lang), "text"), (t("bat_rating", lang), "num"), (t("weight", lang), "num"),
+                         (t("bat_trait", lang), "text"), (t("level", lang), "num"), (t("where", lang), "text")], rows_t, cls="wrap-cells")
+                + f'<p class="note">{e(t("bat_where_note", lang))}</p>')
+    # Que la consume (celda I, nivel 1, habilidad 1).
     rows = []
     for it in sorted(ITEMS.values(), key=lambda i: i["display_name"]):
         p = it.get("properties", {})
@@ -616,10 +762,25 @@ def page_batteries(lang):
         elif p.get("energy_per_shot"):
             v = p["energy_per_shot"]
             rows.append([ilink(it["id"]), e(t("per_shot_v", lang, v=n(v, lang))), n(math.floor(cap / v), lang) + " " + t("shots_cell", lang).lower()])
-    rows.append([e(t("bat_power", lang)), e(t("per_use", lang, v=n(K.G.COMBAT.get("ABILITY_ENERGY_COST", 15), lang))), n(math.floor(cap / K.G.COMBAT.get("ABILITY_ENERGY_COST", 15)), lang) + "×"])
-    rows.append([e(t("bat_dash", lang)), e(t("per_use", lang, v=n(K.G.COMBAT.get("DASH_ENERGY_COST", 6), lang))), n(math.floor(cap / K.G.COMBAT.get("DASH_ENERGY_COST", 6)), lang) + "×"])
-    body = sec("drains", t("bat_drains", lang), table([(t("bat_source", lang), "text"), (t("bat_cost", lang), "text"), (t("bat_lasts", lang), "text")], rows, sortable=False))
-    body += sec("spares", t("bat_spares_t", lang), f'<p>{e(t("bat_spares", lang, r=n(C("RATE", 1.0), lang)))}</p>')
+    costs = K.G.COMBAT.get("POWER_ENERGY_COSTS", {})
+    names = K.G.COMBAT.get("NAMES", {})
+    for c in order:
+        aid = c.get("ability_id")
+        base = costs.get(aid, K.G.COMBAT.get("ABILITY_ENERGY_COST", 15))
+        rows.append([f'{e(t("bat_power", lang))}: <b>{e(names.get(aid, aid))}</b> ({K.class_chip(c["id"], lang)})', e(t("per_use", lang, v=n(base, lang))),
+                     n(math.floor(c["energy_capacity"] / base), lang) + "×"])
+    dash = K.G.COMBAT.get("DASH_ENERGY_COST", 6)
+    rows.append([e(t("bat_dash", lang)), e(t("per_use", lang, v=n(dash, lang))), n(math.floor(cap / dash), lang) + "×"])
+    body += sec("drains", t("bat_drains", lang), table([(t("bat_source", lang), "text"), (t("bat_cost", lang), "text"), (t("bat_lasts", lang), "text")], rows, sortable=False)
+                + f'<p class="note">{e(t("bat_costs_note", lang))}</p>')
+    body += sec("regen", t("bat_regen_t", lang), ul([e(x) for x in lst("bat_regen", lang, feed=pct(C("FEED_FRACTION", 0.008), lang, 1),
+                                                                         trickle=pct(C("TRICKLE_FRACTION", 0.002), lang, 1), drain=pct(C("HIT_DRAIN", 0.15), lang))]))
+    body += sec("quick-charge", t("bat_quick_t", lang), ul([e(x) for x in lst("bat_quick", lang, q=pct(q, lang), qb=pct(qb, lang),
+                                                                             ex=n(C("QUICK_CHARGE_EXHAUST", 1.5), lang))]))
+    rows_e = [[K.class_chip(c["id"], lang), ", ".join(e(FAMILIES.get(sk, {}).get(lang, sk)) for sk in c.get("energy_skills", []))] for c in order]
+    body += sec("efficiency", t("bat_eff_t", lang), f'<p>{e(t("bat_eff", lang, mx=pct(C("MAX_EFFICIENCY", 0.2), lang), sk=n(C("EFFICIENCY_FULL_SKILL", 70), lang)))}</p>'
+                + table([(t("class", lang), "text"), (t("bat_key_skills", lang), "text")], rows_e, sortable=False)
+                + f'<p class="wk-sub"><a href="skills.html">{e(t("m_skills", lang))}</a></p>')
     rc_npc, rc = next(((k, v["recharge"]) for k, v in SHOPS.items() if v.get("recharge")), (None, None))
     if rc:
         txt = t("bat_recharge", lang, who=lk(rc_npc), empty=pct(rc.get("empty_below", 0.05), lang), price=n(rc["price"], lang),
@@ -632,7 +793,7 @@ def page_batteries(lang):
     body += sec("vdi", t("m_excavations", lang), f'<p>{e(t("bat_vdi", lang))} {mlink("excavations", lang, "reserves")}</p>')
     box = infobox(cell.get("display_name", "Battery Cell I"), img(CELL_ID), [(t("capacity", lang), n(cap, lang) + " " + t("energy", lang).lower()),
                                                                            (t("weight", lang), n(cell.get("weight", 1), lang) + " kg"), ("ID", f"<code>{CELL_ID}</code>")])
-    body += seealso(lang, [lk(CELL_ID), mlink("ammunition", lang, "energy"), mlink("drones", lang), mlink("trading", lang)])
+    body += seealso(lang, [lk(CELL_ID), mlink("ammunition", lang, "energy"), mlink("drones", lang), mlink("trading", lang), mlink("excavations", lang, "caches")])
     return mech(lang, "batteries", "bat_lead", body, box)
 
 
@@ -716,6 +877,8 @@ def page_excavations(lang):
     quest = next((q["id"] for q in QUESTS if q.get("giver") == agent), None)
     body = sec("play", t("mx_play", lang), steps(lst("ex_play", lang, agent=lk(agent), price=n(pr, lang), quest=lk(quest) if quest else "—",
                                                        ahead=n(C("CALL_OUT_AHEAD", 13), lang), sp=n(C("SITE_SPACING", 36), lang), drop=n(C("DROP_SECONDS", 6), lang))))
+    body += sec("control-room", t("ex_room_t", lang), f'<p>{e(t("ex_room", lang))}</p><p>{e(t("ex_scanner", lang))}</p>'
+                + shots_html([("shots/excavation_control_room", t("ex_room_shot1", lang)), ("shots/excavation_scanner", t("ex_room_shot2", lang))]))
     cmds = [[f'<code>{e(c)}</code>', e(d[lang].format(max=n(C("MAX_ROSTER", 8), lang)))] for c, d in TX["ex_cmds"]]
     body += sec("software", t("ex_soft_t", lang), table([(t("ex_cmd", lang), "text"), (t("ex_does", lang), "text")], cmds, sortable=False, cls="wrap-cells")
                 + '<pre class="wk-term">vdi@drillship:~$ status\n&gt;&gt; VDI · SURFACE · ENERGY 40 / 600 · FUEL 10 / 120 L\nvdi@drillship:~$ connect 261.6.66\n… HOST CANNOT BE REACHED</pre>')
@@ -729,6 +892,17 @@ def page_excavations(lang):
     body += sec("reserves", t("ex_res_t", lang), f"<p>{e(txt)}</p>" + f'<h3>{e(t("ex_cost", lang))}</h3>'
                 + table([(t("ex_depth", lang), "text"), (t("energy", lang), "num"), (t("fuel", lang).split(" (")[0], "num")], crow, sortable=False)
                 + f'<p class="wk-sub">{mlink("batteries", lang)} · <a href="fuel.html">{e(t("m_fuel", lang))}</a></p>')
+    loot = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "data", "excavation", "templates", "*.json"))):
+        for entry in (json.load(open(f)).get("rewards") or {}).get("loot", []):
+            qmin, qmax = entry.get("quantity", [1, 1])
+            loot.append((int(entry.get("min_tier", 1)), [ilink(entry["item"]), K.cache_tiers((int(entry.get("min_tier", 1)), entry.get("max_tier")), lang),
+                                                         pct(float(entry.get("chance", 1.0)), lang), K.rng(qmin, qmax, lang)]))
+    if loot:
+        body += sec("caches", t("ex_caches_t", lang), f'<p>{e(t("ex_caches", lang, mx=9))}</p>'
+                    + table([(t("mx_item", lang), "text"), (t("ex_tiers", lang), "text"), (t("chance", lang), "num"), (t("quantity", lang), "text")],
+                            [r for _k, r in sorted(loot, key=lambda x: x[0])], sortable=False)
+                    + f'<p class="wk-sub">{mlink("batteries", lang, "tiers")}</p>')
     body += sec("persistence", t("mx_rules", lang), f'<p>{e(t("ex_persist", lang))}</p><p class="note">{e(t("ex_fixed", lang))} {lk("zone.excavation_c3")}</p><p class="note">{e(t("ex_site", lang))} {lk("zone.c3_site")}</p>')
     rows = [(t("mx_trader", lang), lk(agent)), (t("mx_price", lang), price(pr, lang)), (t("quests", lang), lk(quest) if quest else ""),
             ("Roster", n(C("MAX_ROSTER", 8), lang)), (t("ex_depth", lang), f"−1 … −{n(C('MAX_FLOORS', 15), lang)}"), ("ID", f"<code>{svc}</code>")]
