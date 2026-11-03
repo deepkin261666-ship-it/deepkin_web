@@ -17,6 +17,7 @@
     "battery_capacity": 0,
     "illumination_radius": 0.0,
     "attack_interval": 1.1,
+    "aim_width": 1.2,
     "spread_targets": 2,
     "spread_damage": 0.6,
     "spread_half_angle": 15.0

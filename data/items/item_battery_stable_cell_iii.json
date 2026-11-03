@@ -1,0 +1,13 @@
+{
+  "id": "item.battery.stable_cell_iii",
+  "display_name": "Stable Cell III",
+  "equipment_slot": "battery",
+  "description": "A cushioned, potted cell: holds a little less, but loses no charge when you are hit.",
+  "visual_id": "visual.battery.cell",
+  "gear_tier": 3,
+  "properties": {
+    "battery_capacity": 152,
+    "hit_shielding": 1.0
+  },
+  "weight": 1.8
+}

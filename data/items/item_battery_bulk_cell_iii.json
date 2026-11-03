@@ -1,0 +1,12 @@
+{
+  "id": "item.battery.bulk_cell_iii",
+  "display_name": "Bulk Cell III",
+  "equipment_slot": "battery",
+  "description": "A heavy stacked cell: a quarter more reserve than its tier, at three times the weight.",
+  "visual_id": "visual.battery.cell",
+  "gear_tier": 3,
+  "properties": {
+    "battery_capacity": 211
+  },
+  "weight": 4.2
+}

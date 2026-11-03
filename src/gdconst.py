@@ -3,6 +3,7 @@
 # Soporta enteros, floats, strings, listas y diccionarios literales; las referencias a otras constantes de clase
 # (EquipmentLoadout.SLOT_HEAD, DASH) se resuelven a un string con su nombre ("head", o el valor de DASH si existe).
 import ast
+import math
 import os
 import re
 
@@ -90,8 +91,17 @@ def level_for_xp(xp):
     return lo
 
 
+def skill_xp_to_next(level):
+    """Skill XP from level to level + 1 (2026-10-27, Tibia-style): round(XP_BASE x XP_RATIO^(level - 1))."""
+    if level < 1 or level >= SKILLS.get("MAX_LEVEL", 100):
+        return 0
+    return math.floor(SKILLS.get("XP_BASE", 800.0) * SKILLS.get("XP_RATIO", 1.125) ** (level - 1) + 0.5)  # roundi: half away from zero
+
+
 def skill_xp_for(level):
-    return round(30.0 * (max(1, min(level, SKILLS.get("MAX_LEVEL", 100))) - 1) ** 1.7)
+    """Total skill XP to reach level (level 1 = 0): the sum of the per-level costs, as WeaponSkills.xp_for_level."""
+    level = max(1, min(level, SKILLS.get("MAX_LEVEL", 100)))
+    return sum(skill_xp_to_next(lv) for lv in range(1, level))
 
 
 def skill_level_for(xp):

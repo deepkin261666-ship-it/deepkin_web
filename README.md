@@ -26,6 +26,7 @@ python3 -c "import sys; sys.argv=['build.py','--sync']; sys.path.insert(0,'.'); 
 git -C ../deepkin worktree remove --force /tmp/dk_sync
 ```
 
+- Unreleased content: `UNRELEASED_NPCS` in `build.py` lists creature files the game repo already defines for areas that are not out yet (2026-11-03: the Underworks mobs); the sync drops them, so no wiki page, bestiary row or faction list shows them. Remove an entry when its area ships.
 - `data/` — snapshot of the game repo: `data/entities/*` (classes, items, npcs, materials, factions, discoveries, vehicles), `starting_region.json`, `world/` (world map, sets, banners, respawn hubs), `dialog/`, `quests/`, and `rules/` (the `.gd` rule files plus `constants.json`; `src/gdconst.py` reads their constants). Retired items are skipped; `planned` items show as *Coming soon*.
 - `src/wiki.py`, `src/wiki_i18n.py` — wiki pages and their EN/ES strings (never numbers).
 - `assets/models/<item id>.glb` — small 3D item models (≤ 1 MB, 2026-10-13) written by the game's `tools/export_web_models.gd`; an item page with a model shows it in `<model-viewer>` (pinned 3.5.0, lazy; the icon is the poster and the fallback).

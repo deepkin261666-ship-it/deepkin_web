@@ -83,8 +83,16 @@ def derived(c):
         "accuracy": round(100 * clamp(0.85 + (a["precision"] - 10) * 0.01, 0.5, 1.0)),
         "weakpoint": round(clamp(1 + (a["precision"] - 10) * 0.03, 0.7, 1.3), 2),
         "stagger": round(clamp(1 + (a["might"] - 10) * 0.02, 0.7, 1.3), 2),
-        "power_cost": round(max(POWER_COST * 0.7, POWER_COST * (1 - (a["technology"] - 10) * 0.015)), 1),
+        "power_cost": round(max(0.7, 1 - (a["technology"] - 10) * 0.015) * GD.COMBAT.get("POWER_ENERGY_COSTS", {}).get(c["ability_id"], POWER_COST), 1),
     }
+
+
+def rule_const(name, default):
+    """A game constant synced into data/rules/constants.json (build.py --sync)."""
+    try:
+        return json.load(open(os.path.join(ROOT, "data", "rules", "constants.json"))).get(name, default)
+    except (OSError, ValueError):
+        return default
 
 
 def xp_to_next(level):
@@ -92,7 +100,7 @@ def xp_to_next(level):
 
 
 def skill_xp_for(level):
-    return round(30.0 * (level - 1) ** 1.7)
+    return GD.skill_xp_for(level)
 
 
 # --- Datos -------------------------------------------------------------------
@@ -549,7 +557,7 @@ def class_section(c, lang):
         (u("health", lang), dv["health"], ""), (u("stamina", lang), dv["stamina"], ""),
         (u("armor", lang), num(dv["armor"], lang), f'−{dv["armor_pct"]}%'),
         (u("resistance", lang), num(dv["res"], lang), f'−{dv["res_pct"]}%'),
-        (u("move_speed", lang), num(dv["speed"], lang), "m/s"), (u("energy", lang), dv["energy"], ""),
+        (u("move_speed", lang), num(dv["speed"], lang), "m/s"), (u("energy", lang), dv["energy"], f'+{num(100 * rule_const("LEVEL_GROWTH", 0.015), lang)}%/{u("level", lang).lower()}'),
         (u("carry", lang), f'{num(dv["carry"], lang)} kg', f'+{num(dv["carry_lvl"], lang)}/{u("level", lang).lower()}'),
         ("Accuracy" if lang == "en" else "Puntería", f'{dv["accuracy"]}%', ""),
     ]
@@ -750,13 +758,20 @@ def where_to_get(i, lang, limit=3):
     out = []
     for b, npc in sorted(((b, npc) for npc, b, _s, _st in MX.shop_rows_for(iid) if b is not None), key=lambda x: x[0]):
         out.append(f'{WK.lk(npc, here="")} <small>{num(b, lang)} Metal</small>')
+    caches = []
     for kind, a, _q, extra in WK.FOUND.get(iid, []):
+        if kind == "cache":
+            caches.append(extra)
+            continue
         lab = WK.lk(a, here="")
         if kind == "crate" and isinstance(extra, tuple):
             lab += f' <small>{"start" if lang == "en" else "inicio"}</small>'
         out.append(lab)
     for m, ch, _a, _b in sorted(WK.DROPPED.get(iid, []), key=lambda x: -x[1]):
         out.append(f'{WK.lk(m, here="")} <small>{pct_txt(ch, lang)}</small>')
+    for extra in caches:
+        out.append(f'<a href="wiki/excavations.html#caches">{"VDI caches" if lang == "en" else "Cofres VDI"}</a> '
+                   f'<small>{"tier" if lang == "en" else "rango"} {WK.cache_tiers(extra, lang)}</small>')
     seen, uniq = set(), []
     for x in out:
         if x not in seen:
@@ -1148,8 +1163,8 @@ def page_resources(lang):
                + f"""<div class="tablewrap"><table class="data"><thead><tr><th>{'Material' if lang == 'en' else 'Material'}</th><th>{u('hardness', lang)}</th>
 <th>{u('durability', lang)}</th><th>{u('drill_eff', lang)}</th><th>{u('effort', lang)}</th></tr></thead><tbody>{mrows}</tbody></table></div>"""
                + section_title("currency", "Economy" if lang == "en" else "Economía", "Currency" if lang == "en" else "Moneda",
-                               "Three coins, one stamp. Traders take the coins you carry; the bank keeps the rest." if lang == "en"
-                               else "Tres monedas, un sello. Los comerciantes cobran con las monedas que llevás; el banco guarda el resto.")
+                               "Three coins, one stamp. Traders take the coins you carry first, then your bank balance, and pay every sale into the bank." if lang == "en"
+                               else "Tres monedas, un sello. Los comerciantes cobran primero con las monedas que llevás y después con tu saldo del banco, y depositan cada venta en el banco.")
                + f'<div class="coins">{coins}</div>')
     entries = [("ores", "Ores" if lang == "en" else "Minerales"), ("finds", "Finds" if lang == "en" else "Hallazgos"),
                ("rock", "Geology" if lang == "en" else "Geología"), ("currency", "Currency" if lang == "en" else "Moneda")]
@@ -1437,6 +1452,14 @@ def page_world(lang):
     return page(lang, "world", "World" if lang == "en" else "Mundo", body, extra_head=head)
 
 
+def fight_time(seconds, lang):
+    """Attack-seconds as a readable time: minutes under 90 min, else hours (skill curve tables, 2026-11-03)."""
+    minutes = seconds / 60
+    if minutes < 90:
+        return f"{num(max(1, round(minutes)), lang)} min"
+    return f"{num(round(minutes / 60, 1 if minutes < 600 else None), lang)} h"
+
+
 def page_manual(lang):
     steps = "".join(f'<li><h3>{e(a[lang])}</h3><p>{e(b[lang])}</p></li>' for a, b in TX.FIRST_STEPS)
     keys = "".join(f'<div class="kb"><kbd>{e(k)}</kbd><span>{e(d[lang])}</span></div>' for k, d in TX.CONTROLS)
@@ -1446,8 +1469,8 @@ def page_manual(lang):
     mob_xp = {n["id"]: n.get("xp", 0) for n in NPCS}
     xps = num(CM.XP_PER_ATTACK_SECOND, lang)
     fc = CLASS_BY_ID["class.foundry"]["combat_coefficients"]
-    skill_rows = "".join(f'<tr><td>{lv}</td><td class="n">{num(skill_xp_for(lv), lang)}</td><td class="n">{num(skill_xp_for(lv) / CM.XP_PER_ATTACK_SECOND, lang, 0)}</td><td class="n">+{lv - 1}%</td></tr>'
-                         for lv in (2, 5, 10, 25, 50, 75, 100))
+    skill_rows = "".join(f'<tr><td>{lv}</td><td class="n">{num(skill_xp_for(lv), lang)}</td><td class="n">{fight_time(skill_xp_for(lv) / CM.XP_PER_ATTACK_SECOND, lang)}</td><td class="n">+{lv - 1}%</td></tr>'
+                         for lv in (2, 5, 10, 20, 35, 50, 70, 100))
     fam_list = "".join(f'<li><b>{e(FAMILIES[f][lang])}</b><span>{e(FAMILY_DESC[f][lang])}</span></li>' for f in FAMILIES)
     en = lang == "en"
     content = f"""
@@ -1490,15 +1513,35 @@ def page_manual(lang):
   </div>
 </div>
 
+{section_title('aiming', 'Combat' if en else 'Combate', 'Aiming & swinging' if en else 'Apuntar y golpear',
+               'Guns have no auto-attack: every shot goes where you aim it, and it can miss.' if en
+               else 'Las armas de fuego no atacan solas: cada disparo va a donde apuntás, y puede fallar.')}
+<div class="cls-grid">
+  <div class="panel"><p class="kicker">{'Ranged weapons' if en else 'Armas a distancia'}</p>
+    <p>{'Every ranged weapon (rifles, the shotgun, the Longshot, the Relay and Synapse carbines, the Spore Projector) fires along your aim. On desktop, left-click fires at the cursor and holding it keeps firing at the weapon\'s rate; Space does the same. Clicking an enemy only aims at its body. A shot strikes the first creature on its line (each gun has its own width; the Longshot is the narrowest) or, for the shotgun, inside its cone; walls stop it, and a miss still spends the round.' if en
+        else 'Toda arma a distancia (rifles, la escopeta, el Longshot, las carabinas Relay y Synapse, el Spore Projector) dispara a lo largo de tu puntería. En la computadora, el clic izquierdo dispara al cursor y mantenerlo sigue disparando al ritmo del arma; la barra espaciadora hace lo mismo. Hacer clic en un enemigo sólo apunta a su cuerpo. El disparo le pega a la primera criatura en su línea (cada arma tiene su ancho; el Longshot es el más fino) o, con la escopeta, adentro de su cono; las paredes lo frenan, y un disparo errado igual gasta la bala.'}</p>
+    <p>{'On a touchscreen, hold ATTACK: the aim line points at the nearest enemy in front of you, drag your thumb off the button to steer it, release to fire, or slide back onto the button to cancel (it turns red).' if en
+        else 'En pantalla táctil, mantené ATTACK: la línea de puntería apunta al enemigo más cercano delante tuyo, arrastrá el pulgar fuera del botón para moverla, soltá para disparar, o volvé a pasar por el botón para cancelar (se pone rojo).'}</p></div>
+  <div class="panel"><p class="kicker">{'Melee weapons' if en else 'Cuerpo a cuerpo'}</p>
+    <p>{'Melee is unchanged in the rules: Space strikes the nearest enemy, and right-click plus left-click strikes along the cursor\'s arc. The swings are new: a wind-up, the strike, a follow-through and recovery, forehand and backhand in turn with an overhead or a thrust on long chains. Knives flick, blades slash, hammers and axes swing wide and heavy, chainsaws grind; with a one-handed weapon and no shield your free arm hangs low and counter-swings. It is presentation only: damage and timing are what the server decides, as before.' if en
+        else 'Las reglas del cuerpo a cuerpo no cambian: la barra espaciadora golpea al enemigo más cercano, y clic derecho más clic izquierdo golpea en el arco del cursor. Lo nuevo son los golpes: un amague, el golpe, el seguimiento y la vuelta, de derecha y de revés por turnos, con uno por arriba o una estocada en las cadenas largas. Los cuchillos cortan rápido, las hojas tajean, los martillos y las hachas barren amplio y pesado, las motosierras muelen; con un arma de una mano y sin escudo, el brazo libre cuelga bajo y acompaña el golpe. Es sólo presentación: el daño y los tiempos los decide el servidor, como siempre.'}</p></div>
+</div>
+<div class="region-shots">
+  <figure><a href="../assets/img/shots/combat_aim_desktop.webp"><img src="../assets/img/shots/combat_aim_desktop_800.webp" alt="{'A Scout Rifle shot aimed at the cursor: the aim line runs out to the weapon’s reach.' if en else 'Un disparo de Scout Rifle apuntado al cursor: la línea de puntería llega hasta el alcance del arma.'}" width="800" height="450" loading="lazy" decoding="async"></a>
+    <figcaption>{'Desktop: the shot goes to the cursor; the line shows the weapon’s real reach and width.' if en else 'Computadora: el disparo va al cursor; la línea muestra el alcance y el ancho reales del arma.'}</figcaption></figure>
+  <figure><a href="../assets/img/shots/combat_aim_touch.webp"><img src="../assets/img/shots/combat_aim_touch_800.webp" alt="{'Touch controls: ATTACK held and the thumb dragged off it to steer the aim.' if en else 'Controles táctiles: ATTACK mantenido y el pulgar arrastrado afuera para mover la puntería.'}" width="800" height="450" loading="lazy" decoding="async"></a>
+    <figcaption>{'Touch: hold ATTACK, drag off it to steer, release to fire.' if en else 'Táctil: mantené ATTACK, arrastrá afuera para apuntar, soltá para disparar.'}</figcaption></figure>
+</div>
+
 {section_title('skills', 'Training' if en else 'Entrenamiento', 'Weapon skills' if en else 'Habilidades de arma',
                'Skills belong to weapon families, not classes. Every hit that lands trains the family of the weapon that dealt it.' if en
                else 'Las habilidades pertenecen a familias de armas, no a clases. Cada golpe que conectás entrena la familia del arma que lo dio.')}
 <div class="cls-grid">
   <div class="panel"><ul class="fams">{fam_list}</ul></div>
   <div class="panel">
-    <p>{f'Skills train by time, not by hits: every weapon earns {xps} skill XP per second of attacking (a slow hammer blow is worth more than a quick knife cut), 8 per hit blocked with a shield. Your class affinity multiplies it (×1.5 for its specialties, ×0.5 for families it has no feel for). Each skill level adds +1% damage with that family, up to level 100.' if en
-        else f'Las habilidades se entrenan por tiempo, no por golpes: toda arma da {xps} XP de habilidad por segundo de ataque (un golpe lento de martillo vale más que un corte rápido de cuchillo), 8 por golpe bloqueado con escudo. La afinidad de tu clase lo multiplica (×1,5 en sus especialidades, ×0,5 en las familias que no domina). Cada nivel suma +1% de daño con esa familia, hasta el nivel 100.'}</p>
-    <div class="tablewrap"><table class="data compact"><thead><tr><th>{'Skill' if en else 'Nivel'}</th><th>{'Total XP' if en else 'XP total'}</th><th>{'Seconds of attacking (×1)' if en else 'Segundos de ataque (×1)'}</th><th>{u('damage', lang)}</th></tr></thead><tbody>{skill_rows}</tbody></table></div>
+    <p>{f'Skills train by time, not by hits: every weapon earns {xps} skill XP per second of attacking (a slow hammer blow is worth more than a quick knife cut), 8 per hit blocked with a shield. Your class affinity multiplies it (×1.5 for its specialties, ×0.5 for families it has no feel for). Each skill level adds +1% damage with that family, up to level 100. Every level costs 12.5% more than the one before (Tibia\'s curve): skill 10 takes about 20 minutes of fighting, 35 about ten hours, 70 is a long-term goal. From Tier 2 a weapon also asks for its skill: {", ".join(f"T{i + 1} {v}" for i, v in enumerate(CM.TIER_SKILL) if i > 0)}.' if en
+        else f'Las habilidades se entrenan por tiempo, no por golpes: toda arma da {xps} XP de habilidad por segundo de ataque (un golpe lento de martillo vale más que un corte rápido de cuchillo), 8 por golpe bloqueado con escudo. La afinidad de tu clase lo multiplica (×1,5 en sus especialidades, ×0,5 en las familias que no domina). Cada nivel suma +1% de daño con esa familia, hasta el nivel 100. Cada nivel cuesta un 12,5% más que el anterior (la curva de Tibia): la habilidad 10 lleva unos 20 minutos de pelea, la 35 unas diez horas, la 70 es una meta de largo plazo. Desde el rango 2 un arma también pide su habilidad: {", ".join(f"T{i + 1} {v}" for i, v in enumerate(CM.TIER_SKILL) if i > 0)}.'}</p>
+    <div class="tablewrap"><table class="data compact"><thead><tr><th>{'Skill' if en else 'Nivel'}</th><th>{'Total XP' if en else 'XP total'}</th><th>{'Fighting at ×1' if en else 'Pelea a ×1'}</th><th>{u('damage', lang)}</th></tr></thead><tbody>{skill_rows}</tbody></table></div>
     <p class="note">{'Shielding: 8% damage reduction with a shield, +0.2% per level, up to 40%.' if en else 'Escudos: 8% de reducción con escudo, +0,2% por nivel, hasta 40%.'}</p>
   </div>
 </div>
@@ -1512,13 +1555,18 @@ def page_manual(lang):
   <div class="panel"><p class="eq">{'total XP for level L = 50/3 · (L³ − 6L² + 17L − 12)' if en else 'XP total para el nivel L = 50/3 · (L³ − 6L² + 17L − 12)'}</p>
   <p>{f'Level 40 takes {num(GD.total_xp(40), lang)} XP in total. A Crawler is worth {mob_xp.get("npc.burrowborn_crawler")}, a Ravager {mob_xp.get("npc.burrowborn_ravager")}, a Dragon {mob_xp.get("npc.dragon")}.' if en else f'El nivel 40 requiere {num(GD.total_xp(40), lang)} XP en total. Un Crawler vale {mob_xp.get("npc.burrowborn_crawler")}; un Ravager, {mob_xp.get("npc.burrowborn_ravager")}; un Dragon, {mob_xp.get("npc.dragon")}.'}</p>
   <a class="textlink" href="wiki/experience.html">{'XP calculator & kill XP' if en else 'Calculadora de XP y XP por criatura'} {svg('arrow')}</a>
-  <p>{'Gear can also ask for a minimum level or attribute. The class never locks an item.' if en else 'El equipo también puede pedir un nivel o atributo mínimo. La clase nunca bloquea un objeto.'}</p></div>
+  <p>{'Gear can also ask for a minimum level or attribute. The class never locks an item.' if en else 'El equipo también puede pedir un nivel o atributo mínimo. La clase nunca bloquea un objeto.'}</p>
+  <p>{'Every award shows where it came from: a pale-gold +N XP rises over the creature that gave it (cyan, with PARTY SHARE, for a party split; over you for a quest reward).' if en
+      else 'Cada premio muestra de dónde salió: un +N XP dorado pálido sube sobre la criatura que lo dio (celeste, con PARTY SHARE, si es reparto de grupo; sobre vos si es premio de una misión).'}</p></div>
 </div>
 
 {section_title('light', 'Survival' if en else 'Supervivencia', 'Light & energy' if en else 'Luz y energía')}
 <div class="cls-grid">
-  <div class="panel"><p>{'Your battery sets your energy. The lantern drains it every second it is on, and abilities spend it too. There is no recharging on an expedition: when it hits zero, the light goes out.' if en
-      else 'Tu batería define tu energía. La linterna la consume cada segundo que está encendida, y las habilidades también gastan. No hay recarga durante una expedición: cuando llega a cero, la luz se apaga.'}</p>
+  <div class="panel"><p>{'Your energy pool is your class × your level × your battery: it grows 1.5% per level, and better cells (Tiers I–VI) multiply it. The lantern drains it every second it is on, and Dash, powers and energy weapons spend it too. When it hits zero, the light goes out.' if en
+      else 'Tu reserva de energía es tu clase × tu nivel × tu batería: crece un 1,5% por nivel y las mejores celdas (rangos I–VI) la multiplican. La linterna la consume cada segundo que está encendida, y el Dash, los poderes y las armas de energía también gastan. Cuando llega a cero, la luz se apaga.'}</p>
+      <p>{'Out of combat, spare cells feed the worn one (the least-charged spare first); with no spares a slow natural trickle still brings energy back. In a fight, use a spare from its number key to quick-charge 30% of the pool at once, like a mana potion.' if en
+      else 'Fuera de combate, las celdas de repuesto alimentan a la puesta (primero la de repuesto menos cargada); sin repuestos, un goteo natural lento igual devuelve energía. En una pelea, usá un repuesto con su tecla numérica para una carga rápida del 30% de la reserva de golpe, como una poción de maná.'}</p>
+      <a class="textlink" href="wiki/batteries.html">{'Batteries, tiers & quick-charge' if en else 'Baterías, rangos y carga rápida'} {svg('arrow')}</a>
       <p>{'Toggle the lantern with T. Unequipping the battery empties your energy; equipping it again does not refill it.' if en else 'Prendé o apagá la linterna con T. Quitar la batería vacía tu energía; volver a equiparla no la recarga.'}</p></div>
   <div class="panel"><p class="eq">{'Simple Lantern: 9 m radius · 0.15/s · ≈ 11 min on Battery Cell I' if en else 'Simple Lantern: radio 9 m · 0,15/s · ≈ 11 min con Battery Cell I'}</p>
       <a class="textlink" href="items.html#lights">{'Compare lights' if en else 'Comparar luces'} {svg('arrow')}</a></div>
@@ -1536,11 +1584,25 @@ def page_manual(lang):
 {section_title('carry', 'Logistics' if en else 'Logística', 'Carry weight' if en else 'Peso de carga')}
 <div class="panel"><p>{'Everything has weight: what you wear and what you haul. Foundry starts with 80 kg of carry and gains 2.5 per level; Relay starts with 45. A backpack adds 20 cells that travel with it and +15 kg. Drop the pack, and everything in it stays with the pack.' if en
      else 'Todo pesa: lo que vestís y lo que acarreás. La Forja empieza con 80 kg de carga y suma 2,5 por nivel; La Red empieza con 45. Una mochila suma 20 celdas que viajan con ella y +15 kg. Si soltás la mochila, todo lo que tiene se queda con ella.'}</p></div>
+
+
+{section_title('touch', 'Phones & tablets' if en else 'Teléfonos y tablets', 'Playing on touch' if en else 'Jugar en pantalla táctil')}
+<div class="cls-grid">
+  <div class="panel"><p>{'On a touchscreen the title says TOUCH ANYWHERE instead of PRESS ANY KEY, and switches back as soon as you use a physical keyboard or mouse. On the login and the name screens the form slides up above the phone\'s keyboard so the field you type in and the SIGN IN or CREATE button stay in view; the keyboard\'s Go moves to the next empty field and signs in from the last one. The server field opens a web-address keyboard, the port a number pad.' if en
+      else 'En una pantalla táctil el título dice TOUCH ANYWHERE en vez de PRESS ANY KEY, y vuelve a cambiar en cuanto usás un teclado o un mouse físico. En la pantalla de inicio de sesión y en la del nombre, el formulario sube por encima del teclado del teléfono para que el campo en el que escribís y el botón SIGN IN o CREATE queden a la vista; el Ir del teclado pasa al siguiente campo vacío e inicia sesión desde el último. El campo del servidor abre un teclado de direcciones web y el del puerto uno numérico.'}</p></div>
+  <div class="panel"><p>{'In the field a stick on the left walks you; the bar\'s tiles are buttons (ATTACK, DASH, POWER, LANTERN, DRILL, LOOT, PASSAGE, LOADOUT, SKILLS). With a ranged weapon, hold ATTACK to aim, drag off it to steer and release to fire; with a melee weapon ATTACK strikes the nearest enemy. You keep walking while you aim.' if en
+      else 'En el campo, un joystick a la izquierda te hace caminar; las casillas de la barra son botones (ATTACK, DASH, POWER, LANTERN, DRILL, LOOT, PASSAGE, LOADOUT, SKILLS). Con un arma a distancia, mantené ATTACK para apuntar, arrastrá afuera para mover la puntería y soltá para disparar; con un arma cuerpo a cuerpo, ATTACK golpea al enemigo más cercano. Seguís caminando mientras apuntás.'}</p></div>
+</div>
+
+{section_title('help', 'Troubleshooting' if en else 'Problemas', 'If the game will not start' if en else 'Si el juego no arranca')}
+<div class="panel"><p>{'Windows: if the game closes right after it starts, start it again. When Vulkan fails before the title, the game switches itself to DirectX 12 for good on that PC and relaunches once (it never loops). You can also choose it yourself: Settings › Graphics › GRAPHICS API (AUTO, VULKAN or DIRECTX 12, Windows only). The line under it says what runs now; a change applies the next time you start the game.' if en
+     else 'Windows: si el juego se cierra apenas arranca, abrilo de nuevo. Cuando Vulkan falla antes del título, el juego se pasa solo a DirectX 12 para siempre en esa PC y se vuelve a abrir una vez (nunca entra en un bucle). También podés elegirlo vos: Settings › Graphics › GRAPHICS API (AUTO, VULKAN o DIRECTX 12, sólo en Windows). La línea de abajo dice qué está corriendo ahora; un cambio se aplica la próxima vez que abras el juego.'}</p></div>
 """
     entries = [("first", "First descent" if en else "Primer descenso"), ("controls", "Controls" if en else "Controles"),
-               ("attributes", "Attributes" if en else "Atributos"), ("combat", "Combat" if en else "Combate"),
+               ("attributes", "Attributes" if en else "Atributos"), ("combat", "Combat" if en else "Combate"), ("aiming", "Aiming" if en else "Puntería"),
                ("skills", "Weapon skills" if en else "Habilidades"), ("levels", "Levels" if en else "Niveles"),
-               ("light", "Light" if en else "Luz"), ("drilling", "Drilling" if en else "Perforación"), ("carry", "Carry" if en else "Carga")]
+               ("light", "Light" if en else "Luz"), ("drilling", "Drilling" if en else "Perforación"), ("carry", "Carry" if en else "Carga"),
+               ("touch", "Touch" if en else "Táctil"), ("help", "Troubleshooting" if en else "Problemas")]
     body = wiki_header(lang, "Field Manual" if en else "Manual de campo", "How the deep works" if en else "Cómo funciona lo profundo",
                        "Controls, numbers and the rules the server plays by. Read it once; it will save your light." if en
                        else "Controles, números y las reglas con las que juega el servidor. Leelo una vez; te va a ahorrar luz.",
@@ -1622,7 +1684,12 @@ SYNC_CONSTANTS = [
     ("shared/gameplay/drone_rules.gd", "ASSAULT_HARD_DAMAGE_CAP"), ("shared/gameplay/drone_rules.gd", "ASSAULT_TIER_FACTOR"),
     ("shared/gameplay/drone_rules.gd", "KAMIKAZE_HARD_DAMAGE_CAP"), ("shared/gameplay/drone_rules.gd", "KAMIKAZE_TIER_FACTOR"),
     ("shared/gameplay/drone_rules.gd", "BLAST_EDGE_FACTOR"), ("shared/gameplay/drone_rules.gd", "TARGET_MEMORY"),
-    ("shared/gameplay/battery_regen.gd", "RATE"), ("shared/gameplay/execution_rules.gd", "EXECUTE_HEALTH_RATIO"),
+    ("shared/gameplay/execution_rules.gd", "EXECUTE_HEALTH_RATIO"),
+    # Energia (2026-11-03): pozos por nivel, alimentacion de repuestos, goteo natural, carga rapida, eficiencia.
+    ("shared/gameplay/energy_rules.gd", "LEVEL_GROWTH"), ("shared/gameplay/energy_rules.gd", "FEED_FRACTION"),
+    ("shared/gameplay/energy_rules.gd", "TRICKLE_FRACTION"), ("shared/gameplay/energy_rules.gd", "HIT_DRAIN"),
+    ("shared/gameplay/energy_rules.gd", "QUICK_CHARGE_FRACTION"), ("shared/gameplay/energy_rules.gd", "QUICK_CHARGE_EXHAUST"),
+    ("shared/gameplay/energy_rules.gd", "MAX_EFFICIENCY"), ("shared/gameplay/energy_rules.gd", "EFFICIENCY_FULL_SKILL"),
     ("shared/gameplay/vehicle_rules.gd", "MAX_OWNED"),
     ("shared/gameplay/excavation_rules.gd", "CALL_OUT_AHEAD"), ("shared/gameplay/excavation_rules.gd", "SITE_SPACING"),
     ("shared/gameplay/excavation_rules.gd", "DROP_SECONDS"), ("shared/gameplay/excavation_rules.gd", "TRANSIT_SECONDS"),
@@ -1633,12 +1700,25 @@ SYNC_CONSTANTS = [
 ]
 
 
+# Creatures the game repo already defines for content that is not released yet (2026-11-03: the Underworks mobs,
+# committed ahead of their floors). The sync leaves them out so no wiki page, bestiary row or faction list shows them.
+UNRELEASED_NPCS = {
+    "npc_burrowborn_brine_grub.json", "npc_burrowborn_saltback_beetle.json", "npc_mutant_brute.json",
+    "npc_mutant_hollow_man.json", "npc_rustbound_haul_crawler.json", "npc_rustbound_line_android.json",
+    "npc_rustbound_picket_walker.json", "npc_rustbound_sapper_pod.json",
+}
+
+
 def sync():
     src = os.path.join(GAME_REPO, "data", "entities")
     for sub in SYNC_ENTITIES:
         dst = os.path.join(ROOT, "data", sub)
         shutil.rmtree(dst, ignore_errors=True)
         shutil.copytree(os.path.join(src, sub), dst)
+    for name in UNRELEASED_NPCS:
+        path = os.path.join(ROOT, "data", "npcs", name)
+        if os.path.exists(path):
+            os.remove(path)
     for a, b in SYNC_FILES.items():
         dst = os.path.join(ROOT, "data", b)
         os.makedirs(os.path.dirname(dst), exist_ok=True)

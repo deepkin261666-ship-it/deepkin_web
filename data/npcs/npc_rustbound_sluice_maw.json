@@ -150,6 +150,14 @@
         1
       ],
       "chance": 0.08
+    },
+    {
+      "item": "item.battery.quickcell_ii",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.05
     }
   ],
   "visual": {

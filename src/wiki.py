@@ -397,10 +397,22 @@ def _derive():
                     found.setdefault(ammo, []).append(("crate", c["id"], CONST.get("STARTER_AMMUNITION_CRATE_QUANTITY", 1), "ranged"))
             else:
                 found.setdefault(iid, []).append(("crate", c["id"], qty, None))
+    # VDI excavation reward caches (2026-11-03): each loot entry rolls only on floors of its tier band.
+    for f in sorted(glob.glob(os.path.join(ROOT, "data", "excavation", "templates", "*.json"))):
+        tpl = json.load(open(f))
+        for entry in (tpl.get("rewards") or {}).get("loot", []):
+            found.setdefault(entry["item"], []).append(("cache", tpl.get("id", ""), float(entry.get("chance", 1.0)),
+                                                        (int(entry.get("min_tier", 1)), entry.get("max_tier"))))
     return found, dropped, zone_mobs, drill
 
 
 FOUND, DROPPED, ZONE_MOBS, DRILL = _derive()
+
+
+def cache_tiers(extra, lang):
+    """Tier band of a cache entry: '3–4', or '8+' when it has no upper tier."""
+    lo, hi = extra
+    return f"{n(lo, lang)}–{n(hi, lang)}" if hi else f"{n(lo, lang)}+"
 
 
 # --- Helpers HTML -------------------------------------------------------------------------------------------------
@@ -703,6 +715,8 @@ def item_page(it, lang):
             lis.append(t("placed_in", lang, zone=lk(a)))
         elif kind == "drill":
             lis.append(t("drilled_in", lang, site=lk(extra), zone=lk(a), q=n(q, lang)))
+        elif kind == "cache":
+            lis.append(t("in_cache", lang, url="excavations.html#caches", tiers=cache_tiers(extra, lang), p=pct(q, lang)))
     if iid == G.DEATH.get("REMAINS_ITEM_ID"):
         lis.append(t("remains_found", lang))
     body += sec("found-in", t("found_in", lang), ul(lis))
@@ -767,7 +781,9 @@ def used_for(it, lang):
               and ITEMS[w["ammo_item_id"]].get("ammo_family", "rounds") == fam]
         out.append(t("ammo_used", lang) + " " + ", ".join(lk(w["id"]) for w in ws))
     if cat == "battery":
-        out.append(t("battery_used", lang, cost=n(G.COMBAT.get("ABILITY_ENERGY_COST", 15), lang), dash=n(G.COMBAT.get("DASH_ENERGY_COST", 6), lang))
+        pc = G.COMBAT.get("POWER_ENERGY_COSTS", {})
+        cost = " · ".join(f'{G.COMBAT.get("NAMES", {}).get(k, k)} {n(v, lang)}' for k, v in sorted(pc.items(), key=lambda kv: kv[1])) or n(G.COMBAT.get("ABILITY_ENERGY_COST", 15), lang)
+        out.append(t("battery_used", lang, cost=e(cost), dash=n(G.COMBAT.get("DASH_ENERGY_COST", 6), lang))
                    + " " + ", ".join(lk(i["id"]) for i in ITEMS.values() if i.get("equipment_slot") == "light"))
     if cat == "light":
         out.append(t("light_used", lang, battery=lk("item.battery.provisional_relay_cell")))
@@ -1441,6 +1457,8 @@ def goal_html(goal, lang):
         return t("g_talk", lang) + " " + lk(goal.get("target"))
     if gt == "enter_zone":
         return t("g_enter", lang) + " " + lk(goal.get("target"))
+    if gt == "call_out":
+        return t("g_call_out", lang, url="excavations.html") + (" " + lk(goal["target"]) if goal.get("target") else "")
     return e(gt or "—")
 
 
@@ -1495,7 +1513,8 @@ def mech_article(lang, slug, lead, body, box=""):
 def page_experience(lang):
     num_, den = G.RPG.get("XP_CURVE_NUMERATOR", 50), G.RPG.get("XP_CURVE_DENOMINATOR", 3)
     body = sec("curve", t("xp_curve", lang),
-               f'<p class="eq">total_xp(L) = {num_}/{den} · (L³ − 6L² + 17L − 12)</p><p>{e(t("xp_curve_lead", lang, limit=n(G.RPG.get("LEVEL_LIMIT", 65535), lang)))}</p>')
+               f'<p class="eq">total_xp(L) = {num_}/{den} · (L³ − 6L² + 17L − 12)</p><p>{e(t("xp_curve_lead", lang, limit=n(G.RPG.get("LEVEL_LIMIT", 65535), lang)))}</p>'
+               f'<p>{e(t("xp_popup", lang))}</p>')
     calc = f"""<div class="panel wk-calc" id="xpcalc" data-num="{num_}" data-den="{den}" data-lang="{lang}">
 <label>{e(t("level", lang))} <input type="number" id="xp-l" min="1" max="65535" value="10" inputmode="numeric"></label>
 <p class="wk-calc-out"><span><b id="xp-tot">—</b><small>{e(t("total_xp", lang))}</small></span><span><b id="xp-next">—</b><small>{e(t("xp_next", lang))}</small></span></p>
@@ -1584,9 +1603,12 @@ def page_skills(lang):
             cells.append(f'<span class="aff-v {cls}">×{n(v, lang)}</span>')
         arows.append([f'<a href="#{S.skill_anchor(f)}">{e(FAMILIES[f][lang])}</a>'] + cells)
     body += sec("affinity", t("affinity", lang), f'<p>{e(t("affinity_lead", lang))}</p>' + table(head, arows))
-    srows = [[n(lv, lang), n(G.skill_xp_for(lv), lang), n(math.ceil(G.skill_xp_for(lv) / CM.XP_PER_ATTACK_SECOND), lang), "+" + pct(K.get("DAMAGE_PER_SKILL_LEVEL", 0.01) * (lv - 1), lang)]
-             for lv in (2, 5, 10, 20, 30, 50, 75, 100)]
-    body += sec("curve", t("skill_curve", lang), table([(t("skill_level", lang), "num"), (t("total_xp", lang), "num"), (t("hits", lang), "num"), (t("damage", lang), "text")], srows, sortable=False)
+    def fight(sec_):
+        mins = sec_ / 60
+        return f"{n(max(1, round(mins)), lang)} min" if mins < 90 else f"{n(round(mins / 60, 1 if mins < 600 else None), lang)} h"
+    srows = [[n(lv, lang), n(G.skill_xp_to_next(lv), lang), n(G.skill_xp_for(lv), lang), fight(G.skill_xp_for(lv) / CM.XP_PER_ATTACK_SECOND), "+" + pct(K.get("DAMAGE_PER_SKILL_LEVEL", 0.01) * (lv - 1), lang)]
+             for lv in (2, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 70, 100)]
+    body += sec("curve", t("skill_curve", lang), f'<p class="eq">xp(L → L+1) = {n(G.SKILLS.get("XP_BASE", 800), lang)} × {n(G.SKILLS.get("XP_RATIO", 1.125), lang)}^(L − 1)</p><p>{e(t("skill_curve_lead", lang))}</p>' + table([(t("skill_level", lang), "num"), (t("xp_next", lang), "num"), (t("total_xp", lang), "num"), (t("hits", lang), "num"), (t("damage", lang), "text")], srows, sortable=False)
                 + f'<p class="note">{e(t("shield_note", lang, base=pct(K.get("SHIELD_REDUCTION_BASE", 0.08), lang), per=pct(K.get("SHIELD_REDUCTION_PER_LEVEL", 0.002), lang, 1)))}</p>')
     C = G.COMBAT
     prow = []
@@ -1594,7 +1616,7 @@ def page_skills(lang):
         owner = [c for c in CLASSES if c.get("ability_id") == sid]
         prow.append([f'<b>{e(C["NAMES"].get(sid, sid))}</b>', ", ".join(class_chip(c["id"], lang) for c in owner) or e(t("every_class", lang)),
                      e("Q" if sid in C.get("MOBILITY", []) else "C"), secs(C.get("DASH_COOLDOWN") if sid == C.get("DASH") else C.get("POWER_COOLDOWNS", {}).get(sid, C.get("ABILITY_COOLDOWN", 12)), lang),
-                     n(C.get("DASH_ENERGY_COST") if sid == C.get("DASH") else C.get("ABILITY_ENERGY_COST", 15), lang),
+                     n(C.get("DASH_ENERGY_COST") if sid == C.get("DASH") else C.get("POWER_ENERGY_COSTS", {}).get(sid, C.get("ABILITY_ENERGY_COST", 15)), lang),
                      e(C.get("DESCRIPTIONS", {}).get(sid, "")) if lang == "en" else e(power_es(sid))])
     body += sec("powers", t("powers", lang), f'<p>{e(t("powers_lead", lang))}</p>' + table([(t("name", lang), ""), (t("class", lang), ""), (t("key", lang), ""), (t("cooldown", lang), ""), (t("energy", lang), ""), (t("description", lang), "")], prow, sortable=False, cls="wrap-cells"))
     pas = [[class_chip(c["id"], lang), f'<b>{e(c["passive_name"])}</b>', e(c.get("passive_description", "")) if lang == "en" else e(CLASS_TXT[c["id"]]["passive_desc"]["es"])] for c in CLASSES]

@@ -17,6 +17,7 @@
     "battery_capacity": 0,
     "illumination_radius": 0.0,
     "attack_interval": 0.8,
+    "aim_width": 1.2,
     "energy_per_shot": 1.5
   },
   "weight": 3.0

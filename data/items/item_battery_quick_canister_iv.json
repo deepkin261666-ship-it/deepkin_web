@@ -1,0 +1,15 @@
+{
+  "id": "item.battery.quick_canister_iv",
+  "display_name": "Quick Canister IV",
+  "equipment_slot": "battery",
+  "description": "A fast-cycling canister: holds less, but recovers three times quicker on its own, keeps recovering in a fight and gives a bigger quick-charge.",
+  "visual_id": "visual.battery.canister",
+  "gear_tier": 4,
+  "properties": {
+    "battery_capacity": 176,
+    "trickle_bonus": 2.0,
+    "combat_trickle": 1.0,
+    "quick_charge_bonus": 0.05
+  },
+  "weight": 1.6
+}

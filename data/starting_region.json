@@ -5452,9 +5452,9 @@
     85
    ],
    "arrival": [
-    33.59,
+    39.74,
     0.0,
-    833.59
+    839.74
    ],
    "surface": true,
    "atmosphere": {
@@ -5571,17 +5571,32 @@
       "width": 26.0
      },
      {
+      "name": "frontier_gate",
       "points": [
        [
         25.46,
         25.46
        ],
        [
-        48.08,
-        48.08
+        38.18,
+        38.18
        ]
       ],
       "width": 22.0
+     },
+     {
+      "name": "frontier_gate",
+      "points": [
+       [
+        38.18,
+        38.18
+       ],
+       [
+        50.91,
+        50.91
+       ]
+      ],
+      "width": 12.0
      },
      {
       "name": "east_gate",
@@ -5614,10 +5629,11 @@
     ],
     "worn": [
      {
+      "name": "frontier_gate",
       "points": [
        [
-        48.08,
-        48.08
+        46.67,
+        46.67
        ],
        [
         29.7,
@@ -5730,7 +5746,86 @@
       "width": 4.5
      }
     ],
-    "props": []
+    "props": [],
+    "level": [
+     {
+      "center": [
+       18.38,
+       16.97
+      ],
+      "size": [
+       8.0,
+       30.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       2.12,
+       34.65
+      ],
+      "size": [
+       30.0,
+       24.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       0.71,
+       0.71
+      ],
+      "size": [
+       25.5,
+       16.5
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       23.69,
+       -18.74
+      ],
+      "size": [
+       32.0,
+       5.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       42.07,
+       -25.81
+      ],
+      "size": [
+       20.0,
+       5.0
+      ],
+      "rotation": 40.0
+     },
+     {
+      "center": [
+       61.87,
+       -41.56
+      ],
+      "size": [
+       14.0,
+       5.5
+      ],
+      "rotation": 90.0
+     },
+     {
+      "center": [
+       36.49,
+       36.49
+      ],
+      "size": [
+       10.0,
+       17.0
+      ],
+      "rotation": 45.0
+     }
+    ]
    },
    "pieces": [],
    "lights": [],
@@ -5743,7 +5838,17 @@
       28.71,
       34.37
      ],
-     "rotation": -85.3,
+     "rotation": -106.6,
+     "pose": "idle",
+     "class": "class.foundry"
+    },
+    {
+     "id": "npc.dustline_outer_gate_guard",
+     "position": [
+      38.04,
+      43.27
+     ],
+     "rotation": 11.1,
      "pose": "idle",
      "class": "class.foundry"
     },
@@ -5776,10 +5881,10 @@
     {
      "id": "npc.dustline_caravaneer",
      "position": [
-      39.39,
-      31.04
+      36.42,
+      30.9
      ],
-     "rotation": -49.2,
+     "rotation": -50.4,
      "pose": "carry",
      "class": "class.verdant",
      "wander": {
@@ -6054,10 +6159,10 @@
     {
      "id": "npc.dustline_camp_guard_road",
      "position": [
-      29.13,
-      45.25
+      28.14,
+      46.24
      ],
-     "rotation": -47.1,
+     "rotation": -45.0,
      "pose": "idle",
      "class": "class.foundry"
     },
@@ -14317,9 +14422,9 @@
    ],
    "to_zone": "zone.dustline",
    "arrival": [
-    33.59,
+    39.74,
     0.0,
-    833.59
+    839.74
    ],
    "arrival_rotation": 0.785,
    "label": "DUSTLINE GATE",
@@ -14334,9 +14439,9 @@
    "entity_id": 163,
    "from_zone": "zone.dustline",
    "position": [
-    37.83,
+    42.57,
     0.0,
-    837.83
+    842.57
    ],
    "to_zone": "zone.frontier_road_east",
    "arrival": [

@@ -56,7 +56,9 @@ const SHIELD_REDUCTION_PER_LEVEL := 0.002
 ## Skill level a weapon of each gear tier requires in its own family (2026-10-24, WEAPON_BALANCE.md 5.5): character
 ## level opens the tier (RpgRules.GEAR_TIER_MIN_LEVELS), the skill earns it. Enforced by RpgRules.meets_requirements
 ## and required in the item data (ItemDefinition validation) for every Tier-2+ weapon.
-const TIER_SKILL_MINIMUMS := [1, 10, 20, 35, 50, 70]
+## 2026-10-27 (docs/design/ENERGY.md "Skill curve"): T5 50 → 45 and T6 70 → 55 under the geometric curve, so a main
+## skill (affinity 1.5) keeps pace with the character-level gates instead of trailing them by hundreds of hours.
+const TIER_SKILL_MINIMUMS := [1, 10, 20, 35, 45, 55]
 
 # Weapon-skill traits (2026-10-24 balance pass: percentages, so they are interval-neutral and keep their weight at
 # every tier). CombatSystem applies them; tools/weapon_balance.gd prices them. Each is worth about +15 % at its
@@ -94,10 +96,68 @@ static func display_name(family: String) -> String:
 static func description(family: String) -> String:
 	return str(DESCRIPTIONS.get(family, ""))
 
-## Total skill XP needed to reach level (level 1 = 0 XP). Grows ~level^1.7 so early levels come in minutes.
+# Skill curve (2026-10-27, docs/design/ENERGY.md "Skill curve"; save schema v20): Tibia-style, every level costs
+# XP_RATIO times the one before: XP from L to L + 1 = round(XP_BASE × XP_RATIO^(L − 1)). At XP_PER_ATTACK_SECOND (10)
+# and affinity 1.0: skill 10 in ~20 min of fighting, 20 in ~1.5 h, 35 in ~9.6 h, 50 in ~57 h, 70 in ~600 h. The class
+# affinity divides those times like Tibia's vocation multiplier. tools/skill_curve_report.gd prints the table.
+const XP_BASE := 800.0
+const XP_RATIO := 1.125
+## The curve before 2026-10-27 (schema < 20): total XP = round(30 × (L − 1)^1.7). Only migration reads it.
+const LEGACY_XP_SCALE := 30.0
+const LEGACY_XP_EXPONENT := 1.7
+static var _totals: PackedInt64Array = PackedInt64Array()
+
+## XP from level to level + 1 (0 at MAX_LEVEL).
+static func xp_to_next(level: int) -> int:
+	if level < 1 or level >= MAX_LEVEL:
+		return 0
+	return roundi(XP_BASE * pow(XP_RATIO, float(level - 1)))
+
+## Total skill XP needed to reach level (level 1 = 0 XP): the sum of the per-level costs.
 static func xp_for_level(level: int) -> int:
+	if _totals.is_empty():
+		_totals.resize(MAX_LEVEL + 1)
+		_totals[0] = 0
+		_totals[1] = 0
+		for current in range(2, MAX_LEVEL + 1):
+			_totals[current] = _totals[current - 1] + xp_to_next(current - 1)
+	return int(_totals[clampi(level, 1, MAX_LEVEL)])
+
+static func legacy_xp_for_level(level: int) -> int:
 	level = clampi(level, 1, MAX_LEVEL)
-	return roundi(30.0 * pow(float(level - 1), 1.7))
+	return roundi(LEGACY_XP_SCALE * pow(float(level - 1), LEGACY_XP_EXPONENT))
+
+## Saved skill XP from before the geometric curve (schema < 20) mapped onto it: the same level and the same fraction
+## of the way to the next one (floored), like RpgRules.migrate_legacy_xp. Monotonic; legacy max → the new max.
+static func migrate_legacy_xp(legacy_xp: int) -> int:
+	var xp := maxi(0, legacy_xp)
+	if xp >= legacy_xp_for_level(MAX_LEVEL):
+		return max_xp()
+	var level := 1
+	while level < MAX_LEVEL and xp >= legacy_xp_for_level(level + 1):
+		level += 1
+	var start := legacy_xp_for_level(level)
+	var span := maxi(1, legacy_xp_for_level(level + 1) - start)
+	var fraction := float(xp - start) / float(span)
+	return xp_for_level(level) + mini(xp_to_next(level) - 1, floori(fraction * float(xp_to_next(level))))
+
+## Whether legacy (schema < 20) skills are well-formed: the same shape as is_valid, bounded by the legacy maximum.
+static func is_valid_legacy(skills: Variant) -> bool:
+	if not skills is Dictionary:
+		return false
+	for family in skills:
+		var value: Variant = skills[family]
+		if not family is String or not is_family(family) or typeof(value) not in [TYPE_INT, TYPE_FLOAT]:
+			return false
+		if not is_finite(float(value)) or float(value) < 0.0 or float(value) > float(legacy_xp_for_level(MAX_LEVEL)) or float(value) != floorf(float(value)):
+			return false
+	return true
+
+static func migrate_legacy_skills(skills: Dictionary) -> Dictionary:
+	var result := {}
+	for family in skills:
+		result[family] = migrate_legacy_xp(int(skills[family]))
+	return result
 
 static func level_for_xp(xp: int) -> int:
 	var level := 1
@@ -114,7 +174,7 @@ static func progress(xp: int) -> float:
 	if level >= MAX_LEVEL:
 		return 1.0
 	var start := xp_for_level(level)
-	return clampf(float(xp - start) / float(maxi(1, xp_for_level(level + 1) - start)), 0.0, 1.0)
+	return clampf(float(xp - start) / float(maxi(1, xp_to_next(level))), 0.0, 1.0)
 
 static func affinity(class_id: String, family: String) -> float:
 	var table: Variant = DeepkinClassCatalog.definition(class_id).get("skill_affinity", {})

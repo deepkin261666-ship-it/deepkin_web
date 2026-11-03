@@ -4,15 +4,24 @@ extends RefCounted
 const PLAYER_DAMAGE := 10
 const PLAYER_ATTACK_RANGE := 1.8
 const PLAYER_ATTACK_COOLDOWN := 0.75
+## Legacy lateral tolerance of the melee/ability aim line and the Synapse heal line (find_aim_target's ability branch).
 const AIM_RAY_HALF_WIDTH := 0.9
 const AIM_MELEE_HALF_ARC_DEGREES := 70.0
+## Aimed ranged shots (2026-11-02, docs/COMBAT.md "Aimed shots"): a shot is a line of aim_width (item data, full width in
+## metres; 0 = DEFAULT_AIM_WIDTH) from the shooter's authoritative position; a mob is struck when its body (npc
+## body_radius, else the NpcBody capsule's DEFAULT_NPC_BODY_RADIUS) overlaps it. Spread weapons fire a cone.
+const DEFAULT_AIM_WIDTH := 1.2
+const DEFAULT_NPC_BODY_RADIUS := 0.38
+## Operators' body radius for a heal dart's line (the PlayerBody capsule is 0.35).
+const PLAYER_BODY_RADIUS := 0.35
+## A player's attack may arrive up to this early (network jitter on a held trigger, 2026-11-02); its cooldown then
+## runs from when it was due, so over time the rate never exceeds one attack per interval. Mobs get no grace.
+const PLAYER_COOLDOWN_GRACE := 0.1
 ## Blades Heat cap (WeaponSkills.HEAT_MAX_STACKS); chainsaws start at the cap (Revved, 2026-10-24).
 const HEAT_MAX_STACKS := WeaponSkills.HEAT_MAX_STACKS
 ## Drift passive Trailblazer: +8 % on the target the Drift hit within the last 4 s (2026-10-24: was +2 flat).
 const TRAILBLAZER_PERCENT := 0.08
 const TRAILBLAZER_WINDOW := 4.0
-## Shotgun spread (2026-10-24): extra pellets never reach a mob farther than this past the weapon's reach.
-const SPREAD_REACH_SLACK := 0.4
 
 var _registry: EntityRegistry
 var _zones: Dictionary[String, GameZone]
@@ -63,7 +72,7 @@ func resolve_attack(
 	if _horizontal_distance_squared(source.state.position, target.state.position) > range * range:
 		return _rejected("out_of_range")
 	var cooldown := _attack_cooldown(source, weapon_definition_id)
-	if _last_attack_time.has(source_entity_id) and server_time - _last_attack_time[source_entity_id] < cooldown:
+	if _cooling_down(source, cooldown, server_time):
 		return _rejected("cooldown")
 	var weapon := _weapon_definition(source, weapon_definition_id)
 	# Rounds, cartridges, darts and energy for ranged weapons; gas for fuel-fed melee weapons (chainsaws, 2026-10-24).
@@ -92,7 +101,7 @@ func resolve_attack(
 	var execution := source.state.entity_type == EntityState.TYPE_PLAYER and ExecutionRules.can_execute(weapon, target)
 	if execution:
 		requested_damage = maxi(requested_damage, target.health.current_health)
-	_last_attack_time[source_entity_id] = server_time
+	_start_cooldown(source, cooldown, server_time)
 	var applied_damage := target.health.apply_damage(requested_damage)
 	if applied_damage <= 0:
 		return _rejected("target_dead")
@@ -119,37 +128,26 @@ func resolve_attack(
 	return {"accepted": true, "event": event, "reason": "", "damage": requested_damage, "staggered": staggered}
 
 ## Shotgun spread (2026-10-24, docs/COMBAT.md): after an accepted hit with a weapon whose spread_targets > 0, up to
-## that many other live mobs inside the cone (spread_half_angle either side of the line from the shooter to the
-## primary target) and within the weapon's reach take spread_damage × the primary hit's damage, nearest first. No
-## round, cooldown or trait is spent or built again: it is the same shot. Returns the DamageApplied events.
-func apply_spread(source_entity_id: int, primary_target_id: int, weapon_definition_id: String, primary_damage: int, range_scale: float = 1.0) -> Array[DamageApplied]:
+## that many other live mobs inside the cone (spread_half_angle either side of the axis) and within the weapon's reach
+## take spread_damage × the primary hit's damage, nearest first. The axis is the aim (aimed shots, 2026-11-02), else the
+## line from the shooter to the primary target. line_clear (optional, Callable(Vector3) -> bool) drops mobs behind
+## walls. No round, cooldown or trait is spent or built again: it is the same shot. Returns the DamageApplied events.
+func apply_spread(source_entity_id: int, primary_target_id: int, weapon_definition_id: String, primary_damage: int, range_scale: float = 1.0, aim: Vector2 = Vector2.ZERO, line_clear: Callable = Callable()) -> Array[DamageApplied]:
 	var events: Array[DamageApplied] = []
 	var source := _registry.get_entity(source_entity_id)
 	var primary := _registry.get_entity(primary_target_id)
 	var weapon := _weapon_definition(source, weapon_definition_id) if source != null else null
 	if weapon == null or primary == null or primary_damage <= 0 or weapon.spread_targets() <= 0:
 		return events
-	var line := Vector2(primary.state.position.x - source.state.position.x, primary.state.position.z - source.state.position.z)
+	var line := aim if aim.length_squared() > 0.0001 else Vector2(primary.state.position.x - source.state.position.x, primary.state.position.z - source.state.position.z)
 	if line.length_squared() < 0.0001:
 		return events
-	line = line.normalized()
-	var reach := _attack_range(source, weapon_definition_id) * range_scale + SPREAD_REACH_SLACK
-	var cosine := cos(deg_to_rad(weapon.spread_half_angle()))
-	var candidates: Array = []
-	for candidate in _registry.all_entities():
-		if candidate.state.entity_id == primary_target_id or candidate.state.entity_type != EntityState.TYPE_NPC or candidate.state.zone_id != source.state.zone_id:
-			continue
-		if candidate.lifecycle != WorldEntity.Lifecycle.ACTIVE or candidate.health == null or candidate.health.is_dead():
-			continue
-		var offset := Vector2(candidate.state.position.x - source.state.position.x, candidate.state.position.z - source.state.position.z)
-		var distance := offset.length()
-		if distance > reach or distance < 0.001 or offset.dot(line) < distance * cosine:
-			continue
-		candidates.append({"entity": candidate, "distance": distance})
-	candidates.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a.distance) < float(b.distance) or (is_equal_approx(float(a.distance), float(b.distance)) and int(a.entity.state.entity_id) < int(b.entity.state.entity_id)))
+	var reach := _attack_range(source, weapon_definition_id) * range_scale
+	var struck_ids := _shot_candidates(source, line.normalized(), weapon, reach, INF, line_clear, true)
+	struck_ids.erase(primary_target_id)
 	var damage := maxi(1, roundi(float(primary_damage) * weapon.spread_damage()))
-	for entry in candidates.slice(0, weapon.spread_targets()):
-		var struck: WorldEntity = entry.entity
+	for struck_id in struck_ids.slice(0, weapon.spread_targets()):
+		var struck := _registry.get_entity(struck_id)
 		var applied := struck.health.apply_damage(damage)
 		if applied <= 0:
 			continue
@@ -159,6 +157,73 @@ func apply_spread(source_entity_id: int, primary_target_id: int, weapon_definiti
 			struck.state.target_entity_id = 0
 		events.append(DamageApplied.new(source_entity_id, struck.state.entity_id, applied, struck.health.current_health, struck.health.max_health, struck.health.is_dead()))
 	return events
+
+## Aimed ranged shot (2026-11-02): the live mobs this shot strikes, in hit order, from the shooter's authoritative
+## position along aim. A single-shot weapon is a line of aim_width (aim_half_width + the mob's body radius either
+## side), stopped at wall_reach (the first wall on the line, measured by the server) and the weapon's reach; it
+## returns at most the first mob on it. A spread weapon is a cone of spread_half_angle (never narrower than the line
+## near the muzzle): every mob in it, nearest first (the first takes the full hit, the rest are the spread).
+## line_clear (Callable(Vector3) -> bool, optional) drops mobs with a wall between them and the shooter. Empty = a miss.
+func aimed_shot_targets(source_entity_id: int, aim: Vector2, weapon_definition_id: String, range_scale: float = 1.0, wall_reach: float = INF, line_clear: Callable = Callable()) -> Array[int]:
+	var source := _registry.get_entity(source_entity_id)
+	if source == null or source.health == null or source.health.is_dead():
+		return []
+	var weapon := _weapon_definition(source, weapon_definition_id)
+	if weapon == null or aim.length_squared() < 0.0001 or not is_finite(aim.x) or not is_finite(aim.y):
+		return []
+	var reach := _attack_range(source, weapon_definition_id) * range_scale
+	var cone := weapon.spread_targets() > 0
+	var hits := _shot_candidates(source, aim.normalized(), weapon, reach, wall_reach, line_clear, cone)
+	return hits if cone else hits.slice(0, 1)
+
+## Live NPCs in the same zone struck by a line (cone = false: sorted by distance along it) or a cone (sorted by
+## distance) from source along direction (unit), within reach and before wall_reach.
+func _shot_candidates(source: WorldEntity, direction: Vector2, weapon: ItemDefinition, reach: float, wall_reach: float, line_clear: Callable, cone: bool) -> Array[int]:
+	var half_width := aim_half_width(weapon)
+	var half_angle := weapon.spread_half_angle() if cone else 0.0
+	var found: Array = []
+	for candidate in _registry.all_entities():
+		if candidate.state.entity_type != EntityState.TYPE_NPC or candidate.state.zone_id != source.state.zone_id:
+			continue
+		if candidate.lifecycle != WorldEntity.Lifecycle.ACTIVE or candidate.health == null or candidate.health.is_dead():
+			continue
+		var body := npc_body_radius(candidate)
+		var offset := Vector2(candidate.state.position.x - source.state.position.x, candidate.state.position.z - source.state.position.z)
+		var distance := offset.length()
+		var along := offset.dot(direction)
+		var lateral := absf(offset.cross(direction))
+		# Reach is measured to the mob's centre, like resolve_attack's range check; a wall stops the shot, but a mob
+		# standing against it (its body short of the wall) is still struck.
+		if along <= 0.0 or distance > reach or along > wall_reach + body:
+			continue
+		var on_line := lateral <= half_width + body
+		# The cone counts the mob's body too: an edge-on mob inside its radius of the edge is still caught.
+		var in_cone := cone and distance > 0.001 and absf(rad_to_deg(direction.angle_to(offset / distance))) <= half_angle + rad_to_deg(atan2(body, distance))
+		if not on_line and not in_cone:
+			continue
+		if line_clear.is_valid() and not bool(line_clear.call(candidate.state.position)):
+			continue
+		found.append({"id": candidate.state.entity_id, "key": distance if cone else along})
+	found.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a.key) < float(b.key) or (is_equal_approx(float(a.key), float(b.key)) and int(a.id) < int(b.id)))
+	var ids: Array[int] = []
+	for entry in found:
+		ids.append(int(entry.id))
+	return ids
+
+## Half the width of an aimed shot's line (item data aim_width, else DEFAULT_AIM_WIDTH), metres.
+static func aim_half_width(weapon: ItemDefinition) -> float:
+	var width := float(weapon.properties.get("aim_width", 0.0)) if weapon != null else 0.0
+	return (width if width > 0.0 else DEFAULT_AIM_WIDTH) * 0.5
+
+## Ranged weapons are aimed by the player (2026-11-02): no target lock, no auto-attack; the server resolves the shot
+## along the sent aim. Melee weapons keep the nearest-target quick attack.
+static func is_aimed_weapon(weapon: ItemDefinition) -> bool:
+	return weapon != null and weapon.weapon_type == "ranged"
+
+## A mob's body radius for aimed shots: its body_radius, else the default NpcBody capsule.
+static func npc_body_radius(entity: WorldEntity) -> float:
+	var radius := entity.npc_definition.body_radius if entity != null and entity.npc_definition != null else 0.0
+	return radius if radius > 0.0 else DEFAULT_NPC_BODY_RADIUS
 
 ## Worn-cell charge of a player, 0..1, for Tech Overcharge (the server sets it before each attack).
 func set_energy_fraction(entity_id: int, fraction: float) -> void:
@@ -237,15 +302,18 @@ func set_damage_reduction(entity_id: int, reduction: float) -> void:
 		_damage_reduction[entity_id] = clampf(reduction, 0.0, 0.9)
 
 ## Mouse aim (2026-10-05): the live NPC this attack hits along aim from source, or 0. Melee sweeps a 70° arc;
-## ranged weapons hit the nearest NPC whose body lies within 0.9 m of the line of fire. Players are never
-## valid targets (no friendly fire).
+## ranged weapons resolve like an aimed shot (aimed_shot_targets, no wall check here); "ability" weapons hit the
+## nearest NPC within 0.9 m of the line. Players are never valid targets (no friendly fire).
 func find_aim_target(source_entity_id: int, aim: Vector2, weapon_definition_id: String = "", range_scale: float = 1.0) -> int:
 	var source := _registry.get_entity(source_entity_id)
 	if source == null or aim.length_squared() < 0.0001:
 		return 0
 	var direction := aim.normalized()
 	var weapon := _weapon_definition(source, weapon_definition_id)
-	var ranged := weapon != null and weapon.weapon_type in ["ranged", "ability"]
+	if is_aimed_weapon(weapon):
+		var hits := aimed_shot_targets(source_entity_id, aim, weapon_definition_id, range_scale)
+		return hits[0] if not hits.is_empty() else 0
+	var ranged := weapon != null and weapon.weapon_type == "ability"
 	var reach := _attack_range(source, weapon_definition_id) * range_scale
 	var best_id := 0
 	var best_score := INF
@@ -288,13 +356,14 @@ func fire_without_target(source_entity_id: int, server_time: float, weapon_defin
 	var weapon := _weapon_definition(source, weapon_definition_id)
 	if weapon == null or weapon.weapon_type != "ranged":
 		return _rejected("not_ranged")
-	if _last_attack_time.has(source_entity_id) and server_time - _last_attack_time[source_entity_id] < _attack_cooldown(source, weapon_definition_id):
+	var cooldown := _attack_cooldown(source, weapon_definition_id)
+	if _cooling_down(source, cooldown, server_time):
 		return _rejected("cooldown")
 	if ammo_available <= 0:
 		return _rejected("insufficient_ammunition")
 	if not ammo_commit.is_valid() or not bool(ammo_commit.call()):
 		return _rejected("ammunition_commit_failed")
-	_last_attack_time[source_entity_id] = server_time
+	_start_cooldown(source, cooldown, server_time)
 	return {"accepted": true, "event": null, "reason": ""}
 
 func activate_defense(entity_id: int, damage_multiplier: float, until_time: float) -> void:
@@ -397,6 +466,20 @@ func _stagger(target: WorldEntity, weapon: ItemDefinition, server_time: float) -
 	_last_attack_time[target_id] = ready_at + delay - cooldown
 	_stagger_immune_until[target_id] = server_time + WeaponSkills.STAGGER_IMMUNITY
 	return delay
+
+func _cooling_down(source: WorldEntity, cooldown: float, server_time: float) -> bool:
+	var source_id := source.state.entity_id
+	if not _last_attack_time.has(source_id):
+		return false
+	var grace := PLAYER_COOLDOWN_GRACE if source.state.entity_type == EntityState.TYPE_PLAYER else 0.0
+	return server_time - float(_last_attack_time[source_id]) < cooldown - grace
+
+func _start_cooldown(source: WorldEntity, cooldown: float, server_time: float) -> void:
+	var source_id := source.state.entity_id
+	if source.state.entity_type == EntityState.TYPE_PLAYER and _last_attack_time.has(source_id):
+		_last_attack_time[source_id] = maxf(server_time, float(_last_attack_time[source_id]) + cooldown)
+	else:
+		_last_attack_time[source_id] = server_time
 
 func _is_valid_combat_pair(source: WorldEntity, target: WorldEntity) -> bool:
 	if source.state.entity_type == EntityState.TYPE_PLAYER:

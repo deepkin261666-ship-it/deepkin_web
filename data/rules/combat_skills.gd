@@ -35,7 +35,15 @@ const DASH_ENERGY_COST := 6.0
 const DASH_TICKS := 6
 const DASH_SPEED := 15.0
 const ABILITY_COOLDOWN := 12.0
+## Fallback base cost of a power without its own entry below.
 const ABILITY_ENERGY_COST := 15.0
+## Base energy of each class power at level 1 (2026-10-27, docs/design/ENERGY.md): about a third of the class's level-1
+## pool, so a full pool holds 2–4 casts in a 10–15 s fight at every tier and level band. EnergyRules.skill_cost scales
+## it (and the Dash's) with the character level and the expected battery tier and applies the key-skill efficiency;
+## tools/energy_balance.gd checks the 2–4 band (tests/energy_tests.gd gate).
+const POWER_ENERGY_COSTS := {
+	"ability.bastion": 20.0, "ability.long_shot": 32.0, "ability.bloom": 45.0, "ability.overload": 39.5,
+}
 # Power tuning.
 const BASTION_SECONDS := 4.0
 const BASTION_DAMAGE_TAKEN := 0.7
@@ -83,5 +91,6 @@ static func from_index(index: int) -> String:
 static func cooldown_for(skill_id: String) -> float:
 	return DASH_COOLDOWN if skill_id == DASH else float(POWER_COOLDOWNS.get(skill_id, ABILITY_COOLDOWN))
 
+## Authored base energy cost (level 1, no skill efficiency); the server charges EnergyRules.skill_cost.
 static func energy_cost_for(skill_id: String) -> float:
-	return DASH_ENERGY_COST if skill_id == DASH else ABILITY_ENERGY_COST
+	return DASH_ENERGY_COST if skill_id == DASH else float(POWER_ENERGY_COSTS.get(skill_id, ABILITY_ENERGY_COST))

@@ -1,18 +1,21 @@
 {
-  "comment": "NPC trading (2026-10-13, docs/ECONOMY.md \"Trading\"). Keys are trader NPC ids (the talkers on the floors). Prices are whole Metal per unit from the player's side: \"buy\" = the player pays, \"sell\" = the trader pays. \"stock\" (optional) = units the trader can sell per server run. Provisional balance. Phase 3a (2026-10-13) added Pell (capsules & cells), Auntie Rhea (food), Sam (lanterns, backpacks) and Rask (Tier-1 weapons; buys Tier-1 armour). 2026-10-24: Rask also stocks the Rattler, Timber and Headsman chainsaws and gas cans to run them (docs/design/WEAPON_BALANCE.md). New Battery Cells stay far above Vesko's recharge (250 vs 30 + 1 Lumenita). \"recharge\" (optional, 2026-10-13): the trader refills one empty battery cell (charge at or below empty_below) for price Metal plus reagent_quantity × reagent.",
+  "comment": "NPC trading (2026-10-13, docs/ECONOMY.md \"Trading\"). Keys are trader NPC ids (the talkers on the floors). Prices are whole Metal per unit from the player's side: \"buy\" = the player pays, \"sell\" = the trader pays. \"stock\" (optional) = units the trader can sell per server run. Provisional balance. Phase 3a (2026-10-13) added Pell (capsules & cells), Auntie Rhea (food), Sam (lanterns, backpacks) and Rask (Tier-1 weapons; buys Tier-1 armour). 2026-10-24: Rask also stocks the Rattler, Timber and Headsman chainsaws and gas cans to run them (docs/design/WEAPON_BALANCE.md). New Battery Cells stay far above Vesko's recharge (250 vs 30 + 1 Lumenita). 2026-10-27 (docs/design/ENERGY.md): Pell also stocks a few Tier-2 cells (Battery Cell II, Quickcell II; wearable from level 8); higher tiers come only from excavation caches and a few elite/boss drops. \"recharge\" (optional, 2026-10-13): the trader refills one empty battery cell (charge at or below empty_below) for price Metal plus reagent_quantity × reagent. \"bank\" (2026-11-02, docs/ECONOMY.md \"Bank shops\"): true = the trader charges carried coins first and the bank balance the rest, and pays sales into the bank; leave it out for a carried-coins-only trader.",
   "shops": {
     "npc.dustline_scrap_buyer": {
+      "bank": true,
       "goods": [
         {"item": "item.scrap_component", "sell": 2}
       ]
     },
     "npc.dustline_trader_ammo": {
+      "bank": true,
       "goods": [
         {"item": "item.ammunition.field_round", "buy": 3, "sell": 1},
         {"item": "item.ammunition.hardened_round", "buy": 6, "sell": 2, "stock": 120}
       ]
     },
     "npc.dustline_alchemist": {
+      "bank": true,
       "goods": [
         {"item": "item.ammunition.spore_cartridge", "buy": 4, "sell": 1},
         {"item": "item.ammunition.virulent_cartridge", "buy": 9, "sell": 3, "stock": 80},
@@ -22,17 +25,22 @@
       "recharge": {"price": 30, "reagent": "item.mineral.lumenita", "reagent_quantity": 1, "empty_below": 0.05}
     },
     "npc.dustline_trader_cells": {
+      "bank": true,
       "goods": [
         {"item": "item.consumable.health_capsule", "buy": 25},
-        {"item": "item.battery.provisional_relay_cell", "buy": 250, "stock": 6}
+        {"item": "item.battery.provisional_relay_cell", "buy": 250, "stock": 6},
+        {"item": "item.battery.cell_ii", "buy": 650, "stock": 2},
+        {"item": "item.battery.quickcell_ii", "buy": 700, "stock": 1}
       ]
     },
     "npc.dustline_trader_food": {
+      "bank": true,
       "goods": [
         {"item": "item.food.empanada", "buy": 6, "sell": 2}
       ]
     },
     "npc.dustline_trader_general": {
+      "bank": true,
       "goods": [
         {"item": "item.light.provisional_verdant_lumen", "buy": 60, "sell": 5},
         {"item": "item.light.storm_lantern", "buy": 180, "sell": 60},
@@ -41,6 +49,7 @@
       ]
     },
     "npc.dustline_weapons_merchant": {
+      "bank": true,
       "goods": [
         {"item": "item.weapon.foundry_scrapblade", "buy": 120},
         {"item": "item.weapon.foundry_breaker", "buy": 150},

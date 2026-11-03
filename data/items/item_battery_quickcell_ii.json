@@ -1,0 +1,15 @@
+{
+  "id": "item.battery.quickcell_ii",
+  "display_name": "Quickcell II",
+  "equipment_slot": "battery",
+  "description": "A fast-cycling cell: holds less, but recovers three times quicker on its own, keeps recovering in a fight and gives a bigger quick-charge.",
+  "visual_id": "visual.battery.cell",
+  "gear_tier": 2,
+  "properties": {
+    "battery_capacity": 104,
+    "trickle_bonus": 2.0,
+    "combat_trickle": 1.0,
+    "quick_charge_bonus": 0.05
+  },
+  "weight": 1.2
+}
