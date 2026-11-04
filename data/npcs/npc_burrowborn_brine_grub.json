@@ -1,0 +1,140 @@
+{
+  "id": "npc.burrowborn_brine_grub",
+  "display_name": "Brine Grub",
+  "max_health": 70,
+  "movement_speed": 3.2,
+  "detection_range": 11.0,
+  "attack_range": 1.4,
+  "attack_damage": 7,
+  "attack_cooldown": 1.0,
+  "faction": "faction.burrowborn",
+  "species": "Brine Grub",
+  "role": "swarm",
+  "archetype": "swarm",
+  "tier": "normal",
+  "hunt_tier": 3,
+  "threat": 3,
+  "xp": 60,
+  "coins": [
+    4,
+    9
+  ],
+  "body_radius": 0.45,
+  "habitat": "The Underworks, Old Workings (-1): the flooded salt galleries behind ADIT 1, in packs of three to five under the brine",
+  "lore": "PROVISIONAL. When the old salt workings behind ADIT 1 flooded, the Pit Wyrm's brood moved into the brine. Grubs lie under the surface of the drowned galleries in nests of five, feel a footstep through the water and come up all at once, mouth first. Haulers called them brine teeth and walked the galleries in pairs, back to back.",
+  "verbs": [
+    "LURK",
+    "BURST",
+    "BITE",
+    "SWARM",
+    "CALL"
+  ],
+  "rules": [
+    "At range a grub dives and a red ring fills under your feet: keep moving, it bursts up where the ring was.",
+    "Close in, its round maw rears back before it bites: a short red arc in front of it.",
+    "They come in packs: hit one and the rest of the nest surfaces."
+  ],
+  "perception": {
+    "aggro_radius": 7.5,
+    "memory_seconds": 5.0,
+    "call_radius": 9.0
+  },
+  "movement": {
+    "preferred_range": [
+      0.0,
+      1.3
+    ],
+    "leash_radius": 18.0,
+    "lure": "pack",
+    "retreat_health": 0.0,
+    "retreat_seconds": 0.0
+  },
+  "abilities": [
+    {
+      "id": "brine_burst",
+      "name": "Brine Burst",
+      "shape": "burrow",
+      "damage": 12,
+      "windup": 1.3,
+      "radius": 1.8,
+      "damage_scale": 0.3,
+      "cooldown": 12.0,
+      "min_range": 3.5,
+      "trigger_range": 9.0,
+      "recovery": 0.6
+    },
+    {
+      "id": "maw_bite",
+      "name": "Maw Bite",
+      "shape": "bite",
+      "damage": 11,
+      "windup": 0.5,
+      "reach": 1.7,
+      "half_angle": 40.0,
+      "cooldown": 4.0,
+      "trigger_range": 1.7,
+      "recovery": 0.35
+    }
+  ],
+  "loot": [
+    {
+      "item": "item.ore.limonite",
+      "quantity": [
+        1,
+        2
+      ],
+      "chance": 0.25
+    },
+    {
+      "item": "item.ore.magnetite",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.15
+    },
+    {
+      "item": "item.consumable.health_capsule",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.08
+    }
+  ],
+  "visual": {
+    "model": "res://assets/game/mobs/burrowborn/brine_grub.glb",
+    "rig": "animated",
+    "size": 1.1,
+    "fit": "height",
+    "yaw": 180,
+    "clips": {
+      "idle": {
+        "animation": "Armature|Armature|Idle"
+      },
+      "walk": {
+        "animation": "Armature|Armature|RUN"
+      },
+      "bite": {
+        "animation": "Armature|Armature|ATTACK02"
+      },
+      "lunge": {
+        "animation": "Armature|Armature|ATTACK02",
+        "speed": 1.2
+      },
+      "death": {
+        "animation": "Armature|Armature|DEATH02",
+        "hold": true
+      }
+    },
+    "tint": "c9c3b6",
+    "roughness": 0.55,
+    "dust": "cfd8d6",
+    "glow": {
+      "color": "9dffb0",
+      "energy": 0.3,
+      "range": 1.8,
+      "height": 0.5
+    }
+  }
+}

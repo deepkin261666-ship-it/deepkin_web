@@ -643,7 +643,7 @@
       ],
       "extraction": {
         "zone": "zone.excavation_c3",
-        "exit": "EXTRACTION LIFT · DEEP SURVEY FLOOR 1",
+        "exit": "EXTRACTION TUBE · DEEP SURVEY FLOOR 1",
         "transition": 246
       }
     },
@@ -708,7 +708,9 @@
       "connections": [
         "conn.scarp_c3_site",
         "conn.c3_site_salt_pit",
-        "conn.c3_site_ruins"
+        "conn.c3_site_ruins",
+        "conn.bore_cage_rig_station",
+        "conn.bore_cage_rig_foot"
       ],
       "label": [
         0.365,
@@ -816,9 +818,9 @@
         "conn.scarp_saltpan_ne",
         "conn.scarp_saltpan_sw",
         "conn.scarp_sump",
+        "conn.scarp_c3_site",
         "conn.shaft3_scarp_outpost",
-        "conn.shaft3_scarp_threshold",
-        "conn.scarp_c3_site"
+        "conn.shaft3_scarp_threshold"
       ]
     },
     {
@@ -910,6 +912,13 @@
           "en": "Mutants hunt the salt flats' edges (tier 2-4): the hoodoo hollow, the north rim and the south-west flats. The convoy road stays tier 1.",
           "es": "Los mutantes cazan en los bordes del salar (tier 2-4): la hondonada de los hoodoos, el borde norte y los llanos del suroeste. La ruta del convoy sigue siendo tier 1."
         }
+      },
+      "map_frame": {
+        "origin": [
+          0.581,
+          0.537
+        ],
+        "metres_per_px": 0.5
       }
     },
     {
@@ -1151,8 +1160,8 @@
         ]
       },
       "summary": {
-        "en": "PROVISIONAL. Fourth floor: the Warlord's hall. His guard holds the antechamber; he holds the hall, beside a strongbox each operator can open once. A service lift climbs straight back to the road.",
-        "es": "PROVISIONAL. Cuarto piso: la sala del Warlord. Su guardia cuida la antesala; él cuida la sala, junto a un cofre que cada operador puede abrir una sola vez. Un montacargas sube directo a la ruta."
+        "en": "PROVISIONAL. Fourth floor: the Warlord's hall. His guard holds the antechamber; he holds the hall, beside a strongbox each operator can open once. A Tube climbs straight back to the road.",
+        "es": "PROVISIONAL. Cuarto piso: la sala del Warlord. Su guardia cuida la antesala; él cuida la sala, junto a un cofre que cada operador puede abrir una sola vez. Un Tubo sube directo a la ruta."
       },
       "subtitle": {
         "en": "The Warlord's Hall",
@@ -1172,7 +1181,7 @@
       "boss": "npc.castoff_warlord",
       "extraction": {
         "zone": "zone.frontier_road_east",
-        "exit": "LIFT · FRONTIER ROAD",
+        "exit": "TUBE · FRONTIER ROAD",
         "transition": 308
       }
     },
@@ -2469,7 +2478,7 @@
         0.68
       ],
       "summary": {
-        "en": "PROVISIONAL. An old open-cast salt and ore pit in the white flats south of Frontier Road: terraces of rust-red rock, a haul road down to the floor 30 m below, wrecked trucks and a machine graveyard, Castoff salvage crews, Rustbound robots still working the crusher. A sealed adit on the floor leads down — not yet surveyed.",
+        "en": "PROVISIONAL. An old open-cast salt and ore pit in the white flats south of Frontier Road: terraces of rust-red rock, a haul road down to the floor 30 m below, wrecked trucks and a machine graveyard, Castoff salvage crews, Rustbound robots still working the crusher. ADIT 1 on the floor is open again: its stairs lead down into the flooded Old Workings.",
         "es": "PROVISIONAL. Una vieja cantera a cielo abierto de sal y mineral en los salares blancos al sur de Frontier Road: terrazas de roca rojiza, un camino de acarreo hasta el fondo 30 m más abajo, camiones destrozados y un cementerio de máquinas, cuadrillas de chatarreros Castoff, robots Rustbound que siguen trabajando la trituradora. Un socavón sellado en el fondo lleva hacia abajo — sin relevar."
       },
       "subtitle": {
@@ -2479,7 +2488,8 @@
       "connections": [
         "conn.saltpan_salt_pit",
         "conn.frontier_east_salt_pit",
-        "conn.c3_site_salt_pit"
+        "conn.c3_site_salt_pit",
+        "conn.salt_pit_old_workings"
       ],
       "label": [
         0.69,
@@ -2497,6 +2507,355 @@
           "zone.salt_pit_floor"
         ]
       }
+    },
+    {
+      "id": "zone.salt_pit_old_workings",
+      "name": "Salt Pit · Old Workings",
+      "kind": "dungeon",
+      "biome": "caves",
+      "layer": "underground",
+      "depth_m": 100,
+      "level": -1,
+      "level_label": "-1 · OLD WORKINGS",
+      "tier": 3,
+      "danger": "high",
+      "status": "playable",
+      "region": "region.frontier",
+      "stack": {
+        "parent": "zone.salt_pit",
+        "depth": 1,
+        "marker": [
+          0.5937,
+          0.6333
+        ]
+      },
+      "summary": {
+        "en": "PROVISIONAL. The old salt galleries behind ADIT 1 on the Salt Pit floor, half under brine. Brine Grubs burst from the pools and Saltback Beetles hunt in threes; the Pit Wyrm sometimes comes up in the north-east lair. A hermit lives off the pans; a crack behind the pillars leads to a Tube up to the Saltpan.",
+        "es": "PROVISIONAL. Las viejas galerías de sal detrás del ADIT 1, en el fondo del Salt Pit, medio bajo salmuera. Las Brine Grubs salen de los charcos y los Saltback Beetles cazan de a tres; a veces el Pit Wyrm sube en la guarida del noreste. Un ermitaño vive junto a las piletas; una grieta detrás de los pilares lleva a un Tubo que sube al Saltpan."
+      },
+      "subtitle": {
+        "en": "The flooded salt galleries",
+        "es": "Las galerías de sal inundadas"
+      },
+      "size_m": [
+        154,
+        124
+      ],
+      "game": {
+        "file": "data/starting_region.json",
+        "zone_id": "zone.salt_pit_old_workings"
+      },
+      "connections": [
+        "conn.salt_pit_old_workings",
+        "conn.old_workings_haul_east"
+      ],
+      "map_frame": {
+        "origin": [
+          0.5937,
+          0.6333
+        ],
+        "metres_per_px": 0.6
+      },
+      "footprint": [
+        [
+          0.4946,
+          0.536
+        ],
+        [
+          0.6902,
+          0.536
+        ],
+        [
+          0.6902,
+          0.7084
+        ],
+        [
+          0.4946,
+          0.7084
+        ]
+      ],
+      "extraction": {
+        "zone": "zone.surface_saltpan",
+        "exit": "TUBE · THE SALTPAN",
+        "transition": 665
+      },
+      "boss": "npc.burrowborn_pit_wyrm"
+    },
+    {
+      "id": "zone.salt_pit_haul_east",
+      "name": "Salt Pit · Haul East",
+      "kind": "dungeon",
+      "biome": "caves",
+      "layer": "underground",
+      "depth_m": 140,
+      "level": -2,
+      "level_label": "-2 · HAUL EAST",
+      "tier": 4,
+      "danger": "high",
+      "status": "playable",
+      "region": "region.frontier",
+      "stack": {
+        "parent": "zone.salt_pit",
+        "depth": 2,
+        "marker": [
+          0.655,
+          0.7
+        ]
+      },
+      "summary": {
+        "en": "PROVISIONAL. The haulers' side of the -2 level: the loading dock, the barracks, the ore bunkers and the rail yard, held by the Hollow Men who once worked them and the Brutes; the drying room is a brood nest again. A tunnel west joins Haul Level 140; a one-way brine lift climbs to the Old Workings.",
+        "es": "PROVISIONAL. El lado de los acarreadores del nivel -2: el muelle de carga, las barracas, las tolvas de mineral y el patio de vías, en manos de los Hollow Men que antes trabajaban ahí y de los Brutes; el secadero volvió a ser un nido. Un túnel al oeste une con Haul Level 140; un elevador de salmuera de una sola vía sube a las Old Workings."
+      },
+      "subtitle": {
+        "en": "The haulers' level",
+        "es": "El nivel de los acarreadores"
+      },
+      "size_m": [
+        154,
+        108
+      ],
+      "game": {
+        "file": "data/starting_region.json",
+        "zone_id": "zone.salt_pit_haul_east"
+      },
+      "connections": [
+        "conn.old_workings_haul_east",
+        "conn.haul_east_haul_level"
+      ],
+      "map_frame": {
+        "origin": [
+          0.655,
+          0.7
+        ],
+        "metres_per_px": 0.6
+      },
+      "footprint": [
+        [
+          0.5559,
+          0.6222
+        ],
+        [
+          0.7515,
+          0.6222
+        ],
+        [
+          0.7515,
+          0.7723
+        ],
+        [
+          0.5559,
+          0.7723
+        ]
+      ],
+      "extraction": {
+        "zone": "zone.salt_pit_old_workings",
+        "exit": "BRINE LIFT · THE OLD WORKINGS",
+        "transition": 684
+      }
+    },
+    {
+      "id": "zone.haul_level_140",
+      "name": "Haul Level 140",
+      "kind": "dungeon",
+      "biome": "caves",
+      "layer": "underground",
+      "depth_m": 140,
+      "level": -2,
+      "level_label": "-2 · HAUL LEVEL 140",
+      "tier": 3,
+      "danger": "high",
+      "status": "playable",
+      "region": "region.frontier",
+      "stack": {
+        "parent": "zone.salt_pit",
+        "depth": 2,
+        "marker": [
+          0.515,
+          0.69
+        ]
+      },
+      "summary": {
+        "en": "PROVISIONAL. VDI's haul tunnel, 140 m down, joining C-3's bore to the Salt Pit's workings. Pump Station 9 at its middle is the only lit, safe room below: Ilsa keeps the pumps turning, Fuse trades on the bank, Doc Amari sells capsules and Old Tamsin tells you where to hunt. Rustbound sidings to the west, Hollow Men and grubs to the east.",
+        "es": "PROVISIONAL. El túnel de acarreo de VDI, a 140 m, que une el pozo de C-3 con las galerías del Salt Pit. La Estación de Bombeo 9, en el medio, es el único cuarto iluminado y seguro de abajo: Ilsa mantiene las bombas, Fuse comercia con el banco, la Doc Amari vende cápsulas y la vieja Tamsin te dice dónde cazar. Al oeste, apartaderos de Rustbound; al este, Hollow Men y gusanos."
+      },
+      "subtitle": {
+        "en": "The haul tunnel · Pump Station 9",
+        "es": "El túnel de acarreo · Estación de Bombeo 9"
+      },
+      "size_m": [
+        236,
+        68
+      ],
+      "game": {
+        "file": "data/starting_region.json",
+        "zone_id": "zone.haul_level_140"
+      },
+      "connections": [
+        "conn.haul_east_haul_level",
+        "conn.haul_level_bore_foot"
+      ],
+      "map_frame": {
+        "origin": [
+          0.515,
+          0.69
+        ],
+        "metres_per_px": 0.6
+      },
+      "footprint": [
+        [
+          0.3651,
+          0.6427
+        ],
+        [
+          0.6649,
+          0.6427
+        ],
+        [
+          0.6649,
+          0.7373
+        ],
+        [
+          0.3651,
+          0.7373
+        ]
+      ]
+    },
+    {
+      "id": "zone.c3_bore_station",
+      "name": "C-3 Bore Station",
+      "kind": "dungeon",
+      "biome": "caves",
+      "layer": "underground",
+      "depth_m": 100,
+      "level": -1,
+      "level_label": "-1 · BORE STATION",
+      "tier": 3,
+      "danger": "high",
+      "status": "playable",
+      "region": "region.frontier",
+      "stack": {
+        "parent": "zone.c3_site",
+        "depth": 1,
+        "marker": [
+          0.355,
+          0.64
+        ]
+      },
+      "summary": {
+        "en": "PROVISIONAL. The first stop of the Bore Cage under C-3's rig: VDI's maintenance deck, still worked by its machines. Haul Crawlers ram, Line Androids shoot in pairs and Sapper Pods blow themselves up. A broken android in the east nook still talks; stairs and the cage go down to the Bore Foot.",
+        "es": "PROVISIONAL. La primera parada de la Jaula del Pozo bajo el equipo de C-3: la cubierta de mantenimiento de VDI, todavía trabajada por sus máquinas. Los Haul Crawlers embisten, los Line Androids disparan de a dos y los Sapper Pods se hacen volar. Un androide roto en el rincón del este todavía habla; la escalera y la jaula bajan a la Bore Foot."
+      },
+      "subtitle": {
+        "en": "VDI's maintenance deck",
+        "es": "La cubierta de mantenimiento de VDI"
+      },
+      "size_m": [
+        154,
+        108
+      ],
+      "game": {
+        "file": "data/starting_region.json",
+        "zone_id": "zone.c3_bore_station"
+      },
+      "connections": [
+        "conn.bore_station_bore_foot",
+        "conn.bore_cage_rig_station",
+        "conn.bore_cage_station_foot"
+      ],
+      "map_frame": {
+        "origin": [
+          0.355,
+          0.64
+        ],
+        "metres_per_px": 0.6
+      },
+      "footprint": [
+        [
+          0.2559,
+          0.5622
+        ],
+        [
+          0.4515,
+          0.5622
+        ],
+        [
+          0.4515,
+          0.7123
+        ],
+        [
+          0.2559,
+          0.7123
+        ]
+      ]
+    },
+    {
+      "id": "zone.c3_bore_foot",
+      "name": "C-3 Bore Foot",
+      "kind": "dungeon",
+      "biome": "caves",
+      "layer": "underground",
+      "depth_m": 140,
+      "level": -2,
+      "level_label": "-2 · BORE FOOT",
+      "tier": 4,
+      "danger": "high",
+      "status": "playable",
+      "region": "region.frontier",
+      "stack": {
+        "parent": "zone.c3_site",
+        "depth": 2,
+        "marker": [
+          0.36,
+          0.685
+        ]
+      },
+      "summary": {
+        "en": "PROVISIONAL. The Bore Cage's old terminus, 140 m down: the drill gallery, the long hall where Picket Walkers hold the back wall, the spoil cavern and the bore sump. A tunnel east joins Haul Level 140.",
+        "es": "PROVISIONAL. La vieja terminal de la Jaula del Pozo, a 140 m: la galería de perforación, el salón largo donde los Picket Walkers sostienen la pared del fondo, la caverna de escombros y el sumidero del pozo. Un túnel al este une con Haul Level 140."
+      },
+      "subtitle": {
+        "en": "The cage terminus",
+        "es": "La terminal de la jaula"
+      },
+      "size_m": [
+        156,
+        108
+      ],
+      "game": {
+        "file": "data/starting_region.json",
+        "zone_id": "zone.c3_bore_foot"
+      },
+      "connections": [
+        "conn.haul_level_bore_foot",
+        "conn.bore_station_bore_foot",
+        "conn.bore_cage_station_foot",
+        "conn.bore_cage_rig_foot"
+      ],
+      "map_frame": {
+        "origin": [
+          0.36,
+          0.685
+        ],
+        "metres_per_px": 0.6
+      },
+      "footprint": [
+        [
+          0.2609,
+          0.6072
+        ],
+        [
+          0.4591,
+          0.6072
+        ],
+        [
+          0.4591,
+          0.7573
+        ],
+        [
+          0.2609,
+          0.7573
+        ]
+      ]
     },
     {
       "id": "zone.robot_hideout_f1",
@@ -2866,7 +3225,7 @@
         },
         {
           "zone": "zone.excavation_c3_f2",
-          "exit": "LIFT · DEEP SURVEY FLOOR 1",
+          "exit": "TUBE · DEEP SURVEY FLOOR 1",
           "edge": "UP",
           "edge_fixed": true,
           "transition": 245
@@ -3474,72 +3833,6 @@
       ]
     },
     {
-      "id": "conn.shaft3_scarp_outpost",
-      "kind": "elevator",
-      "status": "playable",
-      "elevator": "elevator.shaft3",
-      "ends": [
-        {
-          "zone": "zone.surface_scarp",
-          "exit": "SHAFT 3 ELEVATOR · THE SCARP",
-          "edge": "DOWN",
-          "edge_fixed": true,
-          "transition": 250
-        },
-        {
-          "zone": "zone.outpost",
-          "exit": "SHAFT 3 ELEVATOR · THE OUTPOST",
-          "edge": "UP",
-          "edge_fixed": true,
-          "transition": 251
-        }
-      ]
-    },
-    {
-      "id": "conn.shaft3_outpost_threshold",
-      "kind": "elevator",
-      "status": "playable",
-      "elevator": "elevator.shaft3",
-      "ends": [
-        {
-          "zone": "zone.outpost",
-          "exit": "SHAFT 3 ELEVATOR · THE OUTPOST",
-          "edge": "DOWN",
-          "edge_fixed": true,
-          "transition": 251
-        },
-        {
-          "zone": "zone.threshold",
-          "exit": "SHAFT 3 ELEVATOR · THE THRESHOLD",
-          "edge": "UP",
-          "edge_fixed": true,
-          "transition": 252
-        }
-      ]
-    },
-    {
-      "id": "conn.shaft3_scarp_threshold",
-      "kind": "elevator",
-      "status": "playable",
-      "elevator": "elevator.shaft3",
-      "ends": [
-        {
-          "zone": "zone.surface_scarp",
-          "exit": "SHAFT 3 ELEVATOR · THE SCARP",
-          "edge": "DOWN",
-          "edge_fixed": true,
-          "transition": 250
-        },
-        {
-          "zone": "zone.threshold",
-          "exit": "SHAFT 3 ELEVATOR · THE THRESHOLD",
-          "edge": "UP",
-          "edge_fixed": true,
-          "transition": 252
-        }
-      ]
-    },
-    {
       "id": "conn.frontier_east_castoff_hideout",
       "kind": "shaft",
       "status": "playable",
@@ -3704,6 +3997,243 @@
           "edge": "UP",
           "edge_fixed": true,
           "transition": 509
+        }
+      ]
+    },
+    {
+      "id": "conn.salt_pit_old_workings",
+      "kind": "shaft",
+      "status": "playable",
+      "ends": [
+        {
+          "zone": "zone.salt_pit",
+          "exit": "ADIT 1 · THE OLD WORKINGS",
+          "edge": "DOWN",
+          "edge_fixed": true,
+          "transition": 662
+        },
+        {
+          "zone": "zone.salt_pit_old_workings",
+          "exit": "STAIRS UP · THE SALT PIT",
+          "edge": "UP",
+          "edge_fixed": true,
+          "transition": 663
+        }
+      ]
+    },
+    {
+      "id": "conn.old_workings_haul_east",
+      "kind": "shaft",
+      "status": "playable",
+      "ends": [
+        {
+          "zone": "zone.salt_pit_old_workings",
+          "exit": "STAIRS DOWN · HAUL EAST",
+          "edge": "DOWN",
+          "edge_fixed": true,
+          "transition": 664
+        },
+        {
+          "zone": "zone.salt_pit_haul_east",
+          "exit": "STAIRS UP · THE OLD WORKINGS",
+          "edge": "UP",
+          "edge_fixed": true,
+          "transition": 682
+        }
+      ]
+    },
+    {
+      "id": "conn.haul_east_haul_level",
+      "kind": "tunnel",
+      "status": "playable",
+      "ends": [
+        {
+          "zone": "zone.salt_pit_haul_east",
+          "exit": "HAUL LEVEL 140",
+          "edge": "W",
+          "edge_fixed": true,
+          "transition": 683
+        },
+        {
+          "zone": "zone.haul_level_140",
+          "exit": "HAUL EAST",
+          "edge": "E",
+          "edge_fixed": true,
+          "transition": 601
+        }
+      ]
+    },
+    {
+      "id": "conn.haul_level_bore_foot",
+      "kind": "tunnel",
+      "status": "playable",
+      "ends": [
+        {
+          "zone": "zone.haul_level_140",
+          "exit": "THE BORE FOOT",
+          "edge": "W",
+          "edge_fixed": true,
+          "transition": 600
+        },
+        {
+          "zone": "zone.c3_bore_foot",
+          "exit": "HAUL LEVEL 140",
+          "edge": "E",
+          "edge_fixed": true,
+          "transition": 787
+        }
+      ]
+    },
+    {
+      "id": "conn.bore_station_bore_foot",
+      "kind": "shaft",
+      "status": "playable",
+      "ends": [
+        {
+          "zone": "zone.c3_bore_station",
+          "exit": "STAIRS DOWN · THE BORE FOOT",
+          "edge": "DOWN",
+          "edge_fixed": true,
+          "transition": 762
+        },
+        {
+          "zone": "zone.c3_bore_foot",
+          "exit": "STAIRS UP · THE BORE STATION",
+          "edge": "UP",
+          "edge_fixed": true,
+          "transition": 786
+        }
+      ]
+    },
+    {
+      "id": "conn.bore_cage_rig_station",
+      "kind": "elevator",
+      "status": "playable",
+      "elevator": "elevator.bore_cage",
+      "ends": [
+        {
+          "zone": "zone.c3_site",
+          "exit": "BORE CAGE · THE RIG",
+          "edge": "DOWN",
+          "edge_fixed": true,
+          "transition": 882
+        },
+        {
+          "zone": "zone.c3_bore_station",
+          "exit": "BORE CAGE · BORE STATION",
+          "edge": "UP",
+          "edge_fixed": true,
+          "transition": 883
+        }
+      ]
+    },
+    {
+      "id": "conn.bore_cage_station_foot",
+      "kind": "elevator",
+      "status": "playable",
+      "elevator": "elevator.bore_cage",
+      "ends": [
+        {
+          "zone": "zone.c3_bore_station",
+          "exit": "BORE CAGE · BORE STATION",
+          "edge": "DOWN",
+          "edge_fixed": true,
+          "transition": 883
+        },
+        {
+          "zone": "zone.c3_bore_foot",
+          "exit": "BORE CAGE · BORE FOOT",
+          "edge": "UP",
+          "edge_fixed": true,
+          "transition": 884
+        }
+      ]
+    },
+    {
+      "id": "conn.bore_cage_rig_foot",
+      "kind": "elevator",
+      "status": "playable",
+      "elevator": "elevator.bore_cage",
+      "ends": [
+        {
+          "zone": "zone.c3_site",
+          "exit": "BORE CAGE · THE RIG",
+          "edge": "DOWN",
+          "edge_fixed": true,
+          "transition": 882
+        },
+        {
+          "zone": "zone.c3_bore_foot",
+          "exit": "BORE CAGE · BORE FOOT",
+          "edge": "UP",
+          "edge_fixed": true,
+          "transition": 884
+        }
+      ]
+    },
+    {
+      "id": "conn.shaft3_scarp_outpost",
+      "kind": "elevator",
+      "status": "playable",
+      "elevator": "elevator.shaft3",
+      "ends": [
+        {
+          "zone": "zone.surface_scarp",
+          "exit": "SHAFT 3 ELEVATOR · THE SCARP",
+          "edge": "DOWN",
+          "edge_fixed": true,
+          "transition": 250
+        },
+        {
+          "zone": "zone.outpost",
+          "exit": "SHAFT 3 ELEVATOR · THE OUTPOST",
+          "edge": "UP",
+          "edge_fixed": true,
+          "transition": 251
+        }
+      ]
+    },
+    {
+      "id": "conn.shaft3_outpost_threshold",
+      "kind": "elevator",
+      "status": "playable",
+      "elevator": "elevator.shaft3",
+      "ends": [
+        {
+          "zone": "zone.outpost",
+          "exit": "SHAFT 3 ELEVATOR · THE OUTPOST",
+          "edge": "DOWN",
+          "edge_fixed": true,
+          "transition": 251
+        },
+        {
+          "zone": "zone.threshold",
+          "exit": "SHAFT 3 ELEVATOR · THE THRESHOLD",
+          "edge": "UP",
+          "edge_fixed": true,
+          "transition": 252
+        }
+      ]
+    },
+    {
+      "id": "conn.shaft3_scarp_threshold",
+      "kind": "elevator",
+      "status": "playable",
+      "elevator": "elevator.shaft3",
+      "ends": [
+        {
+          "zone": "zone.surface_scarp",
+          "exit": "SHAFT 3 ELEVATOR · THE SCARP",
+          "edge": "DOWN",
+          "edge_fixed": true,
+          "transition": 250
+        },
+        {
+          "zone": "zone.threshold",
+          "exit": "SHAFT 3 ELEVATOR · THE THRESHOLD",
+          "edge": "UP",
+          "edge_fixed": true,
+          "transition": 252
         }
       ]
     }

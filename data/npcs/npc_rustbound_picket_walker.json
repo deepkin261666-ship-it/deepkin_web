@@ -1,0 +1,148 @@
+{
+  "id": "npc.rustbound_picket_walker",
+  "display_name": "Picket Walker",
+  "max_health": 280,
+  "movement_speed": 0.6,
+  "detection_range": 22.0,
+  "attack_range": 3.2,
+  "attack_damage": 13,
+  "attack_cooldown": 2.0,
+  "faction": "faction.rustbound",
+  "species": "Picket Walker",
+  "role": "artillery",
+  "archetype": "sniper",
+  "tier": "normal",
+  "hunt_tier": 4,
+  "threat": 11,
+  "xp": 220,
+  "coins": [
+    18,
+    40
+  ],
+  "body_radius": 1.0,
+  "habitat": "The Underworks under Excavation C-3: Bore Foot (-2), the cage's old terminus",
+  "lore": "PROVISIONAL. VDI posted Picket Walkers at the bore's chokepoints when the strikes started: reverse-kneed sentries with a rifle arm, told to hold the line and fire on anything that crossed it. Nobody ever stood them down. They plant their feet where they were posted, and the line is wherever you are.",
+  "verbs": [
+    "HOLD",
+    "AIM",
+    "SNIPE",
+    "STOMP"
+  ],
+  "rules": [
+    "It never leaves its post: it turns to aim, but it does not walk.",
+    "A long line runs out from its rifle and fills for almost two seconds before the shot: step off it, or put a wall between you.",
+    "Get under it and it stomps: a red ring fills all around its feet. Step out, then come back in."
+  ],
+  "perception": {
+    "aggro_radius": 18.0,
+    "memory_seconds": 5.0,
+    "call_radius": 0.0
+  },
+  "movement": {
+    "preferred_range": [
+      0.0,
+      20.0
+    ],
+    "leash_radius": 0.0,
+    "lure": "territorial",
+    "retreat_health": 0.0,
+    "retreat_seconds": 0.0,
+    "anchored": true
+  },
+  "abilities": [
+    {
+      "id": "stomp",
+      "name": "Stomp",
+      "damage": 20,
+      "windup": 1.0,
+      "radius": 3.2,
+      "reach": 0.0,
+      "cooldown": 6.0,
+      "trigger_range": 3.0,
+      "target": "position",
+      "recovery": 0.8
+    },
+    {
+      "id": "long_shot",
+      "name": "Long Shot",
+      "shape": "line",
+      "damage": 34,
+      "windup": 1.8,
+      "range": 20.0,
+      "width": 0.9,
+      "cooldown": 6.5,
+      "min_range": 4.0,
+      "trigger_range": 20.0,
+      "los": true,
+      "recovery": 0.8,
+      "fx": "firearm"
+    }
+  ],
+  "loot": [
+    {
+      "item": "item.scrap_component",
+      "quantity": [
+        2,
+        4
+      ],
+      "chance": 0.7
+    },
+    {
+      "item": "item.ammunition.hardened_round",
+      "quantity": [
+        4,
+        10
+      ],
+      "chance": 0.35
+    },
+    {
+      "item": "item.consumable.health_capsule",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.2
+    },
+    {
+      "item": "item.component.servo_core",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.14
+    },
+    {
+      "item": "item.battery.quickcell_ii",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.04
+    }
+  ],
+  "visual": {
+    "model": "res://assets/game/mobs/rustbound/picket_walker.glb",
+    "rig": "animated",
+    "size": 2.8,
+    "fit": "height",
+    "yaw": 0,
+    "clips": {
+      "idle": {
+        "animation": "Armature|Armature|IDLE"
+      },
+      "roar": {
+        "animation": "Armature|Armature|anim"
+      },
+      "rear": {
+        "animation": "Armature|Armature|IDLE",
+        "speed": 0.5
+      }
+    },
+    "mouth": [
+      1.0,
+      2.2,
+      -1.6
+    ],
+    "roughness": 0.5
+  }
+}

@@ -17,7 +17,8 @@ import worldmap as WM
 from i18n import ATTRS, CLASSES as CLASS_TXT, FACTION as FACTION_TXT, FAMILIES, FAMILY_DESC, ITEM_EN_FALLBACK, ITEM_ES, SLOTS, TRAITS, L
 from i18n import MOBS as MOB_TXT
 from wiki_i18n import (ABILITY_SHAPE, BILLBOARDS, CATS, FACTION_ES, LURE, MOB_ES, MOB_SHOTS, OWN_SERVICE, POSE, QUEST_ES, ROLES, SERVICE_STALL, SIGN_DISTRICT, W)
-from wiki_es_p8 import FACTION_ES_P8, ITEM_ES_P8, MOB_ES_P8, QUEST_ES_P8
+from worldmap import floor_label
+from wiki_es_p8 import FACTION_ES_P8, HABITAT_EN, ITEM_ES_P8, MOB_ES_P8, QUEST_ES_P8, ZONE_SUMMARY_ES
 
 # Fase 8 (2026-10-23): textos en español del contenido nuevo (src/wiki_es_p8.py).
 ITEM_ES.update(ITEM_ES_P8)
@@ -62,6 +63,9 @@ CLASSES = (jload("classes/classes.json") or {"classes": []})["classes"]
 CLASS_BY_ID = {c["id"]: c for c in CLASSES}
 CLASS_KEY = {c["id"]: c["id"].split(".")[-1] for c in CLASSES}
 WORLD = jload("world/world_map.json") or {"zones": [], "connections": []}
+for _z in WORLD["zones"]:
+    if _z["id"] in ZONE_SUMMARY_ES:
+        _z["summary"]["es"] = ZONE_SUMMARY_ES[_z["id"]]
 ZONES = {z["id"]: z for z in WORLD["zones"]}
 REGIONS = {r["id"]: r for r in WORLD.get("regions", [])}
 REGION = jload("starting_region.json") or {"floors": [], "transitions": [], "entities": [], "spawn_groups": [], "discoveries": []}
@@ -365,6 +369,9 @@ def _derive():
         for mem in g["members"]:
             zone_mobs.setdefault(g["zone_id"], []).append({"mob": mem["content_id"], "count": mem["count"], "respawn": g.get("respawn_seconds"),
                                                            "safe": g.get("safe_radius"), "group": g["id"]})
+        if g.get("rare"):  # jefe ocasional (2026-11-04): toma un lugar del grupo al reaparecer; no suma al total del mapa
+            zone_mobs.setdefault(g["zone_id"], []).append({"mob": g["rare"]["content_id"], "count": 1, "respawn": None, "safe": g.get("safe_radius"), "group": g["id"],
+                                                           "rare": g["rare"]})
     static = {}
     for en in REGION.get("entities", []):
         if en["entity_type"] == 2:
@@ -538,10 +545,20 @@ def item_desc(it, lang):
     return it.get("description") or ITEM_EN_FALLBACK.get(it["id"], "")
 
 
+def respawn_text(x, lang):
+    """Columna de reaparicion: rango de un grupo, ubicacion fija o jefe ocasional (chance y espera del `rare` del dato)."""
+    r = x.get("rare")
+    if r:
+        lo, hi = r["cooldown_seconds"]
+        return e(t("rare_spawn", lang, pct=pct(r["chance"], lang), a=n(lo // 60, lang), b=n(hi // 60, lang)))
+    return rng(x["respawn"][0], x["respawn"][1], lang, " s") if x["respawn"] else e(t("fixed_spawn", lang))
+
+
 def mob_text(m, key, lang):
     """lore/habitat/rules: ingles desde los datos; español desde la traduccion del sitio."""
     if lang == "en":
-        v = m.get(key)
+        v = HABITAT_EN.get(m["id"]) if key == "habitat" else None
+        v = v or m.get(key)
         if v:
             return v
         old = MOB_TXT.get(m["id"], {}).get(key)
@@ -993,7 +1010,7 @@ def mob_page(m, lang):
         for x in lst:
             if x["mob"] != mid:
                 continue
-            resp = rng(x["respawn"][0], x["respawn"][1], lang, " s") if x["respawn"] else e(t("fixed_spawn", lang))
+            resp = respawn_text(x, lang)
             rows_w.append([lk(zid), n(x["count"], lang), resp, n(x["safe"], lang) + " m" if x["safe"] else "—",
                            f'<code>{e(x["group"])}</code>' if x["group"] else "—"])
     hab = mob_text(m, "habitat", lang)
@@ -1221,7 +1238,7 @@ def zone_page(z, lang):
             (t("biome", lang), f'<i class="sw" style="background:{WM.BIOME_COLOR[z["biome"]]}"></i>{e(WM.BIOME[z["biome"]][lang])}'),
             (t("layer", lang), e(WM.LAYER[z["layer"]][lang])),
             (t("depth", lang), (f"{n(depth, lang)} m" + (" " + e(t("below_surface", lang)) if depth else "")) if depth is not None else "—"),
-            (t("map_level", lang), (n(z["level"], lang) + (f' · {e(z["level_label"])}' if z.get("level_label") else "")) if "level" in z else "—"),
+            (t("map_level", lang), (n(z["level"], lang) + (f' · {e(floor_label(z))}' if floor_label(z) else "")) if "level" in z else "—"),
             (t("tier", lang), f'<a href="experience.html#tiers">T{z["tier"]}</a>'), (t("danger", lang), meter + e(WM.DANGER[z["danger"]][lang])),
             (t("status", lang), e(WM.STATUS[z["status"]][lang])), (t("region", lang), e(REGIONS[z["region"]]["name"][lang]) if z.get("region") in REGIONS else "—"),
             (t("size", lang), f'{z["size_m"][0]} × {z["size_m"][1]} m' if z.get("size_m") else ""),
@@ -1279,7 +1296,7 @@ def zone_page(z, lang):
     for o in WORLD["zones"]:
         oex = o.get("extraction")
         if oex and oex["zone"] == zid:
-            rows_x.append([lk(o["id"]), e(t("extraction", lang)) + f' <small>({e(t("one_way", lang))}, ← {e(o.get("level_label", o["name"]))})</small>',
+            rows_x.append([lk(o["id"]), e(t("extraction", lang)) + f' <small>({e(t("one_way", lang))}, ← {e(floor_label(o) or o["name"])})</small>',
                            f'<span class="wk-sign">{e(oex["exit"])}</span>', "—", "—", e(WM.STATUS[o["status"]][lang])])
     parent = z.get("stack", {}).get("parent")
     below = [o for o in WORLD["zones"] if o.get("stack", {}).get("parent") == zid]
@@ -1287,16 +1304,16 @@ def zone_page(z, lang):
     if parent:
         stack += f'<p>{e(t("stacked_under", lang))} {lk(parent)}.</p>'
     if below:
-        stack += f'<p>{e(t("levels_below", lang))} ' + ", ".join(f'{lk(o["id"])} ({o.get("level_label", o.get("stack", {}).get("depth"))})' for o in below) + ".</p>"
+        stack += f'<p>{e(t("levels_below", lang))} ' + ", ".join(f'{lk(o["id"])} ({floor_label(o) or n(o.get("level", 0), lang)})' for o in below) + ".</p>"
     body += sec("exits", t("exits", lang), stack + (table([(t("to", lang), "text"), (t("kind", lang), "text"), (t("exit_sign", lang), "text"),
                                                            (t("edge", lang), "text"), (t("bike", lang), "text"), (t("status", lang), "text")], rows_x) if rows_x else ""))
     # Criaturas
     mobs = ZONE_MOBS.get(zid, [])
     if mobs:
         rows_m = [[f'<span class="tn-in">{img(x["mob"], "wk-ticon", 40)}{lk(x["mob"])}</span>', n(x["count"], lang),
-                   rng(x["respawn"][0], x["respawn"][1], lang, " s") if x["respawn"] else e(t("fixed_spawn", lang)),
+                   respawn_text(x, lang),
                    n(MOBS[x["mob"]].get("xp", 0), lang), n(MOBS[x["mob"]]["max_health"], lang)] for x in mobs if x["mob"] in MOBS]
-        total = sum(x["count"] for x in mobs)
+        total = sum(x["count"] for x in mobs if not x.get("rare"))
         body += sec("creatures", t("creatures", lang), f'<p>{e(t("creature_total", lang, n=total))}</p>'
                     + table([(t("creature", lang), "text"), (t("count", lang), "num"), (t("respawn", lang), "text"), (t("xp", lang), "num"), (t("hp", lang), "num")], rows_m))
     # Gente
@@ -1392,7 +1409,7 @@ def zones_index(lang):
                          f'<i class="sw" style="background:{WM.BIOME_COLOR[z["biome"]]}"></i>{e(WM.BIOME[z["biome"]][lang])}',
                          e(WM.LAYER[z["layer"]][lang]), n(z.get("depth_m", 0), lang), f'T{z["tier"]}',
                          f'<span data-v="{WM.DANGER_ORDER.index(z["danger"])}">{e(WM.DANGER[z["danger"]][lang])}</span>',
-                         n(sum(x["count"] for x in ZONE_MOBS.get(z["id"], [])), lang), n(len([p for p in PEOPLE.values() if p.get("zone") == z["id"]]), lang)])
+                         n(sum(x["count"] for x in ZONE_MOBS.get(z["id"], []) if not x.get("rare")), lang), n(len([p for p in PEOPLE.values() if p.get("zone") == z["id"]]), lang)])
         body += sec(status, t("zones_" + status, lang), table([(t("name", lang), "text"), (t("kind", lang), "text"), (t("biome", lang), "text"),
                                                               (t("layer", lang), "text"), (t("depth", lang) + " (m)", "num"), (t("tier", lang), "text"),
                                                               (t("danger", lang), "text"), (t("creatures", lang), "num"), (t("people", lang), "num")], rows))
@@ -1708,7 +1725,7 @@ def page_currency(lang):
     where = ", ".join(lk(zid) for zid, fl in FLOORS.items() if fl.get("computers"))
     cmds = [("balance", "bc_balance"), ("deposit all", "bc_deposit_all"), ("deposit <n>", "bc_deposit_n"), ("withdraw all", "bc_withdraw_all"),
             ("withdraw <n>", "bc_withdraw_n"), ("transfer <n> to <name>", "bc_transfer"), ("help · clear · exit", "bc_other")]
-    term = ("guest@outpost-7:~$ connect 261.6.66\n…\nbank@261.6.66:~$ deposit all\n&gt;&gt; DEPOSITED 237 METAL. BALANCE 1,530 METAL\n"
+    term = ("guest@outpost-7:~$ connect\n…\nbank@261.6.66:~$ deposit all\n&gt;&gt; DEPOSITED 237 METAL. BALANCE 1,530 METAL\n"
             "bank@261.6.66:~$ withdraw all\n&gt;&gt; PAID OUT 10,000 METAL OF 10,230 METAL — YOUR CARGO IS FULL\n"
             "bank@261.6.66:~$ transfer 50 to nobody\nERR NO OPERATOR BY THAT NAME …")
     body += sec("bank", t("bank_t", lang), f'<p>{t("bank_lead", lang, max=n(CONST.get("MAX_BALANCE", 10 ** 12), lang), where=where)}</p>'
@@ -1761,14 +1778,14 @@ def page_computers(lang):
                 d = math.hypot(sx - c["position"][0], sz - c["position"][1])
                 if best is None or d < best[0]:
                     best = (d, txt)
-            rows.append([lk(zid), f'<code>{e(c["id"])}</code>', e(t("near_sign", lang, sign=best[1])) if best and best[0] < 12 else "—"])
+            rows.append([lk(WM.sub_floors(WORLD).get(zid, zid)), f'<code>{e(c["id"])}</code>', e(t("near_sign", lang, sign=best[1])) if best and best[0] < 12 else "—"])
     for st in FUEL_STATIONS:
         rows.append([lk(st["zone_id"]), f'<code>{e(st["id"])}</code>', f'<a href="fuel.html">{e(t("pump_computer", lang))}</a> · {e(st["name"])}'])
     body = sec("booths", t("booths", lang), table([(t("zone", lang), "text"), ("ID", "text"), (t("location", lang), "text")], rows))
     lis = [t("c_use", lang, r=n(CONST.get("REACH", 2.5), lang)), t("c_login", lang, addr=e(CONST.get("NETWORK_ADDRESS", "261.6.66"))),
            t("c_menu", lang), t("c_depot", lang, cells=n(CONST.get("CELLS", 40), lang)), t("c_shared", lang)]
     body += sec("how", t("how_it_works", lang), '<ol class="wk-steps wk-plain">' + "".join(f"<li>{x}</li>" for x in lis) + "</ol>"
-                + f'<pre class="wk-term">guest@outpost-7:~$ connect {e(CONST.get("NETWORK_ADDRESS", "261.6.66"))}</pre>')
+                + '<pre class="wk-term">guest@outpost-7:~$ connect</pre>')
     body += seealso(lang, [f'<a href="currency.html#bank">{e(t("bank_t", lang))}</a>', f'<a href="fuel.html">{e(t("m_fuel", lang))}</a>',
                            lk("zone.outpost"), lk("zone.dustline"), lk("npc.dustline_exchange_clerk")])
     return mech_article(lang, "computers", t("computers_lead", lang), body)

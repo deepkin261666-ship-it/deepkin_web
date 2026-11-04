@@ -27,12 +27,12 @@ COND = "'Saira Condensed','Arial Narrow','Roboto Condensed','DejaVu Sans Condens
 C = {"bg": "#0b0d0c", "panel": "#111513", "line": "#262c28", "line2": "#363d38", "text": "#e8e3d5", "soft": "#c6c0b0",
      "muted": "#9a958a", "dim": "#5f5d56", "amber": "#d39a4b", "warm": "#e2c88f", "danger": "#d9614f", "teal": "#6fb3ac",
      "green": "#00ff41", "sand": "#b9a688", "rock": "#4a5568", "cave": "#1a2230", "cave2": "#243044"}
-TYPE_COLOR = {"tunnel": "#6fb3ac", "elevator": "#d39a4b", "lift": "#d39a4b", "stairs": "#e2c88f", "road": "#c6c0b0", "gate": "#d9614f"}
+TYPE_COLOR = {"tunnel": "#6fb3ac", "elevator": "#d39a4b", "lift": "#d39a4b", "tube": "#9fd8e8", "stairs": "#e2c88f", "road": "#c6c0b0", "gate": "#d9614f"}
 
 T = {
     "title": L("FIELD ATLAS", "ATLAS DE CAMPO"),
     "sub": L("The shaft country & the Frontier — how the maps connect", "El país del pozo y la Frontera — cómo se conectan los mapas"),
-    "survey": L("SURVEY 2026-10 · SCHEMATIC, NOT TO SCALE", "RELEVAMIENTO 2026-10 · ESQUEMA, SIN ESCALA"),
+    "survey": L("SURVEY 2026-11 · SCHEMATIC, NOT TO SCALE", "RELEVAMIENTO 2026-11 · ESQUEMA, SIN ESCALA"),
     "plan": L("PLAN · SURFACE AND WORKINGS", "PLANTA · SUPERFICIE Y GALERÍAS"),
     "section": L("CROSS-SECTION · DEPTH", "CORTE · PROFUNDIDAD"),
     "passages": L("PASSAGES · IN-GAME SIGNS", "PASAJES · CARTELES DEL JUEGO"),
@@ -47,7 +47,7 @@ T = {
     "start": L("START", "INICIO"), "first_city": L("FIRST CITY", "PRIMERA CIUDAD"),
     "locked": L("LOCKED · drill the Deep Seal", "CERRADO · perforá el Sello Profundo"),
     "one_way": L("one way", "sólo ida"),
-    "t_tunnel": L("Tunnel", "Túnel"), "t_elevator": L("Elevator", "Elevador"), "t_lift": L("Lift", "Elevador"), "t_stairs": L("Stairs", "Escaleras"),
+    "t_tunnel": L("Tunnel", "Túnel"), "t_elevator": L("Elevator", "Elevador"), "t_lift": L("Lift", "Elevador"), "t_tube": L("Tube", "Tubo"), "t_stairs": L("Stairs", "Escaleras"),
     "t_road": L("Road", "Camino"), "t_gate": L("Gate", "Puerta"),
     "down": L("down", "baja"), "up": L("up", "sube"),
     "i_city": L("City · safe", "Ciudad · segura"), "i_outpost": L("Outpost · start", "Outpost · inicio"),
@@ -102,11 +102,15 @@ def zlevel(zid):
 
 # Elevadores de varias paradas (2026-10-13): pisos del dato de la region, de arriba hacia abajo, y sus conexiones del grafo.
 ELEVATORS = {}
+_SUBS = WMAP.sub_floors(WORLD)  # 2026-11-04: el Rig de C-3 (parada de la Jaula) cuenta como su mapa
 for _el in REGION.get("elevators", []):
     _cs = [c for c in WORLD["connections"] if c.get("elevator") == _el["id"]]
     if _cs:
-        ELEVATORS[_el["id"]] = dict(_el, floors=sorted(_el["floors"], key=lambda f: -zlevel(f["zone"])), conns=_cs,
+        ELEVATORS[_el["id"]] = dict(_el, floors=sorted(({**f, "zone": _SUBS.get(f["zone"], f["zone"])} for f in _el["floors"]), key=lambda f: -zlevel(f["zone"])), conns=_cs,
                                     status="playable" if all(c["status"] == "playable" for c in _cs) else "planned")
+
+
+_W = WMAP.World(WORLD, "en")
 
 
 def passages():
@@ -137,12 +141,13 @@ def passages():
             ta = tb = "tunnel"
         locked = bool(TRANS.get(a.get("transition"), {}).get("requires_drill_site_cleared"))
         out.append({"n": len(out) + 1, "id": cid, "a": a["zone"], "b": b["zone"], "ta": ta or "road", "tb": tb or ta or "road",
-                    "sa": a["exit"], "sb": b["exit"], "locked": locked, "kind": c["kind"], "exit_at": c.get("exit_at")})
+                    "sa": a["exit"], "sb": b["exit"], "locked": locked, "kind": c["kind"], "exit_at": c.get("exit_at") or (_W.frame_uv(c) if zlevel(a["zone"]) != zlevel(b["zone"]) else None)})
     for z in WORLD["zones"]:
         ex = z.get("extraction")
         if ex and z["status"] == "playable":
             out.append({"n": len(out) + 1, "id": "extraction." + z["id"], "a": z["id"], "b": ex["zone"], "ta": pres_of(ex.get("transition")) or "lift",
-                        "tb": None, "sa": ex["exit"], "sb": None, "locked": False, "kind": "lift", "one_way": True, "exit_at": None})
+                        "tb": None, "sa": ex["exit"], "sb": None, "locked": False, "kind": "lift", "one_way": True,
+                        "exit_at": _W.frame_uv({"ends": [{"zone": z["id"], "transition": ex.get("transition")}, {"zone": ex["zone"]}]})})
     return out
 
 
@@ -186,6 +191,7 @@ GLYPH = {
     "tunnel": '<path d="M4 20V11a8 8 0 0 1 16 0v9"/><path d="M9 20l1-6h4l1 6M8 17h8"/>',
     "elevator": '<rect x="5" y="2" width="14" height="20" rx="1.5"/><path d="M9 9.5l3-3 3 3M9 14.5l3 3 3-3"/>',
     "lift": '<rect x="6" y="6" width="12" height="15" rx="1"/><path d="M12 2v4M9.5 11.5 12 9l2.5 2.5M9.5 15.5 12 18l2.5-2.5"/>',
+    "tube": WMAP.PASS_ICON["tube"],
     "stairs": '<path d="M3 20h5v-5h5v-5h5V5h3"/>',
     "road": '<path d="M8 21 10 3M16 21 14 3M12 6v2M12 11v2M12 16v2"/>',
     "gate": '<path d="M5 21V5M19 21V5M5 10h14M3 21h4M17 21h4"/>',
@@ -384,7 +390,7 @@ def plan_svg(P, lang, layout):
             continue
         u, v = z.get("label") or z.get("marker")
         x, y = P.p((u, v))
-        if not (fx + 30 < x < fx + fw - 30 and fy + 20 < y < fy + fh - 20):
+        if not (fx + 30 < x < fx + fw - 30 and fy + 20 < y < fy + fh - 20) or z["id"] in layout.get("skip_planned", ()):
             continue
         fs = layout["fs_planned"]
         # Fuera de la franja de la cuadricula (letras arriba, numeros a la izquierda): el rotulo entero entra en el marco.
@@ -576,7 +582,7 @@ def zone_marks(P, lang, layout):
         name = layout.get("plan_name", {}).get(zid, z["name"]).upper()
         col = "#cfdcf5" if under else C["text"]
         depth = z.get("depth_m", 0)
-        sub = (z.get("level_label", "") + " · " if z.get("level_label") else "") + (f"−{depth} m" if depth else ("SURFACE" if lang == "en" else "SUPERFICIE"))
+        sub = (WMAP.floor_label(z) + " · " if WMAP.floor_label(z) else "") + (f"−{depth} m" if depth else ("SURFACE" if lang == "en" else "SUPERFICIE"))
         if zid == "zone.excavation_c3_f2" or zid == "zone.excavation_c3_f3":
             sub = z["subtitle"][lang].upper() + " · −" + str(depth) + " m"
         if zid in GROUP:
@@ -585,6 +591,8 @@ def zone_marks(P, lang, layout):
             sub = tr("floors", lang).format(n=len(fl)) + f" · −{ZONES[fl[0]]['depth_m']}…{ZONES[fl[-1]]['depth_m']} m"
         elif z.get("stack") and z.get("subtitle") and not z.get("level_label") and zid not in ("zone.dragon_lair", "zone.threshold"):
             sub = f"−{depth} m"
+        if zid in WMAP.STATION:
+            sub = WMAP.L_(WMAP.STATION[zid], lang).upper() + f" · −{depth} m"
         parts = name.split("\n")
         for i_, part in enumerate(parts):
             o.append(text(lx, ly + i_ * fs * 1.1, part, fs, col, anc, 600, MONO, .07))
@@ -650,12 +658,37 @@ SITE_COLOR = {"shop": "#e2c88f", "bike": "#6fb3ac", "vdi": "#d39a4b", "house": "
 # columna de C-3 (sus tuneles a −120/−140 m), The Cinder Deep cuelga debajo de Frontier Road.
 # 2026-10-24: The Outpost esta apilado bajo la Scarp (pozo de Shaft 3): Scarp, Outpost y Threshold son una sola columna
 # con el pozo del elevador al costado.
-SEC_X = {"zone.outpost": .20, "elevator.shaft3": .125, "zone.surface_scarp": .20, "zone.threshold": .20, "zone.surface_saltpan": .36, "zone.shallows": .36,
-         "zone.excavation_c3": .36, "zone.excavation_c3_f2": .36, "zone.excavation_c3_f3": .36,
-         "zone.the_sump": .51, "zone.robot_hideout_f1": .51, "zone.robot_hideout_f2": .51, "zone.robot_hideout_f3": .51, "zone.robot_hideout_f4": .51,
-         "zone.frontier_road_east": .67, "zone.dragon_lair": .685,
-         "zone.castoff_hideout_f1": .775, "zone.castoff_hideout_f2": .775, "zone.castoff_hideout_f3": .775, "zone.castoff_hideout_f4": .775,
-         "zone.dustline": .83, "zone.floodlands": .96, "zone.floodlands_cellar": .96, "bore": .905}
+# 2026-11-04: The Underworks. Haul Level 140 une C-3 y el Salt Pit a −140 m, asi que esas tres columnas van juntas y sin otra
+# columna en el medio (The Deep Survey, tambien a −140 m, quedaria en el camino del tunel); C-3 y el Salt Pit suben un renglon.
+SEC_X = {"elevator.shaft3": .04, "zone.outpost": .095, "zone.surface_scarp": .095, "zone.threshold": .095,
+         "zone.shallows": .205, "zone.excavation_c3": .205, "zone.excavation_c3_f2": .205, "zone.excavation_c3_f3": .205,
+         "elevator.bore_cage": .268, "zone.c3_site": .32, "zone.c3_bore_station": .32, "zone.c3_bore_foot": .32,
+         "zone.haul_level_140": .425,
+         "zone.salt_pit": .525, "zone.salt_pit_old_workings": .525, "zone.salt_pit_haul_east": .525, "zone.surface_saltpan": .625,
+         "zone.the_sump": .69, "zone.robot_hideout_f1": .69, "zone.robot_hideout_f2": .69, "zone.robot_hideout_f3": .69, "zone.robot_hideout_f4": .69,
+         "zone.frontier_road_east": .765, "zone.dragon_lair": .775,
+         "zone.castoff_hideout_f1": .83, "zone.castoff_hideout_f2": .83, "zone.castoff_hideout_f3": .83, "zone.castoff_hideout_f4": .83,
+         "zone.dustline": .885, "zone.floodlands": .965, "zone.floodlands_cellar": .965, "bore": .925}
+# Corte angosto (lamina de 566 de ancho y telefono): Haul 140 baja un renglon (sec_drop) para que Bore Foot y Haul East entren.
+SEC_X_NARROW = {"elevator.shaft3": .03, "zone.outpost": .075, "zone.surface_scarp": .075, "zone.threshold": .075,
+                "zone.shallows": .225, "zone.excavation_c3": .225, "zone.excavation_c3_f2": .225, "zone.excavation_c3_f3": .225,
+                "elevator.bore_cage": .32, "zone.c3_site": .42, "zone.c3_bore_station": .42, "zone.c3_bore_foot": .42,
+                "zone.haul_level_140": .52,
+                "zone.salt_pit": .60, "zone.salt_pit_old_workings": .60, "zone.salt_pit_haul_east": .60, "zone.surface_saltpan": .69,
+                "zone.the_sump": .74, "zone.robot_hideout_f1": .74, "zone.robot_hideout_f2": .74, "zone.robot_hideout_f3": .74, "zone.robot_hideout_f4": .74,
+                "zone.frontier_road_east": .81, "zone.dragon_lair": .862,
+                "zone.castoff_hideout_f1": .862, "zone.castoff_hideout_f2": .862, "zone.castoff_hideout_f3": .862, "zone.castoff_hideout_f4": .862,
+                "zone.dustline": .90, "zone.floodlands": .965, "zone.floodlands_cellar": .965, "bore": .965}
+SEC_BADGE_NARROW = {"elevator.shaft3": (0, 0), "conn.scarp_saltpan_ne": (-115, 26), "conn.scarp_saltpan_sw": (-70, 18), "conn.saltpan_frontier_east": (-100, 40), "conn.floodlands_cellar": (30, 34),
+                    "conn.frontier_east_dustline": (14, 6), "conn.frontier_east_dragon_lair": (-34, 96), "conn.threshold_shallows": (0, -28),
+                    "conn.shallows_c3": (-40, 0), "conn.c3_f2": (-18, 0), "conn.c3_f2_f3": (-18, 0), "extraction.zone.excavation_c3_f3": (0, -30),
+                    "conn.frontier_east_castoff_hideout": (-40, 14), "conn.sump_frontier_east": (28, -22), "conn.saltpan_salt_pit": (-28, 46), "conn.frontier_east_salt_pit": (-90, 44),
+                    "conn.scarp_c3_site": (0, -12), "conn.c3_site_salt_pit": (0, -14), "conn.bore_station_bore_foot": (-22, 0), "conn.salt_pit_old_workings": (-24, 0),
+                    "conn.old_workings_haul_east": (-24, 0), "extraction.zone.salt_pit_old_workings": (-20, -50), "extraction.zone.salt_pit_haul_east": (22, 34),
+                    "conn.sump_hideout": (-24, 0), "conn.hideout_f3_f4": (44, 0), "conn.haul_level_bore_foot": (-24, 10), "conn.haul_east_haul_level": (24, 10),
+                    "conn.castoff_hideout_f1_f2": (54, 0), "conn.castoff_hideout_f2_f3": (54, 0), "conn.castoff_hideout_f3_f4": (54, 0)}
+SEC_SHORT_NARROW = {"zone.frontier_road_east": "Frontier", "zone.c3_bore_station": "Bore Stn", "zone.salt_pit_old_workings": "Workings", "zone.c3_site": "C-3",
+                    "zone.dragon_lair": "Cinder", **{f"zone.castoff_hideout_f{i}": f"Cast. F{i}" for i in range(1, 5)}}
 
 
 def section_svg(x0, y0, w, h, lang, L, live=False):
@@ -672,6 +705,8 @@ def section_svg(x0, y0, w, h, lang, L, live=False):
             return top + d * k1
         return top + 150 * k1 + (d - 150) * (bottom - top - 150 * k1) / (560 - 150)
 
+    SH = {**L["short"], **L.get("sec_short", {})}
+
     def X(zid):
         return x0 + 26 + SX[zid] * (w - 52)
     o.append(f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="{C["panel"]}"/>')
@@ -685,7 +720,7 @@ def section_svg(x0, y0, w, h, lang, L, live=False):
                  f'{"" if d0 == 0 else " stroke-dasharray=" + chr(34) + "6 5" + chr(34)}/>')
     o.append(text(x0 + 46, top - L["node_h"] / 2 - 8, tr("surface", lang), fsb, C["amber"], "start", 600, MONO, .12, False))
     # Ruler
-    for d in (0, 60, 90, 120, 140, 200, 340, 400, 520):
+    for d in (0, 60, 100, 140, 200, 340, 400, 520):
         yy = Y(d)
         o.append(f'<path d="M{x0},{yy:.1f}h8" stroke="{C["muted"]}" stroke-width="1"/>')
         o.append(text(x0 + 11, yy + fsb * .35, f"{d}", fsb * .9, C["muted"], "start", 500, MONO, 0, False))
@@ -717,6 +752,9 @@ def section_svg(x0, y0, w, h, lang, L, live=False):
         for a, b in zip(ids, ids[1:]):
             if nodes[b][1] < nodes[a][1] + nh + 6:
                 nodes[b] = (nodes[b][0], nodes[a][1] + nh + 6)
+    for zid, dy in L.get("sec_drop", {}).items():
+        if zid in nodes:
+            nodes[zid] = (nodes[zid][0], nodes[zid][1] + dy)
     # Perforacion VDI (2026-10-23): un pozo fantasma con pisos −1 … −15, sin zona fija.
     if "bore" in SX:
         o.append(bore_svg(X("bore"), Y(165), Y(540), lang, L))
@@ -750,7 +788,10 @@ def section_svg(x0, y0, w, h, lang, L, live=False):
         o.append(f'<g class="at-pass" data-conn="{e(p["id"])}" data-a="{a}" data-b="{b}">')
         if p.get("one_way"):
             ax += L.get("sec_oneway_dx", {}).get(p["id"], 34)
-            bx = ax  # sube derecho hasta el nivel de llegada
+            if p["id"] not in L.get("sec_oneway_direct", ()):
+                bx = ax  # sube derecho hasta el nivel de llegada
+            elif by < ay:  # o hasta la placa de llegada, si queda en otra columna (2026-11-04: el Tubo a The Saltpan)
+                by += L["node_h"] / 2
             o.append(f'<path d="M{ax:.1f},{ay:.1f}L{bx:.1f},{by:.1f}" stroke="{col}" stroke-width="1.8" stroke-dasharray="2 4" stroke-linecap="round"/>')
             o.append(f'<path d="M{bx - 6:.1f},{by + 12:.1f}L{bx:.1f},{by + 2:.1f}L{bx + 6:.1f},{by + 12:.1f}" fill="none" stroke="{col}" stroke-width="2"/>')
         else:
@@ -784,8 +825,8 @@ def section_svg(x0, y0, w, h, lang, L, live=False):
         z = ZONES[zid]
         under = z["layer"] == "underground"
         col = "#9fb3d8" if under else C["warm"]
-        ww = max(nw, tw(L["short"].get(zid, z["name"].replace("The ", "")).upper(), fs, .04) + 12)
-        sub = (z.get("level_label") + " · " if z.get("level_label") else "") + (f"−{z['depth_m']} m" if z.get("depth_m") else "0 m")
+        ww = max(nw, tw(SH.get(zid, z["name"].replace("The ", "")).upper(), fs, .04) + 12)
+        sub = (WMAP.floor_label(z) + " · " if WMAP.floor_label(z) else "") + (f"−{z['depth_m']} m" if z.get("depth_m") else "0 m")
         lv = zlevel(zid)
         if tw(sub, fs * .78, .06) > ww - 8:  # placa angosta: solo la profundidad
             sub = f"−{z['depth_m']} m"
@@ -794,7 +835,7 @@ def section_svg(x0, y0, w, h, lang, L, live=False):
         if live:
             o.append(f'<rect class="at-hit" x="{x - ww / 2 - 6:.1f}" y="{y - nh / 2 - 6:.1f}" width="{ww + 12:.1f}" height="{nh + 12}" fill="transparent"/>')
         o.append(f'<rect class="at-plate" x="{x - ww / 2:.1f}" y="{y - nh / 2:.1f}" width="{ww:.1f}" height="{nh}" rx="3" fill="{C["cave2"] if under else "#2a241a"}" stroke="{col}" stroke-width="1.4"/>')
-        name = L["short"].get(zid, z["name"].replace("The ", "")).upper()
+        name = SH.get(zid, z["name"].replace("The ", "")).upper()
         o.append(text(x, y - 1, name, fs, C["text"], "middle", 600, MONO, .04, False, extra=' class="at-name"'))
         o.append(text(x, y + fs * 1.05, sub, fs * .78, col, "middle", 500, MONO, .06, False, extra=' class="at-depth"'))
         if lv:
@@ -811,7 +852,7 @@ def section_svg(x0, y0, w, h, lang, L, live=False):
             dx, dy = L["sec_badge"][p["id"]]
         elif same_group(p["a"], p["b"]):
             # Escaleras entre pisos de una guarida: la insignia a la izquierda de la columna, no entre las placas.
-            dx, dy = -(max(L["node_w"], tw(L["short"].get(p["a"], zname(p["a"])).upper(), L["fs_node"], .04) + 12) / 2 + r * 2.8), 0
+            dx, dy = -(max(L["node_w"], tw(SH.get(p["a"], zname(p["a"])).upper(), L["fs_node"], .04) + 12) / 2 + r * 2.8), 0
         else:
             dx, dy = 0, 0
         x, y = x + dx, y + dy
@@ -910,7 +951,7 @@ def legend_svg(x0, y0, w, lang, L, cols=3):
              ("hub", C["green"], "i_hub"), ("house", SITE_COLOR["house"], "i_house"), ("shop", SITE_COLOR["shop"], "i_shop"),
              ("bike", SITE_COLOR["bike"], "i_bike"), ("vdi", SITE_COLOR["vdi"], "i_vdi"), ("excavation", SITE_COLOR["excavation"], "i_excavation")]
     n_shops = sum(1 for st in SITES if st["kind"] == "shop" and st["zone"] == "zone.dustline")
-    lines = [("road", "t_road"), ("tunnel", "t_tunnel"), ("elevator", "t_elevator"), ("lift", "t_lift"), ("stairs", "t_stairs"), ("gate", "t_gate")]
+    lines = [("road", "t_road"), ("tunnel", "t_tunnel"), ("elevator", "t_elevator"), ("lift", "t_lift"), ("tube", "t_tube"), ("stairs", "t_stairs"), ("gate", "t_gate")]
     o = [text(x0, y0, tr("legend", lang), L["fs_title"], C["amber"], "start", 600, MONO, .14, False)]
     y = y0 + L["fs_title"] * 1.4
     colw = w / cols
@@ -1021,19 +1062,22 @@ def common_layout():
         "via": {"conn.threshold_shallows": (0.445, 0.36), "conn.shallows_c3": (0.315, 0.50), "conn.frontier_east_dragon_lair": None,
                 "conn.c3_f2": None, "conn.c3_f2_f3": None, "extraction.zone.excavation_c3_f3": None},
         # Pozo del elevador Shaft 3: el mismo punto que en el mapa interactivo (el castillete pintado en la Scarp).
-        "elevator_at": {k: v for k, v in WMAP.VLINK_AT.items() if k.startswith("elevator.")},
+        "elevator_at": {el["id"]: (_W.elevator_point(el)[0] / IW, _W.elevator_point(el)[1] / IH) for el in _W.elevators},
         "short": {"zone.excavation_c3": "Survey F1", "zone.excavation_c3_f2": "Survey F2", "zone.excavation_c3_f3": "Survey F3",
                   "zone.frontier_road_east": "Frontier Rd", "zone.dragon_lair": "Cinder Deep", "zone.surface_scarp": "Scarp",
                   "zone.surface_saltpan": "Saltpan", "zone.floodlands_cellar": "Cellar",
+                  "zone.c3_site": "C-3 Site", "zone.c3_bore_station": "Bore Station", "zone.c3_bore_foot": "Bore Foot", "zone.haul_level_140": "Haul 140",
+                  "zone.salt_pit_old_workings": "Old Workings", "zone.salt_pit_haul_east": "Haul East",
                   **{f"zone.robot_hideout_f{i}": f"Pump F{i}" for i in range(1, 5)},
                   **{f"zone.castoff_hideout_f{i}": f"Castoff F{i}" for i in range(1, 5)}},
         "city_at": (0.73, 0.43), "city_size": (0.085, 0.07),
         "fuel_at": (0.712, 0.484),
         "svc_off": {"zone.outpost": (-34, 42), "zone.dustline": (-50, -40)},
-        "site_off": {"zone.dustline": (-4, -40), "zone.frontier_road_east": (40, -30)},
-        "sec_lift": ("zone.the_sump", "zone.dustline"),
-        "plan_name": {"zone.floodlands_cellar": "Drowned Cellar"},
-        "sec_oneway_dx": {"extraction.zone.castoff_hideout_f4": 58},
+        "site_off": {"zone.dustline": (-4, -40), "zone.frontier_road_east": (40, -30), "zone.haul_level_140": (-10, -24)},
+        "sec_lift": ("zone.the_sump", "zone.dustline", "zone.c3_site", "zone.salt_pit"),
+        "plan_name": {"zone.floodlands_cellar": "Drowned Cellar", "zone.salt_pit_old_workings": "Old Workings", "zone.salt_pit_haul_east": "Haul East"},
+        "sec_oneway_dx": {"extraction.zone.castoff_hideout_f4": 58, "extraction.zone.salt_pit_old_workings": 0},
+        "sec_oneway_direct": ("extraction.zone.salt_pit_old_workings",),
     }
 
 
@@ -1043,25 +1087,27 @@ def wide(lang, layout_only=False, section=True):
     L.update({"id": "w", "fs_zone": 15, "fs_planned": 11.5, "fs_grid": 11, "fs_title": 14, "fs_band": 11, "fs_node": 11.5, "fs_key": 12.5,
               "mark_r": 13, "plate": 15, "badge_r": 8, "step_r": 11, "svc": 13,
               "labels": {"zone.outpost": (-26, -4, "end"), "zone.shallows": (0, -34, "middle"), "zone.excavation_c3": (26, -8, "start"),
-                         "zone.surface_scarp": (22, -26, "start"), "zone.surface_saltpan": (-4, 34, "middle"),
+                         "zone.surface_scarp": (22, -26, "start"), "zone.surface_saltpan": (-80, 32, "middle"),
                          "zone.frontier_road_east": (26, -6, "start"), "zone.dustline": (26, 34, "start"),
                          "zone.threshold": (26, 14, "start"), "zone.dragon_lair": (-30, 32, "middle"),
                          "zone.the_sump": (0, 34, "middle"), "zone.floodlands": (-20, 40, "middle"), "zone.robot_hideout_f1": (0, -34, "middle"),
-                         "zone.castoff_hideout_f1": (24, 5, "start"), "zone.floodlands_cellar": (-10, -34, "middle")},
+                         "zone.castoff_hideout_f1": (24, 5, "start"), "zone.floodlands_cellar": (-10, -34, "middle"),
+                         "zone.c3_site": (22, 2, "start"), "zone.c3_bore_station": (-20, -14, "end"), "zone.c3_bore_foot": (0, 30, "middle"),
+                         "zone.haul_level_140": (0, 30, "middle"), "zone.salt_pit": (22, 2, "start"), "zone.salt_pit_old_workings": (0, -38, "middle"),
+                         "zone.salt_pit_haul_east": (0, 30, "middle")},
               "step_off": {"zone.outpost": (-14, -30), "zone.threshold": (14, -30), "zone.surface_scarp": (-26, -18),
                            "zone.surface_saltpan": (-26, 4), "zone.frontier_road_east": (-16, -28), "zone.dustline": (-30, -8)},
               "badge_off": {"elevator.shaft3": (0, 2.9), "conn.scarp_saltpan_ne": (1.6, -1.6),
                             "conn.scarp_saltpan_sw": (-1.4, 1.6), "conn.frontier_east_dragon_lair": (-2.6, -0.2), "conn.dustline_floodlands": (0, -1.4), "conn.sump_hideout": (-2.6, 1.0), "conn.frontier_east_castoff_hideout": (1.8, -0.6), "conn.floodlands_cellar": (3.8, 3.2),
                             "conn.c3_f2": (-3.4, -1.6), "conn.c3_f2_f3": (-3.4, 0), "extraction.zone.excavation_c3_f3": (-3.4, 4.9),
                             "conn.saltpan_frontier_east": (0, 1.8), "conn.frontier_east_dustline": (2.0, 0.4), "conn.threshold_shallows": (-1.2, 0), "conn.shallows_c3": (-1.8, 0),
-                            "conn.sump_frontier_east": (-1.2, 1.4)},
+                            "conn.sump_frontier_east": (-1.2, 1.4), "elevator.bore_cage": (-3.6, 0.2),
+                            "conn.old_workings_haul_east": (3.2, 1.8), "extraction.zone.salt_pit_haul_east": (0.8, 1.0)},
               "fuel_label": (-14, 4, "end"), "svc_off": {"zone.outpost": (-40, 46), "zone.dustline": (-50, -40)},
               "sec_top": 84, "sec_k1": 4.1, "node_w": 54, "node_h": 36,
+              "sec_x": SEC_X_NARROW, "sec_short": SEC_SHORT_NARROW, "sec_drop": {"zone.haul_level_140": 48},
               "sec_off": {"conn.scarp_saltpan_ne": -6, "conn.scarp_saltpan_sw": 6},
-              "sec_badge": {"elevator.shaft3": (0, 0), "conn.scarp_saltpan_ne": (0, -16), "conn.scarp_saltpan_sw": (0, 18), "conn.saltpan_frontier_east": (-30, 18), "conn.floodlands_cellar": (-46, -4),
-                            "conn.frontier_east_dustline": (0, -16), "conn.frontier_east_dragon_lair": (-20, 0), "conn.threshold_shallows": (0, -34),
-                            "conn.shallows_c3": (-58, 0), "conn.c3_f2": (-18, 0), "conn.c3_f2_f3": (-18, 0),
-                            "extraction.zone.excavation_c3_f3": (0, -30)}})
+              "sec_badge": SEC_BADGE_NARROW})
     if layout_only:
         return L
     pf = (24, 150, 960, 1040)
@@ -1113,36 +1159,39 @@ def tall(lang, layout_only=False, section=True):
     W_ = 640
     # Telefono (2026-10-12): ventana mas cerrada sobre el corredor y tipos mas chicos; las etiquetas del corredor
     # Scarp-Threshold-Saltpan-Frontier-Dustline se reparten arriba/abajo para no pisarse.
-    win = (0.30, 0.25, 0.955, 0.76)
+    win = (0.262, 0.25, 0.955, 0.775)
     L = common_layout()
-    L.update({"id": "t", "fs_zone": 14.5, "fs_planned": 11, "fs_grid": 12, "fs_title": 16, "fs_band": 12, "fs_node": 12, "fs_key": 16,
+    L.update({"id": "t", "fs_zone": 13, "skip_planned": ("zone.old_metro",), "fs_planned": 11, "fs_grid": 12, "fs_title": 16, "fs_band": 12, "fs_node": 12, "fs_key": 16,
               "mark_r": 13, "plate": 14, "badge_r": 9, "step_r": 10.5, "svc": 13,
               "labels": {"zone.outpost": (-22, -2, "end", True), "zone.shallows": (-10, -35, "middle"), "zone.excavation_c3": (24, -24, "start"),
-                         "zone.surface_scarp": (-20, 12, "end"), "zone.surface_saltpan": (0, 34, "middle"),
+                         "zone.surface_scarp": (-20, 12, "end"), "zone.surface_saltpan": (-54, 26, "middle"),
                          "zone.frontier_road_east": (30, 14, "start"), "zone.dustline": (24, 48, "start"),
-                         "zone.threshold": (-26, 40, "end", True), "zone.dragon_lair": (-40, 34, "middle"),
+                         "zone.threshold": (-26, 40, "end", True), "zone.dragon_lair": (-74, 16, "middle"),
                          "zone.the_sump": (0, 34, "middle"), "zone.floodlands": (-44, -32, "middle"), "zone.robot_hideout_f1": (-20, -30, "middle"),
-                         "zone.castoff_hideout_f1": (24, 5, "start"), "zone.floodlands_cellar": (0, 32, "middle")},
+                         "zone.castoff_hideout_f1": (70, 36, "middle", True), "zone.floodlands_cellar": (0, 32, "middle"),
+                         "zone.c3_site": (22, 4, "start"), "zone.c3_bore_station": (8, -30, "middle"), "zone.c3_bore_foot": (10, 32, "middle"),
+                         "zone.haul_level_140": (0, 30, "middle"), "zone.salt_pit": (20, 22, "start"), "zone.salt_pit_old_workings": (-20, 6, "end"),
+                         "zone.salt_pit_haul_east": (-10, 30, "middle")},
               "step_off": {"zone.outpost": (20, -26), "zone.threshold": (44, -14), "zone.surface_scarp": (-6, -30),
                            "zone.surface_saltpan": (-26, 6), "zone.frontier_road_east": (20, -24), "zone.dustline": (-28, 10)},
               "badge_off": {"elevator.shaft3": (3.4, 1.4), "conn.sump_hideout": (-3.0, 2.2), "conn.dustline_floodlands": (0, 0.6), "conn.floodlands_cellar": (4.0, -2.4), "conn.scarp_saltpan_ne": (1.4, -1.8),
                             "conn.scarp_saltpan_sw": (-1.6, 1.4), "conn.frontier_east_dragon_lair": (-2.8, -0.8),
                             "conn.c3_f2": (-3.4, -2.0), "conn.c3_f2_f3": (-3.4, 0.4), "extraction.zone.excavation_c3_f3": (-3.4, 4.6),
                             "conn.saltpan_frontier_east": (0, -1.8), "conn.frontier_east_dustline": (2.4, 1.2), "conn.threshold_shallows": (-0.2, -1.2), "conn.shallows_c3": (0.6, 0),
-                            "conn.sump_frontier_east": (1.4, -1.6), "conn.saltpan_salt_pit": (-2.2, 1.6)},
+                            "conn.sump_frontier_east": (1.4, -1.6), "conn.saltpan_salt_pit": (-2.2, 1.6), "elevator.bore_cage": (-3.2, 0.4),
+                            "conn.old_workings_haul_east": (3.0, 1.2), "extraction.zone.salt_pit_haul_east": (0.4, -1.0), "extraction.zone.salt_pit_old_workings": (2.0, 0.6),
+                            "conn.c3_site_salt_pit": (1.0, 2.6), "conn.bore_station_bore_foot": (1.0, 2.2)},
               "fuel_label": (-14, 4, "end"),
               "sec_top": 84, "sec_k1": 3.3, "node_w": 56, "node_h": 36,
+              "sec_x": SEC_X_NARROW, "sec_short": SEC_SHORT_NARROW, "sec_drop": {"zone.haul_level_140": 48},
               "sec_off": {"conn.scarp_saltpan_ne": -6, "conn.scarp_saltpan_sw": 6},
-              "sec_badge": {"elevator.shaft3": (0, 0), "conn.scarp_saltpan_ne": (0, -16), "conn.scarp_saltpan_sw": (0, 18), "conn.saltpan_frontier_east": (-30, 18), "conn.floodlands_cellar": (-46, -4),
-                            "conn.frontier_east_dustline": (0, -16), "conn.frontier_east_dragon_lair": (-20, 0), "conn.threshold_shallows": (0, -34),
-                            "conn.shallows_c3": (-58, 0), "conn.c3_f2": (-18, 0), "conn.c3_f2_f3": (-18, 0),
-                            "extraction.zone.excavation_c3_f3": (0, -30)}})
+              "sec_badge": SEC_BADGE_NARROW})
     L["labels"]["zone.floodlands_cellar"] = (12, 42, "middle")
     L["plan_name"] = dict(L["plan_name"], **{"zone.floodlands_cellar": "Drowned\nCellar"})
     L["fuel_label"] = (0, -16, "middle")
     L["svc_off"] = dict(L["svc_off"], **{"zone.outpost": (34, 40)})
-    L["plan_name"] = dict(L["plan_name"], **{"zone.outpost": "Outpost", "zone.threshold": "Threshold"})
-    L["site_off"] = dict(L["site_off"], **{"zone.frontier_road_east": (24, -46)})
+    L["plan_name"] = dict(L["plan_name"], **{"zone.outpost": "Outpost", "zone.threshold": "Threshold", "zone.c3_site": "C-3", "zone.c3_bore_station": "Bore Station", "zone.c3_bore_foot": "Bore Foot"})
+    L["site_off"] = dict(L["site_off"], **{"zone.frontier_road_east": (24, -46), "zone.haul_level_140": (-4, -26)})
     if layout_only:
         return L
     pf = (12, 128, W_ - 24, 780)
@@ -1180,9 +1229,12 @@ def section_inline(lang):
         base = wide if variant == "w" else tall
         L = base(lang, layout_only=True)
         if variant == "w":
-            L.update({"sec_top": 66, "sec_k1": 2.5, "node_w": 96, "node_h": 34, "fs_node": 13.5, "fs_band": 11.5, "badge_r": 8.5,
-                      "sec_badge": dict(L["sec_badge"], **{"conn.frontier_east_dragon_lair": (-18, 0), "conn.shallows_c3": (-74, 0),
-                                                         "extraction.zone.excavation_c3_f3": (0, 66), "conn.saltpan_frontier_east": (-70, 18)})})
+            L.update({"sec_top": 66, "sec_k1": 2.5, "node_w": 96, "node_h": 34, "fs_node": 13.5, "fs_band": 11.5, "badge_r": 8.5, "sec_x": SEC_X, "sec_short": {}, "sec_drop": {},
+                      "sec_badge": {"elevator.shaft3": (0, 0), "conn.scarp_saltpan_ne": (-230, 22), "conn.scarp_saltpan_sw": (-176, 10), "conn.floodlands_cellar": (-46, -4),
+                                    "conn.frontier_east_dustline": (0, -16), "conn.threshold_shallows": (0, -34), "conn.c3_f2": (-18, 0), "conn.c3_f2_f3": (-18, 0),
+                                    "conn.frontier_east_dragon_lair": (-8, 84), "conn.shallows_c3": (-74, 0), "extraction.zone.excavation_c3_f3": (0, 66),
+                                    "conn.saltpan_frontier_east": (-34, 28), "conn.frontier_east_castoff_hideout": (70, -24), "conn.sump_frontier_east": (-4, -16), "conn.dustline_floodlands": (-14, -12),
+                                    "conn.saltpan_salt_pit": (-6, -12)}})
         else:
             L.update({"sec_top": 76, "sec_k1": 3.0, "sec_badge": dict(L["sec_badge"], **{"extraction.zone.excavation_c3_f3": (0, 62)})})
         svg = section_svg(0, 0, W_, H_, lang, L, live=True)

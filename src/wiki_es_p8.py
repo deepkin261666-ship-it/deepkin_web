@@ -35,6 +35,7 @@ ITEM_ES_P8 = {
     "item.container.rustbound_cache": "El casillero del Chopper en el Switchyard: lo que fuera que guardaba la máquina capataz. Cada operador puede vaciarlo una vez; después es sólo una caja.",
     "item.container.vdi_cache": "Un casillero de suministros de Vantage Deep Industries dejado en un piso de excavación. Los pisos más hondos tienen mejor stock. Lo que hay adentro es sólo tuyo. (Provisorio.)",
     "item.container.warlord_strongbox": "El cofre del propio Warlord, abulonado al piso de su salón. Cada operador puede abrirlo una vez: lo primero que sacás lo reclama, y después queda vacío para vos.",
+    "item.contract.drive_1500": "Un pendrive con costra de sal y un sello de lacre rojo sobre el puerto: el pago de un empleador en cripto, 1500 Metal. Insertalo en la app BANK de cualquier terminal 261.6.66 (INSERT DRIVE) para acreditarlo en tu cuenta; el banco borra el pendrive y se lo queda.",
     "item.contract.drive_800": "Un pendrive rayado con un sello de lacre sobre el puerto: el pago de un empleador en cripto, 800 Metal. Insertalo en la app BANK de cualquier terminal 261.6.66 (INSERT DRIVE) para acreditarlo en tu cuenta; el banco borra el pendrive y se lo queda.",
     "item.service.expedition_service": "Una tablet de campo de Vantage Deep Industries con una excavación paga cargada. Usala en terreno abierto de un mapa salvaje (no en un camino, en un asentamiento ni cerca de un pasaje) y a los pocos segundos baja del cielo un drillship de VDI, trece metros delante tuyo. Sos su Dueño: entrá por la puerta, corré el software VDI Excavation en la terminal, cargá baterías y bidones de nafta en sus reservas y bajalo piso por piso. \"We go where the world ends.\" Se gasta al llamar a la nave.",
     # Drones
@@ -196,12 +197,68 @@ MOB_ES_P8 = {
     },
     "npc.burrowborn_pit_wyrm": {
         "lore": "La cosa por la que los mineros sellaron el socavón. Un gusano Burrowborn largo como un camión minero, con el cuero gris de salmuera; los Brine Scorpions de las planicies son lo que quedó de su cría. Caza por vibración y se mueve en la sal como si fuera agua.",
-        "habitat": "Sellado bajo el Salt Pit: el viejo socavón al pie de las terrazas (todavía no aparece; el socavón sigue sellado).",
+        "habitat": "The Underworks, Old Workings (−1): la guarida del noreste, detrás del ADIT 1 del fondo del Salt Pit. Jefe ocasional: no sale siempre.",
         "rules": ["Si te alejás, se sumerge: el suelo se raja en un anillo rojo bajo tus pies. Movete antes de que se llene: el Wyrm sale por ahí.",
                   "Mientras está bajo la sal, tus golpes apenas lo alcanzan.",
                   "A distancia se yergue y escupe salmuera por una línea verde: salí de la línea.",
                   "De cerca, el cuerpo barre un arco rojo amplio.",
                   "Herido a la mitad, se yergue y golpea: géiseres de salmuera revientan en anillos rojos siguiendo su mira."],
+    },
+    "npc.burrowborn_brine_grub": {
+        "lore": "Cuando las viejas galerías de sal detrás del ADIT 1 se inundaron, la cría del Pit Wyrm se mudó a la salmuera. Las larvas esperan bajo la superficie de las galerías ahogadas en nidos de cinco, sienten un paso a través del agua y suben todas juntas, boca primero. Los acarreadores las llamaban dientes de salmuera y recorrían las galerías de a dos, espalda con espalda.",
+        "habitat": "The Underworks, Old Workings (−1): las galerías de sal inundadas detrás del ADIT 1, en grupos de tres a cinco bajo la salmuera.",
+        "rules": ["A distancia, la larva se sumerge y un anillo rojo se llena bajo tus pies: seguí moviéndote, revienta donde estaba el anillo.",
+                  "De cerca, la boca redonda se echa hacia atrás antes de morder: un arco rojo corto frente a ella.",
+                  "Vienen en grupo: pegale a una y sale el resto del nido."],
+    },
+    "npc.burrowborn_saltback_beetle": {
+        "lore": "Un escarabajo Burrowborn de patas largas que pasta sobre la costra de sal de las viejas galerías. La salmuera se le seca en el caparazón en placas blancas y gruesas, hasta que es más sal que escarabajo; embiste todo lo que sacude la galería y escupe una costra de salmuera para clavarlo ahí y dejárselo a los otros.",
+        "habitat": "The Underworks, Old Workings (−1): las galerías de sal secas detrás del ADIT 1, de a tres.",
+        "rules": ["Si mantenés la distancia, baja el caparazón y corre por un carril rojo: salí del carril.",
+                  "De cerca, un abanico azul se enciende frente a él: salí, o la costra de sal te frena dos segundos.",
+                  "Cazan de a tres: pegale a uno y vienen los otros dos."],
+    },
+    "npc.mutant_brute": {
+        "lore": "No a todos los acarreadores los cambió lo profundo de la misma manera: a algunos los hinchó. Cuero gris verdoso sobre el doble de músculo, brazos que pasan las rodillas y garras como puntas de pico. Un Brute cuida un muelle de carga como si el turno siguiera, y cuando algo se mueve ahí adentro, baja la cabeza y embiste.",
+        "habitat": "The Underworks, Haul East (−2): las galerías de acarreo anchas y los muelles de carga, solo o con Hollow Men.",
+        "rules": ["A distancia baja la cabeza y un carril rojo ancho se llena frente a él: salí antes de la embestida.",
+                  "De cerca levanta los dos puños y un anillo rojo se llena a su alrededor: salí antes del golpe.",
+                  "Entre una y otra pega fuerte y lento: no te quedes quieto."],
+    },
+    "npc.mutant_hollow_man": {
+        "lore": "Eran los acarreadores de VDI del lado este del nivel 140, las cuadrillas que se quedaron abajo cuando abrieron los pozos demasiado hondo. Lo que subió por esos pozos los vació: la piel se abrió y quedó en carne viva, los huesos del antebrazo atravesaron las muñecas y se hicieron cuchillas, y todavía caminan las rutas de acarreo a paso de acarreador, buscando trabajo.",
+        "habitat": "The Underworks, Haul East (−2): el lado de los acarreadores del nivel de vías, de a dos y de a tres.",
+        "rules": ["Arrastra los pies, pero a unos metros se agacha y se lanza por un carril rojo: salí del carril.",
+                  "De cerca, las dos cuchillas se cruzan en un arco rojo amplio frente a él: ponete atrás.",
+                  "No se rinde: una vez que te agarra, te sigue por las rutas de acarreo."],
+    },
+    "npc.rustbound_haul_crawler": {
+        "lore": "El pozo de VDI bajo Excavation C-3 necesitaba algo que subiera el escombro hasta la jaula: el Haul Crawler, un carguero de mineral de seis patas con frente de topadora, el hermano mayor del Miner Unit. La jaula dejó de llevar carga hace años; los crawlers siguen caminando las rutas de acarreo con el último horario que alguien cargó, y cualquier cosa parada en la vía es un atasco que hay que despejar.",
+        "habitat": "The Underworks bajo Excavation C-3: Bore Station (−1) y Bore Foot (−2), los niveles del pozo de VDI.",
+        "rules": ["A unos metros baja la frente y un carril rojo corre delante de él: embiste por el carril. Correte a un costado.",
+                  "Se detiene donde termina la embestida, expuesto un momento: ése es el momento de pegarle.",
+                  "De cerca pisotea: un anillo rojo se llena bajo sus patas delanteras. Retrocedé y salí."],
+    },
+    "npc.rustbound_line_android": {
+        "lore": "El androide de trabajo delgado de VDI, hecho para aguantar un turno en la línea del pozo donde el aire mataría a una persona. Cuando venció el contrato de seguridad del pozo, su capataz le cargó una rutina de guardia a las unidades de la línea y nunca volvió a sacársela. Mantienen la distancia, como dice la rutina, y disparan de a dos.",
+        "habitat": "The Underworks bajo Excavation C-3: Bore Station (−1) y Bore Foot (−2), los niveles del pozo de VDI.",
+        "rules": ["Se mantiene a 6–11 m y retrocede si te acercás.",
+                  "Una línea marcada sale de su fusil: el disparo la sigue. Salí de la línea.",
+                  "Siempre dispara dos veces: la segunda línea sale desde donde estás después de la primera, y llega más rápido. Seguí moviéndote."],
+    },
+    "npc.rustbound_picket_walker": {
+        "lore": "VDI apostó Picket Walkers en los pasos angostos del pozo cuando empezaron las huelgas: centinelas de rodillas invertidas con un brazo fusil, con orden de sostener la línea y disparar a lo que la cruzara. Nadie les ordenó retirarse. Plantan los pies donde los apostaron, y la línea es donde estés vos.",
+        "habitat": "The Underworks bajo Excavation C-3: Bore Foot (−2), la vieja terminal de la jaula.",
+        "rules": ["Nunca deja su puesto: gira para apuntar, pero no camina.",
+                  "Una línea larga sale de su fusil y se llena durante casi dos segundos antes del disparo: salí de la línea o poné una pared en el medio.",
+                  "Metete debajo y pisotea: un anillo rojo se llena alrededor de sus pies. Salí y volvé a entrar."],
+    },
+    "npc.rustbound_sapper_pod": {
+        "lore": "Una carga de demolición con patas: las cuadrillas de VDI mandaban Sapper Pods caminando a una galería derrumbada y la volaban sin meter a nadie. Las órdenes de trabajo todavía dicen CLEAR OBSTRUCTION, y acá abajo una persona cuenta como obstrucción. Corre hacia vos, planta las patas y las luces rojas de sus ojos empiezan a latir.",
+        "habitat": "The Underworks bajo Excavation C-3: Bore Station (−1) y Bore Foot (−2), los niveles del pozo de VDI.",
+        "rules": ["Corre derecho hacia vos, más rápido de lo que caminás.",
+                  "Cuando se detiene, las luces rojas de sus ojos laten cada vez más rápido y un anillo rojo se llena a su alrededor: salí del anillo antes de que se llene.",
+                  "Se hace volar: un pod que detona no deja botín ni experiencia. Derribalo antes de que llegue y paga como cualquier presa."],
     },
     "npc.rustbound_millennium_bug": {
         "lore": "Una perforadora de relevamiento de VDI: un gusano taladro segmentado que cava delante de las cuadrillas y se ilumina el camino con lámparas rojas. Su reloj de trabajo dio la vuelta en el año dos mil y leyó la fecha como mil novecientos, así que cada relevamiento de su lista tiene un siglo de atraso y no para por nada hasta terminarlos. Los mineros les dicen millennium bugs. Cualquier cosa tibia parada en su línea de relevamiento es roca para cortar.",
@@ -261,8 +318,21 @@ QUEST_ES_P8 = {
         "call_out": "Llamá al drillship en suelo abierto fuera de las ciudades (el más cercano es el claro de relevamiento de VDI sobre Frontier Road, al sur de Dustline)",
         "report": "Contale el llamado al agente de VDI en Dustline",
     },
+    "quest.contract_brine": {
+        "kill": "Matá al Pit Wyrm en las Old Workings, detrás del ADIT 1",
+        "redeem": "Cobrá tu pago con Lister en el tablero de contratos",
+    },
     "quest.contract_warlord": {
         "kill": "Matá al Warlord, en el piso 4 del escondite Castoff",
         "redeem": "Cobrá tu pago con Lister en el tablero de contratos",
     },
+}
+
+# Texto del juego atrasado respecto de lo que ya salio (2026-11-04): el dato se corrige en el repo del juego; hasta entonces
+# el sitio muestra esto. Habitat en ingles por criatura y resumen en español por mapa.
+HABITAT_EN = {
+    "npc.burrowborn_pit_wyrm": "The Underworks, Old Workings (-1): the north-east lair behind ADIT 1 on the Salt Pit floor. An occasional boss: it does not always come up.",
+}
+ZONE_SUMMARY_ES = {
+    "zone.salt_pit": "PROVISIONAL. Una vieja cantera a cielo abierto de sal y mineral en los salares blancos al sur de Frontier Road: terrazas de roca rojiza, un camino de acarreo hasta el fondo 30 m más abajo, camiones destrozados y un cementerio de máquinas, cuadrillas de chatarreros Castoff, robots Rustbound que siguen trabajando la trituradora. El ADIT 1 del fondo volvió a abrirse: sus escaleras bajan a las Old Workings inundadas.",
 }

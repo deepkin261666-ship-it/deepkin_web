@@ -1,0 +1,27 @@
+{
+  "comment": "Pump Station 9 traders (2026-11-02, docs/design/UNDERWORKS.md §5): Haul Level 140, the only safe room in the Underworks. Same format as dustline.json (ShopCatalog). Underground prices: everything a little dearer than Dustline, because it was carried down nine hundred steps. Both are bank shops (\"bank\": true, docs/ECONOMY.md \"Bank shops\"): no terminal in reach, so coins pay first and the bank the rest, and sales pay into the bank. Provisional balance.",
+  "shops": {
+    "npc.underworks_fuse": {
+      "bank": true,
+      "goods": [
+        {"item": "item.battery.provisional_relay_cell", "buy": 300, "stock": 4},
+        {"item": "item.battery.cell_ii", "buy": 760, "stock": 2},
+        {"item": "item.ammunition.field_round", "buy": 4, "sell": 1, "stock": 120},
+        {"item": "item.ammunition.hardened_round", "buy": 8, "sell": 2, "stock": 60},
+        {"item": "item.food.empanada", "buy": 9, "stock": 20},
+        {"item": "item.fuel.gas_can", "buy": 38, "sell": 10, "stock": 6},
+        {"item": "item.component.servo_core", "sell": 16},
+        {"item": "item.scrap_component", "sell": 2},
+        {"item": "item.ore.hematite", "sell": 3},
+        {"item": "item.ore.limonite", "sell": 3},
+        {"item": "item.ore.magnetite", "sell": 5}
+      ]
+    },
+    "npc.underworks_doc_amari": {
+      "bank": true,
+      "goods": [
+        {"item": "item.consumable.health_capsule", "buy": 32, "stock": 12}
+      ]
+    }
+  }
+}

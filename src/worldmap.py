@@ -17,6 +17,7 @@ import random
 
 from i18n import L
 import slugs
+from wiki_es_p8 import ZONE_SUMMARY_ES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(ROOT, "data", "world", "world_map.json")
@@ -35,7 +36,7 @@ DANGER_ORDER = ["safe", "low", "medium", "high", "deadly"]
 STATUS = {"playable": L("Playable now", "Jugable hoy"), "planned": L("Planned", "Planeada")}
 LAYER = {"surface": L("Surface", "Superficie"), "underground": L("Underground", "Subterránea")}
 CONN = {"road": L("Road", "Camino"), "shaft": L("Shaft", "Pozo"), "tunnel": L("Tunnel", "Túnel"), "lift": L("Lift", "Elevador"),
-        "elevator": L("Elevator", "Elevador")}
+        "elevator": L("Elevator", "Elevador"), "tube": L("Tube", "Tubo")}
 SERVICES = {
     "service.vendor_consumables": L("Consumables vendor", "Vendedor de consumibles"),
     "service.contract_board": L("Contract board", "Tablero de contratos"),
@@ -55,7 +56,9 @@ SERVICES = {
 LEVELS = [0, -1, -2, -3, -4]
 LEVEL_NAME = {0: L("Surface", "Superficie"), **{lv: L(f"Level {lv}".replace("-", "−"), f"Nivel {lv}".replace("-", "−")) for lv in LEVELS[1:]}}
 # Nombre en la pagina de cada elevador de varias paradas (el dato del juego trae solo el rotulo en ingles).
-ELEVATOR_NAME = {"elevator.shaft3": L("Shaft 3 elevator", "Elevador del Pozo 3")}
+# Sala con nombre dentro de un mapa (el rotulo la nombra debajo del mapa).
+STATION = {"zone.haul_level_140": L("Pump Station 9", "Estación de Bombeo 9")}
+ELEVATOR_NAME = {"elevator.shaft3": L("Shaft 3 elevator", "Elevador del Pozo 3"), "elevator.bore_cage": L("Bore Cage", "Jaula del Pozo")}
 
 
 def level_depths(data):
@@ -104,7 +107,7 @@ T = {
     "l_journey": L("Your first journey", "Tu primer viaje"), "l_exit": L("Exit on a border", "Salida en un borde"),
     "l_gate": L("City gate · faint when closed", "Puerta de ciudad · tenue si está cerrada"),
     "l_lift": L("Lift", "Elevador"), "l_stairs": L("Stairs", "Escaleras"), "l_elevator": L("Elevator · one shaft, a stop on each floor", "Elevador · un solo pozo, una parada en cada piso"),
-    "l_deep": L("Deep shaft · stair pit", "Pozo profundo · escalera en pozo"), "l_extract": L("Extraction lift · one way up", "Elevador de extracción · sólo sube"),
+    "l_deep": L("Deep shaft · stair pit", "Pozo profundo · escalera en pozo"), "l_extract": L("Tube · cryogenic capsule, one way up", "Tubo · cápsula criogénica, sólo sube"),
     "l_switch": L("Tap a passage to change level", "Tocá un pasaje para cambiar de nivel"),
     "l_ghost_below": L("Workings on the level below", "Galerías del nivel de abajo"),
     "l_ghost_above": L("Surface outline, for orientation", "Contorno de la superficie, para ubicarse"),
@@ -127,6 +130,7 @@ T = {
     "fuel": L("gas station", "estación de servicio"),
     "arrives": L("arrives here from", "llega acá desde"),
     "stops": L("stops", "paradas"),
+    "safe_room": L("Safe room", "Refugio seguro"),
     # 2026-10-23
     "l_sites": L("Places", "Lugares"),
     "l_bore": L("excavation floors are player-made: a VDI drillship called out on open surface ground bores −1 … −15, generated per call-out, not fixed zones",
@@ -154,6 +158,8 @@ PASS_ICON = {
     "deep": '<circle cx="12" cy="12" r="9"/><path d="M6 15h3v-3h3v-3h3V7"/>',
     "extract": '<rect x="6" y="11" width="12" height="9" rx="1"/><path d="M12 2v9M8 6l4-4 4 4M3 8l-1 1M21 8l1 1"/>',
     "shaft": '<circle cx="12" cy="12" r="9" stroke-dasharray="3 2.5"/><path d="M12 7v10M8.5 13.5 12 17l3.5-3.5"/>',
+    # Tubo (2026-11-04): capsula criogenica vertical con su ventana y la escarcha.
+    "tube": '<rect x="7" y="2" width="10" height="20" rx="5"/><rect x="9.5" y="6.5" width="5" height="8" rx="2.5"/><path d="M7 18h10M12 9v3M10.5 10.5h3"/>',
     "fuel": '<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M5 21h10M7 7h6v4H7zM15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V9l-2.5-2.5"/>',
     "gate": '<path d="M4 20V9l8-5 8 5v11M9 20v-7h6v7M3 20h18"/>',
     # Lugares (2026-10-23): tiendas, taller de motos, puesto VDI, casa, excavacion VDI, coto de caza.
@@ -175,6 +181,9 @@ VLINK_AT = {"elevator.shaft3": (0.468, 0.392)}
 # Un pasaje vertical que cae sobre la marca de un mapa de ese nivel (pisos apilados: el pozo baja justo debajo de la
 # entrada) se dibuja al costado de la marca, en px de pantalla (no en el plano): el punto del dato no se mueve.
 PASS_SLOTS = [(28, 0), (-28, 0), (24, -26), (-24, -26)]
+# 2026-11-04: una marca (radio 10) y un pasaje (24 de lado) se pisan a menos de 22 px de pantalla: 32 px del plano en
+# escritorio (LABEL_U). Antes 16: la Jaula del Pozo quedaba tapada por la marca de C-3 Bore Foot, a 23 px del plano.
+SLOT_R = 34
 # Rotulos bajo tierra (2026-10-24): cada mapa prueba debajo (o su `label` del dato), a la derecha, a la izquierda y arriba,
 # y se queda con el primer lugar que no pisa otra marca, un pasaje u otro rotulo de su nivel, medido con el zoom de
 # entrada en escritorio (LABEL_U px del plano por px de pantalla). Las marcas no se mueven.
@@ -182,6 +191,8 @@ LABEL_U = 1.45
 # 2026-10-24: en un telefono de 375 px las marcas se ven mas grandes respecto del plano (0.6 de escala sobre un visor de
 # 341 px: 0.6 * 1312 / 341 px del plano por px de pantalla); el rotulo busca un lugar libre en las dos escalas.
 LABEL_U_PHONE = 2.31
+# Eligen rotulo antes que el resto de su nivel: es el mas largo de una zona densa y, si llega ultimo, cae sobre su propio pasaje.
+LABEL_FIRST = ("zone.robot_hideout_f2",)
 # Entradas pintadas en el arte (2026-10-12, pintura sin rotulos): el pozo de C-3 se ve en la superficie pero el mapa
 # vive bajo tierra; una marca chica "↓ nivel" sobre el pozo baja a esa capa. Shaft 3 ya es el elevador.
 ENTRANCES = {"zone.excavation_c3": "left"}  # lado del rotulo
@@ -207,7 +218,11 @@ def e(s):
 def load():
     if not os.path.exists(PATH):
         return None
-    return json.load(open(PATH))
+    data = json.load(open(PATH))
+    for z in data["zones"]:
+        if z["id"] in ZONE_SUMMARY_ES:
+            z["summary"]["es"] = ZONE_SUMMARY_ES[z["id"]]
+    return data
 
 
 def icon_svg(kind, cls="wm-ico", table=None):
@@ -221,6 +236,18 @@ def glyph(kind, size, table=None, cls="wm-glyph"):
     k = size / 24
     paths = (table or KIND_ICON)[kind].replace("<path", f'<path class="{cls}"').replace("<rect", f'<rect class="{cls}"').replace("<circle", f'<circle class="{cls}"')
     return f'<g transform="translate({-size / 2:.1f},{-size / 2:.1f}) scale({k:.4f})">{paths}</g>'
+
+
+def sub_floors(data):
+    """{sub-piso: mapa}: los pisos jugables que no son un mapa propio (`game.floors` del dato: las bancadas y el Rig de C-3,
+    las terrazas y el fondo del Salt Pit). Como en el juego (docs/design/UNDERWORKS.md §10), cada uno cuenta como su mapa."""
+    return {f: z["id"] for z in data["zones"] for f in (z.get("game") or {}).get("floors", [])}
+
+
+def floor_label(z):
+    """El `level_label` que vale mostrar: FLOOR 2 si, "-1 · OLD WORKINGS" no (repite el nivel y el nombre del mapa)."""
+    lab = z.get("level_label", "")
+    return "" if lab[:1] in ("-", "−") else lab
 
 
 def _region():
@@ -263,16 +290,16 @@ def sites(region=None):
     speakers = {}
     for f in sorted(glob.glob(os.path.join(ROOT, "data", "dialog", "*.json"))):
         speakers.update(json.load(open(f)).get("speakers", {}))
-    people = {w["id"]: (f["zone_id"], w["position"]) for f in region["floors"] for w in f.get("workers", []) + f.get("npcs", [])}
+    people = {w["id"]: (f["zone_id"], w["position"], w.get("name", "")) for f in region["floors"] for w in f.get("workers", []) + f.get("npcs", [])}
     out = []
     for sid, sh in shops.items():
         if sid not in people or sh.get("property"):
             continue  # el agente de casas no es una tienda: la casa se marca en su puerta
         goods = [g["item"] for g in sh.get("goods", [])]
         kind = "bike" if sh.get("vehicles") else ("vdi" if "item.service.expedition_service" in goods else "shop")
-        raw = speakers.get(sid, {}).get("name", sid)
+        raw = speakers.get(sid, {}).get("name") or people[sid][2] or sid  # la gente de un piso trae su nombre en la colocacion
         name = " · ".join(" ".join(w if w in ("VDI",) else w[:1] + w[1:].lower() for w in part.split()) for part in raw.split("·") if part.strip())
-        zid, pos = people[sid]
+        zid, pos = people[sid][:2]
         out.append({"kind": kind, "zone": zid, "pos": pos, "id": sid, "name": name})
     anchors = {f["zone_id"]: f.get("anchor", [0, 0, 0]) for f in region["floors"]}
     for t in region.get("transitions", []):
@@ -308,7 +335,8 @@ class World:
         self.entrances = {g["connection"]: g for g in data.get("dustline", {}).get("entrances", [])}
         # Elevadores de varias paradas: los pisos del dato de la region, en el orden del pozo (de arriba hacia abajo).
         used = {c.get("elevator") for c in data["connections"] if c["kind"] == "elevator"}
-        self.elevators = [dict(el, floors=sorted(el["floors"], key=lambda f: -self.level(f["zone"])),
+        subs = sub_floors(data)
+        self.elevators = [dict(el, floors=sorted(({**f, "zone": subs.get(f["zone"], f["zone"])} for f in el["floors"]), key=lambda f: -self.level(f["zone"])),
                                status="playable" if all(c["status"] == "playable" for c in data["connections"] if c.get("elevator") == el["id"]) else "planned")
                           for el in region.get("elevators", []) if el["id"] in used]
 
@@ -328,22 +356,58 @@ class World:
         return uv[0] * self.W, uv[1] * self.H
 
     def chamber(self, z):
-        """Poligono (px) de un mapa subterraneo: su celda encogida hacia el ancla, o un poligono irregular alrededor del marcador apilado."""
+        """Poligono (px) de un mapa subterraneo: su celda (o su huella `footprint` del dato) encogida hacia el ancla, o un poligono irregular alrededor del marcador apilado."""
         ax, ay = self.anchor(z)
-        if z.get("cell"):
-            return [(ax + (x * self.W - ax) * CHAMBER_SHRINK, ay + (y * self.H - ay) * CHAMBER_SHRINK) for x, y in z["cell"]["polygon"]]
+        shape = (z.get("cell") or {}).get("polygon") or z.get("footprint")
+        if shape:
+            return [(ax + (x * self.W - ax) * CHAMBER_SHRINK, ay + (y * self.H - ay) * CHAMBER_SHRINK) for x, y in shape]
         r = CHAMBER_R.get(z["id"], 40)
         rnd = random.Random(z["id"])
         n = 9
         return [(ax + r * rnd.uniform(.82, 1.12) * math.cos(2 * math.pi * i / n + rnd.uniform(-.12, .12)),
                  ay + r * .78 * rnd.uniform(.82, 1.12) * math.sin(2 * math.pi * i / n + rnd.uniform(-.12, .12))) for i in range(n)]
 
+    def frame_point(self, zid, world):
+        """(u, v) de un punto del mundo en el piso `zid`, por su `map_frame` (la misma cuenta que to_map en check_world_map.py);
+        None si el mapa no trae marco."""
+        z, fl = self.zones.get(zid), self.floors.get(zid)
+        if not z or not fl or not z.get("map_frame"):
+            return None
+        a = fl.get("anchor", [0, 0, 0])
+        lx, lz = world[0] - a[0], world[2] - a[2]
+        k = float(z["map_frame"]["metres_per_px"])
+        o = z["map_frame"]["origin"]
+        return o[0] + (lx - lz) * math.sqrt(.5) / k / self.W, o[1] + (lx + lz) * math.sqrt(.5) / k / self.H
+
+    def frame_uv(self, c):
+        """(u, v) de un pasaje vertical de pisos con `map_frame`: su boca en el piso de arriba (o en el de abajo si el de arriba
+        no trae marco). Cada piso tiene su propio marco, y un solo punto vale para los dos niveles que une."""
+        for end in sorted(c["ends"], key=lambda x: -self.level(x["zone"])):
+            t = self.trans.get(end.get("transition"))
+            if t:
+                pos = t["position"]
+            else:  # llegada de un pasaje de un solo sentido: el `arrival` de la transicion que sale del otro extremo
+                other = self.trans.get(next((x.get("transition") for x in c["ends"] if x is not end), None))
+                pos = (other or {}).get("arrival")
+            uv = self.frame_point(end["zone"], pos) if pos else None
+            if uv:
+                return uv
+        return None
+
+    def elevator_point(self, el):
+        """Punto (px) del pozo de un elevador: el fijado aca o, sin punto en el dato, el ancla de su piso de arriba (cada parada
+        trae un marco propio y no coinciden entre si; un solo pozo va en un solo punto del plano)."""
+        return self.px(VLINK_AT[el["id"]]) if el["id"] in VLINK_AT else self.anchor(self.zones[el["floors"][0]["zone"]])
+
     def vlink_point(self, c):
-        """Punto (px) de un pasaje vertical: la salida del borde si la hay, el marcador del mapa apilado bajo el otro, o un punto fijado aca."""
+        """Punto (px) de un pasaje vertical: la salida del borde si la hay, su boca por el `map_frame`, el marcador del mapa apilado bajo el otro, o un punto fijado aca."""
         if c["id"] in VLINK_AT:
             return self.px(VLINK_AT[c["id"]])
         if c.get("exit_at"):
             return self.px(c["exit_at"])
+        uv = self.frame_uv(c)
+        if uv:
+            return self.px(uv)
         a, b = (self.zones[x["zone"]] for x in c["ends"])
         for lower, upper in ((a, b), (b, a)):
             if lower.get("stack") and lower["stack"]["parent"] == upper["id"]:
@@ -376,9 +440,11 @@ class World:
     def pass_kind(self, c, end):
         """Icono del pasaje visto desde `end`: galeria, pozo profundo, extraccion, o por la presentacion real del juego."""
         if c.get("one_way"):
-            return "extract"
+            return "tube" if any(self.pres(x.get("transition")) == "tube" for x in c["ends"]) else "extract"
         if c["kind"] == "elevator":
             return "elevator"
+        if self.pres(end.get("transition")) == "tube":
+            return "tube"
         if c["id"] == "conn.c3_f2":
             return "deep"
         if c["status"] != "playable":
@@ -391,7 +457,7 @@ def pres_name(p, lang):
     return L_({"tunnel": L("Tunnel", "Túnel"), "lift": L("Lift", "Elevador"), "stairs": L("Stairs", "Escaleras"),
                "gate": L("Gate", "Puerta"), "road": L("Road", "Camino"), "elevator": L("Elevator", "Elevador"),
                "deep": L("Deep shaft", "Pozo profundo"), "extract": L("Extraction lift", "Elevador de extracción"),
-               "shaft": L("Shaft", "Pozo")}.get(p, L("Passage", "Pasaje")), lang)
+               "shaft": L("Shaft", "Pozo"), "tube": L("Tube", "Tubo")}.get(p, L("Passage", "Pasaje")), lang)
 
 
 def level_text(lv, lang, depth=None):
@@ -539,17 +605,18 @@ def layer_svg(w, lv, lang):
     def slot(x, y, first=0):
         """Desvio en px de pantalla si (x, y) cae sobre la marca de un mapa de este nivel; si no, ninguno. `first`: lado
         preferido (el elevador, a la izquierda: su rotulo corre hacia afuera)."""
-        hit = next((i for i, (bx, by) in enumerate(badges_here) if math.hypot(bx - x, by - y) < 16), None)
+        hit = next((i for i, (bx, by) in enumerate(badges_here) if math.hypot(bx - x, by - y) < SLOT_R), None)
         if hit is None:
             # Dos pasajes en el mismo punto sin marca (p. ej. el pozo de C-3 y la llegada de la extraccion): el primero
             # queda en el punto, los siguientes al costado.
-            pt = next((i for i, (px_, py_) in enumerate(pass_pts) if math.hypot(px_ - x, py_ - y) < 16), None)
+            pt = next((i for i, (px_, py_) in enumerate(pass_pts) if math.hypot(px_ - x, py_ - y) < SLOT_R), None)
             if pt is None:
                 pass_pts.append((x, y))
                 return 0, 0
             n = slot_used.get(("p", pt), 0)
             slot_used[("p", pt)] = n + 1
-            return PASS_SLOTS[(n + first) % len(PASS_SLOTS)]
+            ox, oy = PASS_SLOTS[(n + first) % len(PASS_SLOTS)]
+            return ox * 1.25, oy * 1.25  # dos insignias lado a lado: que no se pise la flecha del primero
         n = slot_used.get(hit, 0)
         slot_used[hit] = n + 1
         return PASS_SLOTS[(n + first) % len(PASS_SLOTS)]
@@ -596,7 +663,7 @@ def layer_svg(w, lv, lang):
         here = next((i for i, f in enumerate(floors) if w.level(f["zone"]) == lv), None)
         if here is None:
             continue
-        x, y = w.px(VLINK_AT[el["id"]]) if el["id"] in VLINK_AT else w.anchor(w.zones[floors[0]["zone"]])
+        x, y = w.elevator_point(el)
         name = w.elevator_name(el)
         cid = next((c["id"] for c in w.d["connections"] if c.get("elevator") == el["id"]), el["id"])
         journey = any(c["id"] in w.jconns for c in w.d["connections"] if c.get("elevator") == el["id"])
@@ -624,7 +691,7 @@ def layer_svg(w, lv, lang):
         label = f'<text class="wm-vl-label" x="-18" y="4" text-anchor="end">{e(name.upper())}</text>' if journey else ""
         icon = (f'<circle class="wm-hit" r="18"/><rect class="wm-vl-bg" x="-12" y="-12" width="24" height="24" rx="4"/>{glyph("elevator", 15, PASS_ICON)}'
                 f'{"".join(col)}{label}')
-        ox, oy = slot(x, y, first=1)
+        ox, oy = slot(x, y, first=1 if journey else 0)
         icons.append((x, y, ox, oy))
         if journey:  # rotulo del elevador, a la izquierda del icono
             boxes.append((x, y, ox - (20 + len(name) * 7.2), oy - 8, ox - 16, oy + 6))
@@ -661,6 +728,11 @@ def layer_svg(w, lv, lang):
             extras.append(sc("wm-sites", x, y, f'<g transform="translate(-21,-15)">{site_mark("hunt", note)}</g>'))
         for st in [t for t in SITES_ALL if t["zone"] == z["id"] and t["kind"] == "excavation"]:
             extras.append(sc("wm-sites", x, y, f'<g transform="translate(22,-16)">{site_mark("excavation", L_(SITE_KIND["excavation"], lang) + " · " + L_(T["l_bore"], lang))}</g>'))
+        # Comerciantes fuera de Dustline (2026-11-04: Pump Station 9): el plano de la ciudad no los muestra, van junto a su mapa.
+        traders = [t["name"] for t in SITES_ALL if t["zone"] == z["id"] and t["kind"] == "shop"]
+        if traders and z["id"] != w.d.get("dustline", {}).get("zone"):
+            tip = (L_(STATION[z["id"]], lang) + " · " if z["id"] in STATION else "") + L_(SITE_KIND["shop"], lang) + ": " + ", ".join(traders)
+            extras.append(sc("wm-sites", x, y, f'<g transform="translate(22,-16)">{site_mark("shop", tip)}</g>'))
     # Marcas propias y de arte, etiquetas, pasos del viaje
     marks, badges = [], []
     # Cajas ocupadas (x, y, x0, y0, x1, y1): punto en px del plano y caja en px de pantalla desde el punto; en el plano
@@ -670,25 +742,45 @@ def layer_svg(w, lv, lang):
         ax_, ay_ = w.anchor(z)
         placed.append((ax_, ay_, -11, -11, 11, 11))
     placed += [(ix, iy, ox - 12, oy - 12, ox + 12, oy + 12) for ix, iy, ox, oy in icons] + boxes
+    for z in zs:  # marcas de lugares junto al mapa (ver "Lugares" arriba): caza a la izquierda, excavacion o comercio a la derecha
+        ax_, ay_ = w.anchor(z)
+        if z["status"] == "playable" and is_hunting(z, region):
+            placed.append((ax_, ay_, -34, -28, -8, -2))
+        if z["status"] == "playable" and any(t["zone"] == z["id"] and t["kind"] in ("shop", "excavation") and z["id"] != w.d.get("dustline", {}).get("zone") for t in SITES_ALL):
+            placed.append((ax_, ay_, 9, -29, 35, -3))
     for z in zs:  # pasos del viaje (insignia a 13,-15 de la marca)
         if z["id"] in w.steps:
             ax_, ay_ = w.anchor(z)
             placed.append((ax_, ay_, 4, -24, 22, -6))
 
+    if not under:  # rotulos de la superficie en su punto del dato (si un pasaje cae encima, ceden; ver abajo)
+        for z in zs:
+            ax_, ay_ = w.anchor(z)
+            lab_ = z.get("label") or (ax_ / W, ay_ / H)
+            hw = len(z["name"]) * 3.8
+            if not any(math.hypot(ix - lab_[0] * W, iy - lab_[1] * H) < 40 and (ix, iy) != (ax_, ay_) for ix, iy, _, _ in icons):
+                # El rotulo se dibuja en unidades de la marca: el desvio del dato escala con el zoom, como la marca.
+                lx_, ly_ = lab_[0] * W - ax_, lab_[1] * H - ay_
+                lx_, ly_ = (lx_, ly_ + 4) if math.hypot(lx_, ly_) >= 18 else (0, 26)
+                placed.append((ax_, ay_, lx_ - hw, ly_ - 10, lx_ + hw, ly_ + 8))
+
     def place_label(z, x, y, r, sub, lab):
         """(x, y, text-anchor) del rotulo en unidades de la marca: el primer lugar libre (ver LABEL_U)."""
-        wd = max(len(z["name"]) * 7.6, len(sub) * 6.9)  # dos renglones: nombre, y debajo piso y profundidad
+        wd = max(len(z["name"]) * 6.7, len(sub) * 6.6)  # dos renglones: nombre, y debajo piso y profundidad
         cands = []
         if lab and math.hypot(lab[0] * W - x, lab[1] * H - y) >= 18:
             cands.append(((lab[0] * W - x) / LABEL_U, (lab[1] * H - y) / LABEL_U + 4, "middle"))
         cands += [(0, r + 15, "middle"), (r + 7, 0, "start"), (-(r + 7), 0, "end"), (0, -(r + 19), "middle")]
         # Mas afuera (pasando la columna de pasajes al costado de la marca), por si los cuatro lados estan ocupados.
         cands += [(r + 33, 0, "start"), (-(r + 33), 0, "end"), (0, r + 41, "middle"), (0, -(r + 45), "middle")]
+        # Y en diagonal (2026-11-04: la zona de The Cinder Deep y las Old Workings, con cuatro pasajes cerca).
+        cands += [(r + 7, -(r + 14), "start"), (-(r + 7), -(r + 14), "end"), (r + 7, r + 20, "start"), (-(r + 7), r + 20, "end"),
+                  (r + 33, -(r + 26), "start"), (-(r + 33), -(r + 26), "end"), (r + 33, r + 32, "start"), (-(r + 33), r + 32, "end")]
 
         def box(c):
             cx, cy, a = c
             x0 = cx - wd / 2 if a == "middle" else (cx if a == "start" else cx - wd)
-            return (x, y, x0, cy - 10, x0 + wd, cy + 15)
+            return (x, y, x0, cy - 11, x0 + wd, cy + 19)
 
         def px(q, U):
             return (q[0] + q[2] * U, q[1] + q[3] * U, q[0] + q[4] * U, q[1] + q[5] * U)
@@ -696,7 +788,7 @@ def layer_svg(w, lv, lang):
         def hits(b, U):
             b = px(b, U)
             out_ = (max(0, -b[0]) + max(0, b[2] - W)) * (b[3] - b[1]) + (max(0, -b[1]) + max(0, b[3] - H)) * (b[2] - b[0])  # fuera del mapa
-            return out_ + sum(max(0, min(b[2], q[2]) - max(b[0], q[0])) * max(0, min(b[3], q[3]) - max(b[1], q[1]))
+            return out_ * 2 + sum(max(0, min(b[2], q[2]) - max(b[0], q[0])) * max(0, min(b[3], q[3]) - max(b[1], q[1]))
                        for q in (px(q_, U) for q_ in placed if not (q_[0] == x and q_[1] == y and q_[2:] == (-11, -11, 11, 11))))
 
         # Primero un lugar libre en escritorio y en telefono (en orden); si no hay, el que menos pisa sumando las dos
@@ -707,7 +799,7 @@ def layer_svg(w, lv, lang):
         best = min(cands, key=key)
         placed.append(box(best))
         return best
-    for z in zs:
+    for z in sorted(zs, key=lambda z: z["id"] not in LABEL_FIRST):
         x, y = w.anchor(z)
         step = w.steps.get(z["id"])
         if step is not None:
@@ -722,9 +814,14 @@ def layer_svg(w, lv, lang):
             label = f'<text class="wm-label" x="{lx:.1f}" y="{ly + 4:.1f}" text-anchor="middle">{e(z["name"])}</text>'
         else:
             label = f'<text class="wm-label" y="{r + 15}" text-anchor="middle">{e(z["name"])}</text>'
+        # 2026-11-04: en la superficie el rotulo del dato cede si un pasaje cae encima (el Tubo sobre The Saltpan).
+        if not under and z["status"] == "playable" and any(math.hypot(ix - (lab or (x / W, y / H))[0] * W, iy - (lab or (x / W, y / H))[1] * H) < 40 and (ix, iy) != (x, y) for ix, iy, _, _ in icons):
+            lx, ly, anchor = place_label(z, x, y, r, "", None)
+            label = f'<text class="wm-label" x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}">{e(z["name"])}</text>'
         if under:
             dep = z.get("depth_m", 0)
-            sub = (z.get("level_label", "") + " · " if z.get("level_label") else "") + f"−{dep} m"
+            head = L_(STATION[z["id"]], lang) if z["id"] in STATION else floor_label(z)
+            sub = (head + " · " if head else "") + f"−{dep} m"
             lx, ly, anchor = place_label(z, x, y, r, sub, lab)
             label = (f'<text class="wm-label" x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}">{e(z["name"])}'
                      f'<tspan class="wm-depth" x="{lx:.1f}" dy="12">{e(sub)}</tspan></text>')
@@ -922,13 +1019,15 @@ def city_svg(data, lang):
 
 # --- Datos para el JS y HTML de la seccion ------------------------------------------------------
 PRES = {"tunnel": L("Tunnel", "Túnel"), "lift": L("Lift", "Elevador"), "stairs": L("Stairs", "Escaleras"),
-        "gate": L("Gate", "Puerta"), "road": L("Road", "Camino")}
+        "gate": L("Gate", "Puerta"), "road": L("Road", "Camino"), "tube": L("Tube", "Tubo")}
 
 
 def zone_services(zid, region, hubs, lang):
     """Servicios reales de una zona jugable (2026-10-11): reaparicion, terminal 261.6.66 (banco y deposito), surtidor."""
     out = []
     fl = next((f for f in region["floors"] if f["zone_id"] == zid), {})
+    if zid in STATION:
+        out.append(f'{L_(STATION[zid], lang)} · {L_(T["safe_room"], lang).lower()}')
     if zid in hubs:
         out.append(L_(L("Respawn hub", "Punto de reaparición"), lang))
     if fl.get("computers"):
@@ -985,7 +1084,9 @@ def client_data(data, lang):
         ex = z.get("extraction")
         if ex:
             olv = w.level(ex["zone"])
-            conns.append({"to": ex["zone"], "name": zones[ex["zone"]]["name"], "kind": L_(L("Lift · one way", "Elevador · sólo ida"), lang), "k": "lift",
+            tube = (trans.get(ex.get("transition")) or {}).get("presentation") == "tube"
+            conns.append({"to": ex["zone"], "name": zones[ex["zone"]]["name"], "kind": L_(L("Tube · one way", "Tubo · sólo ida") if tube else L("Lift · one way", "Elevador · sólo ida"), lang),
+                          "k": "tube" if tube else "lift",
                           "exit": ex["exit"], "edge": "UP", "status": "playable", "lv": olv, "dm": zones[ex["zone"]].get("depth_m", 0),
                           "dir": "same" if olv == lv else ("up" if olv > lv else "down"), "conn": "extraction." + z["id"]})
         out["zones"][z["id"]] = {
@@ -993,7 +1094,7 @@ def client_data(data, lang):
             "kind": L_(KIND[z["kind"]], lang), "k": z["kind"], "biome": L_(BIOME[z["biome"]], lang), "b": BIOME_COLOR[z["biome"]],
             "danger": L_(DANGER[z["danger"]], lang), "d": DANGER_ORDER.index(z["danger"]), "tier": z["tier"],
             "status": L_(STATUS[z["status"]], lang), "s": z["status"], "layer": L_(LAYER[z["layer"]], lang),
-            "lv": lv, "lvname": L_(LEVEL_NAME[lv], lang), "dm": z.get("depth_m", 0), "floor": z.get("level_label", ""),
+            "lv": lv, "lvname": L_(LEVEL_NAME[lv], lang), "dm": z.get("depth_m", 0), "floor": floor_label(z),
             "summary": L_(z["summary"], lang), "conns": conns,
             "step": w.steps.get(z["id"]), "city": z["id"] == data.get("dustline", {}).get("zone"),
             "wiki": slugs.zone(z["id"]),
@@ -1038,7 +1139,7 @@ def legend(data, lang, view):
                 f'<li>{icon_svg("lift", "wm-ico wm-ico-vl", PASS_ICON)}{e(L_(T["l_lift"], lang))}</li>'
                 f'<li>{icon_svg("stairs", "wm-ico wm-ico-vl", PASS_ICON)}{e(L_(T["l_stairs"], lang))}</li>'
                 f'<li>{icon_svg("deep", "wm-ico wm-ico-vl", PASS_ICON)}{e(L_(T["l_deep"], lang))}</li>'
-                f'<li>{icon_svg("extract", "wm-ico wm-ico-vl", PASS_ICON)}{e(L_(T["l_extract"], lang))}</li>'
+                f'<li>{icon_svg("tube", "wm-ico wm-ico-vl", PASS_ICON)}{e(L_(T["l_extract"], lang))}</li>'
                 f'<li><i class="ln ln-ghost-below"></i>{e(L_(T["l_ghost_below"], lang))}</li>'
                 f'<li><i class="ln ln-ghost-above"></i>{e(L_(T["l_ghost_above"], lang))}</li>'
                 f'<li><i class="ln ln-switch">↕</i>{e(L_(T["l_switch"], lang))}</li>')

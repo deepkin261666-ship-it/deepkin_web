@@ -29,7 +29,7 @@ import worldmap as WM  # noqa: E402
 import atlas as AT  # noqa: E402
 import lore as LO  # noqa: E402
 from wiki_i18n import MOB_ES, MOB_SHOTS  # noqa: E402
-from wiki_es_p8 import ITEM_ES_P8, MOB_ES_P8  # noqa: E402
+from wiki_es_p8 import HABITAT_EN, ITEM_ES_P8, MOB_ES_P8  # noqa: E402
 
 ITEM_ES.update(ITEM_ES_P8)  # Fase 8 (2026-10-23): textos en español del contenido nuevo, tambien para Arsenal/Equipo/Bestiario
 MOB_ES.update(MOB_ES_P8)
@@ -131,7 +131,7 @@ def merge_mob_texts():
             continue
         M = MOBS.setdefault(n["id"], {})
         M["lore"] = L(n["lore"].replace("PROVISIONAL. ", ""), es["lore"])
-        M["habitat"] = L(n["habitat"], es["habitat"])
+        M["habitat"] = L(HABITAT_EN.get(n["id"], n["habitat"]), es["habitat"])
         M["rules"] = L(n["rules"], es["rules"])
         if "role" not in M:
             M["role"] = L(n.get("role", "").title(), ROLE_ES.get(n.get("role"), n.get("role", "").title()))
@@ -1700,13 +1700,9 @@ SYNC_CONSTANTS = [
 ]
 
 
-# Creatures the game repo already defines for content that is not released yet (2026-11-03: the Underworks mobs,
-# committed ahead of their floors). The sync leaves them out so no wiki page, bestiary row or faction list shows them.
-UNRELEASED_NPCS = {
-    "npc_burrowborn_brine_grub.json", "npc_burrowborn_saltback_beetle.json", "npc_mutant_brute.json",
-    "npc_mutant_hollow_man.json", "npc_rustbound_haul_crawler.json", "npc_rustbound_line_android.json",
-    "npc_rustbound_picket_walker.json", "npc_rustbound_sapper_pod.json",
-}
+# Creatures the game repo already defines for content that is not released yet (file names in data/entities/npcs). The
+# sync leaves them out so no wiki page, bestiary row or faction list shows them. Empty since the Underworks Stage 1 shipped.
+UNRELEASED_NPCS = set()
 
 
 def sync():

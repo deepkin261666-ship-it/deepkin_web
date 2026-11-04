@@ -109,6 +109,8 @@
 .wm-vl .wm-glyph { fill: none; stroke: #cfdcf5; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .wm-vl.k-lift .wm-vl-bg, .wm-vl.k-elevator .wm-vl-bg, .wm-vl.k-extract .wm-vl-bg { stroke: var(--amber); }
 .wm-vl.k-lift .wm-glyph, .wm-vl.k-elevator .wm-glyph, .wm-vl.k-extract .wm-glyph { stroke: var(--warm); }
+.wm-vl.k-tube .wm-vl-bg { stroke: #9fd8e8; }
+.wm-vl.k-tube .wm-glyph { stroke: #cdeef5; }
 .wm-vl.k-stairs .wm-vl-bg { stroke: var(--warm); }
 .wm-vl.k-stairs .wm-glyph { stroke: var(--warm); }
 .wm-vl.s-planned .wm-vl-bg { stroke: var(--muted); stroke-dasharray: 3 2; }
@@ -248,7 +250,7 @@
 .wm-exits button:hover { border-color: var(--amber); }
 .wm-exits b { font: 600 16px/1.1 var(--display); letter-spacing: .05em; color: var(--text); text-transform: uppercase; }
 .ex-k { grid-row: span 2; font: 500 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--warm); border: 1px solid var(--line2); padding: 5px 6px; border-radius: 2px; min-width: 44px; text-align: center; }
-.ex-k.k-tunnel, .ex-k.k-shaft, .ex-k.k-lift, .ex-k.k-elevator { color: var(--relay); }
+.ex-k.k-tunnel, .ex-k.k-shaft, .ex-k.k-lift, .ex-k.k-elevator, .ex-k.k-tube { color: var(--relay); }
 .ex-l { font: 400 11px/1.3 var(--mono); color: var(--muted); letter-spacing: .04em; overflow-wrap: anywhere; }
 .ex-planned button { opacity: .78; }
 .wm-svc { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
