@@ -1,0 +1,106 @@
+{
+  "id": "npc.rustbound_sapper_pod",
+  "display_name": "Sapper Pod",
+  "max_health": 80,
+  "movement_speed": 3.3,
+  "detection_range": 12.0,
+  "attack_range": 1.4,
+  "attack_damage": 5,
+  "attack_cooldown": 1.5,
+  "faction": "faction.rustbound",
+  "species": "Sapper Pod",
+  "role": "bomber",
+  "archetype": "swarmer",
+  "tier": "normal",
+  "hunt_tier": 3,
+  "threat": 5,
+  "xp": 70,
+  "coins": [
+    4,
+    10
+  ],
+  "body_radius": 0.55,
+  "habitat": "The Underworks under Excavation C-3: Bore Station (-1) and Bore Foot (-2), VDI's bore levels",
+  "lore": "PROVISIONAL. A demolition charge on legs: VDI's bore crews walked Sapper Pods into a collapsed drift and blew it clear without sending anyone in. The work orders still say CLEAR OBSTRUCTION, and down here a person counts as one. It runs at you, plants its feet, and the red eye lights start to pulse.",
+  "verbs": [
+    "RUN",
+    "PLANT",
+    "DETONATE"
+  ],
+  "rules": [
+    "It runs straight at you, faster than you walk.",
+    "When it stops, its red eye lights pulse faster and faster and a red ring fills around it: get out of the ring before it is full.",
+    "It blows itself up: nothing to loot and no experience from a pod that detonates. Shoot it down before it reaches you and it pays like any kill."
+  ],
+  "perception": {
+    "aggro_radius": 11.0,
+    "memory_seconds": 4.0,
+    "call_radius": 0.0
+  },
+  "movement": {
+    "preferred_range": [
+      0.0,
+      1.2
+    ],
+    "leash_radius": 22.0,
+    "lure": "territorial",
+    "retreat_health": 0.0,
+    "retreat_seconds": 0.0
+  },
+  "abilities": [
+    {
+      "id": "detonate",
+      "name": "Detonate",
+      "damage": 40,
+      "windup": 1.5,
+      "radius": 3.0,
+      "reach": 0.0,
+      "cooldown": 30.0,
+      "trigger_range": 2.0,
+      "target": "position",
+      "recovery": 0.0,
+      "self_destruct": true
+    }
+  ],
+  "loot": [
+    {
+      "item": "item.scrap_component",
+      "quantity": [
+        1,
+        2
+      ],
+      "chance": 0.5
+    },
+    {
+      "item": "item.ammunition.hardened_round",
+      "quantity": [
+        2,
+        5
+      ],
+      "chance": 0.25
+    }
+  ],
+  "visual": {
+    "model": "res://assets/game/mobs/rustbound/sapper_pod.glb",
+    "rig": "animated",
+    "size": 0.8,
+    "fit": "height",
+    "yaw": 180,
+    "clips": {
+      "idle": {
+        "animation": "Idle_01"
+      },
+      "walk": {
+        "animation": "Walk_01"
+      }
+    },
+    "glow": {
+      "color": "ff3b30",
+      "energy": 0.6,
+      "range": 3.0,
+      "height": 1.0
+    },
+    "roughness": 0.5,
+    "dust": "6b5a52"
+  }
+}

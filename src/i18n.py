@@ -16,6 +16,7 @@ NAV = [
     ("bestiary", L("Bestiary", "Bestiario")),
     ("world", L("World", "Mundo")),
     ("manual", L("Field Manual", "Manual de campo")),
+    ("news", L("What's new", "Novedades")),
     ("wiki/index", L("Wiki", "Wiki")),
 ]
 

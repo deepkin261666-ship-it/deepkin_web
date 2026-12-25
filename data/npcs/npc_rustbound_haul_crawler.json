@@ -1,0 +1,149 @@
+{
+  "id": "npc.rustbound_haul_crawler",
+  "display_name": "Haul Crawler",
+  "max_health": 210,
+  "movement_speed": 2.3,
+  "detection_range": 13.0,
+  "attack_range": 2.4,
+  "attack_damage": 11,
+  "attack_cooldown": 1.9,
+  "faction": "faction.rustbound",
+  "species": "Haul Crawler",
+  "role": "brute",
+  "archetype": "charger",
+  "tier": "normal",
+  "hunt_tier": 3,
+  "threat": 8,
+  "xp": 150,
+  "coins": [
+    12,
+    28
+  ],
+  "body_radius": 1.0,
+  "habitat": "The Underworks under Excavation C-3: Bore Station (-1) and Bore Foot (-2), VDI's bore levels",
+  "lore": "PROVISIONAL. VDI's bore under Excavation C-3 needed something to carry the spoil up to the cage: the Haul Crawler, a six-legged ore carrier with a dozer brow, the Miner Unit's big brother. The cage stopped running freight years ago; the crawlers still walk the haul runs on the last schedule anyone loaded, and anything standing on the track is a blockage to clear.",
+  "verbs": [
+    "HAUL",
+    "RAM",
+    "STAMP"
+  ],
+  "rules": [
+    "From a few metres away it lowers its brow and a red lane runs out in front of it: it rams down the lane. Step to the side.",
+    "It stops where the ram ends, open for a moment: that is the time to hit it.",
+    "Close up it stamps: a red ring fills under its front legs. Step back out of it."
+  ],
+  "perception": {
+    "aggro_radius": 10.0,
+    "memory_seconds": 5.0,
+    "call_radius": 0.0
+  },
+  "movement": {
+    "preferred_range": [
+      0.0,
+      2.2
+    ],
+    "leash_radius": 18.0,
+    "lure": "territorial",
+    "retreat_health": 0.0,
+    "retreat_seconds": 0.0
+  },
+  "abilities": [
+    {
+      "id": "ram",
+      "name": "Ram",
+      "shape": "charge",
+      "damage": 22,
+      "windup": 1.0,
+      "range": 9.0,
+      "width": 1.8,
+      "cooldown": 8.0,
+      "min_range": 3.5,
+      "trigger_range": 9.0,
+      "los": true,
+      "recovery": 1.2
+    },
+    {
+      "id": "stamp",
+      "name": "Stamp",
+      "damage": 18,
+      "windup": 0.9,
+      "radius": 2.2,
+      "reach": 1.6,
+      "cooldown": 6.0,
+      "trigger_range": 3.0,
+      "target": "position",
+      "recovery": 0.7
+    }
+  ],
+  "loot": [
+    {
+      "item": "item.scrap_component",
+      "quantity": [
+        1,
+        3
+      ],
+      "chance": 0.65
+    },
+    {
+      "item": "item.ore.magnetite",
+      "quantity": [
+        1,
+        3
+      ],
+      "chance": 0.35
+    },
+    {
+      "item": "item.ore.hematite",
+      "quantity": [
+        1,
+        2
+      ],
+      "chance": 0.2
+    },
+    {
+      "item": "item.component.servo_core",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.07
+    }
+  ],
+  "visual": {
+    "model": "res://assets/game/mobs/rustbound/haul_crawler.glb",
+    "rig": "animated",
+    "size": 1.7,
+    "fit": "height",
+    "yaw": 180,
+    "clips": {
+      "idle": {
+        "animation": "rig|Idle"
+      },
+      "walk": {
+        "animation": "rig|Forward"
+      },
+      "rear": {
+        "animation": "rig|Shot",
+        "to": 0.55,
+        "hold": true
+      },
+      "lunge": {
+        "animation": "rig|Run",
+        "speed": 1.4
+      },
+      "bite": {
+        "animation": "rig|Shot"
+      },
+      "death": {
+        "animation": "rig|Death",
+        "hold": true
+      }
+    },
+    "mouth": [
+      0.0,
+      0.9,
+      -1.4
+    ],
+    "roughness": 0.55
+  }
+}

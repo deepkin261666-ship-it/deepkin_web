@@ -1,0 +1,153 @@
+{
+  "id": "npc.mutant_brute",
+  "display_name": "Brute",
+  "max_health": 290,
+  "movement_speed": 2.1,
+  "detection_range": 16.5,
+  "attack_range": 2.2,
+  "attack_damage": 14,
+  "attack_cooldown": 1.8,
+  "faction": "faction.mutants",
+  "species": "Brute",
+  "role": "brute",
+  "archetype": "brute",
+  "tier": "normal",
+  "hunt_tier": 4,
+  "threat": 11,
+  "xp": 210,
+  "coins": [
+    18,
+    40
+  ],
+  "body_radius": 0.8,
+  "habitat": "The Underworks, Haul East (-2): the wide haul galleries and loading bays, alone or with Hollow Men",
+  "lore": "PROVISIONAL. Not every hauler the deep changed went hollow. Some it swelled: green-grey hide over twice the muscle, arms down past the knees and claws like pick heads. A Brute guards a loading bay as if the shift were still on, and when something moves in it, it puts its head down and charges.",
+  "verbs": [
+    "LUMBER",
+    "CHARGE",
+    "SLAM",
+    "MAUL",
+    "GUARD"
+  ],
+  "rules": [
+    "At range it drops its head and a wide red lane fills ahead of it: step off before it charges.",
+    "Close in, it raises both fists and a red ring fills all around it: get out before the slam.",
+    "Between the two it mauls hard and slowly: keep moving."
+  ],
+  "perception": {
+    "aggro_radius": 13.0,
+    "memory_seconds": 7.0,
+    "call_radius": 0.0
+  },
+  "movement": {
+    "preferred_range": [
+      0.0,
+      2.0
+    ],
+    "leash_radius": 24.0,
+    "lure": "territorial",
+    "retreat_health": 0.0,
+    "retreat_seconds": 0.0
+  },
+  "abilities": [
+    {
+      "id": "brute_charge",
+      "name": "Brute Charge",
+      "shape": "charge",
+      "damage": 24,
+      "windup": 1.1,
+      "range": 9.0,
+      "width": 2.0,
+      "cooldown": 10.0,
+      "min_range": 4.0,
+      "trigger_range": 9.0,
+      "los": true,
+      "recovery": 1.3
+    },
+    {
+      "id": "ground_slam",
+      "name": "Ground Slam",
+      "shape": "circle",
+      "damage": 26,
+      "windup": 1.2,
+      "radius": 3.2,
+      "reach": 0.0,
+      "cooldown": 9.0,
+      "trigger_range": 2.8,
+      "target": "position",
+      "recovery": 1.0
+    },
+    {
+      "id": "claw_swipe",
+      "name": "Claw Swipe",
+      "shape": "cone",
+      "damage": 16,
+      "windup": 0.6,
+      "radius": 2.8,
+      "half_angle": 60.0,
+      "cooldown": 5.0,
+      "trigger_range": 2.5,
+      "recovery": 0.5
+    }
+  ],
+  "loot": [
+    {
+      "item": "item.mineral.lumenita",
+      "quantity": [
+        1,
+        2
+      ],
+      "chance": 0.45
+    },
+    {
+      "item": "item.ore.magnetite",
+      "quantity": [
+        1,
+        3
+      ],
+      "chance": 0.4
+    },
+    {
+      "item": "item.ore.hematite",
+      "quantity": [
+        1,
+        2
+      ],
+      "chance": 0.3
+    },
+    {
+      "item": "item.relic_fragment",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.04
+    },
+    {
+      "item": "item.consumable.health_capsule",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.3
+    }
+  ],
+  "visual": {
+    "model": "res://assets/game/mobs/mutants/brute.glb",
+    "size": 2.4,
+    "fit": "height",
+    "yaw": 180,
+    "rig": "humanoid",
+    "attack": "unarmed",
+    "roughness": 0.75,
+    "posture": {
+      "mixamorig_Spine": 6.0,
+      "mixamorig_Spine1": 10.0,
+      "mixamorig_Spine2": 14.0,
+      "mixamorig_Neck": -6.0
+    },
+    "hit_clip": "Hit_Chest",
+    "death_clip": "Death01",
+    "lunge": 0.5
+  }
+}

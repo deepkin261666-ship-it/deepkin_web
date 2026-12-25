@@ -418,8 +418,8 @@ TX = {
                     "Las excavaciones abiertas sobreviven a un reinicio del servidor (el buque vuelve a estar en la superficie, con reservas y lista); los pisos se regeneran desde su semilla con criaturas y recursos nuevos. Las criaturas, el botín y los restos de abajo se pierden con un reinicio o al cerrar."),
     "ex_fixed": L("Not to be confused with The Deep Survey: that is an old, fixed VDI survey below the Shallows, reached from the Outpost through the Threshold and the Shallows.",
                   "No confundir con The Deep Survey: ése es un relevamiento viejo y fijo de VDI bajo The Shallows, al que se llega desde el Outpost pasando por The Threshold y The Shallows."),
-    "ex_site": L("Nor with Excavation C-3, VDI's Contract Site 3: the spiral pit in the south-west of the map, a planned fixed site (coming soon).",
-                 "Ni con Excavation C-3, el Sitio Contratado 3 de VDI: la cantera en espiral del suroeste del mapa, un sitio fijo planeado (próximamente)."),
+    "ex_site": L("Nor with Excavation C-3, VDI's Contract Site 3: the fixed spiral pit in the south-west of the map, with the Bore Cage down to the Underworks.",
+                 "Ni con Excavation C-3, el Sitio Contratado 3 de VDI: la cantera en espiral fija del suroeste del mapa, con la Jaula del Pozo que baja a The Underworks."),
     # contratos
     "co_lead": L("A contract is a job with a crypto payment: the employer pays on a Contract Drive that you cash at any bank terminal.",
                  "Un contrato es un trabajo con pago cripto: el empleador paga con un Contract Drive que cobrás en cualquier terminal del banco."),

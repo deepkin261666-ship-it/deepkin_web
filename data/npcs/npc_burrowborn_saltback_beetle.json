@@ -1,0 +1,142 @@
+{
+  "id": "npc.burrowborn_saltback_beetle",
+  "display_name": "Saltback Beetle",
+  "max_health": 115,
+  "movement_speed": 2.9,
+  "detection_range": 12.0,
+  "attack_range": 1.7,
+  "attack_damage": 8,
+  "attack_cooldown": 1.2,
+  "faction": "faction.burrowborn",
+  "species": "Saltback Beetle",
+  "role": "skirmisher",
+  "archetype": "skirmisher",
+  "tier": "normal",
+  "hunt_tier": 3,
+  "threat": 5,
+  "xp": 85,
+  "coins": [
+    6,
+    14
+  ],
+  "body_radius": 0.6,
+  "habitat": "The Underworks, Old Workings (-1): the dry salt galleries behind ADIT 1, in packs of three",
+  "lore": "PROVISIONAL. A long-legged Burrowborn beetle that grazes the salt crust of the old workings. The brine dries on its shell in thick white plates until it is more salt than beetle; it rams anything that shakes the gallery and spits a crust of brine to pin it down for the others.",
+  "verbs": [
+    "SKITTER",
+    "RUSH",
+    "SPRAY",
+    "NIP",
+    "CALL"
+  ],
+  "rules": [
+    "Keep your distance and it lowers its shell and rushes along a red lane: step off it.",
+    "Close in, a blue fan lights up in front of it: step out, or the salt crust slows you for two seconds.",
+    "They hunt in threes: hit one and the other two come."
+  ],
+  "perception": {
+    "aggro_radius": 8.5,
+    "memory_seconds": 6.0,
+    "call_radius": 10.0
+  },
+  "movement": {
+    "preferred_range": [
+      0.0,
+      1.6
+    ],
+    "leash_radius": 20.0,
+    "lure": "pack",
+    "retreat_health": 0.0,
+    "retreat_seconds": 0.0
+  },
+  "abilities": [
+    {
+      "id": "shell_rush",
+      "name": "Shell Rush",
+      "shape": "charge",
+      "damage": 14,
+      "windup": 0.8,
+      "range": 7.0,
+      "width": 1.6,
+      "cooldown": 9.0,
+      "min_range": 3.5,
+      "trigger_range": 7.0,
+      "los": true,
+      "recovery": 0.8
+    },
+    {
+      "id": "salt_spray",
+      "name": "Salt Spray",
+      "shape": "cone",
+      "damage": 9,
+      "windup": 0.8,
+      "radius": 4.5,
+      "half_angle": 35.0,
+      "cooldown": 9.0,
+      "trigger_range": 4.0,
+      "recovery": 0.4,
+      "slow": 0.6,
+      "slow_seconds": 2.0,
+      "fx": "salt"
+    }
+  ],
+  "loot": [
+    {
+      "item": "item.ore.limonite",
+      "quantity": [
+        1,
+        2
+      ],
+      "chance": 0.3
+    },
+    {
+      "item": "item.ore.magnetite",
+      "quantity": [
+        1,
+        2
+      ],
+      "chance": 0.2
+    },
+    {
+      "item": "item.ore.hematite",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.12
+    },
+    {
+      "item": "item.consumable.health_capsule",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.1
+    }
+  ],
+  "visual": {
+    "model": "res://assets/game/mobs/burrowborn/saltback_beetle.glb",
+    "rig": "animated",
+    "size": 1.5,
+    "fit": "height",
+    "yaw": 180,
+    "clips": {
+      "idle": {
+        "animation": "SK_BiggeBug|SK_BiggeBugAction",
+        "speed": 0.3
+      },
+      "walk": {
+        "animation": "SK_BiggeBug|SK_BiggeBugAction",
+        "speed": 2.0
+      }
+    },
+    "tint": "d6d2c8",
+    "roughness": 0.8,
+    "glow": {
+      "color": "9dffb0",
+      "energy": 0.3,
+      "range": 2.0,
+      "height": 0.6
+    }
+  }
+}

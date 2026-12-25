@@ -5003,6 +5003,7 @@
    },
    "set": "res://data/world/sets/surface_saltpan.json",
    "extra_sets": [
+    "res://data/world/sets/underworks_saltpan_tube.json",
     "res://data/world/sets/salt_pit_saltpan_gate.json"
    ]
   },
@@ -13574,6 +13575,2120 @@
      }
     }
    ]
+  },
+  {
+   "zone_id": "zone.c3_bore_station",
+   "name": "C-3 Bore Station",
+   "anchor": [
+    1700.0,
+    0.0,
+    1300.0
+   ],
+   "bounds": [
+    -97,
+    93,
+    -96,
+    94
+   ],
+   "arrival": [
+    1637.21,
+    0.0,
+    1319.23
+   ],
+   "set": "res://data/world/sets/underworks_bore_station.json",
+   "atmosphere": {
+    "ambient_color": "a8b4cc",
+    "ambient_energy": 1.25,
+    "fog_color": "141a26",
+    "fog_density": 0.0025,
+    "exposure": 1.4
+   },
+   "cavern": {
+    "seed": 7620,
+    "material": "res://assets/game/materials/geology/geology_c3_stratum.tres",
+    "cell": 0.5,
+    "wall_height": 7.0,
+    "near_wall_height": 1.4,
+    "smooth": 3.0,
+    "warp": 1.6,
+    "chambers": [
+     {
+      "center": [
+       -62.23,
+       19.8
+      ],
+      "radius": [
+       9.0,
+       10.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       -33.94,
+       -5.66
+      ],
+      "radius": [
+       11.0,
+       18.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       -4.24,
+       -38.18
+      ],
+      "radius": [
+       11.0,
+       16.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       39.6,
+       -33.94
+      ],
+      "radius": [
+       14.0,
+       14.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       28.28,
+       8.49
+      ],
+      "radius": [
+       11.0,
+       18.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       -4.24,
+       35.36
+      ],
+      "radius": [
+       12.0,
+       16.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       65.76,
+       -12.02
+      ],
+      "radius": [
+       6.0,
+       7.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       -22.63,
+       65.05
+      ],
+      "radius": [
+       7.5,
+       8.5
+      ],
+      "rotation": 45.0
+     }
+    ],
+    "passages": [
+     {
+      "points": [
+       [
+        -55.86,
+        14.85
+       ],
+       [
+        -46.67,
+        7.07
+       ]
+      ],
+      "width": 6.0
+     },
+     {
+      "points": [
+       [
+        -21.21,
+        -18.38
+       ],
+       [
+        -15.56,
+        -26.87
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        9.9,
+        -43.84
+       ],
+       [
+        26.87,
+        -38.18
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        42.43,
+        -19.8
+       ],
+       [
+        38.18,
+        -4.24
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        14.14,
+        19.8
+       ],
+       [
+        7.07,
+        24.04
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        -11.31,
+        25.46
+       ],
+       [
+        -27.58,
+        3.54
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        -14.14,
+        48.08
+       ],
+       [
+        -18.38,
+        57.98
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        43.84,
+        1.41
+       ],
+       [
+        60.81,
+        -8.49
+       ]
+      ],
+      "width": 3.5
+     },
+     {
+      "points": [
+       [
+        -58.69,
+        28.99
+       ],
+       [
+        -46.67,
+        46.67
+       ],
+       [
+        -28.99,
+        60.1
+       ]
+      ],
+      "width": 2.4
+     }
+    ],
+    "wet": [
+     {
+      "center": [
+       39.6,
+       -33.94
+      ],
+      "radius": [
+       11.200000000000001,
+       11.200000000000001
+      ],
+      "rotation": 45.0
+     }
+    ],
+    "worn": [],
+    "props": [],
+    "holes": [
+     {
+      "name": "deep_bs_down",
+      "center": [
+       -24.4,
+       63.29
+      ],
+      "size": [
+       2.8000000000000003,
+       4.6000000000000005
+      ],
+      "rotation": 45
+     }
+    ]
+   },
+   "pieces": [],
+   "lights": [],
+   "signs": [],
+   "drill_sites": [],
+   "npcs": [
+    {
+     "id": "npc.underworks_vdi_android",
+     "name": "VDI LINE ANDROID  ·  UNIT 14 (DAMAGED)",
+     "position": [
+      65.05,
+      -14.14
+     ],
+     "rotation": -30.0,
+     "dialog": {
+      "start": "hello",
+      "nodes": {
+       "hello": {
+        "text": "GOOD MORNING, OPERATOR. SHIFT 9,214,551 IS IN PROGRESS. PLEASE PRESENT YOUR VDI BADGE. ... BADGE NOT FOUND. GOOD MORNING, OPERATOR.",
+        "options": [
+         [
+          "What happened here?",
+          "log"
+         ],
+         [
+          "Why do the machines attack?",
+          "orders"
+         ],
+         [
+          "Where does the cage go?",
+          "cage"
+         ],
+         [
+          "Walk away.",
+          ""
+         ]
+        ]
+       },
+       "log": {
+        "text": "LOG, DAY 1: BORE 1 REACHES 140 M. HAUL LEVEL OPEN. LOG, DAY 412: WATER INGRESS, SALT SIDE. LOG, DAY 413: EVACUATION ORDER, MANAGEMENT ONLY. LOG, DAY 414: SHIFT CONTINUES. LOG, DAY 414: SHIFT CONTINUES. LOG, DAY 414...",
+        "options": [
+         [
+          "Why do the machines attack?",
+          "orders"
+         ],
+         [
+          "Walk away.",
+          ""
+         ]
+        ]
+       },
+       "orders": {
+        "text": "STANDING ORDER 7: PERSONNEL WITHOUT BADGES ARE TRESPASSERS. STANDING ORDER 7 HAS NOT BEEN CANCELLED. THIS UNIT'S WEAPON MOUNT IS DAMAGED, SO IT CANNOT COMPLY. THIS UNIT IS GRATEFUL.",
+        "options": [
+         [
+          "Where does the cage go?",
+          "cage"
+         ],
+         [
+          "Walk away.",
+          ""
+         ]
+        ]
+       },
+       "cage": {
+        "text": "BORE CAGE STOPS: RIG, LEVEL 0. BORE STATION, LEVEL MINUS 1. BORE FOOT, LEVEL MINUS 2. LOWER STOPS ARE SEALED PENDING SURVEY. THE SURVEY TEAM DID NOT RETURN. HAVE A PRODUCTIVE SHIFT.",
+        "options": [
+         [
+          "You too, Unit 14.",
+          ""
+         ]
+        ]
+       }
+      }
+     },
+     "body": {
+      "model": "characters/fixtures/robot_expressive",
+      "height": 1.55,
+      "yaw": 180,
+      "idle": true
+     }
+    }
+   ]
+  },
+  {
+   "zone_id": "zone.c3_bore_foot",
+   "name": "C-3 Bore Foot",
+   "anchor": [
+    1700.0,
+    0.0,
+    1600.0
+   ],
+   "bounds": [
+    -97,
+    94,
+    -97,
+    94
+   ],
+   "arrival": [
+    1637.21,
+    0.0,
+    1619.23
+   ],
+   "set": "res://data/world/sets/underworks_bore_foot.json",
+   "atmosphere": {
+    "ambient_color": "a8b4cc",
+    "ambient_energy": 1.25,
+    "fog_color": "141a26",
+    "fog_density": 0.0025,
+    "exposure": 1.4
+   },
+   "cavern": {
+    "seed": 7860,
+    "material": "res://assets/game/materials/geology/geology_c3_stratum.tres",
+    "cell": 0.5,
+    "wall_height": 7.0,
+    "near_wall_height": 1.4,
+    "smooth": 3.0,
+    "warp": 1.6,
+    "chambers": [
+     {
+      "center": [
+       -62.23,
+       19.8
+      ],
+      "radius": [
+       9.0,
+       10.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       -22.63,
+       65.05
+      ],
+      "radius": [
+       7.5,
+       8.5
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       -31.11,
+       -5.66
+      ],
+      "radius": [
+       12.0,
+       20.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       2.83,
+       -31.11
+      ],
+      "radius": [
+       10.0,
+       25.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       43.84,
+       -12.73
+      ],
+      "radius": [
+       13.0,
+       16.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       9.9,
+       24.04
+      ],
+      "radius": [
+       12.0,
+       18.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       48.08,
+       -48.08
+      ],
+      "radius": [
+       8.0,
+       8.0
+      ],
+      "rotation": 45.0
+     }
+    ],
+    "passages": [
+     {
+      "points": [
+       [
+        -55.86,
+        14.85
+       ],
+       [
+        -45.96,
+        7.78
+       ]
+      ],
+      "width": 6.0
+     },
+     {
+      "points": [
+       [
+        -15.56,
+        -18.38
+       ],
+       [
+        -13.44,
+        -16.26
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        22.63,
+        -45.25
+       ],
+       [
+        41.01,
+        -46.67
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        48.08,
+        -28.28
+       ],
+       [
+        48.08,
+        -39.6
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        33.94,
+        0.0
+       ],
+       [
+        22.63,
+        11.31
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        -1.41,
+        18.38
+       ],
+       [
+        -21.21,
+        1.41
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        -1.41,
+        38.18
+       ],
+       [
+        -18.38,
+        57.98
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        -58.69,
+        28.99
+       ],
+       [
+        -46.67,
+        46.67
+       ],
+       [
+        -28.99,
+        60.1
+       ]
+      ],
+      "width": 2.4
+     },
+     {
+      "name": "deep_bf_up",
+      "points": [
+       [
+        -26.16,
+        61.52
+       ],
+       [
+        -30.51,
+        57.17
+       ]
+      ],
+      "width": 4.0
+     },
+     {
+      "points": [
+       [
+        53.24923881554251,
+        -53.24923881554251
+       ],
+       [
+        54.663452377915604,
+        -54.663452377915604
+       ]
+      ],
+      "width": 4.784000000000001
+     }
+    ],
+    "wet": [
+     {
+      "center": [
+       9.9,
+       24.04
+      ],
+      "radius": [
+       9.600000000000001,
+       14.4
+      ],
+      "rotation": 45.0
+     }
+    ],
+    "worn": [],
+    "props": []
+   },
+   "pieces": [],
+   "lights": [],
+   "signs": [],
+   "drill_sites": []
+  },
+  {
+   "zone_id": "zone.haul_level_140",
+   "name": "Haul Level 140",
+   "anchor": [
+    2000.0,
+    0.0,
+    1600.0
+   ],
+   "bounds": [
+    -110,
+    110,
+    -110,
+    110
+   ],
+   "arrival": [
+    1925.19,
+    0.0,
+    1674.81
+   ],
+   "set": "res://data/world/sets/underworks_haul_level_140.json",
+   "atmosphere": {
+    "ambient_color": "aa9c8c",
+    "ambient_energy": 1.05,
+    "fog_color": "17130f",
+    "fog_density": 0.003,
+    "exposure": 1.25
+   },
+   "cavern": {
+    "seed": 6000,
+    "material": "res://assets/game/materials/geology/geology_c3.tres",
+    "cell": 0.5,
+    "wall_height": 7.0,
+    "near_wall_height": 1.4,
+    "smooth": 3.0,
+    "warp": 1.6,
+    "chambers": [
+     {
+      "center": [
+       -9.9,
+       -9.9
+      ],
+      "radius": [
+       11.0,
+       17.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       -57.98,
+       41.01
+      ],
+      "radius": [
+       9.0,
+       14.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       -19.8,
+       39.6
+      ],
+      "radius": [
+       8.0,
+       12.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       39.6,
+       -19.8
+      ],
+      "radius": [
+       8.0,
+       12.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       42.43,
+       -59.4
+      ],
+      "radius": [
+       9.0,
+       14.0
+      ],
+      "rotation": 45.0
+     }
+    ],
+    "passages": [
+     {
+      "points": [
+       [
+        -79.2,
+        79.2
+       ],
+       [
+        -42.43,
+        42.43
+       ],
+       [
+        1.41,
+        1.41
+       ],
+       [
+        42.43,
+        -42.43
+       ],
+       [
+        79.2,
+        -79.2
+       ]
+      ],
+      "width": 8.0
+     },
+     {
+      "points": [
+       [
+        -63.64,
+        66.47
+       ],
+       [
+        -49.5,
+        74.95
+       ],
+       [
+        -26.87,
+        57.98
+       ],
+       [
+        -7.07,
+        35.36
+       ],
+       [
+        -14.14,
+        19.8
+       ]
+      ],
+      "width": 4.0
+     },
+     {
+      "points": [
+       [
+        -57.98,
+        52.33
+       ],
+       [
+        -55.15,
+        46.67
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        19.8,
+        -14.14
+       ],
+       [
+        35.36,
+        -7.07
+       ],
+       [
+        57.98,
+        -26.87
+       ],
+       [
+        74.95,
+        -49.5
+       ],
+       [
+        66.47,
+        -63.64
+       ]
+      ],
+      "width": 4.0
+     },
+     {
+      "points": [
+       [
+        48.08,
+        -53.74
+       ],
+       [
+        46.67,
+        -55.15
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        0.0,
+        0.0
+       ],
+       [
+        -4.24,
+        -4.24
+       ]
+      ],
+      "width": 8.0
+     },
+     {
+      "points": [
+       [
+        -78.69923881554251,
+        78.69923881554251
+       ],
+       [
+        -80.1134523779156,
+        80.1134523779156
+       ]
+      ],
+      "width": 4.784000000000001
+     },
+     {
+      "points": [
+       [
+        78.69923881554251,
+        -78.69923881554251
+       ],
+       [
+        80.1134523779156,
+        -80.1134523779156
+       ]
+      ],
+      "width": 4.784000000000001
+     }
+    ],
+    "wet": [
+     {
+      "center": [
+       39.6,
+       -19.8
+      ],
+      "radius": [
+       6.4,
+       9.600000000000001
+      ],
+      "rotation": 45.0
+     }
+    ],
+    "worn": [],
+    "props": []
+   },
+   "pieces": [],
+   "lights": [],
+   "signs": [],
+   "drill_sites": [],
+   "npcs": [
+    {
+     "id": "npc.underworks_ilsa",
+     "name": "ILSA VARGA  ·  PUMP KEEPER",
+     "position": [
+      -13.86,
+      -9.62
+     ],
+     "rotation": 20.0,
+     "dialog": {
+      "start": "hello",
+      "nodes": {
+       "hello": {
+        "text": "Mind the grating, it sings when you step on it. Welcome to Pump Station 9. The only dry room for a kilometre in either direction, and it's dry because I keep it dry.",
+        "options": [
+         [
+          "What is this place?",
+          "station"
+         ],
+         [
+          "Why keep the pumps going?",
+          "pumps"
+         ],
+         [
+          "Where did VDI go?",
+          "vdi"
+         ],
+         [
+          "Who else is down here?",
+          "people"
+         ],
+         [
+          "Later.",
+          ""
+         ]
+        ]
+       },
+       "station": {
+        "text": "Haul Level 140. VDI cut it to run ore from the bore under C-3 across to the salt workings, and salt back the other way. Eleven pump stations on the line once. Nine is the one that still turns.",
+        "options": [
+         [
+          "Why keep the pumps going?",
+          "pumps"
+         ],
+         [
+          "Where did VDI go?",
+          "vdi"
+         ],
+         [
+          "Later.",
+          ""
+         ]
+        ]
+       },
+       "pumps": {
+        "text": "The Salt Pit side sits under a lake of brine. Stop the pumps and the Haul Level floods to the roof in three days, and everything in the Old Workings comes swimming through here looking for air. So I don't stop them.",
+        "options": [
+         [
+          "Doesn't it ever get to you?",
+          "alone"
+         ],
+         [
+          "Where did VDI go?",
+          "vdi"
+         ],
+         [
+          "Later.",
+          ""
+         ]
+        ]
+       },
+       "alone": {
+        "text": "Some nights the pumps change pitch and I think it's someone calling my name. Then I oil bearing four and it stops. You learn which noises are machines. The other noises, you learn not to answer.",
+        "options": [
+         [
+          "Who else is down here?",
+          "people"
+         ],
+         [
+          "Later.",
+          ""
+         ]
+        ]
+       },
+       "vdi": {
+        "text": "Left on a Tuesday. Whistle went, the bore cage went up full, and it never came back down. They took the payroll and the good drills and left the machines running on whatever orders were in them. The Rustbound are still working that shift.",
+        "options": [
+         [
+          "What happened to the haulers?",
+          "haulers"
+         ],
+         [
+          "Who else is down here?",
+          "people"
+         ],
+         [
+          "Later.",
+          ""
+         ]
+        ]
+       },
+       "haulers": {
+        "text": "Some walked out. Some stayed in the east barracks to wait for the cage. Sixty years of brine and dark later, they're still waiting, only they don't look like men any more. If a thin grey one with blades for arms calls you by a name, don't turn round.",
+        "options": [
+         [
+          "Who else is down here?",
+          "people"
+         ],
+         [
+          "Later.",
+          ""
+         ]
+        ]
+       },
+       "people": {
+        "text": "Fuse sells what she drags in and buys what you drag in. Doc Amari patches you up and lectures you about acid. Old Tamsin by the survey table knows every floor down here better than VDI's own maps. Ask her before you go hunting.",
+        "options": [
+         [
+          "Thanks, Ilsa.",
+          ""
+         ]
+        ]
+       }
+      }
+     },
+     "body": {
+      "model": "characters/dustline/ps2_drifter",
+      "height": 1.7,
+      "yaw": 180,
+      "idle": true
+     }
+    },
+    {
+     "id": "npc.underworks_fuse",
+     "name": "FUSE  ·  QUARTERMASTER",
+     "position": [
+      -3.11,
+      -14.42
+     ],
+     "rotation": -20.0,
+     "dialog": {
+      "start": "hello",
+      "nodes": {
+       "hello": {
+        "text": "Cells, rounds, food, gas. Underground prices, because the nearest shop is a long way up. No coin on you? Fine. I'm wired into the Dustline bank, so you pay from your account and I pay into it.",
+        "options": [
+         [
+          "How is a shop down here on the bank?",
+          "bank"
+         ],
+         [
+          "What do you buy?",
+          "buy"
+         ],
+         [
+          "Why 'Fuse'?",
+          "name"
+         ],
+         [
+          "Later.",
+          ""
+         ]
+        ]
+       },
+       "bank": {
+        "text": "There's a VDI data line in the tunnel roof that still reaches the surface. I spliced it. Don't tell the Exchange how. They know, and they let me, because a shop down here makes them money on everything you can't carry back up.",
+        "options": [
+         [
+          "What do you buy?",
+          "buy"
+         ],
+         [
+          "Later.",
+          ""
+         ]
+        ]
+       },
+       "buy": {
+        "text": "Ore, servo cores, anything off a Rustbound that still clicks. Grub teeth I can't sell, so keep those. I sell batteries and charges dear. Everything costs what it took to carry it down nine hundred steps.",
+        "options": [
+         [
+          "Why 'Fuse'?",
+          "name"
+         ],
+         [
+          "Later.",
+          ""
+         ]
+        ]
+       },
+       "name": {
+        "text": "First week down here I stopped a Sapper Pod with a pair of wire cutters. Cut the wrong wire, it'd have taken the station with it. I cut the right one. Ilsa started calling me Fuse and it stuck. My real name's on a VDI payroll somewhere. Let it stay there.",
+        "options": [
+         [
+          "What's a Sapper Pod?",
+          "sapper"
+         ],
+         [
+          "Later.",
+          ""
+         ]
+        ]
+       },
+       "sapper": {
+        "text": "Bore Station's walking charges. Little pods on stubby legs, red eyes. When the eyes start flickering fast, it's about to blow, so you get out of the ring, not into it. Shoot it before it reaches you and it pays like anything else. If it blows itself up, all you get is the noise.",
+        "options": [
+         [
+          "Good to know.",
+          ""
+         ]
+        ]
+       }
+      }
+     },
+     "body": {
+      "model": "characters/dustline/vdi_agent",
+      "height": 1.72,
+      "yaw": 180,
+      "idle": true
+     }
+    },
+    {
+     "id": "npc.underworks_doc_amari",
+     "name": "DOC AMARI  ·  FIELD MEDIC",
+     "position": [
+      -4.67,
+      -19.37
+     ],
+     "rotation": -40.0,
+     "dialog": {
+      "start": "hello",
+      "nodes": {
+       "hello": {
+        "text": "Sit, if you're bleeding. Stand, if you're not. I sell capsules and I give advice for free. Most people only want the capsules. The advice would have saved them the capsules.",
+        "options": [
+         [
+          "Give me the advice.",
+          "advice"
+         ],
+         [
+          "What armour should I wear down here?",
+          "armour"
+         ],
+         [
+          "Can you heal me?",
+          "heal"
+         ],
+         [
+          "Later.",
+          ""
+         ]
+        ]
+       },
+       "advice": {
+        "text": "The Burrowborn spit brine and the deep things spit worse. Acid is biological damage, so Resistance takes the edge off it and plating doesn't. When you see green on the ground, that's where it's going to land. Step off the line. Don't try to outrun it along the line.",
+        "options": [
+         [
+          "What armour should I wear down here?",
+          "armour"
+         ],
+         [
+          "What about the Hollow Men?",
+          "hollow"
+         ],
+         [
+          "Later.",
+          ""
+         ]
+        ]
+       },
+       "armour": {
+        "text": "Salt Pit side, wear something with Resistance: the brine burns. C-3 side it's rifles, rams and charges, so it's plain physical damage and plating's what you want. If you only own one suit, pick a side and stick to it.",
+        "options": [
+         [
+          "What about the Hollow Men?",
+          "hollow"
+         ],
+         [
+          "Later.",
+          ""
+         ]
+        ]
+       },
+       "hollow": {
+        "text": "Their blades open you up wide. Fighting one isn't the problem. Three of them at once is, because they lunge from five metres. If one goes down low, that's the lunge coming. Step sideways, not back.",
+        "options": [
+         [
+          "Can you heal me?",
+          "heal"
+         ],
+         [
+          "Thanks, Doc.",
+          ""
+         ]
+        ]
+       },
+       "heal": {
+        "text": "I'm out of sutures and down to my last bottle of anything worth drinking. What I can give you is a health capsule, at a price. Buy a few. You'll be glad of them on the far side of the haul tunnel.",
+        "options": [
+         [
+          "Thanks, Doc.",
+          ""
+         ]
+        ]
+       }
+      }
+     },
+     "body": {
+      "model": "characters/dustline/street_medic",
+      "height": 1.74,
+      "yaw": 180,
+      "idle": true
+     }
+    },
+    {
+     "id": "npc.underworks_tamsin",
+     "name": "OLD TAMSIN  ·  SURVEYOR",
+     "position": [
+      -13.01,
+      -4.53
+     ],
+     "rotation": 0.0,
+     "dialog": {
+      "start": "hello",
+      "nodes": {
+       "hello": {
+        "text": "Forty years with a survey staff. I mapped every level under this pit before VDI decided maps were a liability. Pick a floor and I'll tell you what lives there, what kills it, and one thing about the floor nobody else will tell you.",
+        "options": [
+         [
+          "The Old Workings.",
+          "workings"
+         ],
+         [
+          "Haul East.",
+          "haul_east"
+         ],
+         [
+          "The Bore Station.",
+          "bore_station"
+         ],
+         [
+          "The Bore Foot.",
+          "bore_foot"
+         ],
+         [
+          "This tunnel.",
+          "haul_level"
+         ],
+         [
+          "What's deeper?",
+          "deeper"
+         ],
+         [
+          "Later.",
+          ""
+         ]
+        ]
+       },
+       "workings": {
+        "text": "Old Workings, behind ADIT 1 on the Salt Pit floor. Salt galleries half under brine. Brine Grubs come up out of the water in packs, and Saltback Beetles hunt in threes and spray salt that slows your legs. Anything that hits hard and fast does well there. Don't stand in the wet when the ground starts cracking, because a Grub is coming up under you.",
+        "options": [
+         [
+          "And the lair?",
+          "lair"
+         ],
+         [
+          "The shortcut?",
+          "workings_hint"
+         ],
+         [
+          "Another floor.",
+          "hello"
+         ]
+        ]
+       },
+       "lair": {
+        "text": "North-east gallery, past the pillars. Grubs nest there. Now and then the whole floor heaves and the Pit Wyrm comes up to feed. Lister pays for its head. When it dives, keep moving, and hit it when it comes up, because that's when it can't hide.",
+        "options": [
+         [
+          "The shortcut?",
+          "workings_hint"
+         ],
+         [
+          "Another floor.",
+          "hello"
+         ]
+        ]
+       },
+       "workings_hint": {
+        "text": "When the miners got tired of the stairs they cut a crack through the salt behind the pillar gallery, going north. It's dark, it's narrow, and at the end there's something that goes straight up to the Saltpan. Feel for the draught.",
+        "options": [
+         [
+          "Another floor.",
+          "hello"
+         ],
+         [
+          "Thanks.",
+          ""
+         ]
+        ]
+       },
+       "haul_east": {
+        "text": "Haul East is where the haulers lived, and where some of them still do. Hollow Men in the dock and the barracks, Brutes in the ore bunkers. Brutes charge, so get out of the lane. Then they slam the ground round themselves, so don't stay close after you dodge. The east nests are full of grubs again.",
+        "options": [
+         [
+          "The shortcut?",
+          "haul_east_hint"
+         ],
+         [
+          "Another floor.",
+          "hello"
+         ]
+        ]
+       },
+       "haul_east_hint": {
+        "text": "There's an old brine lift behind the rail yard, a capsule now, that runs back up to the Old Workings. One way only. It's quicker than the stairs if your cargo's full and your nerve isn't.",
+        "options": [
+         [
+          "Another floor.",
+          "hello"
+         ],
+         [
+          "Thanks.",
+          ""
+         ]
+        ]
+       },
+       "bore_station": {
+        "text": "Bore Station is the first stop down from C-3's rig, VDI's maintenance deck. Haul Crawlers ram down a straight lane, so step out of it and hit them while they stand there. Line Androids shoot in pairs, two shots, the second where you went. Sapper Pods blow up. Blunt weapons crack Rustbound plating.",
+        "options": [
+         [
+          "The shortcut?",
+          "bore_station_hint"
+         ],
+         [
+          "Another floor.",
+          "hello"
+         ]
+        ]
+       },
+       "bore_station_hint": {
+        "text": "From the cage landing a cable crawl runs straight down the west wall to the stair room. VDI's linemen used it to skip the workshop. Robots don't use it. Too narrow for them.",
+        "options": [
+         [
+          "Another floor.",
+          "hello"
+         ],
+         [
+          "Thanks.",
+          ""
+         ]
+        ]
+       },
+       "bore_foot": {
+        "text": "Bore Foot is the cage's old terminus. Picket Walkers stand at the back of the long hall and don't move. They don't have to, the rifle reaches twenty metres. When the red line is drawn on you, get behind something solid or step off it. Kill the Crawlers in front first, or they pin you in the line.",
+        "options": [
+         [
+          "The shortcut?",
+          "bore_foot_hint"
+         ],
+         [
+          "Another floor.",
+          "hello"
+         ]
+        ]
+       },
+       "bore_foot_hint": {
+        "text": "The same linemen's crawl goes down here too, cage foot to the stairs. If you're coming back up with your pack full, take it and leave the hall alone.",
+        "options": [
+         [
+          "Another floor.",
+          "hello"
+         ],
+         [
+          "Thanks.",
+          ""
+         ]
+        ]
+       },
+       "haul_level": {
+        "text": "This is Haul Level 140. West of the station it's Rustbound country, Crawlers and Pods along the sidings. East of us the Hollow Men come down from their barracks and the grubs come in with the floodwater. The old drainage drifts make loops round the sidings, so you can hunt one and come back by the other.",
+        "options": [
+         [
+          "Another floor.",
+          "hello"
+         ],
+         [
+          "Thanks.",
+          ""
+         ]
+        ]
+       },
+       "deeper": {
+        "text": "There's a furnace deck under the Bore Foot and spider caves under Haul East. Below those, things I won't name in front of Ilsa. Nobody's mapped them since VDI left, and I'm too old to go and look. When the stairs down open, come back and ask me again.",
+        "options": [
+         [
+          "Another floor.",
+          "hello"
+         ],
+         [
+          "Thanks.",
+          ""
+         ]
+        ]
+       }
+      }
+     },
+     "body": {
+      "model": "characters/dustline/old_man",
+      "height": 1.66,
+      "yaw": 180,
+      "idle": true
+     }
+    }
+   ]
+  },
+  {
+   "zone_id": "zone.salt_pit_haul_east",
+   "name": "Salt Pit · Haul East",
+   "anchor": [
+    2350.0,
+    0.0,
+    1600.0
+   ],
+   "bounds": [
+    -97,
+    93,
+    -96,
+    94
+   ],
+   "arrival": [
+    2415.98,
+    0.0,
+    1581.12
+   ],
+   "set": "res://data/world/sets/underworks_haul_east.json",
+   "atmosphere": {
+    "ambient_color": "8ea89e",
+    "ambient_energy": 0.58,
+    "fog_color": "0f1a18",
+    "fog_density": 0.0035,
+    "exposure": 1.08
+   },
+   "cavern": {
+    "seed": 6820,
+    "material": "res://assets/game/materials/salt_pit/geology_salt_pit.tres",
+    "cell": 0.5,
+    "wall_height": 7.0,
+    "near_wall_height": 1.4,
+    "smooth": 3.0,
+    "warp": 1.6,
+    "chambers": [
+     {
+      "center": [
+       66.47,
+       -15.56
+      ],
+      "radius": [
+       8.0,
+       10.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       33.94,
+       0.0
+      ],
+      "radius": [
+       12.0,
+       20.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       7.07,
+       35.36
+      ],
+      "radius": [
+       12.0,
+       17.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       -36.77,
+       36.77
+      ],
+      "radius": [
+       15.0,
+       15.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       -24.04,
+       -4.24
+      ],
+      "radius": [
+       11.0,
+       20.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       1.41,
+       -38.18
+      ],
+      "radius": [
+       13.0,
+       18.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       -73.54,
+       25.46
+      ],
+      "radius": [
+       7.0,
+       8.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       16.97,
+       -67.88
+      ],
+      "radius": [
+       5.0,
+       6.0
+      ],
+      "rotation": 45.0
+     }
+    ],
+    "passages": [
+     {
+      "points": [
+       [
+        66.47,
+        -15.56
+       ],
+       [
+        52.33,
+        -9.9
+       ]
+      ],
+      "width": 6.0
+     },
+     {
+      "points": [
+       [
+        21.21,
+        15.56
+       ],
+       [
+        17.68,
+        21.92
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        -9.9,
+        41.01
+       ],
+       [
+        -24.04,
+        41.01
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        -36.77,
+        22.63
+       ],
+       [
+        -33.94,
+        11.31
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        -7.07,
+        -9.9
+       ],
+       [
+        16.97,
+        0.0
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        -12.73,
+        -18.38
+       ],
+       [
+        -8.49,
+        -25.46
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        29.7,
+        -12.73
+       ],
+       [
+        12.02,
+        -30.41
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        -49.5,
+        29.7
+       ],
+       [
+        -67.88,
+        25.46
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        9.9,
+        -52.33
+       ],
+       [
+        14.14,
+        -63.64
+       ]
+      ],
+      "width": 3.0
+     },
+     {
+      "name": "deep_he_up",
+      "points": [
+       [
+        64.35,
+        -20.51
+       ],
+       [
+        60.0,
+        -24.86
+       ]
+      ],
+      "width": 4.0
+     },
+     {
+      "points": [
+       [
+        -77.28923881554252,
+        26.379238815542514
+       ],
+       [
+        -78.70345237791561,
+        27.79345237791561
+       ]
+      ],
+      "width": 4.784000000000001
+     }
+    ],
+    "wet": [
+     {
+      "center": [
+       7.07,
+       35.36
+      ],
+      "radius": [
+       9.600000000000001,
+       13.600000000000001
+      ],
+      "rotation": 45.0
+     }
+    ],
+    "worn": [],
+    "props": []
+   },
+   "pieces": [],
+   "lights": [],
+   "signs": [],
+   "drill_sites": []
+  },
+  {
+   "zone_id": "zone.salt_pit_old_workings",
+   "name": "Salt Pit · The Old Workings",
+   "anchor": [
+    2350.0,
+    0.0,
+    1300.0
+   ],
+   "bounds": [
+    -107,
+    94,
+    -106,
+    96
+   ],
+   "arrival": [
+    2421.99,
+    0.0,
+    1282.89
+   ],
+   "set": "res://data/world/sets/underworks_old_workings.json",
+   "atmosphere": {
+    "ambient_color": "8ea89e",
+    "ambient_energy": 0.58,
+    "fog_color": "0f1a18",
+    "fog_density": 0.0035,
+    "exposure": 1.08
+   },
+   "cavern": {
+    "seed": 6620,
+    "material": "res://assets/game/materials/salt_pit/geology_salt_pit.tres",
+    "cell": 0.5,
+    "wall_height": 7.0,
+    "near_wall_height": 1.4,
+    "smooth": 3.0,
+    "warp": 1.6,
+    "chambers": [
+     {
+      "center": [
+       72.12,
+       -12.73
+      ],
+      "radius": [
+       8.0,
+       10.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       35.36,
+       -4.24
+      ],
+      "radius": [
+       13.0,
+       20.0
+      ],
+      "rotation": 55.0
+     },
+     {
+      "center": [
+       8.49,
+       33.94
+      ],
+      "radius": [
+       12.0,
+       18.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       -37.48,
+       40.31
+      ],
+      "radius": [
+       16.0,
+       15.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       -21.21,
+       0.0
+      ],
+      "radius": [
+       11.0,
+       22.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       -1.41,
+       -43.84
+      ],
+      "radius": [
+       15.0,
+       19.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       38.18,
+       -49.5
+      ],
+      "radius": [
+       7.5,
+       8.5
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       -70.71,
+       16.97
+      ],
+      "radius": [
+       6.5,
+       8.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       -42.43,
+       -45.25
+      ],
+      "radius": [
+       4.5,
+       5.5
+      ],
+      "rotation": 45.0
+     }
+    ],
+    "passages": [
+     {
+      "points": [
+       [
+        72.12,
+        -12.73
+       ],
+       [
+        55.15,
+        -9.9
+       ],
+       [
+        45.96,
+        -7.78
+       ]
+      ],
+      "width": 6.0
+     },
+     {
+      "points": [
+       [
+        24.04,
+        9.9
+       ],
+       [
+        19.8,
+        19.8
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        -7.07,
+        41.01
+       ],
+       [
+        -23.33,
+        41.72
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        -38.18,
+        26.87
+       ],
+       [
+        -33.23,
+        14.85
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        -4.24,
+        -11.31
+       ],
+       [
+        16.97,
+        -2.83
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        -9.9,
+        -16.97
+       ],
+       [
+        -9.19,
+        -28.99
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        14.14,
+        -50.91
+       ],
+       [
+        31.11,
+        -48.08
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        39.6,
+        -42.43
+       ],
+       [
+        39.6,
+        -22.63
+       ]
+      ],
+      "width": 5.0
+     },
+     {
+      "points": [
+       [
+        -50.2,
+        31.82
+       ],
+       [
+        -66.47,
+        21.21
+       ]
+      ],
+      "width": 3.5
+     },
+     {
+      "points": [
+       [
+        -23.33,
+        -12.02
+       ],
+       [
+        -31.11,
+        -25.46
+       ],
+       [
+        -40.31,
+        -41.72
+       ]
+      ],
+      "width": 2.4
+     },
+     {
+      "name": "deep_ow_up",
+      "points": [
+       [
+        70.36,
+        -18.74
+       ],
+       [
+        66.01,
+        -23.09
+       ]
+      ],
+      "width": 4.0
+     }
+    ],
+    "wet": [
+     {
+      "center": [
+       35.36,
+       -4.24
+      ],
+      "radius": [
+       10.4,
+       16.0
+      ],
+      "rotation": 55.0
+     },
+     {
+      "center": [
+       -37.48,
+       40.31
+      ],
+      "radius": [
+       12.8,
+       12.0
+      ],
+      "rotation": 45.0
+     },
+     {
+      "center": [
+       -1.41,
+       -43.84
+      ],
+      "radius": [
+       12.0,
+       15.200000000000001
+      ],
+      "rotation": 45.0
+     }
+    ],
+    "worn": [],
+    "props": [],
+    "holes": [
+     {
+      "name": "deep_ow_down",
+      "center": [
+       37.83,
+       -52.68
+      ],
+      "size": [
+       2.8000000000000003,
+       4.6000000000000005
+      ],
+      "rotation": 45
+     }
+    ]
+   },
+   "pieces": [],
+   "lights": [],
+   "signs": [],
+   "drill_sites": [],
+   "npcs": [
+    {
+     "id": "npc.underworks_hermit",
+     "name": "THE HERMIT OF ADIT 1",
+     "position": [
+      -68.59,
+      17.68
+     ],
+     "rotation": 160.0,
+     "dialog": {
+      "start": "hello",
+      "nodes": {
+       "hello": {
+        "text": "Shh. Shh. It's listening. The salt listens. You walk heavy, like a hauler. Are you a hauler? The cage isn't coming. I told them. I told them all.",
+        "options": [
+         [
+          "Who are you?",
+          "who"
+         ],
+         [
+          "What's listening?",
+          "wyrm"
+         ],
+         [
+          "Which cage?",
+          "cage"
+         ],
+         [
+          "Leave him be.",
+          ""
+         ]
+        ]
+       },
+       "who": {
+        "text": "Brannigan. Tally clerk, shift B. I counted the carts. Eleven thousand four hundred and six carts of salt and then the water came and I stopped counting carts and started counting the things in the water. I'm up to nine. Nine of the big one. It comes back.",
+        "options": [
+         [
+          "The big one?",
+          "wyrm"
+         ],
+         [
+          "Leave him be.",
+          ""
+         ]
+        ]
+       },
+       "wyrm": {
+        "text": "It sleeps under the north-east gallery where the grubs nest. They're its children, I think, or its teeth. When it wakes, the brine shivers all over the floor and you'll feel it in your boots. Then you run, or you fight, and I don't care which so long as you aren't near me.",
+        "options": [
+         [
+          "Which cage?",
+          "cage"
+         ],
+         [
+          "Leave him be.",
+          ""
+         ]
+        ]
+       },
+       "cage": {
+        "text": "VDI's cage. They said they'd send it back down for shift B. I've kept my token for sixty years.",
+        "options": [
+         [
+          "Keep it, Brannigan.",
+          ""
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
   }
  ],
  "transitions": [
@@ -13869,9 +15984,9 @@
    ],
    "to_zone": "zone.excavation_c3_f2",
    "arrival": [
-    111.61,
+    111.12,
     0.0,
-    11.31
+    10.82
    ],
    "arrival_rotation": -2.356,
    "label": "DEEP SURVEY SHAFT · FLOOR 2",
@@ -13887,9 +16002,9 @@
    "entity_id": 245,
    "from_zone": "zone.excavation_c3_f2",
    "position": [
-    110.76,
+    110.38,
     0.0,
-    10.46
+    10.08
    ],
    "to_zone": "zone.excavation_c3",
    "arrival": [
@@ -13898,11 +16013,11 @@
     96.77
    ],
    "arrival_rotation": -2.356,
-   "label": "LIFT · DEEP SURVEY FLOOR 1",
-   "presentation": "lift",
+   "label": "TUBE · DEEP SURVEY FLOOR 1",
+   "presentation": "tube",
    "label_offset": [
     0.0,
-    3.0,
+    3.3,
     0.0
    ]
   },
@@ -13910,9 +16025,9 @@
    "entity_id": 246,
    "from_zone": "zone.excavation_c3_f3",
    "position": [
-    210.36,
+    209.98,
     0.0,
-    -12.17
+    -12.55
    ],
    "to_zone": "zone.excavation_c3",
    "arrival": [
@@ -13921,11 +16036,11 @@
     103.63
    ],
    "arrival_rotation": -2.356,
-   "label": "EXTRACTION LIFT · DEEP SURVEY FLOOR 1",
-   "presentation": "lift",
+   "label": "EXTRACTION TUBE · DEEP SURVEY FLOOR 1",
+   "presentation": "tube",
    "label_offset": [
     0.0,
-    3.0,
+    3.3,
     0.0
    ]
   },
@@ -13979,9 +16094,9 @@
    "entity_id": 308,
    "from_zone": "zone.castoff_hideout_f4",
    "position": [
-    -683.03,
+    -683.41,
     0.0,
-    640.2
+    639.82
    ],
    "to_zone": "zone.frontier_road_east",
    "arrival": [
@@ -13990,11 +16105,11 @@
     538.86
    ],
    "arrival_rotation": -0.785,
-   "label": "LIFT · FRONTIER ROAD",
-   "presentation": "lift",
+   "label": "TUBE · FRONTIER ROAD",
+   "presentation": "tube",
    "label_offset": [
     0.0,
-    3.0,
+    3.3,
     0.0
    ]
   },
@@ -15005,6 +17120,282 @@
    "arrival_rotation": -1.438,
    "label": "HAUL ROAD · UP TO THE LOWER BENCHES",
    "presentation": "gate",
+   "label_offset": [
+    0.0,
+    2.8,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 662,
+   "from_zone": "zone.salt_pit_floor",
+   "position": [
+    296.18,
+    0.0,
+    1646.18
+   ],
+   "to_zone": "zone.salt_pit_old_workings",
+   "arrival": [
+    2421.99,
+    0.0,
+    1282.89
+   ],
+   "arrival_rotation": 2.356,
+   "label": "ADIT 1 · THE OLD WORKINGS",
+   "presentation": "stairs",
+   "label_offset": [
+    0.0,
+    2.4,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 663,
+   "from_zone": "zone.salt_pit_old_workings",
+   "position": [
+    2421.0,
+    0.0,
+    1281.9
+   ],
+   "to_zone": "zone.salt_pit_floor",
+   "arrival": [
+    299.72,
+    0.0,
+    1647.6
+   ],
+   "arrival_rotation": 0.785,
+   "label": "STAIRS UP · THE SALT PIT",
+   "presentation": "stairs",
+   "label_offset": [
+    0.0,
+    2.6,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 664,
+   "from_zone": "zone.salt_pit_old_workings",
+   "position": [
+    2389.88,
+    0.0,
+    1249.37
+   ],
+   "to_zone": "zone.salt_pit_haul_east",
+   "arrival": [
+    2415.98,
+    0.0,
+    1581.12
+   ],
+   "arrival_rotation": 2.356,
+   "label": "STAIRS DOWN · HAUL EAST",
+   "presentation": "stairs",
+   "label_offset": [
+    0.0,
+    2.4,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 665,
+   "from_zone": "zone.salt_pit_old_workings",
+   "position": [
+    2307.54,
+    0.0,
+    1254.71
+   ],
+   "to_zone": "zone.surface_saltpan",
+   "arrival": [
+    13.08,
+    0.0,
+    338.94
+   ],
+   "arrival_rotation": 0.785,
+   "label": "TUBE · THE SALTPAN",
+   "presentation": "tube",
+   "label_offset": [
+    0.0,
+    3.3,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 682,
+   "from_zone": "zone.salt_pit_haul_east",
+   "position": [
+    2414.99,
+    0.0,
+    1580.13
+   ],
+   "to_zone": "zone.salt_pit_old_workings",
+   "arrival": [
+    2391.36,
+    0.0,
+    1248.59
+   ],
+   "arrival_rotation": -2.356,
+   "label": "STAIRS UP · THE OLD WORKINGS",
+   "presentation": "stairs",
+   "label_offset": [
+    0.0,
+    2.6,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 683,
+   "from_zone": "zone.salt_pit_haul_east",
+   "position": [
+    2273.63,
+    0.0,
+    1625.46
+   ],
+   "to_zone": "zone.haul_level_140",
+   "arrival": [
+    2074.81,
+    0.0,
+    1525.19
+   ],
+   "arrival_rotation": -1.571,
+   "label": "HAUL LEVEL 140",
+   "presentation": "tunnel",
+   "label_offset": [
+    0.0,
+    2.8,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 684,
+   "from_zone": "zone.salt_pit_haul_east",
+   "position": [
+    2367.65,
+    0.0,
+    1531.38
+   ],
+   "to_zone": "zone.salt_pit_old_workings",
+   "arrival": [
+    2382.91,
+    0.0,
+    1251.21
+   ],
+   "arrival_rotation": 0.785,
+   "label": "BRINE LIFT · THE OLD WORKINGS",
+   "presentation": "tube",
+   "label_offset": [
+    0.0,
+    3.3,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 600,
+   "from_zone": "zone.haul_level_140",
+   "position": [
+    1922.22,
+    0.0,
+    1677.78
+   ],
+   "to_zone": "zone.c3_bore_foot",
+   "arrival": [
+    1749.36,
+    0.0,
+    1550.64
+   ],
+   "arrival_rotation": 1.571,
+   "label": "THE BORE FOOT",
+   "presentation": "tunnel",
+   "label_offset": [
+    0.0,
+    2.8,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 601,
+   "from_zone": "zone.haul_level_140",
+   "position": [
+    2077.78,
+    0.0,
+    1522.22
+   ],
+   "to_zone": "zone.salt_pit_haul_east",
+   "arrival": [
+    2276.6,
+    0.0,
+    1622.49
+   ],
+   "arrival_rotation": -1.571,
+   "label": "HAUL EAST",
+   "presentation": "tunnel",
+   "label_offset": [
+    0.0,
+    2.8,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 762,
+   "from_zone": "zone.c3_bore_station",
+   "position": [
+    1677.65,
+    0.0,
+    1365.34
+   ],
+   "to_zone": "zone.c3_bore_foot",
+   "arrival": [
+    1675.47,
+    0.0,
+    1663.15
+   ],
+   "arrival_rotation": 2.356,
+   "label": "STAIRS DOWN · THE BORE FOOT",
+   "presentation": "stairs",
+   "label_offset": [
+    0.0,
+    2.4,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 786,
+   "from_zone": "zone.c3_bore_foot",
+   "position": [
+    1674.48,
+    0.0,
+    1662.16
+   ],
+   "to_zone": "zone.c3_bore_station",
+   "arrival": [
+    1679.13,
+    0.0,
+    1364.56
+   ],
+   "arrival_rotation": -2.356,
+   "label": "STAIRS UP · THE BORE STATION",
+   "presentation": "stairs",
+   "label_offset": [
+    0.0,
+    2.6,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 787,
+   "from_zone": "zone.c3_bore_foot",
+   "position": [
+    1752.33,
+    0.0,
+    1547.67
+   ],
+   "to_zone": "zone.haul_level_140",
+   "arrival": [
+    1925.19,
+    0.0,
+    1674.81
+   ],
+   "arrival_rotation": 1.571,
+   "label": "HAUL LEVEL 140",
+   "presentation": "tunnel",
    "label_offset": [
     0.0,
     2.8,
@@ -17739,6 +20130,959 @@
     80.0
    ],
    "safe_radius": 10.0
+  },
+  {
+   "id": "spawn.underworks_bore_station_workshop",
+   "zone_id": "zone.c3_bore_station",
+   "center": [
+    1663.23,
+    1300.0
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     1663.23,
+     1300.0
+    ],
+    [
+     1668.89,
+     1288.69
+    ],
+    [
+     1671.72,
+     1300.0
+    ],
+    [
+     1675.96,
+     1292.93
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.rustbound_haul_crawler",
+     "count": 2
+    },
+    {
+     "content_id": "npc.rustbound_line_android",
+     "count": 2
+    }
+   ],
+   "threat_budget": 28,
+   "respawn_seconds": [
+    60.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.underworks_bore_station_charging_bay",
+   "zone_id": "zone.c3_bore_station",
+   "center": [
+    1691.51,
+    1266.06
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     1691.51,
+     1266.06
+    ],
+    [
+     1700.0,
+     1263.23
+    ],
+    [
+     1698.59,
+     1256.16
+    ],
+    [
+     1691.51,
+     1260.4
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.rustbound_sapper_pod",
+     "count": 3
+    },
+    {
+     "content_id": "npc.rustbound_line_android",
+     "count": 1
+    }
+   ],
+   "threat_budget": 21,
+   "respawn_seconds": [
+    60.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 4
+  },
+  {
+   "id": "spawn.underworks_bore_station_pump_gallery",
+   "zone_id": "zone.c3_bore_station",
+   "center": [
+    1735.36,
+    1267.47
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     1735.36,
+     1267.47
+    ],
+    [
+     1736.77,
+     1260.4
+    ],
+    [
+     1742.43,
+     1271.72
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.rustbound_haul_crawler",
+     "count": 1
+    },
+    {
+     "content_id": "npc.rustbound_sapper_pod",
+     "count": 2
+    }
+   ],
+   "threat_budget": 18,
+   "respawn_seconds": [
+    60.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.underworks_bore_station_control_room",
+   "zone_id": "zone.c3_bore_station",
+   "center": [
+    1722.63,
+    1311.31
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     1722.63,
+     1311.31
+    ],
+    [
+     1729.7,
+     1301.41
+    ],
+    [
+     1731.11,
+     1311.31
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.rustbound_line_android",
+     "count": 3
+    }
+   ],
+   "threat_budget": 18,
+   "respawn_seconds": [
+    60.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.underworks_bore_station_spoil_heap",
+   "zone_id": "zone.c3_bore_station",
+   "center": [
+    1694.34,
+    1333.94
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     1694.34,
+     1333.94
+    ],
+    [
+     1702.83,
+     1331.11
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.rustbound_haul_crawler",
+     "count": 2
+    }
+   ],
+   "threat_budget": 16,
+   "respawn_seconds": [
+    60.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 2
+  },
+  {
+   "id": "spawn.underworks_bore_foot_drill_gallery",
+   "zone_id": "zone.c3_bore_foot",
+   "center": [
+    1674.54,
+    1594.34
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     1674.54,
+     1594.34
+    ],
+    [
+     1666.06,
+     1600.0
+    ],
+    [
+     1663.94,
+     1589.39
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.rustbound_haul_crawler",
+     "count": 2
+    },
+    {
+     "content_id": "npc.rustbound_picket_walker",
+     "count": 1
+    }
+   ],
+   "threat_budget": 27,
+   "respawn_seconds": [
+    80.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.underworks_bore_foot_long_hall",
+   "zone_id": "zone.c3_bore_foot",
+   "center": [
+    1715.56,
+    1553.33
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     1715.56,
+     1553.33
+    ],
+    [
+     1705.66,
+     1568.89
+    ],
+    [
+     1705.66,
+     1560.4
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.rustbound_picket_walker",
+     "count": 1
+    },
+    {
+     "content_id": "npc.rustbound_line_android",
+     "count": 2
+    }
+   ],
+   "threat_budget": 23,
+   "respawn_seconds": [
+    80.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.underworks_bore_foot_spoil_cavern",
+   "zone_id": "zone.c3_bore_foot",
+   "center": [
+    1742.43,
+    1585.86
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     1742.43,
+     1585.86
+    ],
+    [
+     1742.43,
+     1594.34
+    ],
+    [
+     1745.25,
+     1580.2
+    ],
+    [
+     1749.5,
+     1590.1
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.rustbound_haul_crawler",
+     "count": 2
+    },
+    {
+     "content_id": "npc.rustbound_sapper_pod",
+     "count": 2
+    }
+   ],
+   "threat_budget": 26,
+   "respawn_seconds": [
+    60.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.underworks_bore_foot_bore_sump",
+   "zone_id": "zone.c3_bore_foot",
+   "center": [
+    1704.24,
+    1626.87
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     1704.24,
+     1626.87
+    ],
+    [
+     1712.73,
+     1618.38
+    ],
+    [
+     1705.66,
+     1619.8
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.rustbound_line_android",
+     "count": 2
+    },
+    {
+     "content_id": "npc.rustbound_haul_crawler",
+     "count": 1
+    }
+   ],
+   "threat_budget": 20,
+   "respawn_seconds": [
+    60.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.underworks_haul_level_140_crawler_siding",
+   "zone_id": "zone.haul_level_140",
+   "center": [
+    1943.43,
+    1642.43
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     1943.43,
+     1642.43
+    ],
+    [
+     1946.26,
+     1633.94
+    ],
+    [
+     1934.95,
+     1645.25
+    ],
+    [
+     1949.09,
+     1642.43
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.rustbound_haul_crawler",
+     "count": 2
+    },
+    {
+     "content_id": "npc.rustbound_sapper_pod",
+     "count": 2
+    }
+   ],
+   "threat_budget": 26,
+   "respawn_seconds": [
+    60.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.underworks_haul_level_140_sapper_cut",
+   "zone_id": "zone.haul_level_140",
+   "center": [
+    1980.2,
+    1639.6
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     1980.2,
+     1639.6
+    ],
+    [
+     1977.37,
+     1645.25
+    ],
+    [
+     1985.86,
+     1636.77
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.rustbound_sapper_pod",
+     "count": 2
+    },
+    {
+     "content_id": "npc.rustbound_line_android",
+     "count": 1
+    }
+   ],
+   "threat_budget": 16,
+   "respawn_seconds": [
+    60.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.underworks_haul_level_140_flooded_cut",
+   "zone_id": "zone.haul_level_140",
+   "center": [
+    2039.6,
+    1580.2
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     2039.6,
+     1580.2
+    ],
+    [
+     2036.77,
+     1585.86
+    ],
+    [
+     2045.25,
+     1577.37
+    ],
+    [
+     2042.43,
+     1583.03
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.burrowborn_brine_grub",
+     "count": 3
+    },
+    {
+     "content_id": "npc.mutant_hollow_man",
+     "count": 1
+    }
+   ],
+   "threat_budget": 16,
+   "respawn_seconds": [
+    60.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 4
+  },
+  {
+   "id": "spawn.underworks_haul_level_140_brood_siding",
+   "zone_id": "zone.haul_level_140",
+   "center": [
+    2043.84,
+    1542.02
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     2043.84,
+     1542.02
+    ],
+    [
+     2035.36,
+     1544.85
+    ],
+    [
+     2046.67,
+     1533.53
+    ],
+    [
+     2038.18,
+     1539.19
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.mutant_hollow_man",
+     "count": 2
+    },
+    {
+     "content_id": "npc.burrowborn_saltback_beetle",
+     "count": 2
+    }
+   ],
+   "threat_budget": 24,
+   "respawn_seconds": [
+    60.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.underworks_haul_east_loading_dock",
+   "zone_id": "zone.salt_pit_haul_east",
+   "center": [
+    2376.87,
+    1601.41
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     2376.87,
+     1601.41
+    ],
+    [
+     2392.43,
+     1600.0
+    ],
+    [
+     2378.28,
+     1594.34
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.mutant_hollow_man",
+     "count": 3
+    }
+   ],
+   "threat_budget": 21,
+   "respawn_seconds": [
+    60.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.underworks_haul_east_brood_nest",
+   "zone_id": "zone.salt_pit_haul_east",
+   "center": [
+    2351.41,
+    1638.18
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     2351.41,
+     1638.18
+    ],
+    [
+     2364.14,
+     1633.94
+    ],
+    [
+     2351.41,
+     1629.7
+    ],
+    [
+     2354.95,
+     1644.55
+    ],
+    [
+     2359.9,
+     1626.87
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.burrowborn_brine_grub",
+     "count": 3
+    },
+    {
+     "content_id": "npc.burrowborn_saltback_beetle",
+     "count": 2
+    }
+   ],
+   "threat_budget": 19,
+   "respawn_seconds": [
+    60.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 4
+  },
+  {
+   "id": "spawn.underworks_haul_east_ore_bunkers",
+   "zone_id": "zone.salt_pit_haul_east",
+   "center": [
+    2313.23,
+    1636.77
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     2313.23,
+     1636.77
+    ],
+    [
+     2311.82,
+     1643.84
+    ],
+    [
+     2314.64,
+     1629.7
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.mutant_brute",
+     "count": 1
+    },
+    {
+     "content_id": "npc.mutant_hollow_man",
+     "count": 2
+    }
+   ],
+   "threat_budget": 25,
+   "respawn_seconds": [
+    80.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.underworks_haul_east_barracks",
+   "zone_id": "zone.salt_pit_haul_east",
+   "center": [
+    2323.13,
+    1601.41
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     2323.13,
+     1601.41
+    ],
+    [
+     2333.03,
+     1594.34
+    ],
+    [
+     2324.54,
+     1594.34
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.mutant_hollow_man",
+     "count": 2
+    },
+    {
+     "content_id": "npc.mutant_brute",
+     "count": 1
+    }
+   ],
+   "threat_budget": 25,
+   "respawn_seconds": [
+    80.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.underworks_haul_east_rail_yard",
+   "zone_id": "zone.salt_pit_haul_east",
+   "center": [
+    2354.24,
+    1564.64
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     2354.24,
+     1564.64
+    ],
+    [
+     2342.93,
+     1564.64
+    ],
+    [
+     2359.9,
+     1558.99
+    ],
+    [
+     2350.0,
+     1554.75
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.burrowborn_saltback_beetle",
+     "count": 3
+    },
+    {
+     "content_id": "npc.mutant_hollow_man",
+     "count": 1
+    }
+   ],
+   "threat_budget": 22,
+   "respawn_seconds": [
+    60.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 4
+  },
+  {
+   "id": "spawn.underworks_old_workings_brine_gallery",
+   "zone_id": "zone.salt_pit_old_workings",
+   "center": [
+    2376.87,
+    1295.76
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     2376.87,
+     1295.76
+    ],
+    [
+     2389.6,
+     1291.51
+    ],
+    [
+     2389.6,
+     1302.83
+    ],
+    [
+     2388.18,
+     1284.44
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.burrowborn_brine_grub",
+     "count": 4
+    }
+   ],
+   "threat_budget": 12,
+   "respawn_seconds": [
+    60.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 4
+  },
+  {
+   "id": "spawn.underworks_old_workings_salt_hall",
+   "zone_id": "zone.salt_pit_old_workings",
+   "center": [
+    2355.66,
+    1331.11
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     2355.66,
+     1331.11
+    ],
+    [
+     2365.56,
+     1335.36
+    ],
+    [
+     2359.9,
+     1341.01
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.burrowborn_saltback_beetle",
+     "count": 3
+    }
+   ],
+   "threat_budget": 15,
+   "respawn_seconds": [
+    60.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.underworks_old_workings_pans",
+   "zone_id": "zone.salt_pit_old_workings",
+   "center": [
+    2313.23,
+    1339.6
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     2313.23,
+     1339.6
+    ],
+    [
+     2306.16,
+     1343.84
+    ],
+    [
+     2310.4,
+     1331.11
+    ],
+    [
+     2324.54,
+     1342.43
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.burrowborn_brine_grub",
+     "count": 3
+    },
+    {
+     "content_id": "npc.burrowborn_saltback_beetle",
+     "count": 1
+    }
+   ],
+   "threat_budget": 14,
+   "respawn_seconds": [
+    60.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 4
+  },
+  {
+   "id": "spawn.underworks_old_workings_pillar_gallery",
+   "zone_id": "zone.salt_pit_old_workings",
+   "center": [
+    2328.79,
+    1307.07
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     2328.79,
+     1307.07
+    ],
+    [
+     2330.2,
+     1291.51
+    ],
+    [
+     2319.59,
+     1300.71
+    ],
+    [
+     2338.69,
+     1297.17
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.burrowborn_saltback_beetle",
+     "count": 2
+    },
+    {
+     "content_id": "npc.burrowborn_brine_grub",
+     "count": 2
+    }
+   ],
+   "threat_budget": 16,
+   "respawn_seconds": [
+    60.0,
+    120.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 4
+  },
+  {
+   "id": "spawn.underworks_old_workings_wyrm_lair",
+   "zone_id": "zone.salt_pit_old_workings",
+   "center": [
+    2348.59,
+    1256.16
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     2348.59,
+     1256.16
+    ],
+    [
+     2340.1,
+     1258.99
+    ],
+    [
+     2357.07,
+     1253.33
+    ],
+    [
+     2352.83,
+     1263.23
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.burrowborn_brine_grub",
+     "count": 4
+    }
+   ],
+   "threat_budget": 12,
+   "respawn_seconds": [
+    70.0,
+    120.0
+   ],
+   "safe_radius": 16.0,
+   "max_alive": 3,
+   "rare": {
+    "content_id": "npc.burrowborn_pit_wyrm",
+    "chance": 0.12,
+    "cooldown_seconds": [
+     1500,
+     2700
+    ],
+    "announce": "The brine heaves across the Old Workings. Something huge is coming up in the north-east lair."
+   }
   }
  ],
  "elevators": [
@@ -17808,6 +21152,75 @@
       -1.4,
       2.6,
       -1.4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "elevator.bore_cage",
+   "label": "BORE CAGE",
+   "floors": [
+    {
+     "zone": "zone.c3_site_rig",
+     "level": 0,
+     "label": "THE RIG · BORE 1",
+     "stop": 882,
+     "position": [
+      1003.32,
+      0.0,
+      2156.01
+     ],
+     "arrival": [
+      1005.3,
+      0.0,
+      2156.58
+     ],
+     "label_offset": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    },
+    {
+     "zone": "zone.c3_bore_station",
+     "level": -1,
+     "label": "BORE STATION · -1",
+     "stop": 883,
+     "position": [
+      1636.36,
+      0.0,
+      1318.38
+     ],
+     "arrival": [
+      1637.21,
+      0.0,
+      1319.23
+     ],
+     "label_offset": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    },
+    {
+     "zone": "zone.c3_bore_foot",
+     "level": -2,
+     "label": "BORE FOOT · -2",
+     "stop": 884,
+     "position": [
+      1636.36,
+      0.0,
+      1618.38
+     ],
+     "arrival": [
+      1637.21,
+      0.0,
+      1619.23
+     ],
+     "label_offset": [
+      0.0,
+      3.0,
+      0.0
      ]
     }
    ]
