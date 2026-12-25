@@ -5,7 +5,9 @@ Static HTML/CSS/JS: no build tools, no dependencies beyond Python 3 for generati
 
 ## Pages
 
-Home · Story · Classes · Items · Resources · Bestiary · World · Field Manual · Wiki
+Home · Story · Classes · Items · Resources · Bestiary · World · Field Manual · What's new · Wiki
+
+**What's new** (`news.html`, 2026-12-25): player-facing release notes, newest first (one section per release: version, date, headline, 3–6 cards with a capture, icon or portrait and a link into the site) and a short *Coming next* block. The data is `src/news.py` (EN + ES): a new release is one entry at the top of `RELEASES`; the home page shows `RELEASES[0]` as a compact *Latest update* card under the hero. Card images made for it live in `assets/img/news/` (800 px webp crops of the game's `docs/screenshots/`, ≤ 50 KB each).
 
 **Items** (`items.html`, 2026-10-24) replaces the old Arsenal and Gear pages: one sortable table per category (weapons grouped by skill, shields, armour by slot, ammunition, lights, drones, batteries & backpacks, tools & fuel, consumables & food, crates, resources & salvage, logs/contracts/services; a category with no section of its own lands in "Other items"), each row with icon, wiki link and where to get it, a quick filter, sticky table headers and the damage calculator (`#calculator`). `arsenal.html` and `gear.html` are generated redirects to the matching section (item-id anchors carry over).
 

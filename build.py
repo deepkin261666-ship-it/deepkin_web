@@ -28,6 +28,7 @@ import texts as TX  # noqa: E402
 import worldmap as WM  # noqa: E402
 import atlas as AT  # noqa: E402
 import lore as LO  # noqa: E402
+import news as NEWS  # noqa: E402
 from wiki_i18n import MOB_ES, MOB_SHOTS  # noqa: E402
 from wiki_es_p8 import HABITAT_EN, ITEM_ES_P8, MOB_ES_P8  # noqa: E402
 
@@ -436,6 +437,7 @@ def page_index(lang):
   <p class="hero-hint">{'move your light' if lang == 'en' else 'mové tu luz'}</p>
 </section>
 
+{latest_card(lang)}
 <section class="intro wrap">
   <div class="intro-text">{intro}<a class="textlink reveal" href="story.html">{u('read_story', lang)} {svg('arrow')}</a></div>
 </section>
@@ -490,6 +492,91 @@ def page_index(lang):
 </section>
 """
     return page(lang, "index", "DEEPKIN", body, body_class="home")
+
+
+# --- Novedades (2026-12-25): notas de version para los jugadores, datos en src/news.py ------------------------
+def news_media(m, alt=""):
+    if not m:
+        return ""
+    kind, val = m
+    if kind == "shot":
+        inner = f'<img src="../assets/img/{val}_800.webp" alt="{e(alt)}" width="800" height="450" loading="lazy" decoding="async">'
+    elif kind == "img":
+        inner = f'<img src="../assets/img/{val}" alt="{e(alt)}" width="800" height="450" loading="lazy" decoding="async">'
+    elif kind == "icon":
+        return f'<div class="ncard-media ncard-icon">{icon(val, alt=alt)}</div>'
+    elif kind == "mob":
+        return (f'<div class="ncard-media ncard-icon"><img class="mob" src="../assets/img/mobs/{val}.webp" alt="{e(alt)}" '
+                f'width="320" height="320" loading="lazy" decoding="async"></div>')
+    elif kind == "term":
+        lines = "".join(f'<span>{e(x)}</span>' for x in val)
+        return f'<div class="ncard-media ncard-term" aria-hidden="true"><pre>{lines}</pre></div>'
+    else:
+        return ""
+    return f'<div class="ncard-media">{inner}</div>'
+
+
+def news_when(r, lang):
+    return f'<time datetime="{r["date"]}">{e(t(r["when"], lang))}</time>'
+
+
+def page_news(lang):
+    en = lang == "en"
+    jump = "".join(f'<a href="#{r["id"]}"><b>{e(t(r["version"], lang))}</b><span>{e(t(r["when"], lang))}</span></a>' for r in NEWS.RELEASES)
+    c = NEWS.COMING
+    coming = "".join(f'<li><h3>{e(a[lang])}</h3><p>{e(b[lang])}</p></li>' for a, b in c["items"])
+    rels = ""
+    for i, r in enumerate(NEWS.RELEASES):
+        cards = ""
+        for card in r["cards"]:
+            title = card["title"][lang]
+            link = ""
+            if card.get("link"):
+                href, label = card["link"]
+                link = f'<a class="textlink" href="{href}">{e(label[lang])} {svg("arrow")}</a>'
+            cards += (f'<article class="ncard{"" if card.get("media") else " ncard-plain"}">{news_media(card.get("media"), title)}'
+                      f'<div class="ncard-body"><h3>{e(title)}</h3><p>{e(card["text"][lang])}</p>{link}</div></article>')
+        latest = f'<span class="tag rel-latest">{"Latest" if en else "Última"}</span>' if i == 0 else ""
+        rels += f"""<section class="rel" id="{r['id']}">
+  <header class="rel-head"><p class="rel-meta"><span class="rel-ver">{e(t(r['version'], lang))}</span>{news_when(r, lang)}{latest}</p>
+  <h2>{e(r['headline'][lang])}</h2><p class="sec-lead">{e(r['lead'][lang])}</p></header>
+  <div class="ncards">{cards}</div>
+</section>
+"""
+    body = f"""{wiki_header(lang, 'Field bulletin' if en else 'Boletín de campo', "What's new" if en else 'Novedades',
+                        'What changed in the closed test, newest first: what you can do now and where to read more.' if en else
+                        'Qué cambió en la prueba cerrada, lo más nuevo primero: qué podés hacer ahora y dónde leer más.',
+                        'shots/world_underworks_station.webp')}
+<div class="wrap news">
+  <nav class="rel-jump" aria-label="{'Releases' if en else 'Versiones'}">{jump}</nav>
+  <aside class="coming" aria-labelledby="coming-h"><p class="kicker" id="coming-h">{e(c['kicker'][lang])}</p><ul>{coming}</ul></aside>
+  {rels}
+</div>
+"""
+    return page(lang, "news", "What's new" if en else "Novedades", body,
+                desc=("DEEPKIN release notes: what changed in each update of the closed test." if en else
+                      "Notas de versión de DEEPKIN: qué cambió en cada actualización de la prueba cerrada."))
+
+
+def latest_card(lang):
+    """Tarjeta compacta de la portada con la ultima version (NEWS.RELEASES[0])."""
+    en = lang == "en"
+    r = NEWS.RELEASES[0]
+    cover = r.get("cover") or next((cd["media"] for cd in r["cards"] if cd.get("media") and cd["media"][0] in ("img", "shot")), None)
+    thumb = news_media(cover).replace("ncard-media", "latest-img") if cover else ""
+    items = "".join(f'<li>{e(cd["title"][lang])}</li>' for cd in r["cards"][:4])
+    return f"""<section class="wrap latest-wrap">
+  <a class="latest reveal" href="news.html#{r['id']}">
+    {thumb}
+    <div class="latest-body">
+      <p class="kicker">{'Latest update' if en else 'Última actualización'} · {e(t(r['version'], lang))} · {news_when(r, lang)}</p>
+      <h2>{e(r['headline'][lang])}</h2>
+      <ul>{items}</ul>
+      <span class="textlink">{"What's new" if en else 'Novedades'} {svg('arrow')}</span>
+    </div>
+  </a>
+</section>
+"""
 
 
 def page_story(lang):
@@ -1750,7 +1837,7 @@ def main():
         CLASSES_DATA, ITEMS, NPCS, MATS, FACTIONS = load()
     ATLAS_SIZES.update(AT.write_all())
     builders = {"index": page_index, "story": page_story, "classes": page_classes, "items": page_items,
-                "resources": page_resources, "bestiary": page_bestiary, "world": page_world, "manual": page_manual}
+                "resources": page_resources, "bestiary": page_bestiary, "world": page_world, "manual": page_manual, "news": page_news}
     for lang in LANGS:
         os.makedirs(os.path.join(ROOT, lang), exist_ok=True)
         for slug, fn in builders.items():
