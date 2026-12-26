@@ -1,0 +1,22 @@
+{
+  "id": "item.weapon.haul_cleaver",
+  "display_name": "Haul Cleaver",
+  "equipment_slot": "primary_weapon",
+  "description": "A broad haul-gang cleaver with a hooked spine, heavy enough to split cable and light enough to keep a shield up. Tier II (Field): level 8, Blades 10.",
+  "visual_id": "visual.weapon.haul_cleaver",
+  "weapon_type": "melee",
+  "weapon_family": "skill.edge",
+  "hands": 1,
+  "gear_tier": 2,
+  "requirements": {
+    "minimum_skills": {
+      "skill.edge": 10
+    }
+  },
+  "properties": {
+    "base_damage": 16,
+    "attack_range": 2.4,
+    "attack_interval": 0.7
+  },
+  "weight": 3.0
+}

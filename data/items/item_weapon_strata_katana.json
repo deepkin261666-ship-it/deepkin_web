@@ -1,0 +1,22 @@
+{
+  "id": "item.weapon.strata_katana",
+  "display_name": "Strata Katana",
+  "equipment_slot": "primary_weapon",
+  "description": "A long Company-issue blade of dark layered steel, one-handed, with a reach a little past a cleaver's. Tier III (Company): level 15, Blades 20.",
+  "visual_id": "visual.weapon.strata_katana",
+  "weapon_type": "melee",
+  "weapon_family": "skill.edge",
+  "hands": 1,
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_skills": {
+      "skill.edge": 20
+    }
+  },
+  "properties": {
+    "base_damage": 20,
+    "attack_range": 2.5,
+    "attack_interval": 0.7
+  },
+  "weight": 2.8
+}

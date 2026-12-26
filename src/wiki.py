@@ -247,6 +247,19 @@ MECH = {  # paginas de mecanicas: slug -> clave de titulo
 
 # Estaciones de servicio y presentacion de pasajes (2026-10-11): datos de starting_region.json.
 FUEL_STATIONS = [dict(st, zone_id=zid) for zid, fl in FLOORS.items() for st in fl.get("fuel_stations", [])]
+
+
+def station_prices(st, lang):
+    """Lo que vende una estacion (0.11.0): combustible y bidon, y/o carga electrica y power pack (un poste de carga no vende nafta)."""
+    bits = []
+    if "price_per_litre" in st:
+        bits += [f'{n(st["price_per_litre"], lang)} Metal/L', f'{e(t("can_price", lang))} {n(st["can_price"], lang)} Metal']
+    ch = st.get("charge") or {}
+    if ch:
+        bits.append(f'{n(ch["price_per_kwh"], lang)} Metal/kWh')
+        if ch.get("pack_price"):
+            bits.append(f'{e(t("pack_price", lang))} {n(ch["pack_price"], lang)} Metal')
+    return " · ".join(bits)
 TRANSITIONS = {x["entity_id"]: x for x in REGION.get("transitions", [])}
 
 
@@ -744,7 +757,7 @@ def item_page(it, lang):
         rows.append((t("tier", lang), f'<a href="experience.html#tiers">T{it["gear_tier"]}</a>'))
     req = it.get("requirements") or {}
     reqs = []
-    tier_lv, tier_sk = CM.tier_requirement(it) if fam and it.get("equipment_slot") == "primary_weapon" else (req.get("minimum_level", 1), 1)
+    tier_lv, tier_sk = required(it)
     if tier_lv > 1:
         reqs.append(f'{t("level", lang)} {tier_lv}')
     if tier_sk > 1 and fam not in (req.get("minimum_skills") or {}):
@@ -858,11 +871,37 @@ def min_price(iid):
     return min(prices) if prices else None
 
 
+def required(it):
+    """(nivel, habilidad propia) que pide el objeto, como RpgRules.required_level del juego (0.11.0): el mayor entre su
+    minimum_level y la puerta de su rango (1 / 8 / 15 / 22 / 29 / 36); las armas suman la habilidad minima de su rango."""
+    if it.get("weapon_family") and it.get("equipment_slot") == "primary_weapon":
+        return CM.tier_requirement(it)
+    req = it.get("requirements") or {}
+    tier = int(it.get("gear_tier") or 0)
+    gate = CM.TIER_LEVEL[min(tier, len(CM.TIER_LEVEL)) - 1] if tier >= 1 else 1
+    return max(req.get("minimum_level", 1), gate), 1
+
+
+def req_chip(it, lang):
+    """Chip de la cabecera con lo que pide el objeto: "Nv 15 · Hojas 20" (vacio si no pide nada)."""
+    lv, sk = required(it)
+    fam = it.get("weapon_family")
+    bits = [f'{"Lv" if lang == "en" else "Nv"} {lv}'] if lv > 1 else []
+    skills = dict((it.get("requirements") or {}).get("minimum_skills") or {})
+    if sk > 1 and fam:
+        skills[fam] = max(sk, skills.get(fam, 1))
+    bits += [f'{FAMILIES[f][lang]} {v}' for f, v in skills.items() if f in FAMILIES]
+    return " · ".join(bits)
+
+
 def item_chips(it, lang):
     p = it.get("properties", {})
     chips = []
     if it.get("gear_tier"):
         chips.append((f'T{it["gear_tier"]}', "tier"))
+        rc = req_chip(it, lang)
+        if rc:
+            chips.append((e(rc), "tier"))
     if it.get("planned"):
         chips.append((e(t("soon", lang)), "soon"))
     if it.get("weapon_type"):
@@ -1577,7 +1616,7 @@ def zone_page(z, lang):
                                                             f'<a href="currency.html#bank">{e(t("bank_t", lang))}</a>' for c in comps]))
     stations = [st for st in FUEL_STATIONS if st["zone_id"] == zid]
     if stations:
-        body += sec("fuel", t("station_t", lang), ul([f'<b>{e(st["name"])}</b> · {n(st["price_per_litre"], lang)} Metal/L · {e(t("can_price", lang))} {n(st["can_price"], lang)} Metal · '
+        body += sec("fuel", t("station_t", lang), ul([f'<b>{e(st["name"])}</b> · {station_prices(st, lang)} · '
                                                       f'<a href="fuel.html">{e(t("pump_computer", lang))}</a> <code>{e(st["id"])}</code>' for st in stations]))
     discs = [d for d in REGION.get("discoveries", []) if d["zone_id"] == zid]
     if discs:
@@ -1743,7 +1782,7 @@ def quest_page(q, lang):
     if any(st.get("goal", {}).get("type") == "kill" for st in q["steps"]):
         rw += f'<p class="wk-note">{t("party_kill_note", lang, m=n(CONST.get("SHARE_RANGE", 30), lang), url="party.html")}</p>'
     body += sec("rewards", t("rewards", lang), rw)
-    first = [lk("item.container.supply_crate"), lk("item.container.gear_crate"), lk("zone.threshold")] if q["id"] == "quest.newcomer_kit" else []
+    first = [lk("item.container.gear_crate"), lk("item.container.chip_case"), lk("zone.threshold")] if q["id"] == "quest.newcomer_kit" else []
     more = [f'<a href="assay.html">{e(t("m_assay", lang))}</a>'] if any(st.get("goal", {}).get("type") == "assay" for st in q["steps"]) else []
     body += seealso(lang, [lk(q.get("giver"))] + first + more + [f'<a href="quests.html">{e(t("quests", lang))}</a>'])
     return article(lang, [(t("quests", lang), "quests.html"), (q["title"].title(), None)], e(t("quest", lang)), q["title"].title(), "", box, body, secs_toc(body))
@@ -1950,13 +1989,17 @@ def page_currency(lang):
 
 
 def page_fuel(lang):
-    v = VEHICLES[0] if VEHICLES else {"max_fuel": 100, "fuel_per_meter": 0.05, "low_fuel_fraction": 0.2}
+    v = next((x for x in VEHICLES if x["id"] == "vehicle.motorcycle"), VEHICLES[0] if VEHICLES else {"max_fuel": 100, "fuel_per_meter": 0.05, "low_fuel_fraction": 0.2})
     can = ITEMS.get("item.fuel.gas_can", {})
     cap = can.get("properties", {}).get("fuel_capacity", 20)
-    rows = [[lk(st["zone_id"]), f'<b>{e(st["name"])}</b>', n(st["price_per_litre"], lang) + " Metal/L", n(st["can_price"], lang) + " Metal"] for st in FUEL_STATIONS]
-    body = sec("stations", t("station_t", lang), table([(t("zone", lang), "text"), (t("name", lang), "text"), (t("price_l", lang), "text"), (t("can_price", lang), "text")], rows, sortable=False)
+    def cell(v, unit):
+        return n(v, lang) + unit if v is not None else "—"
+    rows = [[lk(st["zone_id"]), f'<b>{e(st["name"])}</b>', cell(st.get("price_per_litre"), " Metal/L"), cell(st.get("can_price"), " Metal"),
+             cell((st.get("charge") or {}).get("price_per_kwh"), " Metal/kWh"), cell((st.get("charge") or {}).get("pack_price"), " Metal")] for st in FUEL_STATIONS]
+    body = sec("stations", t("station_t", lang), table([(t("zone", lang), "text"), (t("name", lang), "text"), (t("price_l", lang), "text"), (t("can_price", lang), "text"),
+                                                        (t("price_kwh", lang), "text"), (t("pack_price", lang), "text")], rows, sortable=False)
                + f'<p>{e(t("station_desc", lang))}</p><p class="ib-map">{map_link(lang, zone_id="zone.frontier_road_east")}</p>')
-    st = FUEL_STATIONS[0] if FUEL_STATIONS else {"price_per_litre": 2, "can_price": 25}
+    st = next((x for x in FUEL_STATIONS if "price_per_litre" in x), {"price_per_litre": 2, "can_price": 25})
     steps = [e(x).format(r=n(CONST.get("PUMP_REACH", 3.6), lang), c=n(CONST.get("COMPUTER_REACH", 2.5), lang), can=n(st["can_price"], lang)) for x in W["pump_steps"][lang]]
     body += sec("pump", t("pump_t", lang), '<ol class="wk-steps wk-plain">' + "".join(f"<li>{x}</li>" for x in steps) + "</ol>"
                 + f'<p>{e(t("pump_pay", lang))}</p>'
@@ -1970,8 +2013,17 @@ def page_fuel(lang):
             [e(t("can_price", lang)), "—", n(st["can_price"], lang)]]
     body += sec("costs", t("fill_cost", lang), table([("", "text"), (t("litres", lang), "num"), (t("metal", lang), "num")], crow, sortable=False))
     body += sec("can", t("can_t", lang), f'<p>{t("can_desc", lang, can=lk("item.fuel.gas_can"), cap=n(cap, lang), w=n(can.get("weight", 4), lang))}</p>'
-                + f'<p class="note">{e(t("fuel_tip", lang, km=n(cap / v["fuel_per_meter"], lang) + " m"))}</p>')
+                + f'<p class="note">{e(t("fuel_tip", lang, km=n(round(cap / v["fuel_per_meter"]), lang) + " m"))}</p>')
+    chg = [x for x in FUEL_STATIONS if x.get("charge")]
+    if chg:
+        pack = ITEMS.get("item.fuel.power_pack", {})
+        body += sec("charge", t("charge_t", lang), f'<p>{e(t("charge_p", lang))}</p>'
+                    + ul([f'{lk(x["zone_id"])}: <b>{e(x["name"])}</b> · {station_prices(x, lang)}' for x in chg])
+                    + ul([e(y) for y in W["charge_rules"][lang]])
+                    + (f'<p>{t("pack_desc", lang, pack=lk("item.fuel.power_pack"), kwh=n(pack.get("properties", {}).get("charge_capacity", 4), lang), w=n(pack.get("weight", 3), lang))}</p>' if pack else "")
+                    + '<pre class="wk-term">4 CHARGE VEHICLE   5 FILL PACK   6 BUY PACK</pre>')
     body += seealso(lang, [f'<a href="vehicles.html">{e(t("m_vehicles", lang))}</a>', f'<a href="currency.html#bank">{e(t("bank_t", lang))}</a>', lk("item.fuel.gas_can"),
+                           lk("item.fuel.power_pack") if "item.fuel.power_pack" in ITEMS else "",
                            lk("zone.frontier_road_east"), lk("zone.dustline")])
     box = infobox(st.get("name", "GATE FUEL"), img("item.fuel.gas_can") if has_icon("item.fuel.gas_can") else "",
                   [(t("zone", lang), lk(st.get("zone_id", "zone.frontier_road_east"))), (t("price_l", lang), n(pl, lang) + " Metal/L"),

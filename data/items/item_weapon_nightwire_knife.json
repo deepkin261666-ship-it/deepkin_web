@@ -1,0 +1,22 @@
+{
+  "id": "item.weapon.nightwire_knife",
+  "display_name": "Nightwire Knife",
+  "equipment_slot": "primary_weapon",
+  "description": "A heavy fighting knife with a ringed leather grip, the kind Relay crews carry below level 140. Fast, one-handed, deadly on a lone target. Tier III (Company): level 15, Short Blades 20.",
+  "visual_id": "visual.weapon.nightwire_knife",
+  "weapon_type": "melee",
+  "weapon_family": "skill.blades",
+  "hands": 1,
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_skills": {
+      "skill.blades": 20
+    }
+  },
+  "properties": {
+    "base_damage": 13,
+    "attack_range": 1.8,
+    "attack_interval": 0.5
+  },
+  "weight": 1.1
+}

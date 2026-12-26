@@ -1,0 +1,48 @@
+{
+  "id": "quest.bounty_hollow_count",
+  "version": 1,
+  "title": "HOLLOW COUNT",
+  "giver": "npc.underworks_ilsa",
+  "offer": {
+    "text": "Some haulers walked out when the cage stopped coming. Some stayed in the east barracks to wait for it. Sixty years waiting changes a man; you've met the Hollow Men. They come down the haul tunnel at my pumps. Twenty of them and I'll pay what the water board pays me, a full drive. Bring friends: anyone with you when one drops counts. They'll be back tomorrow. They always come back.",
+    "accept": "Twenty of them.",
+    "decline": "Not today."
+  },
+  "reward": {
+    "xp": 1275
+  },
+  "reward_items": [
+    {
+      "item": "item.contract.drive_1500",
+      "quantity": 1
+    }
+  ],
+  "repeatable": {
+    "cooldown_seconds": 72000
+  },
+  "steps": [
+    {
+      "id": "cull",
+      "objective": "Kill Hollow Men on Haul Level 140 or in Haul East",
+      "goal": {
+        "type": "kill",
+        "target": "npc.mutant_hollow_man",
+        "count": 20
+      },
+      "lines": "Along the haul tunnel here and on into the Haul East yards under the Salt Pit. They lunge from five metres; when one goes down low, step sideways, not back. Twenty. Don't take three at once if you can help it."
+    },
+    {
+      "id": "redeem",
+      "objective": "Collect the bounty from Ilsa Varga at Pump Station 9",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.underworks_ilsa"
+      },
+      "highlight": {
+        "npc": "npc.underworks_ilsa"
+      },
+      "lines": "Twenty. The tunnel will be quiet tonight, and I'll hear the pumps instead of the shuffling. Here's the drive: BANK app, INSERT DRIVE, any terminal. They'll be back tomorrow. So will the paper.",
+      "reply": "Pay up."
+    }
+  ]
+}

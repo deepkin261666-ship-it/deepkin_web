@@ -107,6 +107,8 @@ TX = {
         "Change comes back in the largest coins. A trade that would not fit your cells or carry limit is refused and nothing moves.",
         "You can only sell what sits in your top-level cargo cells; a bag must be empty to be sold.",
         "A trader never buys something back for more than they sell it. Limited stock is per server run and resets when the server restarts.",
+        "Sell-back: every trader buys back the equipment it sells (weapons, shields, armour, lights, packs, cells, drones) at a quarter of its price, rounded down. A trader only buys what it lists.",
+        "Gear you cannot wear yet still sells: the trade window tags it with what it asks for (LEVEL 8 · BLADES 10 · CAN'T WEAR YET). Tier II weapons are at Rask; the only Tier III goods for sale are Fuse's Strata Katana and Press Hammer, one of each per server run. Nothing above Tier III is sold.",
         "The server keeps its own copy of every price: the window only shows them.",
     ], [
         "Hablale a un comerciante (E) y elegí BUY o SELL. BUY lista lo que vende con precio y stock; SELL lista lo que llevás que él compra. − / + cambian la cantidad (Shift ×10) y MAX salta a lo máximo que podés llevarte.",
@@ -117,6 +119,8 @@ TX = {
         "El vuelto vuelve en las monedas más grandes. Si la compra no entra en tus celdas o en tu límite de carga, se rechaza y no se mueve nada.",
         "Sólo podés vender lo que está en las celdas de primer nivel de tu inventario; una bolsa tiene que estar vacía para venderla.",
         "Un comerciante nunca te recompra algo más caro de lo que lo vende. El stock limitado es por sesión del servidor y se repone cuando el servidor reinicia.",
+        "Recompra: cada comerciante te recompra el equipo que vende (armas, escudos, armadura, linternas, mochilas, celdas, drones) a un cuarto de su precio, redondeado para abajo. Un comerciante sólo compra lo que tiene en su lista.",
+        "El equipo que todavía no podés usar igual se vende: la ventana lo marca con lo que pide (LEVEL 8 · BLADES 10 · CAN'T WEAR YET). Las armas de Rango II están en Rask; lo único de Rango III a la venta son la Strata Katana y el Press Hammer de Fuse, uno de cada uno por reinicio del servidor. Nada por encima del Rango III se vende.",
         "El servidor tiene su propia copia de cada precio: la ventana sólo los muestra.",
     ]),
     "tr_traders": L("The traders", "Los comerciantes"), "tr_services": L("Services", "Servicios"),
@@ -230,13 +234,13 @@ TX = {
         "The least-charged spare that still holds charge feeds first, until it is empty, then the next; full spares stay full until they are the only ones left.",
         "With no spare feeding, everyone still recovers {trickle} of their pool a second out of combat (a quarter of the spare feed, full from empty in about eight minutes), so nobody is stuck at zero. The trickle is off while your lantern is on or a drone flies; quick cells run it three times faster and keep it in combat.",
         "A hit that takes a share of your health drains {drain} of that share from your energy (losing half your health costs 7.5% of the pool). Stable cells lose nothing. Heals never drain.",
-        "Spares keep their charge across logins. The Outpost Gear Crate gives three cells.",
+        "Spares keep their charge across logins. The Outpost Starter Crate gives three cells.",
     ], [
         "Las celdas de repuesto en la bolsa o en la mochila puesta (nunca dentro de una bolsa de repuesto) alimentan a la celda puesta fuera de combate a {feed} de tu reserva por segundo, sin pérdida: llenarla toda lleva unos dos minutos, sea del tamaño que sea. El combate la pausa (5 s después del último golpe dado o recibido).",
         "Primero alimenta el repuesto menos cargado que todavía tenga carga, hasta vaciarlo, y después el siguiente; los repuestos llenos se quedan llenos hasta que sean los únicos que quedan.",
         "Sin repuestos alimentando, todos igual recuperan {trickle} de su reserva por segundo fuera de combate (un cuarto de lo que dan los repuestos; de vacía a llena en unos ocho minutos), así nadie se queda en cero. El goteo se corta mientras tu linterna está prendida o vuela un dron; las celdas rápidas lo hacen tres veces más rápido y lo mantienen en combate.",
         "Un golpe que te saca una parte de la vida te drena {drain} de esa parte en energía (perder media vida cuesta el 7,5% de la reserva). Las celdas estables no pierden nada. Las curas nunca drenan.",
-        "Los repuestos conservan la carga entre sesiones. El Gear Crate del Outpost trae tres celdas.",
+        "Los repuestos conservan la carga entre sesiones. El Starter Crate del Outpost trae tres celdas.",
     ]),
     "bat_quick_t": L("Quick-charge: a battery like a mana potion", "Carga rápida: una batería como poción de maná"),
     "bat_quick": L([
@@ -263,8 +267,8 @@ TX = {
     "per_s": L("{v} per second", "{v} por segundo"), "per_shot_v": L("{v} per shot", "{v} por disparo"), "per_use": L("{v} per use", "{v} por uso"),
     "bat_power": L("Chip power", "Poder del chip"), "bat_max": L("Max energy", "Energía máxima"), "bat_dash": L("Dash", "Dash"),
     "bat_spares_t": L("Spare cells", "Celdas de repuesto"),
-    "bat_spares": L("Carry spare cells in your pouch or worn backpack (never inside a spare bag) and the server moves charge from the fullest spare into the worn cell at {r} energy a second, with no loss. Regen pauses in combat (5 s after the last hit given or taken): the spares are a reserve between fights, not a heal. Spares keep their charge across logins. The Outpost Gear Crate gives three cells.",
-                     "Llevá celdas de repuesto en la bolsa o en la mochila puesta (nunca dentro de una bolsa de repuesto) y el servidor pasa carga de la más llena a la celda puesta a {r} de energía por segundo, sin pérdida. La regeneración se pausa en combate (5 s después del último golpe dado o recibido): los repuestos son una reserva entre peleas, no una cura. Los repuestos conservan la carga entre sesiones. El Gear Crate del Outpost trae tres celdas."),
+    "bat_spares": L("Carry spare cells in your pouch or worn backpack (never inside a spare bag) and the server moves charge from the fullest spare into the worn cell at {r} energy a second, with no loss. Regen pauses in combat (5 s after the last hit given or taken): the spares are a reserve between fights, not a heal. Spares keep their charge across logins. The Outpost Starter Crate gives three cells.",
+                     "Llevá celdas de repuesto en la bolsa o en la mochila puesta (nunca dentro de una bolsa de repuesto) y el servidor pasa carga de la más llena a la celda puesta a {r} de energía por segundo, sin pérdida. La regeneración se pausa en combate (5 s después del último golpe dado o recibido): los repuestos son una reserva entre peleas, no una cura. Los repuestos conservan la carga entre sesiones. El Starter Crate del Outpost trae tres celdas."),
     "bat_recharge_t": L("Recharge at the Alchemist", "Recarga en el Alquimista"),
     "bat_recharge": L("{who} refills one empty cell (charge at or below {empty}) for {price} Metal (coins first, then the bank) + {q} × {reagent}; the same cell comes back full. It shows as a blue service row under BUY that names what is missing.",
                       "{who} recarga una celda vacía (carga de {empty} o menos) por {price} Metal (primero monedas, después el banco) + {q} × {reagent}; la misma celda vuelve llena. Aparece como una fila azul de servicio bajo BUY que te dice qué te falta."),
@@ -430,15 +434,18 @@ TX = {
                  "Un contrato es un trabajo con pago cripto: el empleador paga con un Contract Drive que cobrás en cualquier terminal del banco."),
     "co_rules": L([
         "Take the paper from the giver, do the job, then come back: the last step hands you the drive.",
+        "Bounties repeat: once paid, CAMP SWEEP (Korvin), FLATS PATROL (Harl), HOLLOW COUNT (Ilsa Varga) and SALT IN THE WOUND (Lister) can be taken again after 20 hours.",
         "Cash it at the BANK app of any 261.6.66 terminal: type insert drive (or click the hint). One drive is taken from your cargo and its value is credited to your balance.",
         "A drive in a spare bag does not count, and a drive that would push your balance past its limit stays with you.",
         "Until then it is an ordinary item: it can be dropped, picked up by anyone, stored in the depot or lost when you die. A drive pays whoever slots it.",
     ], [
         "Agarrá el papel del que da el trabajo, hacé el trabajo y volvé: el último paso te entrega el drive.",
+        "Las recompensas se repiten: una vez cobradas, CAMP SWEEP (Korvin), FLATS PATROL (Harl), HOLLOW COUNT (Ilsa Varga) y SALT IN THE WOUND (Lister) se pueden volver a tomar a las 20 horas.",
         "Cobralo en la app BANK de cualquier terminal 261.6.66: escribí insert drive (o hacé clic en la pista). Se saca un drive de tu inventario y su valor se acredita en tu saldo.",
         "Un drive dentro de una bolsa de repuesto no cuenta, y un drive que pasaría tu saldo por encima del límite se queda con vos.",
         "Hasta entonces es un objeto común: se puede tirar, cualquiera lo puede levantar, guardar en el depósito o perder al morir. Un drive le paga a quien lo enchufa.",
     ]),
+    "co_unpaid": L("No job pays {d} yet.", "Todavía ningún trabajo paga {d}."),
     "co_list": L("Contracts", "Contratos"), "co_giver": L("Giver", "Lo da"), "co_pays": L("Pays", "Paga"), "co_job": L("Job", "Trabajo"),
     "co_drives": L("Drives", "Drives"), "co_value": L("Value", "Valor"),
     "vdi_quest": L("Also from a board-style job: the VDI agent's {q} hands over a free Expedition Service instead of a drive.",
@@ -450,17 +457,41 @@ TX = {
     "ve_shop": L("MOTO · DUSTLINE is a small garage against the Caravan Yard's north fence. {who} sells the bikes and runs the crane; sold and craned bikes park on the painted bay in front ({spots} spots).",
                  "MOTO · DUSTLINE es un garaje chico contra el alambrado norte del Caravan Yard. {who} vende las motos y maneja la grúa; las motos vendidas y rescatadas se estacionan en la bahía pintada de enfrente ({spots} lugares)."),
     "ve_shop_rules": L([
-        "Buying: stand within reach of the dealer, pay with carried coins and then the bank, own fewer than {max} vehicles and leave a free spot in the bay. The new bike arrives with its starting fuel, a full frame and an empty hold.",
-        "Crane: hauls one of your stranded bikes of that kind (empty tank or wrecked frame, not ridden) from anywhere to the bay for {p} of its list price. It does not refuel: buy a can at the gate station.",
+        "Buying: stand within reach of the dealer, pay with carried coins and then the bank, own fewer than {max} vehicles and leave a free spot in the bay. The new bike arrives with its starting fuel or charge, a full frame and an empty hold.",
+        "The two Vantage bikes are VDI machines: Oksana has one of each per server run; when it is gone the shop shows SOLD OUT until the next restart.",
+        "Crane: hauls one of your stranded bikes of that kind (empty tank or battery, or wrecked frame, not ridden) from anywhere to the bay for {p} of its list price. It does not refuel or charge: buy a can at the gate station, or charge at the Caravan Yard post.",
         "No sale back to the shop; the crane picks the first stranded bike of the kind.",
     ], [
-        "Comprar: parate cerca del vendedor, pagá con monedas encima y después con el banco, tené menos de {max} vehículos y dejá un lugar libre en la bahía. La moto nueva llega con su combustible inicial, el chasis entero y el baúl vacío.",
-        "Grúa: trae a la bahía, desde donde esté, una de tus motos varadas de ese tipo (tanque vacío o chasis destruido, sin nadie arriba) por el {p} de su precio de lista. No carga combustible: comprá un bidón en la estación de la puerta.",
+        "Comprar: parate cerca del vendedor, pagá con monedas encima y después con el banco, tené menos de {max} vehículos y dejá un lugar libre en la bahía. La moto nueva llega con su combustible o carga inicial, el chasis entero y el baúl vacío.",
+        "Las dos Vantage son máquinas de VDI: Oksana tiene una de cada una por reinicio del servidor; cuando se vende, el taller muestra SOLD OUT hasta el próximo reinicio.",
+        "Grúa: trae a la bahía, desde donde esté, una de tus motos varadas de ese tipo (tanque o batería vacíos, o chasis destruido, sin nadie arriba) por el {p} de su precio de lista. No carga combustible ni batería: comprá un bidón en la estación de la puerta o cargá en el poste del Caravan Yard.",
         "El taller no recompra; la grúa elige la primera moto varada de ese tipo.",
     ]),
-    "ve_hold_t": L("The cargo motorcycle's hold", "El baúl de la moto de carga"),
-    "ve_hold_p": L("The {name} carries a hold of {c} cells and up to {kg} kg. Click the bike (or press I beside it) to open it like a ground bag: only its owner, within 4 m or riding it, flat items only (no bags). The hold is saved with the bike.",
-                   "La {name} lleva un baúl de {c} celdas y hasta {kg} kg. Hacé clic en la moto (o apretá I al lado) para abrirlo como una bolsa en el suelo: sólo su dueño, a menos de 4 m o arriba de ella, sólo objetos sueltos (sin bolsas). El baúl se guarda con la moto."),
+    "ve_bike": L("Bike", "Moto"), "ve_power": L("Power", "Energía"), "ve_store": L("Tank / battery (start / max)", "Tanque / batería (inicio / máx.)"),
+    "ve_use": L("Use per metre", "Consumo por metro"), "ve_range": L("Range when full", "Alcance lleno"),
+    "ve_stock1": L("1 per server run", "1 por reinicio del servidor"),
+    "pw_fuel": L("Fuel", "Combustible"), "pw_electric": L("Electric", "Eléctrica"), "pw_hybrid": L("Hybrid", "Híbrida"),
+    "ve_cmp_note": L("Cheapest first. Range is on a full tank and battery, on flat ground; the hybrid's counts the battery, the tank on the engine and what the engine puts back. All numbers are provisional.",
+                     "De la más barata a la más cara. El alcance es con tanque y batería llenos, en llano; el de la híbrida cuenta la batería, el tanque en motor y lo que el motor le devuelve. Todos los números son provisorios."),
+    "ve_keys_t": L("Keys: lending your bike", "Llaves: prestar tu moto"),
+    "ve_keys_p": L("A key is not an item: it is a list of who may ride your bike. Click or tap your own bike to open the KEYS window: it lists who holds a key (REVOKE each) and offers GIVE KEY to operators within 6 m and to your party members anywhere.",
+                   "Una llave no es un objeto: es una lista de quién puede manejar tu moto. Hacé clic o tocá tu propia moto para abrir la ventana KEYS: muestra quién tiene llave (REVOKE en cada uno) y ofrece GIVE KEY a los operadores a menos de 6 m y a los de tu grupo, estén donde estén."),
+    "ve_keys_rules": L([
+        "Up to 8 key holders per bike. A borrowed bike never counts toward the holder's own bikes.",
+        "A key holder may ride the bike and refuel or charge it (paying for it themselves). The cargo hold stays shut to them unless you switch on HOLD FOR KEY HOLDERS.",
+        "Only the owner calls the crane and gives or takes keys. Everything a holder does to the bike is saved with yours.",
+        "Revoke a key while they ride and they are put off where they are; the bike stays there.",
+        "If you log out while someone rides your bike, they keep riding until they get off; then the bike leaves with you.",
+    ], [
+        "Hasta 8 personas con llave por moto. Una moto prestada nunca cuenta como moto propia de quien la maneja.",
+        "Quien tiene llave puede manejarla y cargarle combustible o batería (lo paga él). El baúl sigue cerrado para esa persona salvo que actives HOLD FOR KEY HOLDERS.",
+        "Sólo el dueño llama a la grúa y da o quita llaves. Todo lo que el otro le hace a la moto se guarda con la tuya.",
+        "Si le sacás la llave mientras maneja, se baja donde está; la moto se queda ahí.",
+        "Si te desconectás mientras alguien maneja tu moto, sigue manejando hasta que se baja; después la moto se va con vos.",
+    ]),
+    "ve_hold_t": L("Bikes with a hold", "Motos con baúl"),
+    "ve_hold_p": L("The {name} carries a hold of {c} cells and up to {kg} kg. Click the bike (or press I beside it) to open it like a ground bag: its owner (and key holders, if the owner allows it), within 4 m or riding it, flat items only (no bags). The hold is saved with the bike.",
+                   "La {name} lleva un baúl de {c} celdas y hasta {kg} kg. Hacé clic en la moto (o apretá I al lado) para abrirlo como una bolsa en el suelo: su dueño (y quien tenga llave, si el dueño lo permite), a menos de 4 m o arriba de ella, sólo objetos sueltos (sin bolsas). El baúl se guarda con la moto."),
 
     # localizador de grupo (2026-12-25)
     "party_loc_t": L("Party locator", "Localizador de grupo"),
@@ -1009,8 +1040,11 @@ def page_contracts(lang):
     body += sec("list", t("co_list", lang), table([(t("quest", lang), "text"), (t("co_giver", lang), "text"), (t("co_job", lang), "text"), (t("co_pays", lang), "text"),
                                                    (t("xp", lang), "num")], rows, sortable=False, cls="wrap-cells"))
     drows = [[ilink(d["id"]), n(d["properties"]["drive_value"], lang) + " Metal", n(d.get("weight", 0), lang) + " kg", n(d["properties"].get("stack_size", 1), lang)]
-             for d in ITEMS.values() if item_cat(d["id"]) == "contract"]
-    body += sec("drives", t("co_drives", lang), table([(t("mx_item", lang), "text"), (t("co_value", lang), "num"), (t("weight", lang), "num"), (t("stack", lang), "num")], drows, sortable=False))
+             for d in sorted(ITEMS.values(), key=lambda d: d.get("properties", {}).get("drive_value", 0)) if item_cat(d["id"]) == "contract"]
+    paid = {g for q in QUESTS for g in [x["item"] for st in q.get("steps", []) for x in (st.get("grant") or {}).get("items", [])] + [ri["item"] for ri in q.get("reward_items", [])]}
+    unpaid = [d["id"] for d in ITEMS.values() if item_cat(d["id"]) == "contract" and d["id"] not in paid]
+    body += sec("drives", t("co_drives", lang), table([(t("mx_item", lang), "text"), (t("co_value", lang), "num"), (t("weight", lang), "num"), (t("stack", lang), "num")], drows, sortable=False)
+                + (f'<p class="wk-note">{t("co_unpaid", lang, d=", ".join(ilink(d) for d in unpaid))}</p>' if unpaid else ""))
     vq = next((q["id"] for q in QUESTS if q["id"] == "quest.vdi_expedition"), None)
     if vq:
         body += f'<p class="wk-note">{t("vdi_quest", lang, q=lk(vq))}</p>'
@@ -1023,34 +1057,74 @@ def page_vehicles(lang):
     shop_npc, shop = next(((k, v) for k, v in SHOPS.items() if v.get("vehicles")), (None, {}))
     vprice = {v["vehicle"]: v["buy"] for v in shop.get("vehicles", [])}
     frac = shop.get("crane", {}).get("fraction")
-    keys = [("seats", lambda v: n(v["seats"], lang)), ("max_speed", lambda v: n(v["max_speed"], lang) + " m/s"),
-            ("accel", lambda v: n(v["acceleration"], lang) + " m/s²"), ("decel", lambda v: n(v["deceleration"], lang) + " m/s²"),
-            ("turn", lambda v: n(v["turn_rate"], lang) + " rad/s"), ("fuel", lambda v: f'{n(v["starting_fuel"], lang)} / {n(v["max_fuel"], lang)} L'),
-            ("fuel_per_m", lambda v: n(v["fuel_per_meter"], lang) + " L"), ("range_start", lambda v: "≈ " + n(v["starting_fuel"] / v["fuel_per_meter"], lang) + " m"),
-            ("range_full", lambda v: "≈ " + n(v["max_fuel"] / v["fuel_per_meter"], lang) + " m"), ("low_fuel", lambda v: pct(v["low_fuel_fraction"], lang)),
-            ("durability", lambda v: n(v["max_durability"], lang)), ("ve_hold", lambda v: t("ve_hold_v", lang, c=n(v["cargo_cells"], lang), kg=n(v["cargo_max_kg"], lang)) if v.get("cargo_cells") else "—"),
-            ("ve_price", lambda v: price(vprice.get(v["id"]), lang)),
-            ("ve_crane", lambda v: price(math.ceil(vprice[v["id"]] * frac), lang) if frac and v["id"] in vprice else "—"),
-            ("mount_range", lambda v: n(v["mount_range"], lang) + " m")]
-    rows = [[e(t(k, lang))] + [f(v) for v in VEHICLES] for k, f in keys] + [["ID"] + [f'<code>{e(v["id"])}</code>' for v in VEHICLES]]
-    body = sec("machines", t("ve_cmp", lang), table([("", "text")] + [(v["display_name"], "text") for v in VEHICLES], rows, sortable=False))
+    # 0.11.0 (Vehicles v2): siete motos a combustible, electricas o hibrida; una fila por moto, de la mas barata a la mas cara.
+    def ptype(v):
+        return v.get("power_type", "fuel")
+
+    def store(v, start=False):
+        bits = []
+        if ptype(v) != "electric":
+            bits.append(f'{n(v["starting_fuel"], lang)} / {n(v["max_fuel"], lang)} L' if start else f'{n(v["max_fuel"], lang)} L')
+        if ptype(v) != "fuel":
+            bits.append(f'{n(v["starting_charge"], lang)} / {n(v["max_charge"], lang)} kWh' if start else f'{n(v["max_charge"], lang)} kWh')
+        return " + ".join(bits)
+
+    def use(v):
+        bits = []
+        if ptype(v) != "fuel":
+            bits.append(n(v["charge_per_meter"], lang) + " kWh")
+        if ptype(v) != "electric":
+            bits.append(n(engine(v), lang) + " L")
+        return " · ".join(bits)
+
+    def engine(v):
+        # La hibrida con el motor quema fuel_per_meter + hybrid_extra_fuel_per_meter (VehicleRules, docs/VEHICLES.md "Hybrid").
+        return round(v["fuel_per_meter"] + (v.get("hybrid_extra_fuel_per_meter", 0) if ptype(v) == "hybrid" else 0), 4)
+
+    def reach(v):
+        if ptype(v) == "fuel":
+            m = v["max_fuel"] / v["fuel_per_meter"]
+        elif ptype(v) == "electric":
+            m = v["max_charge"] / v["charge_per_meter"]
+        else:  # tanque en motor, mas la bateria llena y lo que el motor le devuelve
+            d = v["max_fuel"] / engine(v)
+            m = d + (v["max_charge"] + d * v.get("hybrid_charge_per_meter", 0)) / v["charge_per_meter"]
+        return "≈ " + n(round(m / 10) * 10, lang) + " m"
+
+    order = sorted(VEHICLES, key=lambda v: (vprice.get(v["id"], 10 ** 9), v["id"]))
+    stock = {g["vehicle"]: g.get("stock") for g in shop.get("vehicles", [])}
+    rows = [[f'<b id="{e(v["id"].split(".")[-1])}">{e(v["display_name"])}</b>',
+             price(vprice.get(v["id"]), lang) + (f' <small>{e(t("ve_stock1", lang))}</small>' if stock.get(v["id"]) == 1 else ""),
+             e(t("pw_" + ptype(v), lang)), n(v["max_speed"], lang) + " m/s", store(v, True), use(v), reach(v), n(v["max_durability"], lang),
+             t("ve_hold_v", lang, c=n(v["cargo_cells"], lang), kg=n(v["cargo_max_kg"], lang)) if v.get("cargo_cells") else "—",
+             price(math.ceil(vprice[v["id"]] * frac), lang) if frac and v["id"] in vprice else "—"] for v in order]
+    body = sec("machines", t("ve_cmp", lang), table([(t("ve_bike", lang), "text"), (t("ve_price", lang), "text"), (t("ve_power", lang), "text"), (t("max_speed", lang), "text"),
+                                                     (t("ve_store", lang), "text"), (t("ve_use", lang), "text"), (t("ve_range", lang), "text"), (t("durability", lang), "text"),
+                                                     (t("ve_hold", lang), "text"), (t("ve_crane", lang), "text")], rows, sortable=False)
+                + f'<p class="note">{e(t("ve_cmp_note", lang))}</p>')
     v0 = VEH.get("vehicle.motorcycle", VEHICLES[0])
+    hyb = next((v for v in VEHICLES if ptype(v) == "hybrid"), None)
     lis = [t("v_get", lang), t("v_controls", lang, r=n(v0["mount_range"], lang)), t("v_fuel", lang, f=n(v0["fuel_per_meter"], lang), m=n(1 / v0["fuel_per_meter"], lang)),
-           t("v_empty", lang, low=pct(v0["low_fuel_fraction"], lang)), t("v_rules", lang), t("v_owner", lang)]
+           t("v_power", lang)]
+    if hyb:
+        lis.append(t("v_hybrid", lang, name=hyb["display_name"], r=pct(hyb.get("hybrid_resume_fraction", 0.5), lang)))
+    lis += [t("v_empty", lang, low=pct(v0["low_fuel_fraction"], lang)), t("v_rules", lang), t("v_owner", lang)]
     body += sec("rules", t("v_rules_t", lang), ul([e(x) for x in lis]))
+    body += sec("keys", t("ve_keys_t", lang), f'<p>{e(t("ve_keys_p", lang))}</p>' + ul([e(x) for x in lst("ve_keys_rules", lang)]))
     if shop_npc:
         bay = next((b for fl in FLOORS.values() for b in fl.get("vehicle_bays", []) if b["id"] == shop.get("bay")), {})
         body += sec("bike-shop", t("ve_shop_t", lang), f'<p>{t("ve_shop", lang, who=lk(shop_npc), spots=n(bay.get("spots", 3), lang))}</p>'
                     + ul([e(x) for x in lst("ve_shop_rules", lang, max=n(C("MAX_OWNED", 4), lang), p=pct(frac or 0.3, lang))]) + f'<p class="note">{e(t("mx_provisional", lang))}</p>')
-    for v in VEHICLES:
-        if v.get("cargo_cells"):
-            body += sec("hold", t("ve_hold_t", lang), f'<p>{e(t("ve_hold_p", lang, name=v["display_name"], c=n(v["cargo_cells"], lang), kg=n(v["cargo_max_kg"], lang)))}</p>')
+    holds = [v for v in order if v.get("cargo_cells")]
+    if holds:
+        body += sec("hold", t("ve_hold_t", lang), "".join(f'<p>{e(t("ve_hold_p", lang, name=v["display_name"], c=n(v["cargo_cells"], lang), kg=n(v["cargo_max_kg"], lang)))}</p>' for v in holds))
     can = ITEMS.get("item.fuel.gas_can", {})
     cap = can.get("properties", {}).get("fuel_capacity", 20)
+    pk = ITEMS.get("item.fuel.power_pack", {}).get("properties", {}).get("charge_capacity")
     body += sec("refuel", t("refuel_t", lang), f'<p>{e(t("v_refuel", lang))}</p>'
-                + ul([f'{lk(st["zone_id"])}: <b>{e(st["name"])}</b> · {n(st["price_per_litre"], lang)} Metal/L · '
-                      + " · ".join(f'{e(v["display_name"])} ≈ {n(math.ceil(v["max_fuel"] * st["price_per_litre"]), lang)} Metal' for v in VEHICLES) for st in K.FUEL_STATIONS]
-                     + [f'{lk("item.fuel.gas_can")}: {n(cap, lang)} L ≈ ' + " · ".join(f'{n(cap / v["fuel_per_meter"], lang)} m ({e(v["display_name"])})' for v in VEHICLES)])
+                + ul([f'{lk(st["zone_id"])}: <b>{e(st["name"])}</b> · {K.station_prices(st, lang)}' for st in K.FUEL_STATIONS]
+                     + [f'{lk("item.fuel.gas_can")}: {n(cap, lang)} L ≈ ' + " · ".join(f'{n(cap / v["fuel_per_meter"], lang)} m ({e(v["display_name"])})' for v in order if ptype(v) != "electric")]
+                     + ([f'{lk("item.fuel.power_pack")}: {n(pk, lang)} kWh ≈ ' + " · ".join(f'{n(pk / v["charge_per_meter"], lang)} m ({e(v["display_name"])})' for v in order if ptype(v) != "fuel")] if pk else []))
                 + f'<p><a class="btn" href="fuel.html">{e(t("m_fuel", lang))}</a></p>')
     kinds = {}
     for tr in K.REGION.get("transitions", []):
@@ -1066,8 +1140,8 @@ def page_vehicles(lang):
     body += sec("planned", t("soon", lang), ul([e(x) for x in W["v_planned"][lang]]))
     box = infobox(t("ve_shop_t", lang), '<img class="wk-icon" src="../../assets/img/concept/machine_mule.jpg" alt="" loading="lazy">',
                   [(t("mx_trader", lang), lk(shop_npc) if shop_npc else ""), (t("zone", lang), lk("zone.dustline"))]
-                  + [(v["display_name"], price(vprice.get(v["id"]), lang)) for v in VEHICLES])
-    body += seealso(lang, [f'<a href="fuel.html">{e(t("m_fuel", lang))}</a>', lk("item.fuel.gas_can"), lk(shop_npc) if shop_npc else "", mlink("trading", lang),
+                  + [(v["display_name"], price(vprice.get(v["id"]), lang)) for v in order])
+    body += seealso(lang, [f'<a href="fuel.html">{e(t("m_fuel", lang))}</a>', lk("item.fuel.gas_can"), lk("item.fuel.power_pack") if "item.fuel.power_pack" in ITEMS else "", lk(shop_npc) if shop_npc else "", mlink("trading", lang),
                            f'<a href="../world.html#machines">{e(t("excavators", lang))}</a>', lk("zone.frontier_road_east")])
     return K.mech_article(lang, "vehicles", t("vehicles_lead", lang), body, box)
 

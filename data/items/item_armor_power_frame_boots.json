@@ -5,7 +5,7 @@
   "description": "Heavy steel-capped work boots with actuator straps over the ankle. They hold you on your feet under a hit and slow you a little.",
   "visual_id": "visual.armor.power_frame",
   "properties": {
-    "armor_defense": 3,
+    "armor_defense": 4,
     "resistance_bonus": 0,
     "speed_modifier": -0.05
   },

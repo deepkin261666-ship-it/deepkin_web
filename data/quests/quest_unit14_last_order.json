@@ -1,0 +1,57 @@
+{
+  "id": "quest.unit14_last_order",
+  "version": 1,
+  "title": "UNIT 14'S LAST ORDER",
+  "giver": "npc.underworks_vdi_android",
+  "offer": {
+    "text": "OPERATOR. THIS UNIT HAS A STANDING ORDER IT CANNOT COMPLETE. ORDER 7/3/2: HOLD THE CAGE FOR SURVEY TEAM 3. THIS UNIT'S MEMORY IS DAMAGED. A COPY OF ITS ORDER CACHE WAS LEFT IN A CASE AT THE BORE FOOT, LEVEL MINUS 2, BESIDE THE CAGE. PLEASE RETRIEVE IT AND READ IT. THEN TELL THIS UNIT WHAT IT SAYS. THIS UNIT WOULD BE GRATEFUL.",
+    "accept": "I'll get your memory.",
+    "decline": "Not now, Unit 14."
+  },
+  "reward": {
+    "xp": 400
+  },
+  "reward_items": [
+    {
+      "item": "item.contract.drive_500",
+      "quantity": 1
+    }
+  ],
+  "steps": [
+    {
+      "id": "memory",
+      "objective": "Find Unit 14's memory case at the C-3 Bore Foot and read it",
+      "goal": {
+        "type": "read_item",
+        "target": "item.log.vdi_unit14_memory"
+      },
+      "lines": "BORE CAGE, DOWN ONE STOP, TO THE BORE FOOT. THE CASE IS BESIDE THE CAGE, NEAR THE CREW CRATES. THE BORE FOOT IS NOT SAFE FOR PERSONNEL WITHOUT BADGES. NO PERSONNEL HAVE BADGES. PLEASE TAKE CARE."
+    },
+    {
+      "id": "return",
+      "objective": "Tell Unit 14 at the C-3 Bore Station what its memory says",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.underworks_vdi_android"
+      },
+      "highlight": {
+        "npc": "npc.underworks_vdi_android"
+      },
+      "lines": "... MEMORY RESTORED. SURVEY TEAM 3. FOUR PERSONNEL. THREE KNOCKS, THEN FOUR. THIS UNIT HAD FORGOTTEN THE KNOCK. THANK YOU, OPERATOR. THE VDI OFFICE IN DUSTLINE STILL HOLDS SURVEY TEAM 3'S CONTRACT. PLEASE REPORT THE TEAM AS FOUND. LOST IS ALSO A KIND OF FOUND.",
+      "reply": "They knocked, Unit 14."
+    },
+    {
+      "id": "report",
+      "objective": "Report Survey Team 3 to the VDI agent in Dustline",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.dustline_vdi_agent"
+      },
+      "highlight": {
+        "npc": "npc.dustline_vdi_agent"
+      },
+      "lines": "Survey Team 3. That file's been open since before my grandmother signed on. A line android kept the order for a hundred years? Hm. The company pays out on closed files, so here: the team's completion bonus, on a drive. And the Deep Survey shaft behind the basalt seal in C-3's east tunnel: if Team 3 went that way, the company would like to know what they found. Officially, it wouldn't.",
+      "reply": "Close the file."
+    }
+  ]
+}

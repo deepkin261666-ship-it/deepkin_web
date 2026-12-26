@@ -1,0 +1,22 @@
+{
+  "id": "item.weapon.vane_knives",
+  "display_name": "Vane Knives",
+  "equipment_slot": "primary_weapon",
+  "description": "A pair of curved, ring-handled knives, one in each hand. Faster than the eye in close and made for finishing. Tier II (Field): level 8, Short Blades 10.",
+  "visual_id": "visual.weapon.vane_knives",
+  "weapon_type": "melee",
+  "weapon_family": "skill.blades",
+  "hands": 2,
+  "gear_tier": 2,
+  "requirements": {
+    "minimum_skills": {
+      "skill.blades": 10
+    }
+  },
+  "properties": {
+    "base_damage": 9,
+    "attack_range": 1.7,
+    "attack_interval": 0.4
+  },
+  "weight": 1.6
+}

@@ -1,0 +1,24 @@
+{
+  "id": "item.weapon.field_carbine",
+  "display_name": "Field Carbine",
+  "equipment_slot": "primary_weapon",
+  "description": "A belt-fed carbine in hazard yellow, Company surplus. Light rounds, a fast cycle and the range to keep it up. Tier II (Field): level 8, Firearms 10.",
+  "visual_id": "visual.weapon.field_carbine",
+  "weapon_type": "ranged",
+  "weapon_family": "skill.firearms",
+  "hands": 2,
+  "ammo_item_id": "item.ammunition.field_round",
+  "gear_tier": 2,
+  "requirements": {
+    "minimum_skills": {
+      "skill.firearms": 10
+    }
+  },
+  "properties": {
+    "base_damage": 14,
+    "attack_range": 10.0,
+    "attack_interval": 0.62,
+    "aim_width": 1.2
+  },
+  "weight": 5.0
+}

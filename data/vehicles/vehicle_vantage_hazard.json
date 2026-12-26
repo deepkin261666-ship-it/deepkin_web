@@ -1,0 +1,46 @@
+{
+	"id": "vehicle.vantage_hazard",
+	"display_name": "Vantage Hazard",
+	"seats": 1,
+	"power_type": "hybrid",
+	"max_speed": 12.0,
+	"acceleration": 11.0,
+	"deceleration": 15.0,
+	"turn_rate": 5.6,
+	"max_fuel": 50.0,
+	"starting_fuel": 35.0,
+	"fuel_per_meter": 0.055,
+	"low_fuel_fraction": 0.2,
+	"max_charge": 5.0,
+	"starting_charge": 3.5,
+	"charge_per_meter": 0.005,
+	"low_charge_fraction": 0.2,
+	"hybrid_charge_per_meter": 0.0015,
+	"hybrid_extra_fuel_per_meter": 0.012,
+	"hybrid_resume_fraction": 0.5,
+	"max_durability": 100,
+	"mount_range": 2.5,
+	"dismount_distance": 1.4,
+	"visual": {
+		"model": "res://assets/game/vehicles/vantage_hazard/vantage_hazard.glb",
+		"yaw_offset_degrees": -90.0,
+		"seat_height": 0.0,
+		"seat_back": 0.0,
+		"hips": [
+			0.0,
+			0.8,
+			0.22
+		],
+		"grip": [
+			0.29,
+			0.9,
+			-0.3
+		],
+		"peg": [
+			0.22,
+			0.32,
+			0.1
+		],
+		"lean_degrees": 20.0
+	}
+}

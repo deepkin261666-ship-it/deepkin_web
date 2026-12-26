@@ -60,6 +60,22 @@ ITEM_ES_P8 = {
     "item.container.vdi_cache": "Un casillero de suministros de Vantage Deep Industries dejado en un piso de excavación. Los pisos más hondos tienen mejor stock. Lo que hay adentro es sólo tuyo. (Provisorio.)",
     "item.container.warlord_strongbox": "El cofre del propio Warlord, abulonado al piso de su salón. Cada operador puede abrirlo una vez: lo primero que sacás lo reclama, y después queda vacío para vos.",
     "item.contract.drive_1500": "Un pendrive con costra de sal y un sello de lacre rojo sobre el puerto: el pago de un empleador en cripto, 1500 Metal. Insertalo en la app BANK de cualquier terminal 261.6.66 (INSERT DRIVE) para acreditarlo en tu cuenta; el banco borra el pendrive y se lo queda.",
+    "item.contract.drive_150": "Un pendrive barato con una mancha de cera amarilla sobre el puerto: un pago chico en cripto, 150 Metal. Insertalo en la app BANK de cualquier terminal 261.6.66 (INSERT DRIVE) para acreditarlo en tu cuenta; el banco borra el pendrive y se lo queda.",
+    "item.contract.drive_500": "Un pendrive abollado con un sello de cera verde sobre el puerto: el pago de un empleador en cripto, 500 Metal. Insertalo en la app BANK de cualquier terminal 261.6.66 (INSERT DRIVE) para acreditarlo en tu cuenta; el banco borra el pendrive y se lo queda.",
+    "item.contract.drive_1000": "Un pendrive pesado con un sello de cera negra sobre el puerto: el pago de un empleador en cripto, 1000 Metal. Insertalo en la app BANK de cualquier terminal 261.6.66 (INSERT DRIVE) para acreditarlo en tu cuenta; el banco borra el pendrive y se lo queda.",
+    # 0.11.0: armas de Rango II-III (juego 2026-12-26, docs/ITEMS.md "Tier II–III weapons"), power pack y el log de Unit 14
+    "item.weapon.haul_cleaver": "Una cuchilla ancha de cuadrilla de acarreo, con el lomo en gancho: lo bastante pesada para cortar cable y lo bastante liviana para seguir con el escudo arriba. Rango II (Field): nivel 8, Hojas 10.",
+    "item.weapon.piston_maul": "Una maza de cuadrilla ferroviaria con una cabeza nueva, un bloque de acero forjado a pistón. Lenta, a dos manos, y frena lo que toca. Rango II (Field): nivel 8, Contundente 10.",
+    "item.weapon.rivet_cannon": "Una remachadora neumática de una mano con un caño largo con deflectores, reconstruida para tirar remaches calientes hasta 9 m. El arma de mano de La Forja: un arma en una mano y un escudo en la otra. Rango II (Field): nivel 8, Armas de fuego 10.",
+    "item.weapon.field_carbine": "Una carabina alimentada por cinta, amarillo peligro, sobrante de la Compañía. Balas livianas, ciclo rápido y alcance para sostenerlo. Rango II (Field): nivel 8, Armas de fuego 10.",
+    "item.weapon.survey_longrifle": "Un rifle de relevamiento de caño largo con culata tallada a mano, más viejo que la Compañía. Un solo tiro pesado, hasta 15 m. Rango II (Field): nivel 8, Precisión 10.",
+    "item.weapon.arc_emitter": "Un rifle de bobina que tira una descarga desde la celda que llevás puesta. No usa balas: cada tiro gasta 1,9 de energía y pega 15% más fuerte mientras la celda está por encima de la mitad (Overcharge). Rango II (Field): nivel 8, Tecnología 10.",
+    "item.weapon.vane_knives": "Un par de cuchillos curvos con mango de anillo, uno en cada mano. Más rápidos que el ojo de cerca y hechos para rematar. Rango II (Field): nivel 8, Hojas cortas 10.",
+    "item.weapon.strata_katana": "Una hoja larga de la Compañía, de acero oscuro en capas, a una mano, con un alcance un poco mayor que el de una cuchilla. Rango III (Company): nivel 15, Hojas 20.",
+    "item.weapon.nightwire_knife": "Un cuchillo de combate pesado con empuñadura de cuero anillada, el que llevan las cuadrillas de Relay por debajo del nivel 140. Rápido, a una mano, letal contra un blanco solo. Rango III (Company): nivel 15, Hojas cortas 20.",
+    "item.weapon.press_hammer": "Un martillo de guerra forjado en prensa, con una bobina que brilla en el bloque, hecho con el pistón de una estampadora. A dos manos y aplastante. Rango III (Company): nivel 15, Contundente 20.",
+    "item.fuel.power_pack": "Un bidón sellado de 4 kWh con enchufe para vehículos. Llenalo en un poste de carga y volcalo en una moto eléctrica o híbrida que tengas cerca (clic derecho o en una tecla rápida: Charge vehicle). No carga celdas del traje.",
+    "item.log.vdi_unit14_memory": "El módulo de memoria de un androide de línea, cableado a una tablet de campo, dejado en un estuche de documentos en el Bore Foot de C-3, al lado de la jaula del pozo. Unit 14 guardó acá una copia de sus últimas órdenes. Lore provisorio.",
     "item.contract.drive_800": "Un pendrive rayado con un sello de lacre sobre el puerto: el pago de un empleador en cripto, 800 Metal. Insertalo en la app BANK de cualquier terminal 261.6.66 (INSERT DRIVE) para acreditarlo en tu cuenta; el banco borra el pendrive y se lo queda.",
     "item.service.expedition_service": "Una tablet de campo de Vantage Deep Industries con una excavación paga cargada. Usala en terreno abierto de un mapa salvaje (no en un camino, en un asentamiento ni cerca de un pasaje) y a los pocos segundos baja del cielo un drillship de VDI, trece metros delante tuyo. Sos su Dueño: entrá por la puerta, corré el software VDI Excavation en la terminal, cargá baterías y bidones de nafta en sus reservas y bajalo piso por piso. \"We go where the world ends.\" Se gasta al llamar a la nave.",
     # Drones
@@ -339,6 +355,20 @@ FACTION_ES_P8 = {
 }
 
 QUEST_ES_P8 = {
+    # 0.11.0 (QUESTS_2 Phase 0, juego 2026-12-26)
+    "quest.acid_burns": {"cull": "Matá Acid Spitters en el Saltpan o en los bancos de C-3", "report": "Avisale a Doc Amari en Pump Station 9"},
+    "quest.its_listening": {"shaft_3": "Leé el VDI Shift Log del estuche de documentos del Pozo 3, en el Scarp",
+                            "low_sun": "Leé el memo de VDI LOW SUN del piso 3 de The Deep Survey", "report": "Contale al Hermit del ADIT 1 lo que leíste"},
+    "quest.news_costs_extra": {"cull": "Matá Tribal Bugs en los hoodoos del noroeste del Saltpan", "report": "Avisale a Harl en la parada de Frontier Road"},
+    "quest.read_the_rock": {"split": "Partí una roca en el banco de ensayo de la vieja Tamsin, en Pump Station 9", "report": "Contale a la vieja Tamsin lo que leíste en ella"},
+    "quest.signal_check": {"scarp": "Llegá al Scarp, subiendo por el elevador del Pozo 3", "saltpan": "Llegá al Saltpan", "report": "Avisale a Oda en las consolas de señal del Outpost"},
+    "quest.the_den": {"kill": "Matá al Ravager de la cámara este de The Shallows", "report": "Avisale a Korvin en la puerta del Outpost"},
+    "quest.unit14_last_order": {"memory": "Encontrá el estuche con la memoria de Unit 14 en el Bore Foot de C-3 y leela",
+                                "return": "Contale a Unit 14, en la Bore Station de C-3, lo que dice su memoria", "report": "Informale al agente de VDI en Dustline lo del Survey Team 3"},
+    "quest.contract_switchyard": {"kill": "Matá al Chopper en el Switchyard, el último piso de The Pump Works", "redeem": "Cobrá tu pago con Lister en el tablero de contratos"},
+    "quest.bounty_camp_sweep": {"cull": "Matá scavengers Castoff en los campamentos del Scarp, el Saltpan, Frontier Road o The Shallows", "redeem": "Cobrá la recompensa con Korvin en la puerta del Outpost"},
+    "quest.bounty_flats_patrol": {"cull": "Matá mutantes del Saltpan (Brood, Zombine, Acid Spitter, Ripper) en las salinas o en los bancos de C-3", "redeem": "Cobrá la recompensa con Harl en la parada de Frontier Road"},
+    "quest.bounty_hollow_count": {"cull": "Matá Hollow Men en Haul Level 140 o en Haul East", "redeem": "Cobrá la recompensa con Ilsa Varga en Pump Station 9"},
     "quest.bounty_saltbacks": {
         "cull": "Matá Saltback Beetles o Brine Grubs en The Underworks, debajo del Salt Pit",
         "redeem": "Cobrá la recompensa con Lister en el tablero de contratos",

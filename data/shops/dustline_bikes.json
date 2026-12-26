@@ -1,12 +1,17 @@
 {
-  "comment": "The Dustline bike shop (2026-10-13, NEXT_SESSION 3b, docs/VEHICLES.md \"Bike shop\"). \"vehicles\": definitions sold (price in whole Metal, paid in carried coins); they are parked at the shop's bay (floor data \"vehicle_bays\", tools/author_dustline.py). \"crane\": hauls one of the operator's stranded (empty or wrecked) vehicles of a kind sold here to the bay for fraction × its list price, also paid in carried coins. Provisional balance.",
+  "comment": "The Dustline bike shop (2026-10-13, NEXT_SESSION 3b, docs/VEHICLES.md \"Bike shop\"). \"vehicles\": definitions sold (price in whole Metal, paid in carried coins); they are parked at the shop's bay (floor data \"vehicle_bays\", tools/author_dustline.py). \"crane\": hauls one of the operator's stranded (empty or wrecked) vehicles of a kind sold here to the bay for fraction \u00d7 its list price, also paid in carried coins. Provisional balance. Vehicles v2 (2026-12-26, docs/design/VEHICLES_V2.md \u00a73): seven bikes from the 1 500 Scrapper to the 12 000 Turbine; the two Vantage (VDI) bikes have \"stock\": 1 per server run (coins only, owner decision 2026-12-26).",
   "shops": {
     "npc.dustline_bike_dealer": {
       "bank": true,
       "goods": [],
       "vehicles": [
+        {"vehicle": "vehicle.scrapper", "buy": 1500},
+        {"vehicle": "vehicle.vdi_commuter", "buy": 2000},
         {"vehicle": "vehicle.motorcycle", "buy": 2500},
-        {"vehicle": "vehicle.cargo_motorcycle", "buy": 4500}
+        {"vehicle": "vehicle.cargo_motorcycle", "buy": 4500},
+        {"vehicle": "vehicle.vantage_hazard", "buy": 7000, "stock": 1},
+        {"vehicle": "vehicle.vantage_nightline", "buy": 9500, "stock": 1},
+        {"vehicle": "vehicle.turbine", "buy": 12000}
       ],
       "crane": {"fraction": 0.3},
       "bay": "bay.dustline.bike_shop"

@@ -1,0 +1,51 @@
+{
+  "id": "quest.bounty_camp_sweep",
+  "version": 1,
+  "title": "CAMP SWEEP",
+  "giver": "npc.outpost_gate_guard",
+  "requires": [
+    "quest.the_den"
+  ],
+  "offer": {
+    "text": "Standing paper. Castoff scavengers camp along every road out of here: the Scarp, the Saltpan, Frontier Road, the Shallows. They pick off anyone walking alone. Ten of them, any camp, and the Outpost pays a small drive. Bring friends; anyone who's with you when one drops counts it. Same paper again tomorrow.",
+    "accept": "Ten scavengers.",
+    "decline": "Not today."
+  },
+  "reward": {
+    "xp": 150
+  },
+  "reward_items": [
+    {
+      "item": "item.contract.drive_150",
+      "quantity": 1
+    }
+  ],
+  "repeatable": {
+    "cooldown_seconds": 72000
+  },
+  "steps": [
+    {
+      "id": "cull",
+      "objective": "Kill Castoff scavengers at the camps on the Scarp, Saltpan, Frontier Road or Shallows",
+      "goal": {
+        "type": "kill",
+        "target": "npc.scavenger",
+        "count": 10
+      },
+      "lines": "The camps on the Scarp by Shaft 3, out on the Saltpan, along Frontier Road and down in the Shallows. They're people, not monsters, which makes them worse: they run when they're losing and come back with friends. Ten."
+    },
+    {
+      "id": "redeem",
+      "objective": "Collect the bounty from Korvin at the Outpost gate",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.outpost_gate_guard"
+      },
+      "highlight": {
+        "npc": "npc.outpost_gate_guard"
+      },
+      "lines": "Ten fewer on the roads. Small paper, small drive: BANK app, INSERT DRIVE. They'll be back by tomorrow. They always are.",
+      "reply": "Pay up."
+    }
+  ]
+}

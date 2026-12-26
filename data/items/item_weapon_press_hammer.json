@@ -1,0 +1,24 @@
+{
+  "id": "item.weapon.press_hammer",
+  "display_name": "Press Hammer",
+  "equipment_slot": "primary_weapon",
+  "description": "A press-forged war hammer with a glowing coil in its block, built from a stamping-press ram. Two-handed and crushing. Tier III (Company): level 15, Blunt 20.",
+  "visual_id": "visual.weapon.press_hammer",
+  "weapon_type": "melee",
+  "weapon_family": "skill.blunt",
+  "hands": 2,
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_skills": {
+      "skill.blunt": 20
+    }
+  },
+  "properties": {
+    "base_damage": 47,
+    "attack_range": 2.6,
+    "attack_interval": 1.4,
+    "stagger_bonus": 0.15,
+    "armored_damage_bonus": 0.2
+  },
+  "weight": 8.0
+}

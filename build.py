@@ -776,8 +776,8 @@ def page_operators(lang):
     table = (f'<div class="tablewrap"><table class="cmp chips"><thead><tr><th>{"Chip" if en else "Chip"}</th><th>{u("energy", lang)}</th><th>{u("cooldown", lang)}</th>'
              f'<th>{"Damage" if en else "Daño"}</th><th>{u("passive", lang)}</th><th>{"Key skills" if en else "Habilidades clave"}</th></tr></thead><tbody>{rows}</tbody></table></div>')
     case = ITEMS.get("item.container.chip_case")
-    where = [("Old Brannock hands you your first one: the chip case beside the newcomer crates at the Outpost holds all four, and you take one, free. Choose well." if en
-              else "El viejo Brannock te da el primero: el estuche de chips junto a los cajones de recién llegados en el Outpost tiene los cuatro, y te llevás uno, gratis. Elegí bien.")]
+    where = [("Old Brannock hands you your first one: the chip case beside the Starter Crate at the Outpost holds all four, and you take one, free. Choose well." if en
+              else "El viejo Brannock te da el primero: el estuche de chips junto al Starter Crate en el Outpost tiene los cuatro, y te llevás uno, gratis. Elegí bien.")]
     chips_sec = (section_title("chips", "MOD I", "Power chips" if en else "Chips de poder", chips_lead)
                  + table + f'<ul class="plain rules">{"".join(f"<li>{e(r)}</li>" for r in rules)}</ul>'
                  + f'<p class="note">{e(where[0])} {"The other three are bought in Dustline or found below; each chip page lists where." if en else "Los otros tres se compran en Dustline o se encuentran abajo; cada chip dice dónde."}'
@@ -1144,8 +1144,8 @@ def sec_generic(anchor, its, lang):
             cb = p.get("carry_bonus", 0)
             slot = SLOTS.get(i.get("equipment_slot"), {}).get(lang, "—")
             return [name_td(i, lang), td(e(slot)), td(capt, capv, True), td("+" + num(cb, lang) + " kg" if cb else "—", cb, True),
-                    weight_td(i, lang), td(where_to_get(i, lang))], slot
-        head = [name_h, (u("slot", lang), "text"), (u("capacity", lang), "num"), (u("carry", lang), "num"), wt_h, where_h]
+                    tier_td(i, lang), weight_td(i, lang), td(where_to_get(i, lang))], slot
+        head = [name_h, (u("slot", lang), "text"), (u("capacity", lang), "num"), (u("carry", lang), "num"), tier_h, wt_h, where_h]
         return simple_section(sorted(its, key=lambda i: (i.get("equipment_slot", ""), i["display_name"])), lang, anchor, head, cells)
     if anchor == "tools":
         def cells(i):
@@ -1673,8 +1673,8 @@ def page_manual(lang):
     <p><b>{u('energy', lang)}</b> = {num(int(ob['energy']), lang)} × {'level factor × cell rating / 100' if en else 'factor de nivel × potencia de la celda / 100'}</p>
     <p><b>{u('move_speed', lang)}</b> = {num(ob['speed'], lang)} m/s × {'gear (−25% … +15%)' if en else 'equipo (−25% … +15%)'}</p>
   </div>
-  <div class="panel"><p>{'Pick an accent and a headgear when you create your operator. Old Brannock lets you take one of four power chips from the case beside the newcomer crates: Bastion, Long Shot, Bloom or Overload. It goes in MOD I; swap it out of combat.' if en
-      else 'Al crear tu operador elegís un acento y un equipo de cabeza. El viejo Brannock te deja llevar uno de los cuatro chips de poder del estuche que está junto a los cajones de recién llegados: Bastion, Long Shot, Bloom u Overload. Va en MOD I; cambialo fuera de combate.'}</p>
+  <div class="panel"><p>{'Pick an accent and a headgear when you create your operator. Old Brannock lets you take one of four power chips from the case beside the Starter Crate: Bastion, Long Shot, Bloom or Overload. It goes in MOD I; swap it out of combat.' if en
+      else 'Al crear tu operador elegís un acento y un equipo de cabeza. El viejo Brannock te deja llevar uno de los cuatro chips de poder del estuche que está junto al Starter Crate: Bastion, Long Shot, Bloom u Overload. Va en MOD I; cambialo fuera de combate.'}</p>
     <a class="textlink" href="operators.html">{u('meet_operators', lang)} {svg('arrow')}</a></div>
 </div>
 
@@ -1704,8 +1704,8 @@ def page_manual(lang):
   <div class="panel"><p class="kicker">{'Ranged weapons' if en else 'Armas a distancia'}</p>
     <p>{'Every ranged weapon (rifles, the shotgun, the Longshot, the Relay and Synapse carbines, the Spore Projector) fires along your aim. On desktop, left-click fires at the cursor and holding it keeps firing at the weapon\'s rate; Space does the same. Clicking an enemy only aims at its body. A shot strikes the first creature on its line (each gun has its own width; the Longshot is the narrowest) or, for the shotgun, inside its cone; walls stop it, and a miss still spends the round.' if en
         else 'Toda arma a distancia (rifles, la escopeta, el Longshot, las carabinas Relay y Synapse, el Spore Projector) dispara a lo largo de tu puntería. En la computadora, el clic izquierdo dispara al cursor y mantenerlo sigue disparando al ritmo del arma; la barra espaciadora hace lo mismo. Hacer clic en un enemigo sólo apunta a su cuerpo. El disparo le pega a la primera criatura en su línea (cada arma tiene su ancho; el Longshot es el más fino) o, con la escopeta, adentro de su cono; las paredes lo frenan, y un disparo errado igual gasta la bala.'}</p>
-    <p>{'On a touchscreen, hold ATTACK: the aim line points at the nearest enemy in front of you, drag your thumb off the button to steer it, release to fire, or slide back onto the button to cancel (it turns red).' if en
-        else 'En pantalla táctil, mantené ATTACK: la línea de puntería apunta al enemigo más cercano delante tuyo, arrastrá el pulgar fuera del botón para moverla, soltá para disparar, o volvé a pasar por el botón para cancelar (se pone rojo).'}</p></div>
+    <p>{'On a touchscreen, hold ATTACK: the aim line points at the nearest enemy in front of you. A short drag in any direction steers it (the aim follows your thumb, so turning right round is easy), release to fire, or slide back to where you pressed to cancel (it turns red).' if en
+        else 'En pantalla táctil, mantené ATTACK: la línea de puntería apunta al enemigo más cercano delante tuyo. Un arrastre corto para cualquier lado la mueve (la puntería sigue a tu pulgar, así que darte vuelta es fácil), soltá para disparar, o volvé a donde apretaste para cancelar (se pone rojo).'}</p></div>
   <div class="panel"><p class="kicker">{'Melee weapons' if en else 'Cuerpo a cuerpo'}</p>
     <p>{'Melee is unchanged in the rules: Space strikes the nearest enemy, and right-click plus left-click strikes along the cursor\'s arc. The swings are new: a wind-up, the strike, a follow-through and recovery, forehand and backhand in turn with an overhead or a thrust on long chains. Knives flick, blades slash, hammers and axes swing wide and heavy, chainsaws grind; with a one-handed weapon and no shield your free arm hangs low and counter-swings. It is presentation only: damage and timing are what the server decides, as before.' if en
         else 'Las reglas del cuerpo a cuerpo no cambian: la barra espaciadora golpea al enemigo más cercano, y clic derecho más clic izquierdo golpea en el arco del cursor. Lo nuevo son los golpes: un amague, el golpe, el seguimiento y la vuelta, de derecha y de revés por turnos, con uno por arriba o una estocada en las cadenas largas. Los cuchillos cortan rápido, las hojas tajean, los martillos y las hachas barren amplio y pesado, las motosierras muelen; con un arma de una mano y sin escudo, el brazo libre cuelga bajo y acompaña el golpe. Es sólo presentación: el daño y los tiempos los decide el servidor, como siempre.'}</p></div>
@@ -1774,8 +1774,8 @@ def page_manual(lang):
 <div class="cls-grid">
   <div class="panel"><p>{'On a touchscreen the title says TOUCH ANYWHERE instead of PRESS ANY KEY, and switches back as soon as you use a physical keyboard or mouse. On the login and the name screens the form slides up above the phone\'s keyboard so the field you type in and the SIGN IN or CREATE button stay in view; the keyboard\'s Go moves to the next empty field and signs in from the last one. The server field opens a web-address keyboard, the port a number pad.' if en
       else 'En una pantalla táctil el título dice TOUCH ANYWHERE en vez de PRESS ANY KEY, y vuelve a cambiar en cuanto usás un teclado o un mouse físico. En la pantalla de inicio de sesión y en la del nombre, el formulario sube por encima del teclado del teléfono para que el campo en el que escribís y el botón SIGN IN o CREATE queden a la vista; el Ir del teclado pasa al siguiente campo vacío e inicia sesión desde el último. El campo del servidor abre un teclado de direcciones web y el del puerto uno numérico.'}</p></div>
-  <div class="panel"><p>{'In the field a stick on the left walks you; the bar\'s tiles are buttons (ATTACK, DASH, POWER, LANTERN, DRILL, LOOT, PASSAGE, LOADOUT, SKILLS). With a ranged weapon, hold ATTACK to aim, drag off it to steer and release to fire; with a melee weapon ATTACK strikes the nearest enemy. You keep walking while you aim.' if en
-      else 'En el campo, un joystick a la izquierda te hace caminar; las casillas de la barra son botones (ATTACK, DASH, POWER, LANTERN, DRILL, LOOT, PASSAGE, LOADOUT, SKILLS). Con un arma a distancia, mantené ATTACK para apuntar, arrastrá afuera para mover la puntería y soltá para disparar; con un arma cuerpo a cuerpo, ATTACK golpea al enemigo más cercano. Seguís caminando mientras apuntás.'}</p></div>
+  <div class="panel"><p>{'In the field (since 0.11.0) a stick on the left walks you: it appears where your thumb lands, stays clear of the screen edges and follows your thumb past its rim. Bottom right are ATTACK (with your ammo on it), DASH, POWER (only with a chip) and USE (only when there is something to use); under the radar, BAG, MAP, QUESTS and MORE (status, skills, party, settings, menu). With a ranged weapon, hold ATTACK and drag a little to aim, release to fire; with a melee weapon ATTACK strikes the nearest enemy. You keep walking while you aim. Tap your health plate for status, the radar for the map.' if en
+      else 'En el campo (desde la 0.11.0), un joystick a la izquierda te hace caminar: aparece donde apoyás el pulgar, queda lejos de los bordes de la pantalla y sigue al pulgar si te pasás del borde. Abajo a la derecha están ATTACK (con tu munición), DASH, POWER (sólo con un chip) y USE (sólo cuando hay algo para usar); debajo del radar, BAG, MAP, QUESTS y MORE (estado, habilidades, grupo, ajustes, menú). Con un arma a distancia, mantené ATTACK y arrastrá un poco para apuntar, soltá para disparar; con un arma cuerpo a cuerpo, ATTACK golpea al enemigo más cercano. Seguís caminando mientras apuntás. Tocá tu placa de vida para ver el estado y el radar para el mapa.'}</p></div>
 </div>
 
 {section_title('help', 'Troubleshooting' if en else 'Problemas', 'If the game will not start' if en else 'Si el juego no arranca')}

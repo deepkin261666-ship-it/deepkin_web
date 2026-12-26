@@ -710,7 +710,7 @@ def layer_svg(w, lv, lang):
     extras = []
     if lv == 0:
         for zid, fl in w.floors.items():
-            for st in fl.get("fuel_stations", []):
+            for st in [x for x in fl.get("fuel_stations", []) if "price_per_litre" in x]:
                 gate_c = next((c for c in w.d["connections"] if "exit_at" in c and w.entrances.get(c["id"]) and any(x["zone"] == zid for x in c["ends"])), None)
                 if not gate_c:
                     continue
@@ -718,6 +718,8 @@ def layer_svg(w, lv, lang):
                 ax, ay = w.anchor(w.zones[zid])
                 fx, fy = gx + (ax - gx) * .3, gy + (ay - gy) * .3
                 tip = f'{st["name"]} · {L_(T["fuel"], lang)} · {st["price_per_litre"]} Metal/L'
+                if st.get("charge"):
+                    tip += f' · {st["charge"]["price_per_kwh"]} Metal/kWh'
                 extras.append(sc("wm-fuel", fx, fy, f'<circle class="wm-hit" r="14"/><circle class="wm-vl-bg" r="10"/>{glyph("fuel", 13, PASS_ICON)}', f' data-tip="{e(tip)}" data-id="{zid}"'))
     # Lugares (2026-10-23): el claro de excavaciones VDI junto a su mapa y la mira de los cotos de caza.
     region = _region()
@@ -1035,7 +1037,10 @@ def zone_services(zid, region, hubs, lang):
     if fl.get("computers"):
         out.append(L_(L("261.6.66 terminal: bank & depot", "Terminal 261.6.66: banco y depósito"), lang))
     for st in fl.get("fuel_stations", []):
-        out.append(f'{st["name"]} · ' + L_(L("gas station, {p} Metal/L, gas can {c}", "estación de servicio, {p} Metal/L, bidón {c}"), lang).format(p=st["price_per_litre"], c=st["can_price"]))
+        if "price_per_litre" in st:
+            out.append(f'{st["name"]} · ' + L_(L("gas station, {p} Metal/L, gas can {c}", "estación de servicio, {p} Metal/L, bidón {c}"), lang).format(p=st["price_per_litre"], c=st["can_price"]))
+        if st.get("charge"):
+            out.append(f'{st["name"]} · ' + L_(L("charging post, {k} Metal/kWh", "poste de carga, {k} Metal/kWh"), lang).format(k=st["charge"]["price_per_kwh"]))
     # Lugares del dato (2026-10-23): tiendas, motos, VDI, casa, claro de excavaciones; y el coto de caza.
     here = [t for t in SITES_ALL if t["zone"] == zid]
     shops = [site_name(t, lang) for t in here if t["kind"] == "shop"]

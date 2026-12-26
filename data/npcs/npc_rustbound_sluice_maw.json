@@ -158,7 +158,8 @@
         1
       ],
       "chance": 0.05
-    }
+    },
+    {"item": "item.weapon.nightwire_knife", "quantity": [1, 1], "chance": 0.08}
   ],
   "visual": {
     "model": "res://assets/game/mobs/rustbound/sluice_maw.glb",

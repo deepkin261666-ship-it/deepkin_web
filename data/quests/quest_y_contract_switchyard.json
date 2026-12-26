@@ -1,0 +1,46 @@
+{
+  "id": "quest.contract_switchyard",
+  "version": 1,
+  "title": "SWITCH OFF THE SWITCHYARD",
+  "giver": "npc.dustline_board_keeper",
+  "offer": {
+    "text": "This one's been on the board longer than I have. Under the drowned pump station in the Sump there's a VDI works that never got the evacuation memo: the Pump Works, four floors of machines still running their shift. On the bottom floor, the Switchyard, the foreman machine runs the line. Crews call it the Chopper. It's the biggest thing anyone's seen down there and it doesn't sleep. The water board pays 1,500 to have it switched off for good. Don't go alone if you can help it.",
+    "accept": "I'll switch it off.",
+    "decline": "Not that one."
+  },
+  "reward": {
+    "xp": 900
+  },
+  "steps": [
+    {
+      "id": "kill",
+      "objective": "Kill the Chopper on the Switchyard, the Pump Works' bottom floor",
+      "goal": {
+        "type": "kill",
+        "target": "npc.rustbound_chopper"
+      },
+      "lines": "Frontier Road east, through the floodgate into the Sump, down under the drowned pump station. Four floors of stairs, spikes and turrets; one of them goes dark when the grid trips. The Chopper's on the fourth, in the Switchyard. It's slow to turn and it hits like a press. Bring a crew, bring capsules, and don't stand where it's looking."
+    },
+    {
+      "id": "redeem",
+      "objective": "Collect your payment from Lister at the contract board",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.dustline_board_keeper"
+      },
+      "highlight": {
+        "npc": "npc.dustline_board_keeper"
+      },
+      "lines": "The water board's sensors say the Switchyard went quiet an hour ago. First time in a hundred years. That's 1,500 on a drive: BANK app, INSERT DRIVE. Something that big always kept a locker; if you didn't open it on your way out, it's still down there.",
+      "grant": {
+        "items": [
+          {
+            "item": "item.contract.drive_1500",
+            "quantity": 1
+          }
+        ]
+      },
+      "reply": "It's quiet now."
+    }
+  ]
+}

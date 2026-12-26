@@ -1,0 +1,50 @@
+{
+  "id": "quest.read_the_rock",
+  "version": 1,
+  "title": "READ THE ROCK",
+  "giver": "npc.underworks_tamsin",
+  "offer": {
+    "text": "You've got rock dust on your boots and none in your head. Everyone down here drills and sells and never looks at what they're holding. Sit at my core bench, split one rock, and tell me what you read in it. Four Metal for the lamp and the chisel, the rock stays yours. Do it properly and there's a geode in it for you.",
+    "accept": "Teach me.",
+    "decline": "Another time."
+  },
+  "reward": {
+    "xp": 150
+  },
+  "reward_items": [
+    {
+      "item": "item.geode.rough",
+      "quantity": 1
+    }
+  ],
+  "steps": [
+    {
+      "id": "split",
+      "objective": "Split a rock at Old Tamsin's core bench in Pump Station 9",
+      "goal": {
+        "type": "assay",
+        "step": "split",
+        "benches": [
+          "bench.underworks.pump9"
+        ]
+      },
+      "highlight": {
+        "npc": "npc.underworks_tamsin"
+      },
+      "lines": "The steel top by my table. Any ore you drilled, a Ferrous Sample, a geode if you have one. Turn it slow under the lamp. Where two grain lines cross, they wink: strike there. Not my bench at the Assay Office, mind. Mine."
+    },
+    {
+      "id": "report",
+      "objective": "Tell Old Tamsin what you read in it",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.underworks_tamsin"
+      },
+      "highlight": {
+        "npc": "npc.underworks_tamsin"
+      },
+      "lines": "Good. You struck with the grain, not against it. Forty years ago I'd have put you on a survey crew. Here, a geode: one in every few dozen ores hides one. Split it on my bench when you want. Anything pretty, I buy. Anything that hums, sell to the Alchemist.",
+      "reply": "It split clean."
+    }
+  ]
+}

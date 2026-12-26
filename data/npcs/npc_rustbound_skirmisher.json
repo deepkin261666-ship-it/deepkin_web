@@ -122,6 +122,7 @@
         1
       ],
       "chance": 0.12
-    }
+    },
+    {"item": "item.weapon.press_hammer", "quantity": [1, 1], "chance": 0.08}
   ]
 }

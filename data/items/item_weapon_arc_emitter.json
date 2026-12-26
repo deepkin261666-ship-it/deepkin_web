@@ -1,0 +1,25 @@
+{
+  "id": "item.weapon.arc_emitter",
+  "display_name": "Arc Emitter",
+  "equipment_slot": "primary_weapon",
+  "description": "A coil rifle that throws a bolt from the worn cell. It loads no rounds: every shot draws 1.9 energy, and hits 15% harder while the cell is above half (Overcharge). Tier II (Field): level 8, Tech 10.",
+  "visual_id": "visual.weapon.arc_emitter",
+  "weapon_type": "ranged",
+  "weapon_family": "skill.tech",
+  "hands": 2,
+  "damage_type": "energy",
+  "gear_tier": 2,
+  "requirements": {
+    "minimum_skills": {
+      "skill.tech": 10
+    }
+  },
+  "properties": {
+    "base_damage": 18,
+    "attack_range": 8.0,
+    "attack_interval": 0.8,
+    "aim_width": 1.2,
+    "energy_per_shot": 1.9
+  },
+  "weight": 3.5
+}

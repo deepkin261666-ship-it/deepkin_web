@@ -1,13 +1,18 @@
 {
   "id": "item.container.gear_crate",
-  "display_name": "Gear Crate",
-  "description": "Field gear for a newcomer: a Scrapblade, an Aether Spark Revolver and 60 Field Rounds for it, a lantern, three battery cells (wear one; the spares trickle-charge it while you are out of a fight), the settlement drill and two health capsules. What's inside is yours alone.",
+  "display_name": "Starter Crate",
+  "description": "A newcomer's whole kit in one crate: a backpack, the Leather Suit, boots and a helmet, a Scrapblade, an Aether Spark Revolver and 60 Field Rounds for it, a lantern, three battery cells (wear one; the spares trickle-charge it while you are out of a fight), the settlement drill and two health capsules. What's inside is yours alone, once.",
   "visual_id": "visual.container.gear_crate",
   "container": {
-    "cells": 9
+    "cells": 16
   },
   "fixed": true,
   "crate_loot": [
+    "item.backpack.provisional_drift_pack",
+    "item.armor.leather_suit_jacket",
+    "item.armor.leather_suit_trousers",
+    "item.armor.leather_boots",
+    "item.armor.combat_helmet_k6",
     "item.weapon.foundry_scrapblade",
     "item.weapon.aether_spark_revolver",
     {

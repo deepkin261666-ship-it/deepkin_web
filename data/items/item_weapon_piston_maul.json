@@ -1,0 +1,24 @@
+{
+  "id": "item.weapon.piston_maul",
+  "display_name": "Piston Maul",
+  "equipment_slot": "primary_weapon",
+  "description": "A rail-gang sledge re-headed with a piston-forged steel block. Slow, two-handed, and it stops what it hits. Tier II (Field): level 8, Blunt 10.",
+  "visual_id": "visual.weapon.piston_maul",
+  "weapon_type": "melee",
+  "weapon_family": "skill.blunt",
+  "hands": 2,
+  "gear_tier": 2,
+  "requirements": {
+    "minimum_skills": {
+      "skill.blunt": 10
+    }
+  },
+  "properties": {
+    "base_damage": 36,
+    "attack_range": 2.6,
+    "attack_interval": 1.4,
+    "stagger_bonus": 0.15,
+    "armored_damage_bonus": 0.2
+  },
+  "weight": 7.5
+}

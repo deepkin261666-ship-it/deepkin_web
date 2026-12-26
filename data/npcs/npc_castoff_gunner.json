@@ -125,6 +125,7 @@
         1
       ],
       "chance": 0.05
-    }
+    },
+    {"item": "item.weapon.field_carbine", "quantity": [1, 1], "chance": 0.03}
   ]
 }

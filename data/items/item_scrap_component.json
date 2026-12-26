@@ -1,4 +1,5 @@
 {
   "id": "item.scrap_component",
-  "display_name": "Scrap Component"
+  "display_name": "Scrap Component",
+  "description": "Salvaged machine parts: a worn gear and its fittings. Every creature you kill drops one, and traders buy them."
 }

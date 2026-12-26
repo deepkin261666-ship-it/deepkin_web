@@ -987,7 +987,7 @@
         ]
        },
        "first": {
-        "text": "Grab a drill. Grab a weapon. The crates on the pallet by the landing hold kit for newcomers — it's yours. Then take the lift down.",
+        "text": "Grab a drill. Grab a weapon. The starter crate on the pallet by the landing holds your whole kit — it's yours, once. The flat case beside it has a power chip. Then take the lift down.",
         "options": [
          [
           "What's down there?",
@@ -1525,7 +1525,8 @@
     }
    ],
    "extra_sets": [
-    "res://data/world/sets/outpost_arrival.json"
+    "res://data/world/sets/outpost_arrival.json",
+    "res://data/world/sets/visual_pass_outpost.json"
    ],
    "arrival_hint": "Talk to old Brannock"
   },
@@ -1922,7 +1923,10 @@
    ],
    "drill_sites": [],
    "set": "res://data/world/sets/threshold.json",
-   "links": "res://data/world/sets/links_threshold.json"
+   "links": "res://data/world/sets/links_threshold.json",
+   "extra_sets": [
+    "res://data/world/sets/visual_pass_threshold.json"
+   ]
   },
   {
    "zone_id": "zone.shallows",
@@ -5497,12 +5501,23 @@
      ],
      "rotation": 45.0,
      "price_per_litre": 2,
-     "can_price": 25
+     "can_price": 25,
+     "charge": {
+      "price_per_kwh": 12,
+      "pack_price": 40,
+      "posts": [
+       [
+        4.6,
+        0.5
+       ]
+      ]
+     }
     }
    ],
    "extra_sets": [
     "res://data/world/sets/sump_floodgate.json",
-    "res://data/world/sets/salt_pit_frontier_track.json"
+    "res://data/world/sets/salt_pit_frontier_track.json",
+    "res://data/world/sets/visual_pass_frontier_road.json"
    ]
   },
   {
@@ -5530,12 +5545,16 @@
     "sun_energy": 0.78,
     "sun_pitch": -34.0,
     "sun_yaw": -20.0,
-    "fog_color": "a88e72",
+    "fog_color": "9a8a78",
     "fog_density": 0.003,
-    "ambient_energy": 0.3,
+    "ambient_energy": 0.42,
     "sky_top": "4a5a6a",
     "sky_horizon": "b98d62",
-    "exposure": 0.8
+    "exposure": 0.8,
+    "ambient_color": "8fa3b8",
+    "saturation": 1.12,
+    "contrast": 1.06,
+    "pool_strength": 1.0
    },
    "set": "res://data/world/sets/dustline.json",
    "cavern": {
@@ -6422,6 +6441,27 @@
       -8.24
      ],
      "rotation": 45
+    }
+   ],
+   "fuel_stations": [
+    {
+     "id": "charge.dustline.caravan_yard",
+     "name": "YARD CHARGE",
+     "position": [
+      3.18,
+      17.61
+     ],
+     "rotation": 45.0,
+     "charge": {
+      "price_per_kwh": 12,
+      "pack_price": 40,
+      "posts": [
+       [
+        -2.0,
+        0.0
+       ]
+      ]
+     }
     }
    ],
    "vehicle_bays": [
@@ -11942,6 +11982,9 @@
       ]
      }
     }
+   ],
+   "extra_sets": [
+    "res://data/world/sets/visual_pass_c3_site.json"
    ]
   },
   {
@@ -17803,24 +17846,6 @@
    "quantity": 1
   },
   {
-   "entity_id": 146,
-   "entity_type": 4,
-   "content_id": "item.container.supply_crate",
-   "zone_id": "zone.outpost",
-   "position": [
-    -134.29999999999998,
-    0.16,
-    101.48
-   ],
-   "quantity": 1,
-   "collider": [
-    2.5,
-    1.7,
-    2.0
-   ],
-   "claim": "claim.outpost_supply_crate"
-  },
-  {
    "entity_id": 147,
    "entity_type": 4,
    "content_id": "item.container.gear_crate",
@@ -17831,7 +17856,31 @@
     101.48
    ],
    "quantity": 1,
-   "claim": "claim.outpost_gear_crate"
+   "collider": [
+    1.4,
+    0.85,
+    0.85
+   ],
+   "claim": "claim.outpost_starter_crate",
+   "claim_each_item": true,
+   "claim_replaces": {
+    "claim.outpost_supply_crate": [
+     "item.backpack.provisional_drift_pack",
+     "item.armor.leather_suit_jacket",
+     "item.armor.leather_suit_trousers",
+     "item.armor.leather_boots",
+     "item.armor.combat_helmet_k6"
+    ],
+    "claim.outpost_gear_crate": [
+     "item.weapon.foundry_scrapblade",
+     "item.weapon.aether_spark_revolver",
+     "item.ammunition.field_round",
+     "item.light.provisional_verdant_lumen",
+     "item.battery.provisional_relay_cell",
+     "item.tool.big_daddy_drill",
+     "item.consumable.health_capsule"
+    ]
+   }
   },
   {
    "entity_id": 926,
@@ -18283,6 +18332,21 @@
    "quantity": 1,
    "crate_loot": [
     "item.log.vdi_shift_camp_3"
+   ]
+  },
+  {
+   "entity_id": 190,
+   "entity_type": 4,
+   "content_id": "item.container.document_case",
+   "zone_id": "zone.c3_bore_foot",
+   "position": [
+    1637.1,
+    0.12,
+    1624.2
+   ],
+   "quantity": 1,
+   "crate_loot": [
+    "item.log.vdi_unit14_memory"
    ]
   }
  ],

@@ -1,0 +1,24 @@
+{
+  "id": "item.weapon.survey_longrifle",
+  "display_name": "Survey Longrifle",
+  "equipment_slot": "primary_weapon",
+  "description": "A long-barrelled survey rifle with a hand-cut stock, older than the Company. One heavy shot, out to 15 m. Tier II (Field): level 8, Precision 10.",
+  "visual_id": "visual.weapon.survey_longrifle",
+  "weapon_type": "ranged",
+  "weapon_family": "skill.precision",
+  "hands": 2,
+  "ammo_item_id": "item.ammunition.field_round",
+  "gear_tier": 2,
+  "requirements": {
+    "minimum_skills": {
+      "skill.precision": 10
+    }
+  },
+  "properties": {
+    "base_damage": 37,
+    "attack_range": 15.0,
+    "attack_interval": 1.75,
+    "aim_width": 0.85
+  },
+  "weight": 5.0
+}

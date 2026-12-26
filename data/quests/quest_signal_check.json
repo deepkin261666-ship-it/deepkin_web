@@ -1,0 +1,50 @@
+{
+  "id": "quest.signal_check",
+  "version": 1,
+  "title": "SIGNAL CHECK",
+  "giver": "npc.outpost_signal_west",
+  "requires": [
+    "quest.newcomer_kit"
+  ],
+  "offer": {
+    "text": "You've got the map tablet now, which means you're carrying one of my relays. Do me a favour: walk it. Up the Shaft 3 lift to the Scarp, then out across to the Saltpan. Your map pings my console from every zone it enters, and I need to know the relays up top still hear us. Then come back and tell me what you saw. No fighting required. Probably.",
+    "accept": "I'll walk it.",
+    "decline": "Later, Oda."
+  },
+  "reward": {
+    "xp": 80
+  },
+  "steps": [
+    {
+      "id": "scarp",
+      "objective": "Reach the Scarp, up the Shaft 3 lift",
+      "goal": {
+        "type": "enter_zone",
+        "target": "zone.surface_scarp"
+      },
+      "lines": "Through the Threshold to the Shaft 3 lift and up into the daylight. That's the Scarp. Pinging... got you. Clear signal. Keep going."
+    },
+    {
+      "id": "saltpan",
+      "objective": "Reach the Saltpan",
+      "goal": {
+        "type": "enter_zone",
+        "target": "zone.surface_saltpan"
+      },
+      "lines": "Now out to the Saltpan, the white flats. Mind the camps and the mutants; you're there to be heard, not to win anything."
+    },
+    {
+      "id": "report",
+      "objective": "Report to Oda at the Outpost signal consoles",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.outpost_signal_west"
+      },
+      "highlight": {
+        "npc": "npc.outpost_signal_west"
+      },
+      "lines": "Both pings came through clean. The relays on top still hear us, which is more than I hoped. Thanks. Half these machines were here before the Outpost was; it's good to know which ones still answer.",
+      "reply": "Signal's good."
+    }
+  ]
+}

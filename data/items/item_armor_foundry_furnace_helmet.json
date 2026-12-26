@@ -6,7 +6,7 @@
   "visual_id": "visual.armor.foundry_furnace_helmet",
   "gear_tier": 3,
   "requirements": {
-    "minimum_level": 20
+    "minimum_level": 15
   },
   "properties": {
     "armor_defense": 12,

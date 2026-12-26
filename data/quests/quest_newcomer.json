@@ -14,10 +14,10 @@
   "steps": [
     {
       "id": "crates",
-      "objective": "Open the newcomer crates on the pallet",
-      "goal": {"type": "open_container", "targets": ["item.container.supply_crate", "item.container.gear_crate"]},
+      "objective": "Open the starter crate on the pallet",
+      "goal": {"type": "open_container", "targets": ["item.container.gear_crate"]},
       "highlight": {"sign": "NEWCOMER CRATES"},
-      "lines": "Two crates on the pallet by the landing, both yours. Supply's got a pack and work clothes, Gear's got the rest. Click one to open it."
+      "lines": "Crate on the pallet by the landing, that's yours. Pack, work clothes, blade, light, the lot, and it's yours once, so don't go selling it and coming back for more. Click it to open it."
     },
     {
       "id": "backpack",
@@ -38,7 +38,7 @@
       "objective": "Fit the battery cell",
       "goal": {"type": "equip_slot", "slots": ["battery"]},
       "highlight": {"sign": "NEWCOMER CRATES"},
-      "lines": "Battery cell's in the Gear crate. It's your energy, the blue gauge under your health. Lamps and powers drink from it, and nothing down there tops it up."
+      "lines": "Battery cell's in the crate too. It's your energy, the blue gauge under your health. Lamps and powers drink from it, and nothing down there tops it up."
     },
     {
       "id": "lantern",

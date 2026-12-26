@@ -1,0 +1,47 @@
+{
+  "id": "quest.its_listening",
+  "version": 1,
+  "title": "IT'S LISTENING",
+  "giver": "npc.underworks_hermit",
+  "offer": {
+    "text": "Shh. You read, don't you? You've got reader's eyes. The company wrote everything down. Everything. On tablets, in cases, all over. Find me two. The foreman's log from Shaft 3, up on the Scarp. And the sealed memo from the bottom of the Deep Survey, the one they said not to open. Read them. Then come and tell me who they were talking to. I know. I want to hear someone else say it.",
+    "accept": "I'll read them.",
+    "decline": "Leave him be."
+  },
+  "reward": {
+    "xp": 200
+  },
+  "steps": [
+    {
+      "id": "shaft_3",
+      "objective": "Read the VDI Shift Log from the document case at Shaft 3 on the Scarp",
+      "goal": {
+        "type": "read_item",
+        "target": "item.log.vdi_shift_log"
+      },
+      "lines": "Shaft 3's head, on the Scarp, beside the lift down. A case with a cold blue glow. The foreman's night log is in it. Read it all. Read the part about the order nobody gave."
+    },
+    {
+      "id": "low_sun",
+      "objective": "Read the VDI memo LOW SUN from the Deep Survey's floor 3",
+      "goal": {
+        "type": "read_item",
+        "target": "item.log.vdi_low_sun_memo"
+      },
+      "lines": "Now the deep one. Excavation C-3, the Deep Survey, floor three, by the survey terminal in the relic vault. It's still powered. Of course it is. Read it. Don't answer it."
+    },
+    {
+      "id": "report",
+      "objective": "Tell the Hermit of ADIT 1 what you read",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.underworks_hermit"
+      },
+      "highlight": {
+        "npc": "npc.underworks_hermit"
+      },
+      "lines": "Two-six-one, six, six-six. The number on every terminal. The bank, the company, the orders with no sender. Shift B waited for the cage and the cage was waiting for an order, and the order came from the number. It's listening. Down here, in the salt, it's always been listening. Now you know too. Walk quieter.",
+      "reply": "261.6.66."
+    }
+  ]
+}

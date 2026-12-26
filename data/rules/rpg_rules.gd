@@ -122,6 +122,13 @@ static func tier_for_level(level: int) -> int:
 static func minimum_level_for_tier(tier: int) -> int:
 	return GEAR_TIER_MIN_LEVELS[tier - 1] if tier >= 1 and tier <= GEAR_TIER_MIN_LEVELS.size() else 0
 
+## The level an item really needs (2026-12-26, docs/design/ITEM_PROGRESSION.md §5): its own minimum_level or its gear
+## tier's gate, whichever is higher, as meets_requirements enforces. The inventory, inspect and trade windows show it.
+static func required_level(item: ItemDefinition) -> int:
+	if item == null:
+		return 1
+	return maxi(item.minimum_level, minimum_level_for_tier(item.gear_tier))
+
 ## Total XP needed to reach level (level 1 = 0). Uncapped cubic; see XP_CURVE_*.
 static func total_xp_for_level(level: int) -> int:
 	var bounded := clampi(level, 1, LEVEL_LIMIT)

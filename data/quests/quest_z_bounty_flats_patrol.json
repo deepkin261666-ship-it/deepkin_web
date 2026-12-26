@@ -1,0 +1,56 @@
+{
+  "id": "quest.bounty_flats_patrol",
+  "version": 1,
+  "title": "FLATS PATROL",
+  "giver": "npc.frontier_waystation_keeper",
+  "requires": [
+    "quest.news_costs_extra"
+  ],
+  "offer": {
+    "text": "Standing paper, for the caravans. The Saltpan breeds mutants faster than the sun dries them: Broods, Zombines, Spitters, Rippers, and the same lot on the C-3 benches. Twelve of them, any mix, and I pay five hundred. Bring friends; anyone with you when one drops counts it. Same paper tomorrow.",
+    "accept": "Twelve mutants.",
+    "decline": "Not today."
+  },
+  "reward": {
+    "xp": 450
+  },
+  "reward_items": [
+    {
+      "item": "item.contract.drive_500",
+      "quantity": 1
+    }
+  ],
+  "repeatable": {
+    "cooldown_seconds": 72000
+  },
+  "steps": [
+    {
+      "id": "cull",
+      "objective": "Kill Saltpan mutants (Brood, Zombine, Acid Spitter, Ripper) on the flats or the C-3 benches",
+      "goal": {
+        "type": "kill",
+        "targets": [
+          "npc.mutant_brood",
+          "npc.mutant_zombine",
+          "npc.mutant_spitter",
+          "npc.mutant_ripper"
+        ],
+        "count": 12
+      },
+      "lines": "The Saltpan flats, or the benches at Excavation C-3: same mutants, same appetite. Broods swarm, Zombines soak, Spitters lob acid and Rippers close fast. Twelve of them, any mix. The Tribal Bugs don't count; they're a different paper."
+    },
+    {
+      "id": "redeem",
+      "objective": "Collect the bounty from Harl at the Frontier Road waystation",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.frontier_waystation_keeper"
+      },
+      "highlight": {
+        "npc": "npc.frontier_waystation_keeper"
+      },
+      "lines": "Twelve. Tallow's carts will roll tomorrow. Five hundred on a drive, as promised. Drink some water before you go; it's free.",
+      "reply": "Pay up."
+    }
+  ]
+}

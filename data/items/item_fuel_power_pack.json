@@ -1,0 +1,10 @@
+{
+  "id": "item.fuel.power_pack",
+  "display_name": "Vehicle Power Pack",
+  "description": "A sealed 4 kWh canister with a vehicle plug. Fill it at a charging post and pour it into an electric or hybrid bike when you are near it (right-click it or put it on a hotkey: Charge vehicle). It cannot charge suit cells.",
+  "visual_id": "visual.battery.canister",
+  "properties": {
+    "charge_capacity": 4.0
+  },
+  "weight": 3.0
+}

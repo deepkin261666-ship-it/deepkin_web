@@ -1,0 +1,24 @@
+{
+  "id": "item.weapon.rivet_cannon",
+  "display_name": "Rivet Cannon",
+  "equipment_slot": "primary_weapon",
+  "description": "A one-handed pneumatic rivet driver with a long baffled barrel, rebuilt to throw hot rivets out to 9 m. The La Forja sidearm: a gun in one hand, a shield in the other. Tier II (Field): level 8, Firearms 10.",
+  "visual_id": "visual.weapon.rivet_cannon",
+  "weapon_type": "ranged",
+  "weapon_family": "skill.firearms",
+  "hands": 1,
+  "ammo_item_id": "item.ammunition.field_round",
+  "gear_tier": 2,
+  "requirements": {
+    "minimum_skills": {
+      "skill.firearms": 10
+    }
+  },
+  "properties": {
+    "base_damage": 21,
+    "attack_range": 9.0,
+    "attack_interval": 1.0,
+    "aim_width": 1.2
+  },
+  "weight": 4.0
+}

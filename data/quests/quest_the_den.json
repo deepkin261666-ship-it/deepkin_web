@@ -1,0 +1,47 @@
+{
+  "id": "quest.the_den",
+  "version": 1,
+  "title": "THE DEN",
+  "giver": "npc.outpost_gate_guard",
+  "requires": [
+    "quest.newcomer_kit"
+  ],
+  "offer": {
+    "text": "You got your boots, then. Good. Now earn the gate. There's a Ravager denned in the Shallows' east chamber, the big Burrowborn with the slam. It's been taking haulers' carts on the way back up. Kill it. Not a sweep, not a patrol, one animal. Come back and tell me, and the Outpost pays a small drive.",
+    "accept": "I'll go in.",
+    "decline": "Not yet."
+  },
+  "reward": {
+    "xp": 150
+  },
+  "reward_items": [
+    {
+      "item": "item.contract.drive_150",
+      "quantity": 1
+    }
+  ],
+  "steps": [
+    {
+      "id": "kill",
+      "objective": "Kill the Ravager in the Shallows' east chamber",
+      "goal": {
+        "type": "kill",
+        "target": "npc.burrowborn_ravager"
+      },
+      "lines": "Shaft lift down to the Threshold, into the Shallows, then east past the nest. When it rears and the dust lifts in a ring, that's the slam coming: get out of the ring. Its hide is thick; a blade won't win a trade with it. There's another one in the Drowned Cellar under the Floodlands, if you find that one first. It counts."
+    },
+    {
+      "id": "report",
+      "objective": "Report to Korvin at the Outpost gate",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.outpost_gate_guard"
+      },
+      "highlight": {
+        "npc": "npc.outpost_gate_guard"
+      },
+      "lines": "Dead? Good. The haulers will stop asking me for an escort. Here, the Outpost pays on a drive like everyone else: the BANK app on any terminal, INSERT DRIVE. And if you want steady work, I've got a standing paper on the Castoff scavengers.",
+      "reply": "It's dead."
+    }
+  ]
+}

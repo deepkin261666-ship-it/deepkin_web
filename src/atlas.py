@@ -616,7 +616,7 @@ def services(P, lang, layout):
             icons.append(("bank", C["green"]))
         for i, (ic, col) in enumerate(icons):
             o.append(glyph(ic, x + i * sz * 1.7, y, sz, col, 1.7, True))
-    for st in [s for f in REGION["floors"] for s in f.get("fuel_stations", [])]:
+    for st in [s for f in REGION["floors"] for s in f.get("fuel_stations", []) if "price_per_litre" in s]:
         # GATE FUEL (2026-10-12): al oeste de la ruta donde dobla al norte hacia la puerta de Dustline, antes de la puerta.
         x, y = P.p(layout["fuel_at"])
         o.append(glyph("fuel", x, y, sz, C["danger"], 1.8, True))

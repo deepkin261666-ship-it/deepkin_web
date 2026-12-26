@@ -1,0 +1,45 @@
+{
+  "id": "quest.acid_burns",
+  "version": 1,
+  "title": "ACID BURNS",
+  "giver": "npc.underworks_doc_amari",
+  "offer": {
+    "text": "Half my patients this month came down the C-3 spiral with acid in their skin. Acid Spitters: Mutants, bloated, they lob green up the benches from forty metres. The Saltpan's full of them too. Kill six. Fewer of them means fewer of you on my table, and I'm out of sutures. I'll pay in capsules, which you'll want anyway.",
+    "accept": "Six Spitters.",
+    "decline": "Not now, Doc."
+  },
+  "reward": {
+    "xp": 250
+  },
+  "reward_items": [
+    {
+      "item": "item.consumable.health_capsule",
+      "quantity": 3
+    }
+  ],
+  "steps": [
+    {
+      "id": "cull",
+      "objective": "Kill Acid Spitters on the Saltpan or the C-3 benches",
+      "goal": {
+        "type": "kill",
+        "target": "npc.mutant_spitter",
+        "count": 6
+      },
+      "lines": "Saltpan flats, up on the surface, or the upper and lower benches at Excavation C-3. When you see green on the ground, that's where the next one lands: step off the line, not along it. Resistance takes the edge off; plating doesn't. Six of them. Party up and your friends count them too."
+    },
+    {
+      "id": "report",
+      "objective": "Report to Doc Amari at Pump Station 9",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.underworks_doc_amari"
+      },
+      "highlight": {
+        "npc": "npc.underworks_doc_amari"
+      },
+      "lines": "Six fewer. Let me look at your arms. Hm. Lucky. Three capsules: crack one against the skin when it starts to burn, not after you're on the floor. That's the advice. It's free.",
+      "reply": "They're done."
+    }
+  ]
+}

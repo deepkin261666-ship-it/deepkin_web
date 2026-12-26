@@ -5,7 +5,7 @@
       "bank": true,
       "goods": [
         {"item": "item.fuel.gas_can", "buy": 32, "sell": 10, "stock": 6},
-        {"item": "item.weapon.foundry_rattler_saw", "buy": 110, "stock": 3},
+        {"item": "item.weapon.foundry_rattler_saw", "buy": 110, "sell": 27, "stock": 3},
         {"item": "item.component.servo_core", "buy": 45, "sell": 15, "stock": 4},
         {"item": "item.ferrous_sample", "sell": 4}
       ]
