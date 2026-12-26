@@ -214,7 +214,8 @@ TABS = [("index", "index.html", "t_home", L("Home", "Inicio")), ("items", "items
 
 
 def tab_of(slug):
-    if slug in ("index", "story", "operators", "manual"):
+    # Operators (the page and its wiki twin) is a how-to-play page like the story and manual: it sits under Home.
+    if slug in ("index", "story", "operators", "manual", "wiki/operators"):
         return "index"
     if slug in ("items", "resources", "wiki/items", "wiki/geology") or slug.startswith(("wiki/item-", "wiki/material-")):
         return "items"

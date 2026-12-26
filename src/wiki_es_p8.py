@@ -77,6 +77,8 @@ ITEM_ES_P8 = {
     "item.log.castoff_warlord_orders": "Una tablet de campo VDI rayada, sacada del cofre del Warlord: sus órdenes permanentes para el escondite y una nota que nunca mandó. Lore provisorio.",
     "item.log.vdi_low_sun_memo": "Una tablet sellada de VDI de los pisos profundos de The Deep Survey. Clasificada, y todavía encendida. Lore provisorio.",
     "item.log.vdi_shift_log": "Una tablet de campo de Vantage Deep Industries que todavía guarda las notas del turno noche de un capataz del Shaft 3. Lore provisorio.",
+    "item.log.vdi_bore_1_report": "El último informe de perforación de la cabina de control del Bore 1, en el fondo de la Excavación C-3, guardado en el cofre de la cabina. Lore provisorio.",
+    "item.log.vdi_shift_camp_3": "Una tablet de cuadrilla de Vantage Deep Industries del campamento de los bancos superiores de la Excavación C-3: los últimos pases de lista de la cuadrilla. Lore provisorio.",
     "item.log.vdi_still_receiving": "Una tablet de mantenimiento cableada al mainframe del Switchyard. El registro todavía se está escribiendo. Lore provisorio.",
     # Armas
     "item.weapon.relay_twin_blades": "Un par de hojas cortas gemelas, una en cada mano. Cortes rápidos que abren al blanco y un golpe final para cualquiera que ya esté de rodillas.",
