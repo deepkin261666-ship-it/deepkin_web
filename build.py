@@ -544,8 +544,8 @@ def page_news(lang):
 </section>
 """
     body = f"""{wiki_header(lang, 'Field bulletin' if en else 'Boletín de campo', "What's new" if en else 'Novedades',
-                        'What changed in the closed test, newest first: what you can do now and where to read more.' if en else
-                        'Qué cambió en la prueba cerrada, lo más nuevo primero: qué podés hacer ahora y dónde leer más.',
+                        'What is in the closed test right now, where to read more, and what is coming next.' if en else
+                        'Qué hay en la prueba cerrada ahora mismo, dónde leer más y qué viene después.',
                         'shots/world_underworks_station.webp')}
 <div class="wrap news">
   <nav class="rel-jump" aria-label="{'Releases' if en else 'Versiones'}">{jump}</nav>
@@ -554,8 +554,8 @@ def page_news(lang):
 </div>
 """
     return page(lang, "news", "What's new" if en else "Novedades", body,
-                desc=("DEEPKIN release notes: what changed in each update of the closed test." if en else
-                      "Notas de versión de DEEPKIN: qué cambió en cada actualización de la prueba cerrada."))
+                desc=("DEEPKIN release notes: what is in the closed test now and what is coming next." if en else
+                      "Notas de versión de DEEPKIN: qué hay en la prueba cerrada y qué viene después."))
 
 
 def latest_card(lang):
@@ -829,7 +829,7 @@ def page_operators(lang):
   <div class="panel"><p>{'The chip of your old class went into MOD I (or your cargo, or the depot if both were full). If you carry more than the new body can, you keep it all, but you cannot pick anything else up until you are lighter.' if en
       else 'El chip de tu clase vieja quedó en MOD I (o en tu inventario, o en el depósito si los dos estaban llenos). Si cargás más de lo que aguanta el cuerpo nuevo, te lo quedás todo, pero no podés levantar nada más hasta que estés más liviano.'}</p>
     <p>{'Your old class weapon is no longer handed back at every login: what you own is what you have.' if en else 'Tu arma de clase ya no se te devuelve en cada ingreso: lo que tenés es lo que es tuyo.'}</p>
-    <a class="textlink" href="news.html#v0-10-0">{"What's new in 0.10.0" if en else 'Novedades de la 0.10.0'} {svg('arrow')}</a></div>
+    <a class="textlink" href="news.html">{"What's new" if en else 'Novedades'} {svg('arrow')}</a></div>
 </div>""")
     body = wiki_header(lang, "Operators" if en else "Operadores", "One body. Your gear. Your chip." if en else "Un cuerpo. Tu equipo. Tu chip.",
                        "Everyone is an operator now. Pick a look, wear what fits the job and slot the power chip that fits the way you fight." if en
