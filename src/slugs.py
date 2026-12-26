@@ -42,6 +42,11 @@ def quest(content_id):
     return f"wiki/quest-{tail(content_id)}.html"
 
 
+def vehicle(content_id):
+    """One wiki page per bike (2026-12-26): wiki/vehicle-scrapper.html, wiki/vehicle-vdi-commuter.html..."""
+    return f"wiki/vehicle-{tail(content_id)}.html"
+
+
 def district_anchor(district_id):
     return "district-" + tail(district_id)
 

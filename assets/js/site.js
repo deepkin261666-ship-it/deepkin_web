@@ -482,7 +482,7 @@
   }
 
   // Pestañas de la ficha: marca la seccion visible y desliza la fila para que la pestaña activa quede a la vista.
-  var tabs = $$(".wk-stat > .wk-toc a");
+  var tabs = $$(".wk-stat > .wk-toc a, .wk-body > .wk-toc a");
   if (tabs.length && "IntersectionObserver" in window) {
     var byId = {};
     tabs.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
@@ -561,6 +561,49 @@
       // El clic del encabezado alterna: se prepara el estado para que numeros queden de mayor a menor y textos A–Z.
       if (th.getAttribute("data-sort") === "num") th.setAttribute("aria-sort", "ascending"); else th.removeAttribute("aria-sort");
       th.click();
+    });
+  });
+
+  // Tablas como tarjetas en el celular (2026-12-26): cada fila es una tarjeta (nombre arriba, 2–3 cifras clave a la vista y el
+  // resto detras de "+ N datos"). site.css solo aplica el formato a table.cards en pantallas de hasta 768 px; sin JS queda la
+  // tabla con scroll lateral. Columnas clave: th[data-key] si la tabla las marca; si no, las tres primeras despues del nombre.
+  $$("table.data, table.cmp").forEach(function (table) {
+    var head = table.tHead && table.tHead.rows[0];
+    var body = table.tBodies[0];
+    if (!head || !body) return;
+    var labels = $$("th", head).map(function (th) { return th.textContent.replace(/\s*[↑↓]$/, "").trim(); });
+    var cols = labels.length;
+    if (cols < 2) return;
+    var keys = [];
+    $$("th", head).forEach(function (th, i) { if (th.hasAttribute("data-key")) keys.push(i); });
+    if (!keys.length) keys = cols <= 6 ? labels.map(function (_l, i) { return i; }) : [1, 2, 3];
+    table.classList.add("cards");
+    var wrap = table.closest(".tablewrap");
+    if (wrap) wrap.classList.add("cardwrap");
+    var moreT = function (k) { return es ? "+ " + k + (k === 1 ? " dato" : " datos") : "+ " + k + " more"; };
+    var lessT = es ? "− Menos" : "− Less";
+    $$("tr", body).forEach(function (tr) {
+      if (tr.classList.contains("grp") || tr.cells.length < 2) return;
+      var extra = 0;
+      Array.prototype.forEach.call(tr.cells, function (c, i) {
+        if (i === 0) { c.classList.add("ch"); return; }
+        if (labels[i]) c.setAttribute("data-l", labels[i]);
+        var txt = c.textContent.trim();
+        if (txt.length > 26 || c.querySelectorAll("a").length > 1) c.classList.add("wide");
+        if (keys.indexOf(i) < 0) { c.classList.add("x"); extra++; }
+      });
+      if (!extra) return;
+      var cell = document.createElement("td");
+      cell.className = "rtog";
+      cell.innerHTML = '<button type="button" aria-expanded="false">' + moreT(extra) + "</button>";
+      tr.appendChild(cell);
+      var b = cell.firstChild;
+      b.addEventListener("click", function () {
+        var open = !tr.classList.contains("open");
+        tr.classList.toggle("open", open);
+        b.setAttribute("aria-expanded", open ? "true" : "false");
+        b.textContent = open ? lessT : moreT(extra);
+      });
     });
   });
 })();

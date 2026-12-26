@@ -217,7 +217,8 @@ def tab_of(slug):
     # Operators (the page and its wiki twin) is a how-to-play page like the story and manual: it sits under Home.
     if slug in ("index", "story", "operators", "manual", "wiki/operators"):
         return "index"
-    if slug in ("items", "resources", "wiki/items", "wiki/geology") or slug.startswith(("wiki/item-", "wiki/material-")):
+    # Bikes are gear you buy: the vehicles page and each bike's page (2026-12-26) sit under Items.
+    if slug in ("items", "resources", "wiki/items", "wiki/geology", "wiki/vehicles") or slug.startswith(("wiki/item-", "wiki/material-", "wiki/vehicle-")):
         return "items"
     if slug in ("bestiary", "wiki/creatures") or slug.startswith(("wiki/mob-", "wiki/faction-")):
         return "mobs"
@@ -279,8 +280,12 @@ def page(lang, slug, title, body, desc=None, extra_head="", body_class="", alt=N
     up = "../" * slug.count("/")
     alt = alt or slug
     nav = ""
+    own = {x for x, _l in NAV}
     for s, label in NAV:
-        cur = ' aria-current="page"' if s == slug or (s == "wiki/index" and slug.startswith("wiki/")) else ""
+        # Vehicles (2026-12-26) marks the vehicles page and every bike page; Wiki marks the rest of the wiki.
+        hit = s == slug or (s == "wiki/vehicles" and slug.startswith("wiki/vehicle-"))
+        hit = hit or (s == "wiki/index" and slug.startswith("wiki/") and slug not in own and not slug.startswith("wiki/vehicle-"))
+        cur = ' aria-current="page"' if hit else ""
         nav += f'<a href="{up}{s}.html"{cur}>{e(label[lang])}</a>'
     full_title = "DEEPKIN — " + u("what_lies_below", lang) if slug == "index" else f"{title} · DEEPKIN"
     search_btn = (f'<button class="searchbtn" type="button" data-search-open aria-label="{e(u("search", lang))}">'
@@ -524,8 +529,6 @@ def news_when(r, lang):
 def page_news(lang):
     en = lang == "en"
     jump = "".join(f'<a href="#{r["id"]}"><b>{e(t(r["version"], lang))}</b><span>{e(t(r["when"], lang))}</span></a>' for r in NEWS.RELEASES)
-    c = NEWS.COMING
-    coming = "".join(f'<li><h3>{e(a[lang])}</h3><p>{e(b[lang])}</p></li>' for a, b in c["items"])
     rels = ""
     for i, r in enumerate(NEWS.RELEASES):
         cards = ""
@@ -545,18 +548,17 @@ def page_news(lang):
 </section>
 """
     body = f"""{wiki_header(lang, 'Field bulletin' if en else 'Boletín de campo', "What's new" if en else 'Novedades',
-                        'What is in the closed test right now, where to read more, and what is coming next.' if en else
-                        'Qué hay en la prueba cerrada ahora mismo, dónde leer más y qué viene después.',
+                        'What changed in each update, newest first.' if en else
+                        'Qué cambió en cada actualización, de la más nueva a la más vieja.',
                         'shots/world_underworks_station.webp')}
 <div class="wrap news">
-  <nav class="rel-jump" aria-label="{'Releases' if en else 'Versiones'}">{jump}</nav>
-  <aside class="coming" aria-labelledby="coming-h"><p class="kicker" id="coming-h">{e(c['kicker'][lang])}</p><ul>{coming}</ul></aside>
+  {f'<nav class="rel-jump" aria-label="{"Releases" if en else "Versiones"}">{jump}</nav>' if len(NEWS.RELEASES) > 1 else ''}
   {rels}
 </div>
 """
     return page(lang, "news", "What's new" if en else "Novedades", body,
-                desc=("DEEPKIN release notes: what is in the closed test now and what is coming next." if en else
-                      "Notas de versión de DEEPKIN: qué hay en la prueba cerrada y qué viene después."))
+                desc=("DEEPKIN release notes: what changed in each update." if en else
+                      "Notas de versión de DEEPKIN: qué cambió en cada actualización."))
 
 
 def latest_card(lang):
@@ -982,8 +984,13 @@ def group_row(label, cols):
     return f'<tr class="grp"><th colspan="{cols}" scope="rowgroup">{label}</th></tr>'
 
 
+# Columnas que la tarjeta del celular muestra sin desplegar (site.js; sin marca: las tres primeras despues del nombre).
+CARD_KEYS = {"t-weapons": (3, 5, 10), "t-vehicles": (1, 2, 4)}
+
+
 def itable(tid, head, body):
-    th = "".join(f'<th scope="col" data-sort="{k}">{e(h)}</th>' for h, k in head)
+    keys = CARD_KEYS.get(tid, ())
+    th = "".join(f'<th scope="col" data-sort="{k}"{" data-key" if i in keys else ""}>{e(h)}</th>' for i, (h, k) in enumerate(head))
     return (f'<div class="tablewrap itable"><table class="data sortable" id="{tid}"><thead><tr>{th}</tr></thead>'
             f'<tbody>{body}</tbody></table></div>')
 
@@ -1261,6 +1268,26 @@ def page_items(lang):
         content += f'<section class="isec" data-isec data-k="{e(keys)}">{section_title(anchor, kicker, title[lang], lead[lang])}'
         content += sec_weapons(lang) if anchor == "weapons" else sec_generic(anchor, its, lang)
         content += '</section>'
+    # Motos (2026-12-26): no son objetos del inventario, pero se compran como equipo; cada una tiene su ficha.
+    _np, _sh, vprice, vstock, _fr = _MX.bike_shop()
+    vrows = ""
+    for v in _MX.v_order():
+        pt = _MX.v_ptype(v)
+        vrows += (f'<tr id="{e(v["id"])}" data-q="{e((v["display_name"] + " " + v["id"] + " bike moto vehicle vehículo " + pt).lower())}">'
+                  f'<td class="tn" data-v="{e(v["display_name"].lower())}"><span class="tn-in"><span class="ticon icon-ph" aria-hidden="true"></span><span class="tn-t">'
+                  f'<a href="{SL.vehicle(v["id"])}">{e(v["display_name"])}</a></span></span></td>'
+                  + td(num(vprice.get(v["id"], 0), lang) + " Metal" + (f' <small>{e(_MX.t("ve_stock1", lang))}</small>' if vstock.get(v["id"]) == 1 else ""), vprice.get(v["id"], 0), True)
+                  + td(e(_MX.t("pw_" + pt, lang)), pt) + td(num(v["max_speed"], lang) + " m/s", v["max_speed"], True)
+                  + td(_MX.v_reach(v, lang), _MX.v_reach_m(v), True) + td(_MX.v_store(v, lang), 0)
+                  + td(num(v["max_durability"], lang), v["max_durability"], True) + "</tr>")
+    vhead = [(u("name", lang), "text"), ("Price" if en else "Precio", "num"), ("Power" if en else "Energía", "text"), ("Top speed" if en else "Velocidad máx.", "num"),
+             ("Range when full" if en else "Alcance lleno", "num"), ("Tank / battery" if en else "Tanque / batería", "text"), ("Frame" if en else "Chasis", "num")]
+    vtitle = "Vehicles" if en else "Vehículos"
+    entries.append(("vehicles", vtitle))
+    content += (f'<section class="isec" data-isec data-k="vehicles vehículos bikes motos">'
+                + section_title("vehicles", f'{len(_MX.VEHICLES)} {"bikes" if en else "motos"}', vtitle,
+                                "Bought at Oksana's bike shop in Dustline. Tap a bike for its page." if en else "Se compran en el taller de Oksana, en Dustline. Tocá una moto para ver su ficha.")
+                + itable("t-vehicles", vhead, vrows) + f'<p class="note"><a href="wiki/vehicles.html">{"How bikes work" if en else "Cómo funcionan las motos"}</a></p></section>')
     entries.append(("calculator", u("calc_title", lang)))
     content += calculator(lang)
     slots = ["head", "chest", "arms", "legs", "boots", "primary_weapon", "secondary_weapon", "tool_special", "backpack", "battery", "light", "modification_1"]
@@ -1272,7 +1299,7 @@ def page_items(lang):
 <div class="ifilter" role="search"><label>{svg('search')}<span class="sr">{'Filter items' if en else 'Filtrar objetos'}</span>
 <input type="search" id="items-q" placeholder="{'Filter by name, skill, slot…' if en else 'Filtrá por nombre, habilidad, ranura…'}" autocomplete="off" spellcheck="false"></label>
 <output id="items-n" aria-live="polite"></output></div>
-<p class="note">{'Tap or click a column to sort. Wide tables scroll sideways.' if en else 'Tocá o hacé clic en una columna para ordenar. Las tablas anchas se desplazan de costado.'}</p>"""
+<p class="note">{'Click a column to sort. On a phone each item is a card: use Sort, and tap “+ more” for every stat.' if en else 'Hacé clic en una columna para ordenar. En el celular cada objeto es una tarjeta: usá Ordenar y tocá “+ datos” para ver todo.'}</p>"""
     body = wiki_header(lang, "Items" if en else "Objetos", "Everything you carry below" if en else "Todo lo que llevás abajo",
                        "Weapons, armor, ammunition, light, drones and the rest of your kit, with real numbers from the current build." if en
                        else "Armas, armadura, munición, luz, drones y el resto de tu equipo, con números reales de la versión actual.",
@@ -1702,13 +1729,13 @@ def page_manual(lang):
                else 'Las armas de fuego no atacan solas: cada disparo va a donde apuntás, y puede fallar.')}
 <div class="cls-grid">
   <div class="panel"><p class="kicker">{'Ranged weapons' if en else 'Armas a distancia'}</p>
-    <p>{'Every ranged weapon (rifles, the shotgun, the Longshot, the Relay and Synapse carbines, the Spore Projector) fires along your aim. On desktop, left-click fires at the cursor and holding it keeps firing at the weapon\'s rate; Space does the same. Clicking an enemy only aims at its body. A shot strikes the first creature on its line (each gun has its own width; the Longshot is the narrowest) or, for the shotgun, inside its cone; walls stop it, and a miss still spends the round.' if en
-        else 'Toda arma a distancia (rifles, la escopeta, el Longshot, las carabinas Relay y Synapse, el Spore Projector) dispara a lo largo de tu puntería. En la computadora, el clic izquierdo dispara al cursor y mantenerlo sigue disparando al ritmo del arma; la barra espaciadora hace lo mismo. Hacer clic en un enemigo sólo apunta a su cuerpo. El disparo le pega a la primera criatura en su línea (cada arma tiene su ancho; el Longshot es el más fino) o, con la escopeta, adentro de su cono; las paredes lo frenan, y un disparo errado igual gasta la bala.'}</p>
+    <p>{'Every ranged weapon fires where you aim. On desktop, left-click fires at the cursor; hold it (or Space) to keep firing. A shot hits the first creature on its line (the shotgun hits inside its cone). Walls stop it, and a miss still spends the round.' if en
+        else 'Toda arma a distancia dispara a donde apuntás. En la computadora, el clic izquierdo dispara al cursor; mantenelo (o la barra espaciadora) para seguir disparando. El disparo le pega a la primera criatura en su línea (la escopeta, adentro de su cono). Las paredes lo frenan, y un disparo errado igual gasta la bala.'}</p>
     <p>{'On a touchscreen, hold ATTACK: the aim line points at the nearest enemy in front of you. A short drag in any direction steers it (the aim follows your thumb, so turning right round is easy), release to fire, or slide back to where you pressed to cancel (it turns red).' if en
         else 'En pantalla táctil, mantené ATTACK: la línea de puntería apunta al enemigo más cercano delante tuyo. Un arrastre corto para cualquier lado la mueve (la puntería sigue a tu pulgar, así que darte vuelta es fácil), soltá para disparar, o volvé a donde apretaste para cancelar (se pone rojo).'}</p></div>
   <div class="panel"><p class="kicker">{'Melee weapons' if en else 'Cuerpo a cuerpo'}</p>
-    <p>{'Melee is unchanged in the rules: Space strikes the nearest enemy, and right-click plus left-click strikes along the cursor\'s arc. The swings are new: a wind-up, the strike, a follow-through and recovery, forehand and backhand in turn with an overhead or a thrust on long chains. Knives flick, blades slash, hammers and axes swing wide and heavy, chainsaws grind; with a one-handed weapon and no shield your free arm hangs low and counter-swings. It is presentation only: damage and timing are what the server decides, as before.' if en
-        else 'Las reglas del cuerpo a cuerpo no cambian: la barra espaciadora golpea al enemigo más cercano, y clic derecho más clic izquierdo golpea en el arco del cursor. Lo nuevo son los golpes: un amague, el golpe, el seguimiento y la vuelta, de derecha y de revés por turnos, con uno por arriba o una estocada en las cadenas largas. Los cuchillos cortan rápido, las hojas tajean, los martillos y las hachas barren amplio y pesado, las motosierras muelen; con un arma de una mano y sin escudo, el brazo libre cuelga bajo y acompaña el golpe. Es sólo presentación: el daño y los tiempos los decide el servidor, como siempre.'}</p></div>
+    <p>{'Space strikes the nearest enemy; right-click plus left-click strikes along the cursor\'s arc. Each weapon swings its own way: knives flick, blades slash, hammers and axes swing wide and heavy, chainsaws grind. Long chains mix forehand, backhand, overheads and thrusts.' if en
+        else 'La barra espaciadora golpea al enemigo más cercano; clic derecho más clic izquierdo golpea en el arco del cursor. Cada arma golpea a su manera: los cuchillos cortan rápido, las hojas tajean, los martillos y las hachas barren amplio y pesado, las motosierras muelen. Las cadenas largas mezclan derechas, reveses, golpes por arriba y estocadas.'}</p></div>
 </div>
 <div class="region-shots">
   <figure><a href="../assets/img/shots/combat_aim_desktop.webp"><img src="../assets/img/shots/combat_aim_desktop_800.webp" alt="{'A Scout Rifle shot aimed at the cursor: the aim line runs out to the weapon’s reach.' if en else 'Un disparo de Scout Rifle apuntado al cursor: la línea de puntería llega hasta el alcance del arma.'}" width="800" height="450" loading="lazy" decoding="async"></a>
@@ -1723,8 +1750,8 @@ def page_manual(lang):
 <div class="cls-grid">
   <div class="panel"><ul class="fams">{fam_list}</ul></div>
   <div class="panel">
-    <p>{f'Skills train by time, not by hits: every weapon earns {xps} skill XP per second of attacking (a slow hammer blow is worth more than a quick knife cut), 8 per hit blocked with a shield, the same for every operator and every family. Each skill level adds +1% damage with that family, up to level 100. Every level costs 12.5% more than the one before (Tibia\'s curve): skill 10 takes about 20 minutes of fighting, 35 about ten hours, 70 is a long-term goal. From Tier 2 a weapon also asks for its skill: {", ".join(f"T{i + 1} {v}" for i, v in enumerate(CM.TIER_SKILL) if i > 0)}.' if en
-        else f'Las habilidades se entrenan por tiempo, no por golpes: toda arma da {xps} XP de habilidad por segundo de ataque (un golpe lento de martillo vale más que un corte rápido de cuchillo), 8 por golpe bloqueado con escudo, igual para todo operador y toda familia. Cada nivel suma +1% de daño con esa familia, hasta el nivel 100. Cada nivel cuesta un 12,5% más que el anterior (la curva de Tibia): la habilidad 10 lleva unos 20 minutos de pelea, la 35 unas diez horas, la 70 es una meta de largo plazo. Desde el rango 2 un arma también pide su habilidad: {", ".join(f"T{i + 1} {v}" for i, v in enumerate(CM.TIER_SKILL) if i > 0)}.'}</p>
+    <p>{f'Skills train by time spent fighting: {xps} skill XP per second of attacking with any weapon, 8 per hit blocked with a shield. Each level adds +1% damage with that family, up to 100, and costs 12.5% more than the last: skill 10 takes about 20 minutes, 35 about ten hours. From Tier 2 a weapon also asks for its skill: {", ".join(f"T{i + 1} {v}" for i, v in enumerate(CM.TIER_SKILL) if i > 0)}.' if en
+        else f'Las habilidades se entrenan por tiempo de pelea: {xps} XP de habilidad por segundo de ataque con cualquier arma, 8 por golpe bloqueado con escudo. Cada nivel suma +1% de daño con esa familia, hasta 100, y cuesta un 12,5% más que el anterior: la habilidad 10 lleva unos 20 minutos, la 35 unas diez horas. Desde el rango 2 un arma también pide su habilidad: {", ".join(f"T{i + 1} {v}" for i, v in enumerate(CM.TIER_SKILL) if i > 0)}.'}</p>
     <div class="tablewrap"><table class="data compact"><thead><tr><th>{'Skill' if en else 'Nivel'}</th><th>{'Total XP' if en else 'XP total'}</th><th>{'Time fighting' if en else 'Tiempo de pelea'}</th><th>{u('damage', lang)}</th></tr></thead><tbody>{skill_rows}</tbody></table></div>
     <p class="note">{'Shielding: 8% damage reduction with a shield, +0.2% per level, up to 40%.' if en else 'Escudos: 8% de reducción con escudo, +0,2% por nivel, hasta 40%.'}</p>
   </div>
@@ -1772,15 +1799,15 @@ def page_manual(lang):
 
 {section_title('touch', 'Phones & tablets' if en else 'Teléfonos y tablets', 'Playing on touch' if en else 'Jugar en pantalla táctil')}
 <div class="cls-grid">
-  <div class="panel"><p>{'On a touchscreen the title says TOUCH ANYWHERE instead of PRESS ANY KEY, and switches back as soon as you use a physical keyboard or mouse. On the login and the name screens the form slides up above the phone\'s keyboard so the field you type in and the SIGN IN or CREATE button stay in view; the keyboard\'s Go moves to the next empty field and signs in from the last one. The server field opens a web-address keyboard, the port a number pad.' if en
-      else 'En una pantalla táctil el título dice TOUCH ANYWHERE en vez de PRESS ANY KEY, y vuelve a cambiar en cuanto usás un teclado o un mouse físico. En la pantalla de inicio de sesión y en la del nombre, el formulario sube por encima del teclado del teléfono para que el campo en el que escribís y el botón SIGN IN o CREATE queden a la vista; el Ir del teclado pasa al siguiente campo vacío e inicia sesión desde el último. El campo del servidor abre un teclado de direcciones web y el del puerto uno numérico.'}</p></div>
-  <div class="panel"><p>{'In the field (since 0.11.0) a stick on the left walks you: it appears where your thumb lands, stays clear of the screen edges and follows your thumb past its rim. Bottom right are ATTACK (with your ammo on it), DASH, POWER (only with a chip) and USE (only when there is something to use); under the radar, BAG, MAP, QUESTS and MORE (status, skills, party, settings, menu). With a ranged weapon, hold ATTACK and drag a little to aim, release to fire; with a melee weapon ATTACK strikes the nearest enemy. You keep walking while you aim. Tap your health plate for status, the radar for the map.' if en
-      else 'En el campo (desde la 0.11.0), un joystick a la izquierda te hace caminar: aparece donde apoyás el pulgar, queda lejos de los bordes de la pantalla y sigue al pulgar si te pasás del borde. Abajo a la derecha están ATTACK (con tu munición), DASH, POWER (sólo con un chip) y USE (sólo cuando hay algo para usar); debajo del radar, BAG, MAP, QUESTS y MORE (estado, habilidades, grupo, ajustes, menú). Con un arma a distancia, mantené ATTACK y arrastrá un poco para apuntar, soltá para disparar; con un arma cuerpo a cuerpo, ATTACK golpea al enemigo más cercano. Seguís caminando mientras apuntás. Tocá tu placa de vida para ver el estado y el radar para el mapa.'}</p></div>
+  <div class="panel"><p>{'On a touchscreen the title says TOUCH ANYWHERE. On the login and name screens the form slides above the keyboard, so the field and the SIGN IN or CREATE button stay in view. The keyboard\'s Go jumps to the next empty field and signs in from the last one.' if en
+      else 'En una pantalla táctil el título dice TOUCH ANYWHERE. En las pantallas de inicio de sesión y del nombre, el formulario sube por encima del teclado, así el campo y el botón SIGN IN o CREATE quedan a la vista. El Ir del teclado salta al siguiente campo vacío e inicia sesión desde el último.'}</p></div>
+  <div class="panel"><p>{'Walk with the stick on the left: it appears where your thumb lands, clear of the screen edges. Bottom right: ATTACK (shows your ammo), DASH, POWER (with a chip) and USE (near something usable). Under the radar: BAG, MAP, QUESTS and MORE. With a ranged weapon, hold ATTACK, drag to aim and release to fire; with a melee weapon, ATTACK strikes the nearest enemy. You keep walking while you aim. Tap your health plate for status, the radar for the map.' if en
+      else 'Caminá con el joystick de la izquierda: aparece donde apoyás el pulgar, lejos de los bordes. Abajo a la derecha: ATTACK (muestra tu munición), DASH, POWER (con un chip) y USE (cerca de algo que se pueda usar). Debajo del radar: BAG, MAP, QUESTS y MORE. Con un arma a distancia, mantené ATTACK, arrastrá para apuntar y soltá para disparar; con un arma cuerpo a cuerpo, ATTACK golpea al enemigo más cercano. Seguís caminando mientras apuntás. Tocá tu placa de vida para ver el estado y el radar para el mapa.'}</p></div>
 </div>
 
 {section_title('help', 'Troubleshooting' if en else 'Problemas', 'If the game will not start' if en else 'Si el juego no arranca')}
-<div class="panel"><p>{'Windows: if the game closes right after it starts, start it again. When Vulkan fails before the title, the game switches itself to DirectX 12 for good on that PC and relaunches once (it never loops). You can also choose it yourself: Settings › Graphics › GRAPHICS API (AUTO, VULKAN or DIRECTX 12, Windows only). The line under it says what runs now; a change applies the next time you start the game.' if en
-     else 'Windows: si el juego se cierra apenas arranca, abrilo de nuevo. Cuando Vulkan falla antes del título, el juego se pasa solo a DirectX 12 para siempre en esa PC y se vuelve a abrir una vez (nunca entra en un bucle). También podés elegirlo vos: Settings › Graphics › GRAPHICS API (AUTO, VULKAN o DIRECTX 12, sólo en Windows). La línea de abajo dice qué está corriendo ahora; un cambio se aplica la próxima vez que abras el juego.'}</p></div>
+<div class="panel"><p>{'Windows: if the game closes right after it starts, start it again: it switches itself to DirectX 12 and relaunches once. You can also pick it in Settings › Graphics › GRAPHICS API (AUTO, VULKAN or DIRECTX 12). A change applies the next time you start the game.' if en
+     else 'Windows: si el juego se cierra apenas arranca, abrilo de nuevo: se pasa solo a DirectX 12 y se vuelve a abrir una vez. También podés elegirlo en Settings › Graphics › GRAPHICS API (AUTO, VULKAN o DIRECTX 12). Un cambio se aplica la próxima vez que abras el juego.'}</p></div>
 """
     entries = [("first", "First descent" if en else "Primer descenso"), ("controls", "Controls" if en else "Controles"),
                ("operator", "The operator" if en else "El operador"), ("combat", "Combat" if en else "Combate"), ("aiming", "Aiming" if en else "Puntería"),

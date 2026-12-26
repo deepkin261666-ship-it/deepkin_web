@@ -225,6 +225,7 @@
       h += "</ul>";
     }
     if (z.wiki) h += '<p class="wm-wiki"><a class="textlink" href="' + esc(z.wiki) + '">' + esc(T.wiki_page) + " →</a></p>";
+    (z.links || []).forEach(function (l) { h += '<p class="wm-wiki"><a class="textlink" href="' + esc(l.u) + '">' + esc(l.t) + " →</a></p>"; });
     if (z.city) h += '<button type="button" class="btn wm-opencity" data-open-city>' + esc(T.open_city) + "</button>";
     var up = z.conns.filter(function (c) { return c.dir === "up"; }), down = z.conns.filter(function (c) { return c.dir === "down"; }),
       same = z.conns.filter(function (c) { return c.dir === "same"; });
@@ -245,6 +246,7 @@
     if (d.landmarks.length) h += '<p class="wm-sub">' + esc(T.landmark) + ": " + d.landmarks.map(esc).join(" · ") + "</p>";
     if (d["in"] && D.districts[d["in"]]) h += '<ul class="wm-exits"><li><button type="button" data-goto-d="' + d["in"] + '"><span class="ex-k">↑</span><b>' + esc(D.districts[d["in"]].name) + "</b></button></li></ul>";
     if (d.wiki) h += '<p class="wm-wiki"><a class="textlink" href="' + esc(d.wiki) + '">' + esc(T.wiki_page) + " →</a></p>";
+    (d.links || []).forEach(function (l) { h += '<p class="wm-wiki"><a class="textlink" href="' + esc(l.u) + '">' + esc(l.t) + " →</a></p>"; });
     h += '<p class="wm-sub wm-planned">' + esc(T.planned_city) + "</p>";
     h += '<button type="button" class="textlink wm-back" data-back-map>← ' + esc(T.back_map) + "</button>";
     return h;

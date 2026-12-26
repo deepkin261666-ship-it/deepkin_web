@@ -15,6 +15,7 @@ NAV = [
     ("resources", L("Resources", "Recursos")),
     ("bestiary", L("Bestiary", "Bestiario")),
     ("world", L("World", "Mundo")),
+    ("wiki/vehicles", L("Vehicles", "Vehículos")),  # 2026-12-26: the bikes, each with its own page
     ("manual", L("Field Manual", "Manual de campo")),
     ("news", L("What's new", "Novedades")),
     ("wiki/index", L("Wiki", "Wiki")),

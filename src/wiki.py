@@ -237,6 +237,8 @@ for _m in MATS.values():
     reg("material", _m["id"], _m["display_name"], S.material(_m["id"]))
 for _q in QUESTS:
     reg("quest", _q["id"], _q["title"].title(), S.quest(_q["id"]))
+for _v in VEHICLES:  # 2026-12-26: a page per bike
+    reg("vehicle", _v["id"], _v["display_name"], S.vehicle(_v["id"]))
 _urls = [e.url for e in REG.values()]
 assert len(_urls) == len(set(_urls)), "duplicate wiki slugs"
 
@@ -279,6 +281,8 @@ def _aliases():
     """(texto, url) para el enlazado automatico. Los nombres quedan como en el juego en ambos idiomas."""
     out = []
     for e in REG.values():
+        if e.kind == "vehicle":
+            continue  # "Motorcycle", "Scrapper", "Turbine" are common words in other texts: no auto-links
         if e.kind == "npc":
             out.append((e.name, e.url))
             first = e.name.split()
@@ -528,8 +532,9 @@ def sec(anchor, title, inner):
     return f'<section class="wk-sec" id="{anchor}"><h2>{e(title)}</h2>{inner}</section>' if inner else ""
 
 
-def table(head, rows, sortable=True, cls=""):
-    th = "".join(f'<th{" data-sort=" + chr(34) + k + chr(34) if sortable and k else ""}>{e(h)}</th>' for h, k in head)
+def table(head, rows, sortable=True, cls="", keys=()):
+    """keys: column indexes the phone card shows before "+ more" (site.js; default: the first three after the name)."""
+    th = "".join(f'<th{" data-sort=" + chr(34) + k + chr(34) if sortable and k else ""}{" data-key" if i in keys else ""}>{e(h)}</th>' for i, (h, k) in enumerate(head))
     tb = "".join("<tr>" + "".join(f"<td{' class=n' if (head[i][1] == 'num') else ''}>{c}</td>" for i, c in enumerate(r)) + "</tr>" for r in rows)
     return f'<div class="tablewrap"><table class="data{" sortable" if sortable else ""} {cls}"><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>'
 
@@ -2095,6 +2100,8 @@ def search_index(lang):
             sub = (p["role"] + " · " if p["role"] else "") + (ZONES[p["zone"]]["name"] if p.get("zone") in ZONES else "")
         elif en.kind == "zone":
             sub = t("zone", lang) + " · " + WM.STATUS[ZONES[en.id]["status"]][lang]
+        elif en.kind == "vehicle":
+            sub = t("m_vehicles", lang) + " · " + t("pw_" + next(v for v in VEHICLES if v["id"] == en.id).get("power_type", "fuel"), lang)
         else:
             sub = t(en.kind, lang)
         out.append({"n": en.name, "s": sub, "u": en.url, "k": en.kind, "i": ("../assets/img/" + mob_art(en.id)) if mob_art(en.id) else (("../assets/img/icons/" + en.id + ".png") if has_icon(en.id) else "")})
@@ -2145,6 +2152,8 @@ def build(page):
             out[S.material(m["id"])[5:-5]] = (m["display_name"], material_page(m, lang), None)
         for q in QUESTS:
             out[S.quest(q["id"])[5:-5]] = (q["title"].title(), quest_page(q, lang), None)
+        for v in VEHICLES:
+            out[S.vehicle(v["id"])[5:-5]] = (v["display_name"], MX.vehicle_page(v, lang), None)
         builders = {"experience": page_experience, "death": page_death, "skills": page_skills, "operators": page_operators,
                     "currency": page_currency, "fuel": page_fuel, "computers": page_computers}
         builders.update(MX.BUILDERS)  # vehiculos, grupo, drones, casas, excavaciones, contratos, comercio, comida, registros, municion, baterias

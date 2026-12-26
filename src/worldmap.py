@@ -1055,6 +1055,11 @@ def zone_services(zid, region, hubs, lang):
     return out
 
 
+def bike_links(lang):
+    """Taller de motos (2026-12-26): la ficha de la zona y del distrito enlazan a la tabla de motos y a cada moto."""
+    return [{"t": L_(L("Bikes for sale", "Motos en venta"), lang), "u": "wiki/vehicles.html#machines"}]
+
+
 def client_data(data, lang):
     w = World(data, lang)
     zones = w.zones
@@ -1106,14 +1111,21 @@ def client_data(data, lang):
             "step": w.steps.get(z["id"]), "city": z["id"] == data.get("dustline", {}).get("zone"),
             "wiki": slugs.zone(z["id"]),
             "svc": zone_services(z["id"], region, hubs, lang) if z["status"] == "playable" else [],
+            "links": bike_links(lang) if any(t["kind"] == "bike" and t["zone"] == z["id"] for t in SITES_ALL) else [],
         }
     city = data.get("dustline")
+    bike_d = set()
     if city:
+        anchors = city_anchors(data)
+        for st in SITES_ALL:
+            if st["kind"] == "bike" and st["zone"] == city["zone"] and anchors:
+                bike_d.add(min(anchors, key=lambda a: math.hypot(a[1][0] - st["pos"][0], a[1][1] - st["pos"][1]))[0])
         for d in city["districts"]:
             out["districts"][d["id"]] = {"name": L_(d["name"], lang), "num": d["number"], "kind": out["t"]["district"],
                                          "summary": L_(d["purpose"], lang), "services": [L_(SERVICES.get(s, s), lang) for s in d["services"]],
                                          "landmarks": [L_(lm["name"], lang) for lm in city["landmarks"] if lm["id"] in d.get("landmarks", [])],
-                                         "wiki": slugs.zone(city["zone"]) + "#" + slugs.district_anchor(d["id"])}
+                                         "wiki": slugs.zone(city["zone"]) + "#" + slugs.district_anchor(d["id"]),
+                                         "links": bike_links(lang) if d["id"] in bike_d else []}
         for g in city["entrances"]:
             out["districts"][g["id"]] = {"name": L_(g["name"], lang), "kind": out["t"]["gate"], "summary": L_(g["purpose"], lang),
                                          "services": [], "landmarks": [L_(lm["name"], lang) for lm in city["landmarks"] if lm.get("district") == g["id"]]}
