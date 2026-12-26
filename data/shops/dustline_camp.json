@@ -16,6 +16,9 @@
         {"item": "item.ore.hematite", "sell": 3},
         {"item": "item.ore.limonite", "sell": 3},
         {"item": "item.ore.magnetite", "sell": 5},
+        {"item": "item.concentrate.limonite", "sell": 8},
+        {"item": "item.concentrate.hematite", "sell": 8},
+        {"item": "item.concentrate.magnetite", "sell": 13},
         {"item": "item.ammunition.field_round", "buy": 4, "sell": 1, "stock": 60}
       ]
     }

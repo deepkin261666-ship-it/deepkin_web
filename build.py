@@ -768,7 +768,8 @@ ITEM_SECTIONS = [
     ("weapons", ("weapon",)), ("shields", ("shield",)), ("armor", ("armor",)), ("ammunition", ("ammunition",)),
     ("lights", ("light",)), ("drones", ("drone",)), ("power", ("battery", "backpack")), ("tools", ("tool", "fuel")),
     ("consumables", ("consumable", "food")), ("crates", ("container",)),
-    ("resources", ("ore", "mineral", "salvage", "component", "currency")), ("records", ("log", "contract", "service")),
+    ("resources", ("ore", "mineral", "salvage", "component", "currency")), ("geology", ("concentrate", "geode", "specimen")),
+    ("records", ("log", "contract", "service")),
 ]
 ITEM_SEC_TEXT = {
     "weapons": (L("Weapons", "Armas"),
@@ -804,6 +805,9 @@ ITEM_SEC_TEXT = {
     "resources": (L("Resources & salvage", "Recursos y chatarra"),
                   L("Ore, crystal, salvage and coin: what you dig, find and carry home. Everything you haul weighs something.",
                     "Mineral, cristal, chatarra y moneda: lo que excavás, encontrás y llevás a casa. Todo lo que acarreás pesa algo.")),
+    "geology": (L("Geology: concentrates, geodes & specimens", "Geología: concentrados, geodas y especímenes"),
+                L("What comes out of rock at an assay bench: concentrate worth two to four times the raw ore, geodes, and the eleven specimens of the catalogue.",
+                  "Lo que sale de la roca en un banco de ensayo: concentrado que vale de dos a cuatro veces el mineral crudo, geodas y los once especímenes del catálogo.")),
     "records": (L("Logs, contracts & services", "Registros, contratos y servicios"),
                 L("Tablets to read, contract drives to cash in and the VDI excavation service.",
                   "Tablets para leer, drives de contratos para cobrar y el servicio de excavación de VDI.")),
@@ -1751,10 +1755,13 @@ SYNC_FILES = {
     # Rasgos en porcentaje, Trailblazer e intervalo por defecto (pase de balance 2026-10-24, src/combat_math.py).
     "shared/gameplay/combat_system.gd": "rules/combat_system.gd",
     "server/death_penalty.gd": "rules/death_penalty.gd",
+    # Geology (2026-12-25): the skill curve and the bench rules (wiki_mech.page_assay).
+    "shared/gameplay/geology_rules.gd": "rules/geology_rules.gd",
 }
 # Tiendas, casas y plantillas de excavacion (Fases 3-7, 2026-10-23): los lee el wiki (comercio, casas, excavaciones).
 SYNC_DIRS = {"data/world/sets": "world/sets", "data/dialog": "dialog", "data/quests": "quests",
-             "data/shops": "shops", "data/houses": "houses", "data/excavation": "excavation"}
+             "data/shops": "shops", "data/houses": "houses", "data/excavation": "excavation",
+             "data/geology": "geology"}
 # Constantes sueltas de archivos grandes del juego: (archivo, nombre) -> se guardan en data/rules/constants.json.
 SYNC_CONSTANTS = [
     ("server/server_world.gd", "SCRAP_COMPONENT_ID"), ("server/server_world.gd", "COIN_ITEM_ID"),

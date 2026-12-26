@@ -1,0 +1,171 @@
+{
+ "comment": "Geology (2026-12-25, docs/design/GEOLOGY.md; GeologyCatalog). Content only: the rules live in shared/gameplay/geology_rules.gd. \"rocks\": what an assay bench SPLITs, keyed by input item: an ore gives \"output\" concentrate (yield 1-3 by the split score) and rolls \"geode\" at \"geode_chance\"; a geode opens on one specimen from its \"table\" (\"table_below_level\": a lower table under that Geology level). \"xp\": base Geology XP of the job. \"look\": the bench view's interior (client presentation). \"refusals\": rock the chisel will not take, with the line shown. \"tables\": specimen tables, \"weights\" common / uncommon / rare / exceptional, uniform within a tier. \"specimens\": the catalogue in order, with their tier and lore line. \"tiers\": what each bench tier offers. Every number is provisional balance.",
+ "tiers": {
+  "public": {
+   "steps": [
+    "split"
+   ]
+  }
+ },
+ "rocks": {
+  "item.ore.limonite": {
+   "output": "item.concentrate.limonite",
+   "geode": "item.geode.rough",
+   "geode_chance": 0.04,
+   "xp": 20,
+   "look": "limonite"
+  },
+  "item.ore.hematite": {
+   "output": "item.concentrate.hematite",
+   "geode": "item.geode.rough",
+   "geode_chance": 0.04,
+   "xp": 20,
+   "look": "hematite"
+  },
+  "item.ore.magnetite": {
+   "output": "item.concentrate.magnetite",
+   "geode": "item.geode.rough",
+   "geode_chance": 0.05,
+   "xp": 20,
+   "look": "magnetite"
+  },
+  "item.ferrous_sample": {
+   "output": "item.concentrate.hematite",
+   "geode": "item.geode.rough",
+   "geode_chance": 0.1,
+   "xp": 20,
+   "look": "hematite"
+  },
+  "item.geode.rough": {
+   "table": "rough",
+   "xp": 30,
+   "look": "geode"
+  },
+  "item.geode.deep": {
+   "table": "deep",
+   "table_below_level": {
+    "level": 8,
+    "table": "rough"
+   },
+   "xp": 30,
+   "look": "geode_deep"
+  }
+ },
+ "refusals": {
+  "item.mineral.lumenita": "Too brittle for the chisel. It wants the fire."
+ },
+ "tables": {
+  "rough": {
+   "weights": [
+    70,
+    22,
+    7,
+    1
+   ],
+   "specimens": {
+    "common": [
+     "item.specimen.bog_pearl",
+     "item.specimen.redvein_ribbon",
+     "item.specimen.salt_rose"
+    ],
+    "uncommon": [
+     "item.specimen.kidney_ore",
+     "item.specimen.compass_stone",
+     "item.specimen.breach_glass"
+    ],
+    "rare": [
+     "item.specimen.bore_trilobite"
+    ],
+    "exceptional": [
+     "item.specimen.black_order_core"
+    ]
+   }
+  },
+  "deep": {
+   "weights": [
+    40,
+    35,
+    20,
+    5
+   ],
+   "specimens": {
+    "common": [
+     "item.specimen.bog_pearl",
+     "item.specimen.redvein_ribbon",
+     "item.specimen.salt_rose"
+    ],
+    "uncommon": [
+     "item.specimen.kidney_ore",
+     "item.specimen.compass_stone",
+     "item.specimen.breach_glass"
+    ],
+    "rare": [
+     "item.specimen.bore_trilobite",
+     "item.specimen.lumen_heart",
+     "item.specimen.cold_choir"
+    ],
+    "exceptional": [
+     "item.specimen.black_order_core",
+     "item.specimen.lattice_261"
+    ]
+   }
+  }
+ },
+ "specimens": [
+  {
+   "item": "item.specimen.bog_pearl",
+   "tier": "common",
+   "lore": "A limonite concretion, round as a fist. The Shallows grow them in still water, one skin a year."
+  },
+  {
+   "item": "item.specimen.redvein_ribbon",
+   "tier": "common",
+   "lore": "Banded hematite, red on grey, laid down when this was a sea floor. The first expeditions sold these as souvenirs."
+  },
+  {
+   "item": "item.specimen.salt_rose",
+   "tier": "common",
+   "lore": "Gypsum petals from the brine pans. Keep it dry or it goes back to being the Salt Pit."
+  },
+  {
+   "item": "item.specimen.kidney_ore",
+   "tier": "uncommon",
+   "lore": "Botryoidal hematite, bubbled like something alive. Foundry smiths knock on it for luck."
+  },
+  {
+   "item": "item.specimen.compass_stone",
+   "tier": "uncommon",
+   "lore": "A perfect magnetite octahedron. Set it on a table and it turns, slowly, to face the same wall."
+  },
+  {
+   "item": "item.specimen.breach_glass",
+   "tier": "uncommon",
+   "lore": "Rock that melted when the breach opened and cooled before anyone could ask why."
+  },
+  {
+   "item": "item.specimen.bore_trilobite",
+   "tier": "rare",
+   "lore": "A fossil from Bore 1's spoil. VDI's survey log lists it as \"debris\"."
+  },
+  {
+   "item": "item.specimen.lumen_heart",
+   "tier": "rare",
+   "lore": "A geode lined with Lumenita. It lights its own inside, and only its inside."
+  },
+  {
+   "item": "item.specimen.cold_choir",
+   "tier": "rare",
+   "lore": "A cluster of Lumenita needles that hum at the edge of hearing. Tamsin won't keep one at the station."
+  },
+  {
+   "item": "item.specimen.black_order_core",
+   "tier": "exceptional",
+   "lore": "Magnetite so dense it bends a compass across the room. A tag wired to it reads PRIORITY BLACK."
+  },
+  {
+   "item": "item.specimen.lattice_261",
+   "tier": "exceptional",
+   "lore": "A crystal grown in a perfect grid. Under the loupe the rows count 2, 6, 1. Nobody grew it."
+  }
+ ]
+}

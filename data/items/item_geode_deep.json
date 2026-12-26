@@ -1,0 +1,10 @@
+{
+  "id": "item.geode.deep",
+  "display_name": "Deep Geode",
+  "description": "A heavy geode from the deep strata, cold to the touch. Its full table opens only for an operator with Geology 8; below that it splits like a Rough Geode. Never refused.",
+  "visual_id": "visual.resource.geode_deep",
+  "properties": {
+    "stack_size": 10
+  },
+  "weight": 0.8
+}

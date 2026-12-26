@@ -112,6 +112,14 @@
         1
       ],
       "chance": 0.1
+    },
+    {
+      "item": "item.geode.rough",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.04
     }
   ],
   "visual": {

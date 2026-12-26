@@ -12,6 +12,7 @@ import os
 
 import slugs as S
 import wiki as K
+from wiki_es_p8 import SPECIMEN_LORE_ES
 from i18n import FAMILIES, L
 from wiki import (CONST, FLOORS, ITEMS, MOBS, PEOPLE, QUESTS, REG, ROOT, VEHICLES, W, ZONES, article, e, has_icon, img, infobox,
                   item_cat, lk, n, pct, rel, sec, secs_toc, seealso, t, table, ul)
@@ -84,6 +85,8 @@ TX = {
     "m_logs": L("Reading Logs", "Registros de lectura"), "m_logs_d": L("Readable tablets and Document Cases", "Tablets legibles y Document Cases"),
     "m_ammo": L("Ammunition & energy weapons", "Munición y armas de energía"), "m_ammo_d": L("Ammo families, poison, heals, shots per cell", "Familias de munición, veneno, curas, disparos por celda"),
     "m_batteries": L("Batteries & recharge", "Baterías y recarga"), "m_batteries_d": L("Energy drains, spare cells, the Alchemist's recharge", "Consumos de energía, celdas de repuesto, la recarga del Alquimista"),
+    "m_assay": L("Geology & assay benches", "Geología y bancos de ensayo"),
+    "m_assay_d": L("Split ore into concentrate, open geodes, collect specimens", "Partí mineral en concentrado, abrí geodas, juntá especímenes"),
     # comunes
     "mx_how": L("How it works", "Cómo funciona"), "mx_rules": L("Rules", "Reglas"), "mx_play": L("Playing it", "Cómo se juega"),
     "mx_trader": L("Trader", "Comerciante"), "mx_buy": L("You pay", "Pagás"), "mx_sell": L("They pay", "Te pagan"), "mx_stock": L("Stock", "Stock"),
@@ -289,14 +292,16 @@ TX = {
         "The party is created on the first accept, with the inviter as leader. A leaving leader passes the lead to the longest-standing member; a party left with one member disbands.",
         "Kick, promote and the shared-XP switch are for the leader only. Shared XP survives a change of leader.",
         "Parties live only while the server runs: a disconnect is a leave and nothing is saved.",
-        "Members see each other's zone, level, health and battery percentage wherever they stand, never positions, cargo or exact energy.",
+        "Members see each other's zone, level, health and battery percentage wherever they stand, never cargo or exact energy. Positions only between members in the same zone (and the same instance): the party locator below.",
+        "Quest kills are shared: a member in the kill's zone within {share} m of the creature gets it on their own quest tally too.",
         "A scan drone's radar is shared with the whole party, wherever each member stands.",
     ], [
         "Hasta {max} miembros. Sólo podés invitar a un operador conectado de tu zona, a menos de {r} m, que no esté en un grupo; si estás en un grupo, tenés que ser el líder.",
         "El grupo se crea con la primera aceptación, con quien invitó como líder. Un líder que se va le pasa el mando al miembro más antiguo; un grupo que queda con uno solo se disuelve.",
         "Expulsar, promover y el interruptor de XP compartida son sólo del líder. La XP compartida sigue prendida si cambia el líder.",
         "Los grupos existen mientras el servidor corre: desconectarse es irse, y no se guarda nada.",
-        "Los miembros ven la zona, el nivel, la vida y el porcentaje de batería de los demás estén donde estén, nunca la posición, el inventario ni la energía exacta.",
+        "Los miembros ven la zona, el nivel, la vida y el porcentaje de batería de los demás estén donde estén, nunca el inventario ni la energía exacta. La posición, sólo entre miembros del mismo mapa (y la misma instancia): el localizador de grupo, más abajo.",
+        "Las bajas de misión se comparten: un integrante en el mapa de la baja, a menos de {share} m de la criatura, también la suma a su propia misión.",
         "El radar de un dron de escaneo se comparte con todo el grupo, esté donde esté cada miembro.",
     ]),
     "party_xp_t": L("Shared experience", "Experiencia compartida"),
@@ -456,13 +461,85 @@ TX = {
     "ve_hold_t": L("The cargo motorcycle's hold", "El baúl de la moto de carga"),
     "ve_hold_p": L("The {name} carries a hold of {c} cells and up to {kg} kg. Click the bike (or press I beside it) to open it like a ground bag: only its owner, within 4 m or riding it, flat items only (no bags). The hold is saved with the bike.",
                    "La {name} lleva un baúl de {c} celdas y hasta {kg} kg. Hacé clic en la moto (o apretá I al lado) para abrirlo como una bolsa en el suelo: sólo su dueño, a menos de 4 m o arriba de ella, sólo objetos sueltos (sin bolsas). El baúl se guarda con la moto."),
+
+    # localizador de grupo (2026-12-25)
+    "party_loc_t": L("Party locator", "Localizador de grupo"),
+    "party_loc": L([
+        "Radar (top right): a member in your zone is a cyan diamond in a pulsing ring with their name, hollow while they are down. Past the radar's range a cyan arrow on the rim points toward them, with the name and the distance.",
+        "M tablet: members show on the local and world maps (· DOWN / · RESPAWNING after the name).",
+        "Party panel: the zone column adds the distance to a member you can locate (◆ ZONE · 34M).",
+    ], [
+        "Radar (arriba a la derecha): un integrante de tu mapa es un rombo cian en un anillo que late, con su nombre; hueco mientras está caído. Fuera del alcance del radar, una flecha cian en el borde apunta hacia él, con el nombre y la distancia.",
+        "Tablet M: los integrantes aparecen en los mapas local y del mundo (· DOWN / · RESPAWNING después del nombre).",
+        "Panel del grupo: la columna de zona suma la distancia a un integrante que podés ubicar (◆ ZONE · 34M).",
+    ]),
+    # geologia y bancos de ensayo (2026-12-25)
+    "as_lead": L("Rock you already carry is worth more opened. Sit at an assay bench, read the grain under the lamp, strike where the lines cross: out comes concentrate, now and then a geode, and inside a geode one of eleven specimens.",
+                 "La roca que ya llevás vale más abierta. Sentate en un banco de ensayo, leé la veta bajo la lámpara y golpeá donde se cruzan las líneas: sale concentrado, a veces una geoda, y dentro de una geoda uno de once especímenes."),
+    "as_benches_t": L("The benches", "Los bancos"),
+    "as_bench_k": L("Keeper", "Encargado"), "as_fee": L("Fee per job", "Tarifa por trabajo"), "as_n": L("Benches", "Bancos"), "as_top": L("Top", "Tablero"),
+    "as_top_wood": L("scarred wood", "madera marcada"), "as_top_steel": L("oiled steel", "acero aceitado"),
+    "as_benches": L("Public benches: anyone can work one, and the fee is paid when the job finishes (carried coins first, then the bank). The rock and what comes out of it stay yours.",
+                    "Bancos públicos: cualquiera puede usarlos, y la tarifa se paga al terminar el trabajo (primero las monedas que llevás, después el banco). La roca y lo que sale de ella son tuyos."),
+    "as_split_t": L("SPLIT, step by step", "SPLIT, paso a paso"),
+    "as_split": L([
+        "Stand at a bench (within {reach} m) and press E (or tap it), pick the rock from your cargo. The rock turns slowly under the lamp; drag to turn it yourself.",
+        "Grain lines run across it. Where two lines cross, the point glints as it passes the lamp: click or tap there to strike the chisel.",
+        "A strike right on a crossing counts the most: two true strikes crack it, three good ones, and the eighth strike always cracks it. Nothing breaks the rock.",
+        "The rock parts along the grain and the result card slides up: what came out, ROUGH / CLEAN / PERFECT SPLIT, and the Geology XP. ANOTHER offers the next rock of the same kind.",
+        "An ore gives 1 to 3 units of concentrate (a cleaner split gives more) and sometimes a geode; a geode opens on one specimen.",
+        "Walking more than 4 m away, changing zone, dying or being hit drops the job; nothing is lost and no fee is paid. If your cargo is full, what does not fit drops at your feet (the card says so, and the picker warns BAG FULL before you start).",
+    ], [
+        "Parate junto a un banco (a menos de {reach} m), apretá E (o tocalo) y elegí la roca de tu inventario. La roca gira despacio bajo la lámpara; arrastrá para girarla vos.",
+        "La cruzan líneas de veta. Donde dos líneas se cruzan, el punto brilla al pasar por la lámpara: hacé clic o tocá ahí para golpear con el cincel.",
+        "Un golpe justo en un cruce cuenta más: dos golpes certeros la parten, tres buenos también, y el octavo golpe siempre la parte. La roca nunca se rompe.",
+        "La roca se abre por la veta y sube la tarjeta de resultado: lo que salió, ROUGH / CLEAN / PERFECT SPLIT y la XP de Geología. ANOTHER te ofrece la siguiente roca del mismo tipo.",
+        "Un mineral da de 1 a 3 unidades de concentrado (cuanto más limpio el corte, más) y a veces una geoda; una geoda se abre sobre un espécimen.",
+        "Alejarte más de 4 m, cambiar de mapa, morir o recibir un golpe cancela el trabajo; no se pierde nada ni se cobra la tarifa. Si tu inventario está lleno, lo que no entra cae a tus pies (la tarjeta lo avisa, y el selector advierte BAG FULL antes de empezar)."
+    ]),
+    "as_watch": L("Watching: anyone who can see you working sees the rock and the result; walk up (same zone, within 10 m) and watch from your own screen. Watchers cannot help.",
+                  "Mirar: cualquiera que te vea trabajando ve la roca y el resultado; acercate (mismo mapa, a menos de 10 m) y miralo desde tu propia pantalla. Quien mira no puede ayudar."),
+    "as_rocks_t": L("What each rock gives", "Qué da cada roca"),
+    "as_input": L("Rock", "Roca"), "as_output": L("Comes out", "Sale"), "as_geode": L("Geode chance", "Chance de geoda"),
+    "as_xp": L("Geology XP", "XP de Geología"),
+    "as_specimen_of": L("one specimen ({t} table)", "un espécimen (tabla {t})"),
+    "as_table_rough": L("Rough", "Rough"), "as_table_deep": L("Deep", "Deep"),
+    "as_below": L("below Geology {lv}: the Rough table", "debajo de Geología {lv}: la tabla Rough"),
+    "as_refused": L("{item} is refused: “{line}”", "{item} no se acepta: “{line}”"),
+    "as_geodes_t": L("Where geodes come from", "De dónde salen las geodas"),
+    "as_geodes": L("Drilling: each breakthrough of these veins can turn up a geode.", "Perforando: cada perforación de estas vetas puede dar una geoda."),
+    "as_geodes_mobs": L("Creatures that carry them:", "Criaturas que las llevan:"),
+    "as_specimens_t": L("The eleven specimens", "Los once especímenes"),
+    "as_specimens": L("Each specimen is logged in your catalogue the first time you find it. Odds per tier: Rough Geode {rough}; Deep Geode {deep}. Every level of Geology moves a little more toward rare and exceptional.",
+                      "Cada espécimen se anota en tu catálogo la primera vez que lo encontrás. Probabilidad por rango: Rough Geode {rough}; Deep Geode {deep}. Cada nivel de Geología corre un poco más la balanza hacia raros y excepcionales."),
+    "as_tier": L("Tier", "Rango"), "as_tables": L("Geodes", "Geodas"), "as_lore": L("Catalogue line", "Línea del catálogo"),
+    "as_sell": L("Sells for", "Se vende a"),
+    "as_skill_t": L("The Geology skill", "La habilidad Geología"),
+    "as_skill": L([
+        "Every finished job pays Geology XP ({ore} for an ore, {geode} for a geode, more for a cleaner split). It is shown as its own amber constellation in the skill tree (K).",
+        "No class is better at rock, and Geology is never lost on death.",
+        "Third unit of concentrate on a clean split: {base} at level 1, +{per} per level, at most {cap}.",
+        "Rarer specimens: +{shift} per level moved into the rare and exceptional pool, at most +{shcap}.",
+        "Deep Geodes open on their full table from Geology {deep}; below that they open like a Rough Geode, never refused.",
+    ], [
+        "Cada trabajo terminado da XP de Geología ({ore} por un mineral, {geode} por una geoda, más cuanto más limpio el corte). Aparece como su propia constelación ámbar en el árbol de habilidades (K).",
+        "Ninguna clase es mejor con la roca, y Geología nunca se pierde al morir.",
+        "Tercera unidad de concentrado en un corte limpio: {base} en el nivel 1, +{per} por nivel, como máximo {cap}.",
+        "Especímenes más raros: +{shift} por nivel pasa a la bolsa de raros y excepcionales, como máximo +{shcap}.",
+        "Las Deep Geodes se abren con su tabla completa desde Geología {deep}; antes se abren como una Rough Geode, nunca se rechazan.",
+    ]),
+    "as_curve": L("Geology level", "Nivel de Geología"), "as_jobs": L("Ore jobs (about)", "Trabajos de mineral (aprox.)"),
+    "as_sell_t": L("Who buys it", "Quién lo compra"),
+    "as_quest": L("New to it? Vesko's {q} walks you through your first split and pays a Rough Geode.",
+                  "¿Recién empezás? {q}, de Vesko, te guía en tu primer corte y te paga con una Rough Geode."),
     # faccion: planeados
     "planned_members": L("Planned", "Planeados"),
 }
 W.update(TX)
 
 MECH_NEW = {"party": "m_party", "drones": "m_drones", "houses": "m_houses", "excavations": "m_excavations", "contracts": "m_contracts",
-            "trading": "m_trading", "food": "m_food", "reading-logs": "m_logs", "ammunition": "m_ammo", "batteries": "m_batteries"}
+            "trading": "m_trading", "food": "m_food", "reading-logs": "m_logs", "ammunition": "m_ammo", "batteries": "m_batteries",
+            "assay": "m_assay"}
 K.MECH.update(MECH_NEW)
 
 
@@ -801,11 +878,12 @@ def page_batteries(lang):
 def page_party(lang):
     mx, rr, sr, inv = C("MAX_MEMBERS", 4), C("INVITE_RANGE", 40), C("SHARE_RANGE", 30), C("INVITE_SECONDS", 60)
     body = sec("play", t("mx_play", lang), ul([e(x) for x in lst("party_play", lang, stop=n(2.2, lang), s=n(inv, lang))]) + f'<p class="wk-sub">{e(t("callsign_note", lang))}</p>')
-    body += sec("rules", t("mx_rules", lang), ul([e(x) for x in lst("party_rules", lang, max=n(mx, lang), r=n(rr, lang))]))
+    body += sec("rules", t("mx_rules", lang), ul([e(x) for x in lst("party_rules", lang, max=n(mx, lang), r=n(rr, lang), share=n(sr, lang))]))
     xp, lv = 300, (12, 15, 17)
     ex = (f'<p>{e(t("party_ex_lead", lang, xp=n(xp, lang), a=lv[0], b=lv[1], c=lv[2]))}</p><p class="eq">{e(t("party_ex_ok", lang, lo=lv[0], hi=lv[2], lim=n(max(lv) * 2 / 3, lang, 1), each=n(xp // 3, lang)))}</p>'
           f'<p>{e(t("party_ex_no", lang, a=9, b=17, lim=n(17 * 2 / 3, lang, 1)))}</p>')
     body += sec("shared-xp", t("party_xp_t", lang), f'<p>{e(t("party_xp", lang, r=n(sr, lang)))}</p><h3>{e(t("party_ex", lang))}</h3>' + ex)
+    body += sec("locator", t("party_loc_t", lang), ul([e(x) for x in lst("party_loc", lang)]))
     box = infobox(t("m_party", lang), '<span class="wk-icon wk-ph">⬡</span>', [(t("mx_rules", lang), f"{n(mx, lang)} max"), ("Invite", f"{n(rr, lang)} m · {n(inv, lang)} s"),
                                                                               ("Shared XP", f"{n(sr, lang)} m · 2/3")])
     body += seealso(lang, [f'<a href="experience.html">{e(t("m_experience", lang))}</a>', mlink("drones", lang, "pilot"), mlink("excavations", lang)])
@@ -918,6 +996,7 @@ def page_contracts(lang):
     rows = []
     for q in QUESTS:
         drives = [g["item"] for st in q.get("steps", []) for g in (st.get("grant") or {}).get("items", []) if item_cat(g["item"]) == "contract"]
+        drives += [ri["item"] for ri in q.get("reward_items", []) if item_cat(ri["item"]) == "contract"]  # bounties pay on completion (2026-12-25)
         if not drives:
             continue
         job = "; ".join(st.get("objective", "") for st in q["steps"][:-1])
@@ -1005,6 +1084,102 @@ def faction_planned_section(fid, lang):
     return sec("planned", t("planned_members", lang), ul([f'<b>{e(x[lang][0])}</b> <span class="tag tag-soon">{e(t("soon", lang))}</span> — {e(x[lang][1])}' for x in items]))
 
 
+# --- Geologia y bancos de ensayo (2026-12-25, docs/design/GEOLOGY.md del juego) ---------------------------------------
+BENCH_REACH, BENCH_DROP, WATCH_RANGE = 2.6, 4, 10  # world/assay_bench.gd REACH; GEOLOGY.md "Phase 1 decisions"
+
+
+def page_assay(lang):
+    import gdconst as G
+    GR = G.GEOLOGY
+    geo = K.GEO
+    # Bancos, agrupados por encargado
+    by_keeper = {}
+    for b in K.BENCHES:
+        by_keeper.setdefault((b.get("keeper"), b["zone_id"]), []).append(b)
+    rows = []
+    for (keeper, zid), bs in by_keeper.items():
+        tops = ", ".join(dict.fromkeys(t("as_top_" + b.get("top", "wood"), lang) for b in bs))
+        rows.append([lk(keeper) if keeper else "—", where(keeper, lang) if keeper in PEOPLE else lk(zid), n(len(bs), lang),
+                     price(bs[0].get("fee"), lang), e(tops)])
+    body = sec("benches", t("as_benches_t", lang), f'<p>{e(t("as_benches", lang))}</p>'
+               + table([(t("as_bench_k", lang), "text"), (t("mx_where", lang), "text"), (t("as_n", lang), "num"), (t("as_fee", lang), "num"), (t("as_top", lang), "text")], rows, sortable=False))
+    body += sec("split", t("as_split_t", lang), steps([e(x) for x in lst("as_split", lang, reach=n(BENCH_REACH, lang))]) + f'<p>{e(t("as_watch", lang))}</p>')
+    # Que da cada roca
+    rrows = []
+    for rid, r in geo.get("rocks", {}).items():
+        if r.get("output"):
+            out = ilink(r["output"]) + " ×1–3"
+        else:
+            out = e(t("as_specimen_of", lang, t=t("as_table_" + r.get("table", "rough"), lang)))
+            if r.get("table_below_level"):
+                out += f' <small>({e(t("as_below", lang, lv=r["table_below_level"]["level"]))})</small>'
+        gch = f'{lk(r["geode"])} {pct(r.get("geode_chance", 0), lang)}' if r.get("geode") else "—"
+        rrows.append([ilink(rid), out, gch, n(r.get("xp", 0), lang)])
+    ref = "".join(f'<p class="wk-note">{t("as_refused", lang, item=lk(i), line=e(line))}</p>' for i, line in geo.get("refusals", {}).items())
+    body += sec("rocks", t("as_rocks_t", lang), table([(t("as_input", lang), "text"), (t("as_output", lang), "text"), (t("as_geode", lang), "text"), (t("as_xp", lang), "num")],
+                                                      rrows, sortable=False, cls="wrap-cells") + ref)
+    # Geodas
+    glis = []
+    for m in sorted(K.MATS.values(), key=lambda m: m["display_name"]):
+        g = m.get("geode")
+        if g:
+            glis.append(f'{lk(m["id"])}: {lk(g["item"])} {pct(g.get("chance", 0), lang)}')
+    mobs = []
+    for gid in sorted({g for g in (ITEMS.keys()) if item_cat(g) == "geode"}):
+        for mid, ch, _a, _b in sorted(K.DROPPED.get(gid, []), key=lambda x: -x[1]):
+            mobs.append(f'{lk(mid)}: {lk(gid)} {pct(ch, lang)}')
+    gbody = f'<p>{e(t("as_geodes", lang))}</p>' + ul(glis)
+    if mobs:
+        gbody += f'<p>{e(t("as_geodes_mobs", lang))}</p>' + ul(mobs)
+    body += sec("geodes", t("as_geodes_t", lang), gbody)
+    # Especimenes
+    tabs = geo.get("tables", {})
+    order = ["common", "uncommon", "rare", "exceptional"]
+
+    def odds(tab):
+        w = tabs.get(tab, {}).get("weights", [])
+        tot = sum(w) or 1
+        return " / ".join(f'{t("tier_" + order[i], lang)} {pct(v / tot, lang)}' for i, v in enumerate(w))
+    srows = []
+    for sp in geo.get("specimens", []):
+        sid = sp["item"]
+        ins = [t("as_table_" + tb, lang) for tb, tab in tabs.items() if any(sid in ids for ids in tab.get("specimens", {}).values())]
+        sells = [b for _npc, _b, b, _st in shop_rows_for(sid) if b is not None]
+        srows.append([ilink(sid), e(t("tier_" + sp.get("tier", "common"), lang)), e(", ".join(ins)), f'<span class="wk-sign">{e(SPECIMEN_LORE_ES.get(sid, sp.get("lore", "")) if lang == "es" else sp.get("lore", ""))}</span>',
+                      price(max(sells), lang) if sells else "—"])
+    body += sec("specimens", t("as_specimens_t", lang), f'<p>{e(t("as_specimens", lang, rough=odds("rough"), deep=odds("deep")))}</p>'
+                + table([(t("mx_item", lang), "text"), (t("as_tier", lang), "text"), (t("as_tables", lang), "text"), (t("as_lore", lang), "text"), (t("as_sell", lang), "num")],
+                        srows, sortable=False, cls="wrap-cells"))
+    # Habilidad
+    ore_xp = next((r["xp"] for r in geo.get("rocks", {}).values() if r.get("output")), 20)
+    geode_xp = next((r["xp"] for r in geo.get("rocks", {}).values() if r.get("table")), 30)
+    deep = next((r["table_below_level"]["level"] for r in geo.get("rocks", {}).values() if r.get("table_below_level")), 8)
+    skl = lst("as_skill", lang, ore=n(ore_xp, lang), geode=n(geode_xp, lang), base=pct(GR.get("THIRD_UNIT_BASE", 0.1), lang),
+              per=pct(GR.get("THIRD_UNIT_PER_LEVEL", 0.02), lang), cap=pct(GR.get("THIRD_UNIT_CAP", 0.6), lang),
+              shift=pct(GR.get("RARITY_SHIFT_PER_LEVEL", 0.0015), lang, 2), shcap=pct(GR.get("RARITY_SHIFT_CAP", 0.06), lang), deep=n(deep, lang))
+    crows = [[n(lv, lang), n(G.geology_xp_to_next(lv), lang), n(G.geology_xp_for(lv), lang), n(math.ceil(G.geology_xp_for(lv) / ore_xp), lang)]
+             for lv in (2, 5, 8, 10, 15, 20, 30)]
+    body += sec("skill", t("as_skill_t", lang), ul([e(x) for x in skl])
+                + f'<p class="eq">xp(L → L+1) = {n(GR.get("XP_BASE", 100), lang)} × {n(GR.get("XP_RATIO", 1.125), lang)}^(L − 1)</p>'
+                + table([(t("as_curve", lang), "num"), (t("xp_next", lang), "num"), (t("total_xp", lang), "num"), (t("as_jobs", lang), "num")], crows, sortable=False))
+    # Quien compra
+    buy_rows = []
+    for it in sorted((i for i in ITEMS.values() if item_cat(i["id"]) == "concentrate"), key=lambda i: i["display_name"]):
+        who = [f"{lk(npc)} ({price(sl, lang)})" for npc, _b, sl, _st in shop_rows_for(it["id"]) if sl is not None]
+        buy_rows.append([ilink(it["id"]), ", ".join(who) or "—"])
+    body += sec("sell", t("as_sell_t", lang), table([(t("mx_item", lang), "text"), (t("mx_traders_t", lang), "text")], buy_rows, sortable=False, cls="wrap-cells")
+                + f'<p class="wk-note">{e(t("mx_provisional", lang))}</p>')
+    fq = next((q["id"] for q in QUESTS if q["id"] == "quest.geology_first_cut"), None)
+    if fq:
+        body += f'<p class="wk-note">{t("as_quest", lang, q=lk(fq))}</p>'
+    box = infobox(t("m_assay", lang), img("item.geode.deep"), [(t("as_n", lang), n(len(K.BENCHES), lang)),
+                                                                (t("as_specimens_t", lang), n(len(geo.get("specimens", [])), lang)),
+                                                                (t("as_skill_t", lang), f'1–{n(GR.get("MAX_LEVEL", 100), lang)}')])
+    body += seealso(lang, [lk("npc.dustline_alchemist"), lk("npc.underworks_tamsin"), f'<a href="skills.html#skill-geology">{e(t("m_skills", lang))}</a>',
+                           mlink("trading", lang), f'<a href="geology.html">{e(t("geology", lang))}</a>'])
+    return mech(lang, "assay", "as_lead", body, box)
+
+
 BUILDERS = {"party": page_party, "drones": page_drones, "houses": page_houses, "excavations": page_excavations, "contracts": page_contracts,
             "trading": page_trading, "food": page_food, "reading-logs": page_logs, "ammunition": page_ammo, "batteries": page_batteries,
-            "vehicles": page_vehicles}
+            "vehicles": page_vehicles, "assay": page_assay}

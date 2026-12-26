@@ -1,5 +1,5 @@
 {
-  "comment": "Pump Station 9 traders (2026-11-02, docs/design/UNDERWORKS.md §5): Haul Level 140, the only safe room in the Underworks. Same format as dustline.json (ShopCatalog). Underground prices: everything a little dearer than Dustline, because it was carried down nine hundred steps. Both are bank shops (\"bank\": true, docs/ECONOMY.md \"Bank shops\"): no terminal in reach, so coins pay first and the bank the rest, and sales pay into the bank. Provisional balance.",
+  "comment": "Pump Station 9 traders (2026-11-02, docs/design/UNDERWORKS.md §5): Haul Level 140, the only safe room in the Underworks. Same format as dustline.json (ShopCatalog). Underground prices: everything a little dearer than Dustline, because it was carried down nine hundred steps. Tamsin (2026-12-25, Geology Phase 1, docs/design/GEOLOGY.md) buys specimens beside her core bench; Fuse also buys concentrates. All are bank shops (\"bank\": true, docs/ECONOMY.md \"Bank shops\"): no terminal in reach, so coins pay first and the bank the rest, and sales pay into the bank. Provisional balance.",
   "shops": {
     "npc.underworks_fuse": {
       "bank": true,
@@ -14,7 +14,26 @@
         {"item": "item.scrap_component", "sell": 2},
         {"item": "item.ore.hematite", "sell": 3},
         {"item": "item.ore.limonite", "sell": 3},
-        {"item": "item.ore.magnetite", "sell": 5}
+        {"item": "item.ore.magnetite", "sell": 5},
+        {"item": "item.concentrate.limonite", "sell": 8},
+        {"item": "item.concentrate.hematite", "sell": 8},
+        {"item": "item.concentrate.magnetite", "sell": 13}
+      ]
+    },
+    "npc.underworks_tamsin": {
+      "bank": true,
+      "goods": [
+        {"item": "item.specimen.bog_pearl", "sell": 12},
+        {"item": "item.specimen.redvein_ribbon", "sell": 12},
+        {"item": "item.specimen.salt_rose", "sell": 12},
+        {"item": "item.specimen.kidney_ore", "sell": 35},
+        {"item": "item.specimen.compass_stone", "sell": 35},
+        {"item": "item.specimen.breach_glass", "sell": 35},
+        {"item": "item.specimen.bore_trilobite", "sell": 110},
+        {"item": "item.specimen.lumen_heart", "sell": 110},
+        {"item": "item.specimen.cold_choir", "sell": 110},
+        {"item": "item.specimen.black_order_core", "sell": 350},
+        {"item": "item.specimen.lattice_261", "sell": 350}
       ]
     },
     "npc.underworks_doc_amari": {

@@ -5,5 +5,9 @@
   "durability": 30,
   "drill_effectiveness": 0.95,
   "visual_id": "ore_limonite",
-  "discovery_category": "discovery.category.geology"
+  "discovery_category": "discovery.category.geology",
+  "geode": {
+    "item": "item.geode.rough",
+    "chance": 0.12
+  }
 }

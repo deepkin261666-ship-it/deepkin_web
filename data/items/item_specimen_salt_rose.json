@@ -1,0 +1,10 @@
+{
+  "id": "item.specimen.salt_rose",
+  "display_name": "Salt Rose",
+  "description": "Gypsum petals from the brine pans. Keep it dry or it goes back to being the Salt Pit. A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+  "visual_id": "visual.specimen.salt_rose",
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.5
+}

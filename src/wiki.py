@@ -74,6 +74,10 @@ HUBS = jload("world/respawn_hubs.json") or {"hubs": []}
 BANNERS = (jload("world/zone_banners.json") or {}).get("zones", {})
 CONST = jload("rules/constants.json") or {}
 QUESTS = _load_dir("quests")
+# Geologia (2026-12-25): lo que parte un banco de ensayo, las tablas de especimenes y el catalogo (data/geology/geology.json).
+GEO = jload("geology/geology.json") or {"rocks": {}, "tables": {}, "specimens": []}
+SPECIMEN_TIER = {sp["item"]: sp.get("tier", "common") for sp in GEO.get("specimens", [])}
+BENCHES = [dict(b, zone_id=f["zone_id"]) for f in REGION["floors"] for b in f.get("benches", [])]
 SPEAKERS = {}
 for _f in sorted(glob.glob(os.path.join(ROOT, "data", "dialog", "*.json"))):
     SPEAKERS.update(json.load(open(_f)).get("speakers", {}))
@@ -410,6 +414,24 @@ def _derive():
         for entry in (tpl.get("rewards") or {}).get("loot", []):
             found.setdefault(entry["item"], []).append(("cache", tpl.get("id", ""), float(entry.get("chance", 1.0)),
                                                         (int(entry.get("min_tier", 1)), entry.get("max_tier"))))
+    # Geologia (2026-12-25): geodas al perforar (por material), lo que sale de un banco de ensayo y premios de misiones.
+    for m in MATS.values():
+        g = m.get("geode")
+        if g:
+            found.setdefault(g["item"], []).append(("drill_geode", m["id"], float(g.get("chance", 0)), None))
+    for rock, r in GEO.get("rocks", {}).items():
+        if r.get("output"):
+            found.setdefault(r["output"], []).append(("bench", rock, None, None))
+        if r.get("geode"):
+            found.setdefault(r["geode"], []).append(("split_geode", rock, float(r.get("geode_chance", 0)), None))
+        if r.get("table"):
+            tab = GEO.get("tables", {}).get(r["table"], {})
+            for tier, ids in tab.get("specimens", {}).items():
+                for sid in ids:
+                    found.setdefault(sid, []).append(("geode", rock, None, tier))
+    for q in QUESTS:
+        for ri in q.get("reward_items", []):
+            found.setdefault(ri["item"], []).append(("reward", q["id"], ri.get("quantity", 1), None))
     return found, dropped, zone_mobs, drill
 
 
@@ -734,6 +756,16 @@ def item_page(it, lang):
             lis.append(t("drilled_in", lang, site=lk(extra), zone=lk(a), q=n(q, lang)))
         elif kind == "cache":
             lis.append(t("in_cache", lang, url="excavations.html#caches", tiers=cache_tiers(extra, lang), p=pct(q, lang)))
+        elif kind == "drill_geode":
+            lis.append(t("geo_drill", lang, mat=lk(a), p=pct(q, lang)))
+        elif kind == "bench":
+            lis.append(t("geo_bench", lang, rock=lk(a), url="assay.html"))
+        elif kind == "split_geode":
+            lis.append(t("geo_split", lang, rock=lk(a), p=pct(q, lang), url="assay.html"))
+        elif kind == "geode":
+            lis.append(t("geo_inside", lang, geode=lk(a), tier=e(t("tier_" + extra, lang)), url="assay.html#specimens"))
+        elif kind == "reward":
+            lis.append(t("geo_reward", lang, quest=lk(a), q=n(q, lang)))
     if iid == G.DEATH.get("REMAINS_ITEM_ID"):
         lis.append(t("remains_found", lang))
     body += sec("found-in", t("found_in", lang), ul(lis))
@@ -767,7 +799,7 @@ def item_page(it, lang):
         extra.append(f'<a href="skills.html#{S.skill_anchor(fam)}">{e(FAMILIES[fam][lang])}</a>')
     item_sec = {"weapon": "weapons", "ammunition": "ammunition", "shield": "shields", "armor": "armor", "light": "lights", "drone": "drones",
                 "battery": "power", "backpack": "power", "tool": "tools", "fuel": "tools", "consumable": "consumables", "food": "consumables",
-                "container": "crates"}.get(cat)
+                "container": "crates", "concentrate": "geology", "geode": "geology", "specimen": "geology"}.get(cat)
     if item_sec:
         extra.append(f'<a href="../items.html#{e(iid)}">{e(t("gear", lang))}</a>')
     if cat == "currency":
@@ -814,7 +846,18 @@ def used_for(it, lang):
         out.append(t("coin_used", lang) if not it.get("planned") else t("coin_planned", lang))
     if cat == "fuel":
         out.append(t("can_used", lang))
-    if cat in ("ore", "mineral", "salvage"):
+    rock = GEO.get("rocks", {}).get(iid)
+    if rock and rock.get("output"):
+        out.append(t("rock_used", lang, out=lk(rock["output"]), geode=lk(rock["geode"]) if rock.get("geode") else "—", url="assay.html"))
+    elif rock and rock.get("table"):
+        out.append(t("geode_used", lang, url="assay.html#specimens"))
+    elif iid in GEO.get("refusals", {}):
+        out.append(t("rock_refused", lang, line=e(GEO["refusals"][iid])))
+    elif cat == "concentrate":
+        out.append(t("conc_used", lang))
+    elif cat == "specimen":
+        out.append(t("spec_used", lang, url="assay.html#specimens"))
+    elif cat in ("ore", "mineral", "salvage"):
         out.append(t("salvage_used", lang))
     if it.get("equipment_slot") == "secondary_weapon":
         out.append(t("shield_used", lang))
@@ -880,6 +923,11 @@ def key_stat(i, lang):
         return f'{i["container"]["cells"]} {t("cells", lang)}'
     if p.get("drill_power"):
         return f'×{n(p["drill_power"], lang)}'
+    if i["id"] in SPECIMEN_TIER:
+        return t("tier_" + SPECIMEN_TIER[i["id"]], lang)
+    src = [r for r, x in GEO.get("rocks", {}).items() if x.get("output") == i["id"]]
+    if src:
+        return t("from_rock", lang, rock=", ".join(ALL_ITEMS[r]["display_name"] for r in src if r in ALL_ITEMS))
     return "—"
 
 
@@ -1427,6 +1475,8 @@ def material_page(m, lang):
     rows = [(t("hardness", lang), n(m["hardness"], lang)), (t("durability", lang), n(m["durability"], lang)),
             (t("drill_eff", lang), pct(m["drill_effectiveness"], lang)), (t("effort", lang), n(effort, lang, 0)),
             (t("disc_cat", lang), e(m.get("discovery_category", "").split(".")[-1].replace("_", " "))), ("ID", f"<code>{e(mid)}</code>")]
+    if m.get("geode"):
+        rows.insert(-1, (t("geode_k", lang), f'{lk(m["geode"]["item"])} {pct(m["geode"].get("chance", 0), lang)}'))
     box = infobox(m["display_name"], f'<span class="wk-icon wk-ph">{e(m["display_name"][:1])}</span>', rows)
     body = sec("about", t("about", lang), f'<p>{e(t("mat_lead", lang, eff=n(effort, lang, 0)))}</p>')
     rows_s = []
@@ -1476,6 +1526,10 @@ def goal_html(goal, lang):
         return t("g_enter", lang) + " " + lk(goal.get("target"))
     if gt == "call_out":
         return t("g_call_out", lang, url="excavations.html") + (" " + lk(goal["target"]) if goal.get("target") else "")
+    if gt == "kill":
+        return t("g_kill", lang, n=n(goal.get("count", 1), lang)) + " " + (" " + t("or", lang) + " ").join(lk(x) for x in goal.get("targets", []))
+    if gt == "assay":
+        return t("g_assay", lang, url="assay.html")
     return e(gt or "—")
 
 
@@ -1486,8 +1540,11 @@ def quest_page(q, lang):
     xp = q.get("reward", {}).get("xp", 0)
     rows = [(t("giver", lang), lk(q.get("giver")) if giver else e(q.get("giver", "—"))),
             (t("zone", lang), lk(giver["zone"]) if giver and giver.get("zone") else "—"),
-            (t("steps", lang), n(len(q["steps"]), lang)), (t("reward", lang), f'{n(xp, lang)} XP'),
+            (t("steps", lang), n(len(q["steps"]), lang)),
+            (t("reward", lang), f'{n(xp, lang)} XP' + "".join(f' + {lk(ri["item"])}' for ri in q.get("reward_items", []))),
             ("ID", f'<code>{e(q["id"])}</code>')]
+    if q.get("repeatable"):
+        rows.insert(-1, (t("repeats", lang), t("every_h", lang, h=n(round(q["repeatable"].get("cooldown_seconds", 0) / 3600, 1), lang))))
     if giver is None:
         gap(f"{q['id']} giver {q.get('giver')} is not placed anywhere.")
     box = infobox(q["title"].title(), f'<span class="wk-icon wk-ph">!</span>', rows)
@@ -1505,9 +1562,17 @@ def quest_page(q, lang):
                   f'{" · " + e(hl_txt) if hl_txt else ""}</p><blockquote class="wk-quote">{L_(st.get("lines", ""))}</blockquote>'
                   + (f'<p class="wk-opts-inline"><span>“{e(st["reply"])}”</span></p>' if st.get("reply") else "") + "</li>")
     body += sec("steps", t("steps", lang), f'<ol class="wk-steps">{steps}</ol>')
-    body += sec("rewards", t("rewards", lang), f'<p>{t("reward_line", lang, xp=n(xp, lang), pct=pct(xp / max(1, G.xp_to_next(1)), lang))}</p>')
-    body += seealso(lang, [lk(q.get("giver")), lk("item.container.supply_crate"), lk("item.container.gear_crate"), lk("zone.threshold"),
-                           f'<a href="quests.html">{e(t("quests", lang))}</a>'])
+    rw = f'<p>{t("reward_line", lang, xp=n(xp, lang), pct=pct(xp / max(1, G.xp_to_next(1)), lang))}</p>'
+    if q.get("reward_items"):
+        rw += ul([f'{img(ri["item"], "wk-ticon", 40)}{lk(ri["item"])} ×{n(ri.get("quantity", 1), lang)}' for ri in q["reward_items"]], "wk-list wk-items")
+    if q.get("repeatable"):
+        rw += f'<p>{t("repeat_line", lang, h=n(round(q["repeatable"].get("cooldown_seconds", 0) / 3600, 1), lang))}</p>'
+    if any(st.get("goal", {}).get("type") == "kill" for st in q["steps"]):
+        rw += f'<p class="wk-note">{t("party_kill_note", lang, m=n(CONST.get("SHARE_RANGE", 30), lang), url="party.html")}</p>'
+    body += sec("rewards", t("rewards", lang), rw)
+    first = [lk("item.container.supply_crate"), lk("item.container.gear_crate"), lk("zone.threshold")] if q["id"] == "quest.newcomer_kit" else []
+    more = [f'<a href="assay.html">{e(t("m_assay", lang))}</a>'] if any(st.get("goal", {}).get("type") == "assay" for st in q["steps"]) else []
+    body += seealso(lang, [lk(q.get("giver"))] + first + more + [f'<a href="quests.html">{e(t("quests", lang))}</a>'])
     return article(lang, [(t("quests", lang), "quests.html"), (q["title"].title(), None)], e(t("quest", lang)), q["title"].title(), "", box, body, secs_toc(body))
 
 
@@ -1610,6 +1675,9 @@ def page_skills(lang):
                     f'<p>{e(desc)}</p>{"<p class=wk-sub>" + e(later) + "</p>" if later else ""}'
                     f'<p class="wk-sub">{e(t("weapons", lang))}: {", ".join(ws) or "—"} · {e(t("trains_best", lang))} {class_chip(best["id"], lang)}</p></article>')
     body = sec("families", t("families", lang), f'<p>{e(t("skills_lead2", lang, hit=n(CM.XP_PER_ATTACK_SECOND, lang), tiers=", ".join(f"T{i_ + 1} {s_}" for i_, s_ in enumerate(CM.TIER_SKILL) if i_ > 0), block=K.get("XP_PER_BLOCKED_HIT", 8), d=K.get("DEFAULT_AFFINITY", 0.5), max=K.get("MAX_LEVEL", 100), dmg=pct(K.get("DAMAGE_PER_SKILL_LEVEL", 0.01), lang)))}</p>' + "".join(rows))
+    # Geologia (2026-12-25): la primera habilidad que no es de combate; su pagina es la de los bancos de ensayo.
+    body += (f'<article class="wk-skill" id="{S.skill_anchor("geology")}"><h3>{e(t("geo_skill_t", lang))} <small>NON-COMBAT · NEVER LOST ON DEATH</small></h3>'
+             f'<p>{e(t("geo_skill", lang))}</p><p class="wk-sub"><a href="assay.html#skill">{e(t("m_assay", lang))}</a></p></article>')
     head = [(t("skill", lang), "text")] + [(c["name"], "num") for c in CLASSES]
     arows = []
     for f in fams:

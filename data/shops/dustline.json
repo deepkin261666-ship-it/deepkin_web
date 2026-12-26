@@ -20,7 +20,21 @@
         {"item": "item.ammunition.spore_cartridge", "buy": 4, "sell": 1},
         {"item": "item.ammunition.virulent_cartridge", "buy": 9, "sell": 3, "stock": 80},
         {"item": "item.ammunition.synapse_dart", "buy": 5, "sell": 2},
-        {"item": "item.ammunition.synapse_surge", "buy": 11, "sell": 4, "stock": 60}
+        {"item": "item.ammunition.synapse_surge", "buy": 11, "sell": 4, "stock": 60},
+        {"item": "item.concentrate.limonite", "sell": 8},
+        {"item": "item.concentrate.hematite", "sell": 8},
+        {"item": "item.concentrate.magnetite", "sell": 13},
+        {"item": "item.specimen.bog_pearl", "sell": 12},
+        {"item": "item.specimen.redvein_ribbon", "sell": 12},
+        {"item": "item.specimen.salt_rose", "sell": 12},
+        {"item": "item.specimen.kidney_ore", "sell": 35},
+        {"item": "item.specimen.compass_stone", "sell": 35},
+        {"item": "item.specimen.breach_glass", "sell": 35},
+        {"item": "item.specimen.bore_trilobite", "sell": 110},
+        {"item": "item.specimen.lumen_heart", "sell": 110},
+        {"item": "item.specimen.cold_choir", "sell": 110},
+        {"item": "item.specimen.black_order_core", "sell": 350},
+        {"item": "item.specimen.lattice_261", "sell": 350}
       ],
       "recharge": {"price": 30, "reagent": "item.mineral.lumenita", "reagent_quantity": 1, "empty_below": 0.05}
     },

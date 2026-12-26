@@ -1,0 +1,10 @@
+{
+  "id": "item.specimen.lattice_261",
+  "display_name": "261 Lattice",
+  "description": "A crystal grown in a perfect grid. Under the loupe the rows count 2, 6, 1. Nobody grew it. A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+  "visual_id": "visual.specimen.lattice_261",
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.5
+}

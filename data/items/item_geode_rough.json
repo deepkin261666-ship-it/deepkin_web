@@ -1,0 +1,10 @@
+{
+  "id": "item.geode.rough",
+  "display_name": "Rough Geode",
+  "description": "A round, dull lump that sounds hollow when you knock on it. Split it at an assay bench and something is waiting inside: usually a common stone, now and then a rare one.",
+  "visual_id": "visual.resource.geode_rough",
+  "properties": {
+    "stack_size": 10
+  },
+  "weight": 0.8
+}

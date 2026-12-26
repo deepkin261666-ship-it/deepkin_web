@@ -1,0 +1,10 @@
+{
+  "id": "item.specimen.redvein_ribbon",
+  "display_name": "Redvein Ribbon",
+  "description": "Banded hematite, red on grey, laid down when this was a sea floor. The first expeditions sold these as souvenirs. A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+  "visual_id": "visual.specimen.redvein_ribbon",
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.5
+}

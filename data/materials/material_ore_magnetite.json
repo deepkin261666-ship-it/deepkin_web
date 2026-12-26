@@ -5,5 +5,9 @@
   "durability": 56,
   "drill_effectiveness": 0.7,
   "visual_id": "ore_magnetite",
-  "discovery_category": "discovery.category.geology"
+  "discovery_category": "discovery.category.geology",
+  "geode": {
+    "item": "item.geode.deep",
+    "chance": 0.12
+  }
 }

@@ -1,0 +1,32 @@
+{
+  "id": "quest.bounty_saltbacks",
+  "version": 1,
+  "title": "SALT IN THE WOUND",
+  "giver": "npc.dustline_board_keeper",
+  "offer": {
+    "text": "Standing paper, never comes off the board. The salt syndicate wants the galleries under the Salt Pit kept thin: Saltback Beetles and Brine Grubs breed down there faster than anyone shoots them. Eight of them, any mix, and I'll pay a small drive. Bring friends; anyone who's with you when they drop counts the kill. Same paper goes up again every day.",
+    "accept": "I'll thin them out.",
+    "decline": "Not today."
+  },
+  "reward": {
+    "xp": 200
+  },
+  "reward_items": [{"item": "item.contract.drive_300", "quantity": 1}],
+  "repeatable": {"cooldown_seconds": 72000},
+  "steps": [
+    {
+      "id": "cull",
+      "objective": "Kill Saltback Beetles or Brine Grubs in the Underworks below the Salt Pit",
+      "goal": {"type": "kill", "targets": ["npc.burrowborn_saltback_beetle", "npc.burrowborn_brine_grub"], "count": 8},
+      "lines": "Down the Salt Pit's haul road to the floor, through ADIT 1 into the Old Workings, or on to the Haul East yards. The beetles carry salt on their backs like armour; the grubs come up out of the brine. Eight of them. Party up if you like: anyone standing with you when one drops gets it on their tally."
+    },
+    {
+      "id": "redeem",
+      "objective": "Collect the bounty from Lister at the contract board",
+      "goal": {"type": "talk_to", "target": "npc.dustline_board_keeper"},
+      "highlight": {"npc": "npc.dustline_board_keeper"},
+      "lines": "Eight less to worry about. Small paper, small drive: BANK app, INSERT DRIVE, as always. The board puts the same paper up again tomorrow; they'll have bred back by then.",
+      "reply": "Pay up."
+    }
+  ]
+}

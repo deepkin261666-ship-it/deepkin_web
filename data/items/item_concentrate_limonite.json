@@ -1,0 +1,10 @@
+{
+  "id": "item.concentrate.limonite",
+  "display_name": "Bog Limonite Concentrate",
+  "description": "Bog limonite split along its grain and picked clean of host rock: a handful of ochre crumb, two to three times what the raw lump fetches. Vesko, Mama Zuri and Fuse buy it.",
+  "visual_id": "visual.resource.concentrate_limonite",
+  "properties": {
+    "stack_size": 50
+  },
+  "weight": 0.3
+}

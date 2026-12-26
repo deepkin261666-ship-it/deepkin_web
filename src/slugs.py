@@ -6,7 +6,15 @@ def tail(content_id):
     return content_id.split(".")[-1].replace("_", "-")
 
 
+# Item kinds whose last id segment repeats another item's (item.concentrate.hematite vs item.ore.hematite, 2026-12-25):
+# their slug keeps the kind, so the older item pages keep their URLs.
+_ITEM_KIND_IN_SLUG = {"concentrate", "geode"}
+
+
 def item(content_id):
+    parts = content_id.split(".")
+    if len(parts) >= 3 and parts[-2] in _ITEM_KIND_IN_SLUG:
+        return f"wiki/item-{parts[-2]}-{tail(content_id)}.html"
     return f"wiki/item-{tail(content_id)}.html"
 
 

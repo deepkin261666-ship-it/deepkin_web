@@ -263,6 +263,12 @@ SITE_KIND = {"shop": L("Trader", "Comerciante"), "bike": L("Bike shop · crane",
              "vdi": L("VDI post · Expedition Service", "Puesto VDI · Expedition Service"), "house": L("Your house · container home", "Tu casa · contenedor"),
              "excavation": L("VDI excavation clearing · call-outs", "Claro de excavaciones VDI · llamadas")}
 SITE_KIND_HUNT = L("Hunting ground", "Coto de caza")
+SITE_BENCH = L("assay bench", "banco de ensayo")
+
+
+def site_name(t, lang):
+    """Nombre de un lugar; quien atiende un banco de ensayo (Vesko, Tamsin) lo suma al nombre."""
+    return t["name"] + (" · " + L_(SITE_BENCH, lang) if t.get("bench") else "")
 
 
 def is_hunting(z, region=None):
@@ -291,6 +297,7 @@ def sites(region=None):
     for f in sorted(glob.glob(os.path.join(ROOT, "data", "dialog", "*.json"))):
         speakers.update(json.load(open(f)).get("speakers", {}))
     people = {w["id"]: (f["zone_id"], w["position"], w.get("name", "")) for f in region["floors"] for w in f.get("workers", []) + f.get("npcs", [])}
+    keepers = {b.get("keeper") for f in region["floors"] for b in f.get("benches", [])}  # assay benches (2026-12-25)
     out = []
     for sid, sh in shops.items():
         if sid not in people or sh.get("property"):
@@ -300,7 +307,7 @@ def sites(region=None):
         raw = speakers.get(sid, {}).get("name") or people[sid][2] or sid  # la gente de un piso trae su nombre en la colocacion
         name = " · ".join(" ".join(w if w in ("VDI",) else w[:1] + w[1:].lower() for w in part.split()) for part in raw.split("·") if part.strip())
         zid, pos = people[sid][:2]
-        out.append({"kind": kind, "zone": zid, "pos": pos, "id": sid, "name": name})
+        out.append({"kind": kind, "zone": zid, "pos": pos, "id": sid, "name": name, "bench": sid in keepers})
     anchors = {f["zone_id"]: f.get("anchor", [0, 0, 0]) for f in region["floors"]}
     for t in region.get("transitions", []):
         if t.get("house") and t["from_zone"] in anchors:
@@ -729,7 +736,7 @@ def layer_svg(w, lv, lang):
         for st in [t for t in SITES_ALL if t["zone"] == z["id"] and t["kind"] == "excavation"]:
             extras.append(sc("wm-sites", x, y, f'<g transform="translate(22,-16)">{site_mark("excavation", L_(SITE_KIND["excavation"], lang) + " · " + L_(T["l_bore"], lang))}</g>'))
         # Comerciantes fuera de Dustline (2026-11-04: Pump Station 9): el plano de la ciudad no los muestra, van junto a su mapa.
-        traders = [t["name"] for t in SITES_ALL if t["zone"] == z["id"] and t["kind"] == "shop"]
+        traders = [site_name(t, lang) for t in SITES_ALL if t["zone"] == z["id"] and t["kind"] == "shop"]
         if traders and z["id"] != w.d.get("dustline", {}).get("zone"):
             tip = (L_(STATION[z["id"]], lang) + " · " if z["id"] in STATION else "") + L_(SITE_KIND["shop"], lang) + ": " + ", ".join(traders)
             extras.append(sc("wm-sites", x, y, f'<g transform="translate(22,-16)">{site_mark("shop", tip)}</g>'))
@@ -950,7 +957,7 @@ def city_sites(data, lang):
         y0 = 58 if a[3] else 52  # debajo del rotulo del distrito (o de la puerta)
         extra = f' data-id="{aid}"'
         icons = "".join(f'<g transform="translate({(i - (n - 1) / 2) * gap:.1f},{y0})">'
-                        f'{site_mark(t["kind"], t["name"] + " · " + L_(SITE_KIND[t["kind"]], lang), extra)}</g>'
+                        f'{site_mark(t["kind"], site_name(t, lang) + " · " + L_(SITE_KIND[t["kind"]], lang), extra)}</g>'
                         for i, t in enumerate(sts))
         out.append(sc("wm-sites", u * CW, v * CH, icons))
     return "".join(out)
@@ -1036,7 +1043,7 @@ def zone_services(zid, region, hubs, lang):
         out.append(f'{st["name"]} · ' + L_(L("gas station, {p} Metal/L, gas can {c}", "estación de servicio, {p} Metal/L, bidón {c}"), lang).format(p=st["price_per_litre"], c=st["can_price"]))
     # Lugares del dato (2026-10-23): tiendas, motos, VDI, casa, claro de excavaciones; y el coto de caza.
     here = [t for t in SITES_ALL if t["zone"] == zid]
-    shops = [t["name"] for t in here if t["kind"] == "shop"]
+    shops = [site_name(t, lang) for t in here if t["kind"] == "shop"]
     if shops:
         out.append(L_(L("Traders ({n}): ", "Comerciantes ({n}): "), lang).format(n=len(shops)) + ", ".join(shops))
     for t in here:

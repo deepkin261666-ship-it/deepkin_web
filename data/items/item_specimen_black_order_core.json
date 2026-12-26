@@ -1,0 +1,10 @@
+{
+  "id": "item.specimen.black_order_core",
+  "display_name": "Black Order Core",
+  "description": "Magnetite so dense it bends a compass across the room. A tag wired to it reads PRIORITY BLACK. A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+  "visual_id": "visual.specimen.black_order_core",
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.5
+}

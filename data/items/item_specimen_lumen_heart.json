@@ -1,0 +1,10 @@
+{
+  "id": "item.specimen.lumen_heart",
+  "display_name": "Lumen Heart",
+  "description": "A geode lined with Lumenita. It lights its own inside, and only its inside. A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+  "visual_id": "visual.specimen.lumen_heart",
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.5
+}

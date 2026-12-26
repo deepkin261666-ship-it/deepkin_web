@@ -1,0 +1,10 @@
+{
+  "id": "item.specimen.kidney_ore",
+  "display_name": "Kidney Ore",
+  "description": "Botryoidal hematite, bubbled like something alive. Foundry smiths knock on it for luck. A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+  "visual_id": "visual.specimen.kidney_ore",
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.5
+}

@@ -1,0 +1,10 @@
+{
+  "id": "item.specimen.bore_trilobite",
+  "display_name": "Bore Trilobite",
+  "description": "A fossil from Bore 1's spoil. VDI's survey log lists it as \"debris\". A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+  "visual_id": "visual.specimen.bore_trilobite",
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.5
+}

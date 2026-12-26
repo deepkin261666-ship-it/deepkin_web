@@ -1,6 +1,13 @@
 # Textos en español (voseo rioplatense) para el contenido de las Fases 1-7 del juego (2026-10-23, Fase 8 del sitio).
 # Se fusionan sobre ITEM_ES / MOB_ES / FACTION_ES / QUEST_ES en wiki.py. Mismo formato que esos diccionarios.
 ITEM_ES_P8 = {
+    # Geologia (juego 2026-12-25): concentrados, geodas y el drive de la recompensa SALT IN THE WOUND.
+    "item.concentrate.hematite": "Hematita Redvein abierta en un banco de ensayo y separada a mano: escamas rojas y densas, sin la cáscara gris. La compran Vesko, Mama Zuri y Fuse.",
+    "item.concentrate.limonite": "Limonita de pantano partida por su veta y limpia de roca madre: un puñado de migas ocres, dos o tres veces lo que vale el terrón crudo. La compran Vesko, Mama Zuri y Fuse.",
+    "item.concentrate.magnetite": "Arenilla de magnetita negra y brillante, que todavía se pega un poco a una hoja. El que más vale de los tres concentrados. La compran Vesko, Mama Zuri y Fuse.",
+    "item.geode.deep": "Una geoda pesada de los estratos profundos, fría al tacto. Su tabla completa se abre sólo con Geología 8; antes se parte como una Rough Geode. Nunca se rechaza.",
+    "item.geode.rough": "Un terrón redondo y opaco que suena hueco cuando lo golpeás. Partilo en un banco de ensayo y adentro hay algo esperando: casi siempre una piedra común, a veces una rara.",
+    "item.contract.drive_300": "Un USB astillado con un sello de cera gris liso sobre el puerto: una recompensa fija pagada en cripto, 300 Metal. Insertalo en la app BANK de cualquier terminal 261.6.66 (INSERT DRIVE) para acreditarlo en tu cuenta; el banco borra el drive y se lo queda.",
     # Baterias de rango 2 a 6 (juego 2026-10-27)
     "item.battery.cell_ii": "Una celda más densa del patrón de Dustline: cerca de un tercio más de reserva que la primera.",
     "item.battery.quickcell_ii": "Una celda de ciclo rápido: guarda menos, pero se recupera tres veces más rápido sola, sigue recuperándose en una pelea y da una carga rápida más grande.",
@@ -313,6 +320,14 @@ FACTION_ES_P8 = {
 }
 
 QUEST_ES_P8 = {
+    "quest.bounty_saltbacks": {
+        "cull": "Matá Saltback Beetles o Brine Grubs en The Underworks, debajo del Salt Pit",
+        "redeem": "Cobrá la recompensa con Lister en el tablero de contratos",
+    },
+    "quest.geology_first_cut": {
+        "split": "Partí una roca en el banco de ensayo de Vesko, en el Central Market",
+        "report": "Contale a Vesko qué salió",
+    },
     "quest.vdi_expedition": {
         "issue": "Retirá el Expedition Service de prueba con el agente de VDI",
         "call_out": "Llamá al drillship en suelo abierto fuera de las ciudades (el más cercano es el claro de relevamiento de VDI sobre Frontier Road, al sur de Dustline)",
@@ -336,3 +351,21 @@ HABITAT_EN = {
 ZONE_SUMMARY_ES = {
     "zone.salt_pit": "PROVISIONAL. Una vieja cantera a cielo abierto de sal y mineral en los salares blancos al sur de Frontier Road: terrazas de roca rojiza, un camino de acarreo hasta el fondo 30 m más abajo, camiones destrozados y un cementerio de máquinas, cuadrillas de chatarreros Castoff, robots Rustbound que siguen trabajando la trituradora. El ADIT 1 del fondo volvió a abrirse: sus escaleras bajan a las Old Workings inundadas.",
 }
+
+
+# Especimenes de geologia (juego 2026-12-25): la linea del catalogo en español; la descripcion del objeto es la linea + SPECIMEN_TAIL_ES.
+SPECIMEN_LORE_ES = {
+    "item.specimen.bog_pearl": "Una concreción de limonita, redonda como un puño. The Shallows las crían en agua quieta, una capa por año.",
+    "item.specimen.redvein_ribbon": "Hematita en bandas, roja sobre gris, depositada cuando esto era fondo de mar. Las primeras expediciones las vendían de recuerdo.",
+    "item.specimen.salt_rose": "Pétalos de yeso de las salinas. Mantenela seca o vuelve a ser el Salt Pit.",
+    "item.specimen.kidney_ore": "Hematita botrioidal, con burbujas como algo vivo. Los herreros de La Forja la golpean para tener suerte.",
+    "item.specimen.compass_stone": "Un octaedro perfecto de magnetita. Apoyala en una mesa y gira, despacio, hasta mirar siempre la misma pared.",
+    "item.specimen.breach_glass": "Roca que se fundió cuando se abrió la brecha y se enfrió antes de que nadie pudiera preguntar por qué.",
+    "item.specimen.bore_trilobite": "Un fósil del escombro del Bore 1. El registro de relevamiento de VDI lo anota como «desecho».",
+    "item.specimen.lumen_heart": "Una geoda forrada de Lumenita. Ilumina su propio interior, y sólo su interior.",
+    "item.specimen.cold_choir": "Un racimo de agujas de Lumenita que zumban al borde de lo audible. Tamsin no quiere tener una en la estación.",
+    "item.specimen.black_order_core": "Magnetita tan densa que desvía una brújula desde la otra punta del cuarto. Una etiqueta atada con alambre dice PRIORITY BLACK.",
+    "item.specimen.lattice_261": "Un cristal crecido en una grilla perfecta. Bajo la lupa las filas cuentan 2, 6, 1. Nadie lo cultivó.",
+}
+SPECIMEN_TAIL_ES = " Un espécimen de geología: se anota en tu catálogo cuando lo encontrás; Vesko y Tamsin los compran."
+ITEM_ES_P8.update({k: v + SPECIMEN_TAIL_ES for k, v in SPECIMEN_LORE_ES.items()})
