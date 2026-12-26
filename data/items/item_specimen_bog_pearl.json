@@ -1,0 +1,10 @@
+{
+  "id": "item.specimen.bog_pearl",
+  "display_name": "Bog Pearl",
+  "description": "A limonite concretion, round as a fist. The Shallows grow them in still water, one skin a year. A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+  "visual_id": "visual.specimen.bog_pearl",
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.5
+}

@@ -67,6 +67,7 @@ RPG = parse("rpg_rules.gd")
 SKILLS = parse("weapon_skills.gd")
 COMBAT = parse("combat_skills.gd")
 DEATH = parse("death_penalty.gd")
+GEOLOGY = parse("geology_rules.gd")  # 2026-12-25: the Geology skill curve and the bench rules
 
 
 def total_xp(level):
@@ -109,3 +110,15 @@ def skill_level_for(xp):
     while lv < SKILLS.get("MAX_LEVEL", 100) and xp >= skill_xp_for(lv + 1):
         lv += 1
     return lv
+
+
+def geology_xp_to_next(level):
+    """Geology XP from level to level + 1 (GeologyRules): round(XP_BASE x XP_RATIO^(level - 1)), as the weapon skills."""
+    if level < 1 or level >= GEOLOGY.get("MAX_LEVEL", 100):
+        return 0
+    return math.floor(GEOLOGY.get("XP_BASE", 100.0) * GEOLOGY.get("XP_RATIO", 1.125) ** (level - 1) + 0.5)
+
+
+def geology_xp_for(level):
+    level = max(1, min(level, GEOLOGY.get("MAX_LEVEL", 100)))
+    return sum(geology_xp_to_next(lv) for lv in range(1, level))

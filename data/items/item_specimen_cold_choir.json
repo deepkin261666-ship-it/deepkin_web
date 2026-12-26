@@ -1,0 +1,10 @@
+{
+  "id": "item.specimen.cold_choir",
+  "display_name": "Cold Choir",
+  "description": "A cluster of Lumenita needles that hum at the edge of hearing. Tamsin won't keep one at the station. A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+  "visual_id": "visual.specimen.cold_choir",
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.5
+}

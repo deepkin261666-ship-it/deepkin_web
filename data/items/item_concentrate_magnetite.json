@@ -1,0 +1,10 @@
+{
+  "id": "item.concentrate.magnetite",
+  "display_name": "Lodestone Concentrate",
+  "description": "Black, glittering lodestone grit, still faintly drawn to a blade. Worth the most of the three concentrates. Vesko, Mama Zuri and Fuse buy it.",
+  "visual_id": "visual.resource.concentrate_magnetite",
+  "properties": {
+    "stack_size": 50
+  },
+  "weight": 0.3
+}

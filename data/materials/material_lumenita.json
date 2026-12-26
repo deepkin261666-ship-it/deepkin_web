@@ -5,5 +5,9 @@
   "durability": 72,
   "drill_effectiveness": 0.6,
   "visual_id": "lumenita",
-  "discovery_category": "discovery.category.geology"
+  "discovery_category": "discovery.category.geology",
+  "geode": {
+    "item": "item.geode.deep",
+    "chance": 0.25
+  }
 }

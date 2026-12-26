@@ -1,0 +1,10 @@
+{
+  "id": "item.specimen.breach_glass",
+  "display_name": "Breach Glass",
+  "description": "Rock that melted when the breach opened and cooled before anyone could ask why. A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+  "visual_id": "visual.specimen.breach_glass",
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.5
+}

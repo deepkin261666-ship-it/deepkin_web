@@ -17,6 +17,100 @@ from i18n import L
 
 RELEASES = [
     {
+        "id": "v0-9-0",
+        "version": "0.9.0",
+        "date": "2026-12-25",
+        "when": L("25 December 2026", "25 de diciembre de 2026"),
+        "headline": L("Read the rock.", "Leé la roca."),
+        "cover": ("img", "news/bench_glint.webp"),
+        "lead": L("Assay benches and a new skill, a quest log with bounties, and an old survey tablet that still tries to call home.",
+                  "Bancos de ensayo y una habilidad nueva, un registro de misiones con recompensas y una vieja tablet de relevamiento que todavía intenta llamar a casa."),
+        "cards": [
+            {
+                "media": ("img", "news/bench_glint.webp"),
+                "title": L("Assay benches and the Geology skill", "Bancos de ensayo y la habilidad Geología"),
+                "text": L("Your ore is worth more opened. Vesko runs two assay benches by his cart in Dustline's market, and Old Tamsin keeps one at Pump Station 9. "
+                          "Turn the rock under the lamp, strike where the grain lines cross, and it splits: two clean strikes are enough, and the eighth always does it. "
+                          "Every job trains Geology, a new skill that is never lost on death. New to it? Vesko's FIRST CUT walks you through your first split and pays you a geode.",
+                          "Tu mineral vale más abierto. Vesko atiende dos bancos de ensayo junto a su carro en el mercado de Dustline, y la vieja Tamsin tiene uno en Pump Station 9. "
+                          "Girá la roca bajo la lámpara, golpeá donde se cruzan las vetas y se parte: alcanzan dos golpes limpios, y el octavo siempre la abre. "
+                          "Cada trabajo entrena Geología, una habilidad nueva que nunca se pierde al morir. ¿Recién empezás? FIRST CUT, de Vesko, te guía en tu primer corte y te paga con una geoda."),
+                "link": ("wiki/assay.html", L("Geology & assay benches", "Geología y bancos de ensayo")),
+            },
+            {
+                "media": ("img", "news/quest_log.webp"),
+                "title": L("A quest log, and bounties", "Registro de misiones y recompensas"),
+                "text": L("L (QST on touch) opens the quest log: every quest you carry, its step and your kill count. "
+                          "Lister's board has its first repeatable bounty, SALT IN THE WOUND: eight Saltback Beetles or Brine Grubs under the Salt Pit for a 300 Metal drive, back on the board every 20 hours. "
+                          "Hunt together: party members in the same zone within 30 m of a kill get it on their tally too.",
+                          "L (QST en táctil) abre el registro de misiones: todas las que llevás, su paso y tu cuenta de bajas. "
+                          "El tablero de Lister tiene su primera recompensa repetible, SALT IN THE WOUND: ocho Saltback Beetles o Brine Grubs bajo el Salt Pit por un drive de 300 Metal, que vuelve al tablero cada 20 horas. "
+                          "Cazá en grupo: los integrantes del mismo mapa a menos de 30 m de una baja también la suman."),
+                "link": ("wiki/quest-bounty-saltbacks.html", L("Salt In The Wound", "Salt In The Wound")),
+            },
+            {
+                "media": ("img", "news/wayfarer_home.webp"),
+                "title": L("WAYFARER OS on the M tablet", "WAYFARER OS en la tablet M"),
+                "text": L("The M tablet turns out to be an old VDI field-survey unit, and it boots like one: nine apps on keys 1–9. "
+                          "MAP, SURROUNDINGS (a scan of what is near), JOURNAL, CREW and SYSTEM; NET 261.6.66, which dials and dials and never quite connects; "
+                          "RADIO and BESTIARY, still waiting for parts. And FILES: notes left on the unit by whoever carried it before you. Read them.",
+                          "La tablet M resulta ser una vieja unidad de relevamiento de campo de VDI, y arranca como tal: nueve apps en las teclas 1 a 9. "
+                          "MAP, SURROUNDINGS (un escaneo de lo que tenés cerca), JOURNAL, CREW y SYSTEM; NET 261.6.66, que marca y marca y nunca termina de conectar; "
+                          "RADIO y BESTIARY, que todavía esperan piezas. Y FILES: notas que dejó en la unidad quien la llevaba antes que vos. Leelas."),
+                "link": None,
+            },
+            {
+                "media": ("img", "news/bench_split.webp"),
+                "title": L("Concentrate, geodes, eleven specimens", "Concentrado, geodas, once especímenes"),
+                "text": L("Ore splits into concentrate worth two to four times the raw lump; Vesko, Mama Zuri and Fuse buy it. "
+                          "Now and then a geode turns up: in the rock, at a drill face, or on burrowing creatures and mining machines. "
+                          "Split a geode and one of eleven specimens comes out, logged in your catalogue with a line of its own. Some are very rare. "
+                          "Friends can walk up to your bench and watch (E).",
+                          "El mineral se parte en concentrado que vale de dos a cuatro veces el terrón crudo; lo compran Vesko, Mama Zuri y Fuse. "
+                          "A veces aparece una geoda: en la roca, en un frente de perforación o encima de criaturas de las galerías y máquinas mineras. "
+                          "Partí una geoda y sale uno de once especímenes, que se anota en tu catálogo con una línea propia. Algunos son muy raros. "
+                          "Tus amigos pueden acercarse a tu banco y mirar (E)."),
+                "link": ("wiki/assay.html#specimens", L("The eleven specimens", "Los once especímenes")),
+            },
+            {
+                "media": None,
+                "title": L("Find your party", "Encontrá a tu grupo"),
+                "text": L("Party members in your zone show on the radar as cyan diamonds; out of range, an arrow on the rim points the way, with the distance. "
+                          "They also appear on the M tablet's maps, and the party panel shows how far away each one is.",
+                          "Los integrantes de tu grupo en el mismo mapa aparecen en el radar como rombos cian; fuera de alcance, una flecha en el borde marca hacia dónde y a qué distancia. "
+                          "También aparecen en los mapas de la tablet M, y el panel del grupo muestra a cuánto está cada uno."),
+                "link": ("wiki/party.html#locator", L("Party", "Grupo")),
+            },
+            {
+                "media": None,
+                "title": L("A world that talks back", "Un mundo que contesta"),
+                "text": L("Townsfolk mutter as you pass, the Outpost PA crackles into your field log, and towns and tunnels have their own sound and drifting dust. "
+                          "Too much? Settings › WORLD AMBIENCE: AUTO, FULL, NO DUST or OFF.",
+                          "La gente murmura cuando pasás, los parlantes del Outpost se cuelan en tu registro de campo, y pueblos y túneles tienen su propio sonido y polvo flotando. "
+                          "¿Demasiado? Ajustes › WORLD AMBIENCE: AUTO, FULL, NO DUST u OFF."),
+                "link": None,
+            },
+            {
+                "media": ("img", "news/server_restart.webp"),
+                "title": L("Server notices and the daily save", "Avisos del servidor y el guardado diario"),
+                "text": L("Messages from the server now show at the top of the screen. Every day at 06:00 (UTC-3) the server saves and restarts: "
+                          "you get a warning 5 minutes, 1 minute and 10 seconds before, with a live countdown, and you can reconnect about a minute later.",
+                          "Los mensajes del servidor ahora aparecen arriba de la pantalla. Todos los días a las 06:00 (UTC-3) el servidor guarda y se reinicia: "
+                          "te avisa 5 minutos, 1 minuto y 10 segundos antes, con una cuenta regresiva, y podés volver a entrar más o menos un minuto después."),
+                "link": None,
+            },
+            {
+                "media": None,
+                "title": L("Fixes", "Arreglos"),
+                "text": L("A full bag no longer keeps you from logging in: if your class weapon has no room, you come in without it. "
+                          "At a bench, whatever does not fit in your cargo drops at your feet, and the rock picker warns BAG FULL before you start.",
+                          "Un inventario lleno ya no te impide entrar: si tu arma de clase no entra, llegás sin ella. "
+                          "En un banco, lo que no entra en tu inventario cae a tus pies, y el selector de rocas avisa BAG FULL antes de empezar."),
+                "link": None,
+            },
+        ],
+    },
+    {
         "id": "v0-8-0",
         "version": "0.8.0",
         "date": "2026-11-08",
@@ -220,15 +314,7 @@ RELEASES = [
 COMING = {
     "kicker": L("Coming next · not in the game yet", "Lo que viene · todavía no está en el juego"),
     "items": [
-        (L("A quest log", "Un registro de misiones"),
-         L("Every quest you carry, its step and your progress, in one window.", "Todas tus misiones, su paso y tu avance, en una sola ventana.")),
-        (L("Bounties on Lister's board", "Recompensas en el tablero de Lister"),
-         L("Kill-count contracts that go back up on the board after a while: hunt, collect, repeat.",
-           "Contratos por cantidad de bajas que vuelven al tablero al rato: cazá, cobrá, repetí.")),
-        (L("Party credit for quest kills", "Bajas compartidas en grupo"),
-         L("Party members standing near a kill get it on their quest too.", "Los del grupo que estén cerca de una baja también la suman a su misión.")),
-        (L("A livelier world", "Un mundo más vivo"),
-         L("Townsfolk talking as you pass, announcements over the town speakers, and ambient sound in towns and tunnels.",
-           "Gente que habla cuando pasás, avisos por los parlantes del pueblo y sonido ambiente en pueblos y túneles.")),
+        (L("More for the tablet", "Más para la tablet"),
+         L("RADIO and BESTIARY are still locked on WAYFARER OS.", "RADIO y BESTIARY todavía están bloqueadas en WAYFARER OS.")),
     ],
 }

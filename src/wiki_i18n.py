@@ -12,6 +12,8 @@ CATS = {  # orden de las categorias de objetos
     # Fases 2-7 (2026-10-23)
     "food": L("Food", "Comida"), "drone": L("Drones", "Drones"), "component": L("Components", "Componentes"),
     "contract": L("Contracts", "Contratos"), "service": L("Services", "Servicios"),
+    # Geologia (2026-12-25)
+    "concentrate": L("Concentrates", "Concentrados"), "geode": L("Geodes", "Geodas"), "specimen": L("Specimens", "Especímenes"),
 }
 
 ROLES = {  # role / archetype de los mobs
@@ -568,4 +570,30 @@ W = {
                  "Un casco puesto oculta las piezas de la cabeza; la bufanda y el emblema quedan. Sólo es apariencia: no da estadísticas."),
     "can_used": L("Buy it empty and fill it at a <a href=\"fuel.html\">gas station's pump computer</a>; pour it into your <a href=\"vehicles.html\">motorcycle</a> anywhere (right-click: REFUEL VEHICLE).",
                   "Compralo vacío y llenalo en la <a href=\"fuel.html\">computadora del surtidor</a>; volcalo en tu <a href=\"vehicles.html\">moto</a> donde sea (clic derecho: REFUEL VEHICLE)."),
+    # Geologia (2026-12-25): fuentes, usos, metas de misiones y misiones repetibles.
+    "geo_drill": L("Drilling {mat}: {p} per breakthrough", "Perforando {mat}: {p} por perforación"),
+    "geo_bench": L("Split {rock} at an <a href=\"{url}\">assay bench</a> (1–3 units)", "Partí {rock} en un <a href=\"{url}\">banco de ensayo</a> (1 a 3 unidades)"),
+    "geo_split": L("Now and then when you split {rock} at an <a href=\"{url}\">assay bench</a>: {p}", "A veces al partir {rock} en un <a href=\"{url}\">banco de ensayo</a>: {p}"),
+    "geo_inside": L("Inside a {geode} ({tier}, <a href=\"{url}\">odds</a>)", "Dentro de una {geode} ({tier}, <a href=\"{url}\">probabilidades</a>)"),
+    "geo_reward": L("Reward of {quest} ×{q}", "Recompensa de {quest} ×{q}"),
+    "rock_used": L("Split it at an <a href=\"{url}\">assay bench</a>: it gives {out}, and now and then a {geode}. Or sell it as it is.",
+                   "Partila en un <a href=\"{url}\">banco de ensayo</a>: da {out} y, a veces, una {geode}. O vendela así como está."),
+    "geode_used": L("Split it at an <a href=\"{url}\">assay bench</a>: it opens on one specimen.", "Partila en un <a href=\"{url}\">banco de ensayo</a>: se abre sobre un espécimen."),
+    "rock_refused": L("The assay bench will not take it: “{line}”", "El banco de ensayo no la acepta: “{line}”"),
+    "conc_used": L("Sell it: it is worth two to four times the raw ore. See who buys it below.", "Vendelo: vale de dos a cuatro veces el mineral crudo. Abajo, quién lo compra."),
+    "spec_used": L("Logged in your catalogue the first time you find it. Keep it, or sell it to Vesko or Tamsin. <a href=\"{url}\">All eleven</a>.",
+                   "Se anota en tu catálogo la primera vez que lo encontrás. Guardalo o vendéselo a Vesko o a Tamsin. <a href=\"{url}\">Los once</a>."),
+    "tier_common": L("Common", "Común"), "tier_uncommon": L("Uncommon", "Poco común"), "tier_rare": L("Rare", "Raro"), "tier_exceptional": L("Exceptional", "Excepcional"),
+    "from_rock": L("From {rock}", "De {rock}"),
+    "geode_k": L("Geode", "Geoda"),
+    "g_kill": L("Kill {n}:", "Matá {n}:"), "or": L("or", "o"),
+    "g_assay": L("Split a rock at an <a href=\"{url}\">assay bench</a>", "Partí una roca en un <a href=\"{url}\">banco de ensayo</a>"),
+    "repeats": L("Repeats", "Se repite"), "every_h": L("every {h} h", "cada {h} h"),
+    "repeat_line": L("Repeatable: the giver offers it again {h} hours after you finish it. Your tally starts over each time.",
+                     "Repetible: quien la da te la vuelve a ofrecer {h} horas después de terminarla. Tu cuenta vuelve a cero cada vez."),
+    "party_kill_note": L("Kills count for your whole <a href=\"{url}\">party</a>: every member in the same zone within {m} m of the creature gets it on their tally.",
+                         "Las bajas cuentan para todo tu <a href=\"{url}\">grupo</a>: cada integrante en el mismo mapa a menos de {m} m de la criatura la suma a su cuenta."),
+    "geo_skill_t": L("Geology", "Geología"),
+    "geo_skill": L("The first non-combat skill: it trains at the assay benches, every rock you split. No class is better at rock, and Geology is never lost on death. It raises the chance of a third unit of concentrate and the odds of rarer specimens.",
+                   "La primera habilidad que no es de combate: se entrena en los bancos de ensayo, con cada roca que partís. Ninguna clase es mejor con la roca, y Geología nunca se pierde al morir. Sube la chance de una tercera unidad de concentrado y la de especímenes más raros."),
 }

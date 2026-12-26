@@ -1,0 +1,10 @@
+{
+  "id": "item.concentrate.hematite",
+  "display_name": "Redvein Concentrate",
+  "description": "Redvein hematite opened at an assay bench and sorted by hand: dense red flakes with the grey rind knocked off. Vesko, Mama Zuri and Fuse buy it.",
+  "visual_id": "visual.resource.concentrate_hematite",
+  "properties": {
+    "stack_size": 50
+  },
+  "weight": 0.3
+}

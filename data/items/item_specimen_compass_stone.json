@@ -1,0 +1,10 @@
+{
+  "id": "item.specimen.compass_stone",
+  "display_name": "Compass Stone",
+  "description": "A perfect magnetite octahedron. Set it on a table and it turns, slowly, to face the same wall. A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+  "visual_id": "visual.specimen.compass_stone",
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.5
+}

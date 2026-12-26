@@ -5,5 +5,9 @@
   "durability": 40,
   "drill_effectiveness": 0.85,
   "visual_id": "ore_hematite",
-  "discovery_category": "discovery.category.geology"
+  "discovery_category": "discovery.category.geology",
+  "geode": {
+    "item": "item.geode.rough",
+    "chance": 0.12
+  }
 }

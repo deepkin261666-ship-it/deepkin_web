@@ -6268,6 +6268,32 @@
      "rotation": -90.0,
      "spots": 3
     }
+   ],
+   "benches": [
+    {
+     "id": "bench.dustline.assay_a",
+     "position": [
+      14.71,
+      3.11
+     ],
+     "rotation": 45,
+     "tier": "public",
+     "fee": 3,
+     "keeper": "npc.dustline_alchemist",
+     "top": "wood"
+    },
+    {
+     "id": "bench.dustline.assay_b",
+     "position": [
+      16.4,
+      1.41
+     ],
+     "rotation": 45,
+     "tier": "public",
+     "fee": 3,
+     "keeper": "npc.dustline_alchemist",
+     "top": "wood"
+    }
    ]
   },
   {
@@ -14816,7 +14842,41 @@
           "deeper"
          ],
          [
+          "About the core bench.",
+          "core_bench"
+         ],
+         [
           "Later.",
+          ""
+         ]
+        ]
+       },
+       "core_bench": {
+        "text": "A surveyor assays cores, so that steel top by my table is a core bench. Four Metal for the lamp and the chisel and it's yours to use; the rock stays yours. Turn it until the grain winks, strike where the lines cross. Concentrate goes to Fuse. Anything pretty that falls out of a geode, I'll buy. Except the ones that hum.",
+        "options": [
+         [
+          "The ones that hum?",
+          "core_bench_hum"
+         ],
+         [
+          "Another floor.",
+          "hello"
+         ],
+         [
+          "Thanks.",
+          ""
+         ]
+        ]
+       },
+       "core_bench_hum": {
+        "text": "Lumenita needles. A Cold Choir, the old crews called it. Hums at the edge of hearing, all night, in a room this quiet. I sold mine to the Alchemist and slept for the first time in a month.",
+        "options": [
+         [
+          "Another floor.",
+          "hello"
+         ],
+         [
+          "Thanks.",
           ""
          ]
         ]
@@ -14976,6 +15036,20 @@
       "yaw": 180,
       "idle": true
      }
+    }
+   ],
+   "benches": [
+    {
+     "id": "bench.underworks.pump9",
+     "position": [
+      -9.26,
+      -5.16
+     ],
+     "rotation": 45,
+     "tier": "public",
+     "fee": 4,
+     "keeper": "npc.underworks_tamsin",
+     "top": "steel"
     }
    ]
   },
