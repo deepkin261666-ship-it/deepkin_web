@@ -466,3 +466,103 @@
   timers.push(setTimeout(function () { box.classList.add("dki-logo-on"); }, at));
   timers.push(setTimeout(function () { finish(false); }, Math.max(TOTAL, at + 900)));
 })();
+
+/* App (2026-12-26): pestañas de la ficha, "Todos los datos" plegable en el celular, chips y orden de listas,
+   orden de tablas en el celular. Todo el contenido ya esta en el HTML; esto solo lo ordena y lo marca. */
+(function () {
+  "use strict";
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var phone = window.matchMedia ? window.matchMedia("(max-width: 768px)") : { matches: false };
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var es = document.documentElement.lang === "es";
+
+  // "Todos los datos": cerrado en el celular (sin JS queda abierto); se abre si se llega por #details o desde su pestaña.
+  var det = document.querySelector(".ib-det");
+  if (det) {
+    if (phone.matches && location.hash !== "#details") det.open = false;
+    $$('a[href="#details"]').forEach(function (a) { a.addEventListener("click", function () { det.open = true; }); });
+  }
+
+  // Pestañas de la ficha: marca la seccion visible y desliza la fila para que la pestaña activa quede a la vista.
+  var tabs = $$(".wk-stat > .wk-toc a");
+  if (tabs.length && "IntersectionObserver" in window) {
+    var byId = {};
+    tabs.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+    var strip = tabs[0].parentNode;
+    var setActive = function (a) {
+      tabs.forEach(function (x) {
+        x.classList.toggle("active", x === a);
+        if (x === a) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current");
+      });
+      if (a) strip.scrollTo({ left: a.offsetLeft - 24, behavior: reduced ? "auto" : "smooth" });
+    };
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting && byId[en.target.id]) setActive(byId[en.target.id]); });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+
+  // Listas del wiki (Objetos): chips por categoria y orden A–Z / dato clave.
+  var bar = document.querySelector("[data-listbar]");
+  if (bar) {
+    var secs = $$("[data-lsec]"), chips = $$("[data-lchip]", bar), sortL = bar.querySelector("[data-lsort]");
+    chips.forEach(function (c) {
+      c.setAttribute("role", "button");
+      c.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        var id = c.getAttribute("data-lchip");
+        chips.forEach(function (x) { x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+        secs.forEach(function (s) { s.hidden = !!id && s.id !== id; });
+        var top = bar.getBoundingClientRect().top + window.scrollY - 70;
+        if (window.scrollY > top) window.scrollTo({ top: top, behavior: reduced ? "auto" : "smooth" });
+      });
+    });
+    if (sortL) {
+      sortL.hidden = false;
+      var sel = sortL.querySelector("select");
+      $$("[data-lsec] .wk-cards").forEach(function (g) { $$(".wk-card", g).forEach(function (c, i) { c.setAttribute("data-i", i); }); });
+      sel.addEventListener("change", function () {
+        var byKey = sel.value === "k";
+        $$("[data-lsec] .wk-cards").forEach(function (g) {
+          $$(".wk-card", g).sort(function (a, b) {
+            if (!byKey) return a.getAttribute("data-i") - b.getAttribute("data-i");
+            var x = parseFloat(a.getAttribute("data-k")), y = parseFloat(b.getAttribute("data-k"));
+            if (isNaN(x) || isNaN(y)) return isNaN(x) === isNaN(y) ? 0 : (isNaN(x) ? 1 : -1);
+            return y - x;
+          }).forEach(function (c) { g.appendChild(c); });
+        });
+      });
+    }
+  }
+
+  // Tablas en el celular: un selector de orden arriba de cada tabla ordenable (las columnas numericas quedan fuera de pantalla).
+  $$("table.sortable").forEach(function (table) {
+    var ths = $$("thead th[data-sort]", table);
+    var body = table.tBodies[0];
+    if (ths.length < 2 || !body || body.rows.length < 7) return;
+    var original = $$("tr", body);
+    var wrap = table.closest(".tablewrap") || table;
+    var lab = document.createElement("label");
+    lab.className = "tsort";
+    var opts = '<option value="">' + (es ? "Orden original" : "Original order") + "</option>";
+    ths.forEach(function (th, i) {
+      var num = th.getAttribute("data-sort") === "num";
+      opts += '<option value="' + i + '">' + th.textContent.replace(/\s*[↑↓]$/, "") + (num ? (es ? " · de mayor a menor" : " · high first") : " · A–Z") + "</option>";
+    });
+    lab.innerHTML = "<span>" + (es ? "Ordenar" : "Sort") + "</span><select>" + opts + "</select>";
+    wrap.parentNode.insertBefore(lab, wrap);
+    var tsel = lab.querySelector("select");
+    tsel.addEventListener("change", function () {
+      if (tsel.value === "") {
+        ths.forEach(function (o) { o.removeAttribute("aria-sort"); });
+        table.classList.remove("is-sorted");
+        original.forEach(function (tr) { body.appendChild(tr); });
+        return;
+      }
+      var th = ths[+tsel.value];
+      // El clic del encabezado alterna: se prepara el estado para que numeros queden de mayor a menor y textos A–Z.
+      if (th.getAttribute("data-sort") === "num") th.setAttribute("aria-sort", "ascending"); else th.removeAttribute("aria-sort");
+      th.click();
+    });
+  });
+})();

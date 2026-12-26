@@ -118,7 +118,7 @@ def model_viewer(cid, name):
             f'<model-viewer class="wk-model" src="../../assets/models/{e(cid)}.glb"'
             + (f' poster="{poster}"' if poster else "")
             + f' alt="{e(name)}" loading="lazy" reveal="auto" camera-controls auto-rotate auto-rotate-delay="0"'
-            f' rotation-per-second="24deg" interaction-prompt="none" shadow-intensity="0.7" exposure="1.15"'
+            f' rotation-per-second="24deg" interaction-prompt="none" shadow-intensity="0.7" exposure="1.45"'
             f' environment-image="neutral" touch-action="pan-y">{fallback}</model-viewer>')
 
 
@@ -500,9 +500,22 @@ def crumbs(lang, trail):
     return '<nav class="crumbs" aria-label="breadcrumb">' + '<span aria-hidden="true">›</span>'.join(parts) + "</nav>"
 
 
-def infobox(title, art, rows, extra=""):
-    body = "".join(f'<div><dt>{e(k)}</dt><dd>{v}</dd></div>' for k, v in rows if v not in (None, ""))
+def infobox(title, art, rows, extra="", lang=None):
+    """Ficha lateral. Con lang y sin arte (paginas con cabecera de datos, 2026-12-26) es un <details> abierto "Todos los datos":
+    site.js lo cierra en el celular; sin JS queda abierto."""
+    rows = [(k, v) for k, v in rows if v not in (None, "")]
+    body = "".join(f'<div><dt>{e(k)}</dt><dd>{v}</dd></div>' for k, v in rows)
+    if lang and not art:
+        return (f'<aside class="infobox ib-lite" id="details"><details class="ib-det" open><summary class="ib-title">{e(t("details", lang))}'
+                f' <small>{len(rows)}</small></summary><dl>{body}</dl></details>{extra}</aside>')
     return f'<aside class="infobox"><div class="ib-art">{art}</div><p class="ib-title">{e(title)}</p><dl>{body}</dl>{extra}</aside>'
+
+
+def hero(art, chips, figs):
+    """Cabecera de datos (2026-12-26): el arte en un panel iluminado, chips de rango/tipo y tres cifras grandes."""
+    ch = "".join(f'<span class="wh-chip{" " + c if c else ""}">{h}</span>' for h, c in chips if h)
+    fg = "".join(f'<div><dt>{e(lb)}</dt><dd>{v}{f"<small>{sub}</small>" if sub else ""}</dd></div>' for lb, v, sub in figs[:3])
+    return {"art": art, "chips": ch, "figs": fg}
 
 
 def sec(anchor, title, inner):
@@ -525,11 +538,21 @@ def seealso(lang, links):
     return sec("see-also", t("see_also", lang), '<p class="wk-see">' + " · ".join(links) + "</p>") if links else ""
 
 
-def article(lang, trail, kicker, title, lead, box, body, toc=None):
+def article(lang, trail, kicker, title, lead, box, body, toc=None, head=None):
     toc_html = ""
     if toc:
         toc_html = '<nav class="wk-toc" aria-label="' + e(t("contents", lang)) + '">' + "".join(f'<a href="#{a}">{e(l)}</a>' for a, l in toc) + "</nav>"
     lead_html = f'<p class="lead">{lead}</p>' if lead else ""
+    if head:
+        # Pagina con cabecera de datos (2026-12-26): arte, chips y cifras arriba; el indice es una fila de pestañas pegajosa.
+        figs = f'<dl class="wh-figs">{head["figs"]}</dl>' if head["figs"] else ""
+        chips = f'<p class="wh-chips">{head["chips"]}</p>' if head["chips"] else ""
+        return f"""<div class="wrap wk wk-stat">
+{crumbs(lang, trail)}
+<header class="wk-head wk-hero"><div class="wh-art">{head["art"]}</div><div class="wh-main"><p class="kicker">{kicker}</p><h1>{e(title)}</h1>{lead_html}{chips}{figs}</div></header>
+{toc_html}
+<div class="wk-grid{' no-box' if not box else ''}">{box}<div class="wk-body">{body}</div></div>
+</div>"""
     return f"""<div class="wrap wk">
 {crumbs(lang, trail)}
 <header class="wk-head"><p class="kicker">{kicker}</p><h1>{e(title)}</h1>{lead_html}</header>
@@ -708,7 +731,7 @@ def item_page(it, lang):
     if not it.get("description"):
         gap(f"{iid} has no description in its item definition" + (" (the site uses its own fallback text)." if item_desc(it, "en") else "."))
     art = model_viewer(iid, it["display_name"]) if has_model(iid) else img(iid, "wk-icon")
-    box = infobox(it["display_name"], art, rows)
+    box = infobox(it["display_name"], "", rows, lang=lang)
 
     body = sec("description", t("description", lang), f'<p class="wk-lead2">{L_(item_desc(it, lang))}</p>' if item_desc(it, lang) else "")
     if it.get("planned"):
@@ -809,7 +832,117 @@ def item_page(it, lang):
     body += seealso(lang, same + extra + MX.item_mech_links(it, lang))
     trail = [(t("items", lang), "items.html"), (CATS[cat][lang], f"items.html#cat-{cat}"), (it["display_name"], None)]
     kicker = e(CATS[cat][lang]) + (" · " + e(SLOTS[slot][lang]) if slot in SLOTS else "") + tag_status(it.get("planned"), lang)
-    return article(lang, trail, kicker, it["display_name"], "", box, body, secs_toc(body))
+    return article(lang, trail, kicker, it["display_name"], "", box, body, [("details", t("details", lang))] + secs_toc(body),
+                   head=hero(art, item_chips(it, lang), item_figs(it, lang)))
+
+
+def min_price(iid):
+    import wiki_mech as MX
+    prices = [b for _npc, b, _s, _st in MX.shop_rows_for(iid) if b is not None]
+    return min(prices) if prices else None
+
+
+def item_chips(it, lang):
+    p = it.get("properties", {})
+    chips = []
+    if it.get("gear_tier"):
+        chips.append((f'T{it["gear_tier"]}', "tier"))
+    if it.get("planned"):
+        chips.append((e(t("soon", lang)), "soon"))
+    if it.get("weapon_type"):
+        chips.append((e(t("melee", lang) if it["weapon_type"] == "melee" else t("ranged", lang)), ""))
+    if it.get("weapon_family"):
+        chips.append((e(FAMILIES[it["weapon_family"]][lang]), ""))
+    if it.get("hands"):
+        chips.append((e(t("two_hand", lang) if it["hands"] == 2 else t("one_hand", lang)), ""))
+    if it.get("damage_type") and it["damage_type"] != "physical":
+        chips.append((e(t("dt_" + it["damage_type"], lang).split(" (")[0]), ""))
+    slot = it.get("equipment_slot")
+    if slot in SLOTS and not it.get("weapon_type"):
+        chips.append((e(SLOTS[slot][lang]), ""))
+    if "ammo_multiplier" in p:
+        import wiki_mech as MX
+        chips.append((e(MX.t("fam_" + it.get("ammo_family", "rounds"), lang)), ""))
+    return chips
+
+
+def item_figs(it, lang):
+    """Las tres cifras grandes de la cabecera: las que mas sirven para comparar segun el tipo de objeto."""
+    p = it.get("properties", {})
+    iid = it["id"]
+    fam = it.get("weapon_family")
+    out = []
+    if base_damage(it):
+        if fam and it.get("equipment_slot") == "primary_weapon":
+            home = CM.home_class(fam, CLASSES)
+            r = CM.row(home, it, ITEMS)
+            out += [(t("dps", lang), n(r["dps"], lang, 1), e(t("home_sub", lang, cls=home["name"]))),
+                    (t("hit", lang), f'{r["opening"]}<i>/</i>{r["sustained"]}', e(t("hit_sub", lang)))]
+        else:
+            out.append((t("damage", lang), n(base_damage(it), lang), e(t("per_hit_s", lang, s=secs(CM.interval(it), lang)))))
+        out.append((t("range", lang), n(p.get("attack_range", 0), lang) + "<i>m</i>", e(secs(CM.interval(it), lang))))
+    if "armor_defense" in p and it.get("equipment_slot") in ("head", "chest", "legs", "boots", "arms", "secondary_weapon"):
+        out += [(t("armor", lang), "+" + n(p["armor_defense"], lang), ""), (t("resistance", lang), "+" + n(p.get("resistance_bonus", 0), lang), "")]
+    if "ammo_multiplier" in p:
+        out.append((t("damage", lang), "×" + n(p["ammo_multiplier"], lang), ""))
+    if p.get("illumination_radius"):
+        out.append((t("light_radius", lang), n(p["illumination_radius"], lang) + "<i>m</i>", ""))
+    if p.get("light_energy_per_second"):
+        out.append((t("drain", lang), n(p["light_energy_per_second"], lang) + "<i>/s</i>", ""))
+    if p.get("battery_capacity"):
+        out.append((t("capacity", lang), n(p["battery_capacity"], lang), e(t("energy", lang).lower())))
+    if it.get("container"):
+        out.append((t("capacity", lang), n(it["container"]["cells"], lang), e(t("cells", lang))))
+    if p.get("carry_bonus"):
+        out.append((t("carry", lang), "+" + n(p["carry_bonus"], lang) + "<i>kg</i>", ""))
+    if p.get("drill_power"):
+        out.append((t("drill_power", lang), "×" + n(p["drill_power"], lang), ""))
+    if p.get("heal_amount"):
+        out += [(t("heals", lang), "+" + n(p["heal_amount"], lang), e(t("health", lang).lower())),
+                (t("use_cooldown", lang), n(p.get("use_cooldown", 0), lang) + "<i>s</i>", "")]
+    if p.get("currency_value"):
+        out.append((t("value", lang), n(p["currency_value"], lang), "Metal"))
+    pr = min_price(iid)
+    if pr is not None:
+        out.append((t("price", lang), n(pr, lang), "Metal · " + e(t("from_price", lang))))
+    if len(out) < 3:
+        out.append((t("weight", lang), n(it.get("weight", 0), lang) + "<i>kg</i>", ""))
+    if len(out) < 3 and stack_of(it) > 1:
+        out.append((t("stack", lang), n(stack_of(it), lang), ""))
+    if len(out) < 3 and it.get("gear_tier"):
+        out.append((t("tier", lang), f'T{it["gear_tier"]}', ""))
+    return out
+
+
+def list_key(i, lang):
+    """Cifra para comparar en las listas (2026-12-26): (etiqueta, texto, valor para ordenar) o None."""
+    p = i.get("properties", {})
+    fam = i.get("weapon_family")
+    if base_damage(i) and fam and i.get("equipment_slot") == "primary_weapon":
+        r = CM.row(CM.home_class(fam, CLASSES), i, ITEMS)
+        return (t("dps", lang), n(r["dps"], lang, 1), round(r["dps"], 2))
+    if base_damage(i):
+        return (t("damage", lang), n(base_damage(i), lang), base_damage(i))
+    if "armor_defense" in p and i.get("equipment_slot") in ("head", "chest", "legs", "boots", "arms", "secondary_weapon"):
+        return (t("armor", lang), "+" + n(p["armor_defense"], lang), p["armor_defense"])
+    if "ammo_multiplier" in p:
+        return (t("damage", lang), "×" + n(p["ammo_multiplier"], lang), p["ammo_multiplier"])
+    if p.get("illumination_radius"):
+        return (t("light_radius", lang), n(p["illumination_radius"], lang) + " m", p["illumination_radius"])
+    if p.get("battery_capacity"):
+        return (t("energy", lang), n(p["battery_capacity"], lang), p["battery_capacity"])
+    if p.get("heal_amount"):
+        return (t("heals", lang), "+" + n(p["heal_amount"], lang), p["heal_amount"])
+    if p.get("currency_value"):
+        return (t("value", lang), n(p["currency_value"], lang), p["currency_value"])
+    pr = min_price(i["id"])
+    if pr is not None:
+        return (t("price", lang), n(pr, lang), pr)
+    if i.get("container"):
+        return (t("capacity", lang), n(i["container"]["cells"], lang), i["container"]["cells"])
+    if p.get("drill_power"):
+        return (t("drill_power", lang), "×" + n(p["drill_power"], lang), p["drill_power"])
+    return None
 
 
 def mob_zone(mid):
@@ -881,14 +1014,20 @@ def items_index(lang):
     order = list(CATS)
     groups = ""
     rows = []
+    chips = []
     for cat in order:
         its = sorted([i for i in ITEMS.values() if item_cat(i["id"]) == cat], key=lambda i: (bool(i.get("planned")), i["display_name"]))
         if not its:
             continue
-        cards = "".join(f'<a class="wk-card{" soon" if i.get("planned") else ""}" href="{rel(S.item(i["id"]))}">{img(i["id"], "wk-cicon", 64)}'
-                        f'<span><b>{e(i["display_name"])}</b><small>{e(SLOTS.get(i.get("equipment_slot"), {}).get(lang, CATS[cat][lang]))}'
-                        f'{" · " + e(t("soon", lang)) if i.get("planned") else ""}</small></span></a>' for i in its)
-        groups += f'<section class="wk-sec" id="cat-{cat}"><h2>{e(CATS[cat][lang])} <small>{len(its)}</small></h2><div class="wk-cards">{cards}</div></section>'
+        cards = ""
+        for i in its:
+            k = list_key(i, lang)
+            kh = f'<span class="wk-k"><b>{k[1]}</b><small>{e(k[0])}</small></span>' if k else ""
+            cards += (f'<a class="wk-card{" soon" if i.get("planned") else ""}" href="{rel(S.item(i["id"]))}" data-k="{k[2] if k else ""}">{img(i["id"], "wk-cicon", 64)}'
+                      f'<span><b>{e(i["display_name"])}</b><small>{e(SLOTS.get(i.get("equipment_slot"), {}).get(lang, CATS[cat][lang]))}'
+                      f'{" · " + e(t("soon", lang)) if i.get("planned") else ""}</small></span>{kh}</a>')
+        groups += f'<section class="wk-sec" id="cat-{cat}" data-lsec><h2>{e(CATS[cat][lang])} <small>{len(its)}</small></h2><div class="wk-cards">{cards}</div></section>'
+        chips.append(f'<a class="fchip" href="#cat-{cat}" data-lchip="cat-{cat}">{e(CATS[cat][lang])}</a>')
         for i in its:
             key = key_stat(i, lang)
             rows.append([f'<span class="tn-in">{img(i["id"], "wk-ticon", 40)}<a href="{rel(S.item(i["id"]))}">{e(i["display_name"])}</a></span>',
@@ -898,9 +1037,19 @@ def items_index(lang):
     tbl = sec("all", t("all_items", lang), table([(t("name", lang), "text"), (t("category", lang), "text"), (t("slot", lang), "text"),
                                                   (t("weight", lang) + " (kg)", "num"), (t("stack", lang), "num"), (t("key_stat", lang), "text"),
                                                   (t("status", lang), "text")], rows))
-    body = groups + tbl
+    body = listbar(lang, chips) + groups + tbl
+    toc = [x for x in secs_toc(body) if x[0] == "all"]  # las categorias ya estan en los chips
     return article(lang, [(t("items", lang), None)], e(t("category_k", lang)), t("items", lang), e(t("items_lead", lang, n=len(ITEMS))),
-                   "", body, secs_toc(body))
+                   "", body, toc)
+
+
+def listbar(lang, chips):
+    """Chips de categoria (sin JS son anclas; con JS filtran) y orden A–Z / dato clave (2026-12-26)."""
+    allc = f'<a class="fchip" href="#main" data-lchip="" aria-pressed="true">{e(t("filter_all", lang))}</a>'
+    sort = (f'<label class="fsort" hidden data-lsort><span>{e(t("sort", lang))}</span><select>'
+            f'<option value="">{e(t("sort_name", lang))}</option><option value="k">{e(t("sort_key", lang))}</option></select></label>')
+    return f'<div class="filters listbar" data-listbar><div class="fchips" role="group" aria-label="{e(t("filter_lbl", lang))}">{allc}{"".join(chips)}</div>{sort}</div>'
+
 
 
 def key_stat(i, lang):
@@ -999,7 +1148,7 @@ def mob_page(m, lang):
     for k in ("faction", "perception", "movement", "lore", "habitat", "rules", "threat"):
         if k not in m:
             gap(f"{mid} has no '{k}' in its definition (data/entities/npcs).")
-    box = infobox(m["display_name"], img(mid, "wk-icon"), rows)
+    box = infobox(m["display_name"], "", rows, lang=lang)
     lore = mob_text(m, "lore", lang)
     body = sec("lore", t("lore", lang), f'<p class="wk-lead2">{L_(lore.replace("PROVISIONAL. ", ""))}</p>' if lore else "")
     # Comportamiento
@@ -1079,14 +1228,24 @@ def mob_page(m, lang):
     kin = [lk(o["id"]) for o in MOBS.values() if o.get("faction") == fac and o["id"] != mid and fac]
     body += seealso(lang, kin + [f'<a href="creatures.html">{e(t("creatures", lang))}</a>', f'<a href="../bestiary.html">{e(t("bestiary", lang))}</a>'])
     kicker = e(FACTIONS[fac]["name"] if fac in FACTIONS else t("creature", lang)) + (" · " + e(role_name(m["role"], lang)) if m.get("role") else "")
-    return article(lang, [(t("creatures", lang), "creatures.html"), (m["display_name"], None)], kicker, m["display_name"], "", box, body, secs_toc(body))
+    chips = [(e(role_name(m["role"], lang)), "") if m.get("role") else None, (e(m["species"]), "") if m.get("species") and m["species"] != m["display_name"] else None]
+    if fac in FACTIONS:
+        chips.insert(0, (e(FACTIONS[fac]["name"]), "tier"))
+    figs = [(t("hp", lang), n(m["max_health"], lang), ""),
+            (t("dmg_s", lang), n(m["attack_damage"] / m["attack_cooldown"], lang, 1),
+             e(f'{n(m["attack_damage"], lang)} / {secs(m["attack_cooldown"], lang)}')),
+            (t("threat", lang), n(m["threat"], lang), e(f'{n(m.get("xp", G.RPG.get("XP_PER_NPC_KILL", 35)), lang)} XP')) if m.get("threat")
+            else (t("xp", lang), n(m.get("xp", G.RPG.get("XP_PER_NPC_KILL", 35)), lang), "")]
+    return article(lang, [(t("creatures", lang), "creatures.html"), (m["display_name"], None)], kicker, m["display_name"], "", box, body,
+                   [("details", t("details", lang))] + secs_toc(body), head=hero(img(mid, "wk-icon"), [c for c in chips if c], figs))
 
 
 def creatures_index(lang):
     rows = []
     for m in sorted(MOBS.values(), key=lambda x: x["max_health"]):
         zs = sorted({z for z, lst in ZONE_MOBS.items() for x in lst if x["mob"] == m["id"]})
-        rows.append([f'<span class="tn-in">{img(m["id"], "wk-ticon", 40)}<a href="{rel(S.mob(m["id"]))}">{e(m["display_name"])}</a></span>',
+        rows.append([f'<span class="tn-in">{img(m["id"], "wk-ticon", 40)}<a href="{rel(S.mob(m["id"]))}">{e(m["display_name"])}</a>'
+                     f'<span class="tn-k"><b>{n(m["max_health"], lang)}</b><small>{e(t("hp", lang))}</small></span></span>',
                      lk(m["faction"]) if m.get("faction") else "—", n(m["max_health"], lang), n(m.get("xp", 0), lang),
                      rng(m["coins"][0], m["coins"][1], lang) if m.get("coins") else "—", n(m["attack_damage"] / m["attack_cooldown"], lang, 1),
                      n(m["movement_speed"], lang), n(len(m.get("abilities", [])), lang), ", ".join(lk(z) for z in zs) or "—"])

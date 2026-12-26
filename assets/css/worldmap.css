@@ -454,3 +454,7 @@
 .wm-ghost.down.is-peek { fill-opacity: 1; stroke: var(--relay); }
 .wm-below.is-peek .wm-vl-bg { stroke: var(--amber); }
 @media (max-width: 720px) { .atlas-ctrl { top: 6px; right: 6px; gap: 4px; } .atlas-ctrl button { width: 32px; height: 32px; font-size: 17px; background: rgba(11, 13, 12, .7); } }
+/* Celular con barra de pestañas (2026-12-26): la hoja inferior se apoya sobre la barra, no debajo. */
+@media (max-width: 720px) {
+  .wm-panel { bottom: calc(var(--tabbar-h, 60px) + env(safe-area-inset-bottom)); max-height: calc(64dvh - var(--tabbar-h, 60px)); padding-bottom: 18px; }
+}

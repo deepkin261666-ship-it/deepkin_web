@@ -1,0 +1,51 @@
+{
+ "name": "DEEPKIN — Field Archive",
+ "short_name": "DEEPKIN",
+ "description": "Items, creatures, the world map and what's new in DEEPKIN.",
+ "lang": "en",
+ "id": "./?lang=en",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#0b0d0c",
+ "theme_color": "#0b0d0c",
+ "icons": [
+  {
+   "src": "../assets/img/app/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../assets/img/app/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "../assets/img/app/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Items",
+   "url": "items.html"
+  },
+  {
+   "name": "Creatures",
+   "url": "bestiary.html"
+  },
+  {
+   "name": "Map",
+   "url": "world.html#map"
+  },
+  {
+   "name": "News",
+   "url": "news.html"
+  }
+ ]
+}

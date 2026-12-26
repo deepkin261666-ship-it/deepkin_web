@@ -236,7 +236,59 @@ SVG_ICONS = {
     "close": '<path d="M6 6l12 12M18 6 6 18"/>',
     "search": '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>',
     "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/>',
+    # Barra de pestañas del celular y flecha de volver (2026-12-26)
+    "t_home": '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>',
+    "t_items": '<rect x="4" y="7.5" width="16" height="12.5" rx="2"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5M4 12.5h16M10.5 12.5v2.5h3v-2.5"/>',
+    "t_mobs": '<ellipse cx="12" cy="13.5" rx="4.8" ry="6.3"/><path d="M12 9v10.5M9.2 4.5l1.3 2.6M14.8 4.5l-1.3 2.6M7.2 11H3.8M7.2 15H4.3M16.8 11h3.4M16.8 15h2.9M8.3 18.6l-2.3 2M15.7 18.6l2.3 2"/>',
+    "t_map": '<path d="M9 4.5 3.5 6.8v13l5.5-2.3 6 2.3 5.5-2.3v-13L15 6.8 9 4.5Z"/><path d="M9 4.5v13M15 6.8v13"/>',
+    "t_news": '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+    "back": '<path d="M15 4.5 7.5 12l7.5 7.5"/>',
 }
+
+# Pestañas del celular (2026-12-26): Inicio, Objetos, Criaturas, Mapa, Novedades. Cada pagina marca la suya.
+TABS = [("index", "index.html", "t_home", L("Home", "Inicio")), ("items", "items.html", "t_items", L("Items", "Objetos")),
+        ("mobs", "bestiary.html", "t_mobs", L("Creatures", "Criaturas")), ("map", "world.html#map", "t_map", L("Map", "Mapa")),
+        ("news", "news.html", "t_news", L("News", "Novedades"))]
+
+
+def tab_of(slug):
+    if slug in ("index", "story", "classes", "manual"):
+        return "index"
+    if slug in ("items", "resources", "wiki/items", "wiki/geology") or slug.startswith(("wiki/item-", "wiki/material-")):
+        return "items"
+    if slug in ("bestiary", "wiki/creatures") or slug.startswith(("wiki/mob-", "wiki/faction-")):
+        return "mobs"
+    if slug in ("world", "wiki/zones") or slug.startswith("wiki/zone-"):
+        return "map"
+    return "news" if slug == "news" else ""
+
+
+def tabbar(lang, slug, up):
+    cur = tab_of(slug)
+    links = "".join(f'<a href="{up}{href}"{" aria-current=" + chr(34) + "page" + chr(34) if k == cur else ""}>{svg(ico, "ico")}<span>{e(lab[lang])}</span></a>'
+                    for k, href, ico, lab in TABS)
+    return f'<nav class="tabbar" aria-label="{"Sections" if lang == "en" else "Secciones"}">{links}</nav>'
+
+
+def quicknav(lang, slug, up):
+    """Escritorio angosto (769-1320 px), donde el menu completo va al ☰: las secciones de las pestañas quedan a la vista."""
+    cur = tab_of(slug)
+    links = "".join(f'<a href="{up}{href}"{" aria-current=" + chr(34) + "page" + chr(34) if k == cur else ""}>{e(lab[lang])}</a>'
+                    for k, href, _i, lab in TABS if k != "index")
+    wcur = ' aria-current="page"' if slug.startswith("wiki/") and not cur else ""
+    return f'<nav class="quicknav" aria-label="{"Main sections" if lang == "en" else "Secciones principales"}">{links}<a href="{up}wiki/index.html"{wcur}>Wiki</a></nav>'
+
+
+def back_link(body, lang):
+    """Pagina interna del wiki: la flecha de la barra vuelve al ultimo enlace de las migas (su padre)."""
+    m = re.search(r'<nav class="crumbs"[^>]*>(.*?)</nav>', body, re.S)
+    links = re.findall(r'<a href="([^"]+)">([^<]+)</a>', m.group(1)) if m else []
+    if not links:
+        return ""
+    href, label = links[-1]
+    aria = ("Back to " if lang == "en" else "Volver a ") + html.unescape(label)
+    return f'<a class="backbtn" href="{href}" aria-label="{e(aria)}">{svg("back")}<span>{label}</span></a>'
+
 
 
 def svg(name, cls="ico"):
@@ -293,6 +345,7 @@ def page(lang, slug, title, body, desc=None, extra_head="", body_class="", alt=N
     full_title = "DEEPKIN — " + u("what_lies_below", lang) if slug == "index" else f"{title} · DEEPKIN"
     search_btn = (f'<button class="searchbtn" type="button" data-search-open aria-label="{e(u("search", lang))}">'
                   f'{svg("search")}<span>{e(u("search", lang))}</span><kbd>/</kbd></button>')
+    back = back_link(body, lang) if slug.startswith("wiki/") and slug != "wiki/index" else ""
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -304,6 +357,12 @@ def page(lang, slug, title, body, desc=None, extra_head="", body_class="", alt=N
 <meta property="og:description" content="{e(desc or u('site_desc', lang))}">
 <meta property="og:image" content="{up}../assets/img/concept/hero.jpg">
 <meta name="theme-color" content="#0b0d0c">
+<link rel="manifest" href="{up}manifest.webmanifest">
+<link rel="apple-touch-icon" href="{up}../assets/img/app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DEEPKIN">
 <link rel="alternate" hreflang="{other}" href="{up}../{other}/{alt}.html">
 <link rel="icon" href="{up}../assets/img/deepkin_mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -315,8 +374,9 @@ def page(lang, slug, title, body, desc=None, extra_head="", body_class="", alt=N
 </head>
 <body class="{body_class}" data-lang="{lang}" data-root="{up}">
 {intro_html(lang) if slug == "index" else ""}<a class="skip" href="#main">{'Skip to content' if lang == 'en' else 'Saltar al contenido'}</a>
-<header class="topbar">
-  <a class="brand" href="{up}index.html" aria-label="DEEPKIN"><img src="{up}../assets/img/deepkin_mark.png" alt="" width="22" height="22"><span>DEEPKIN</span></a>
+<header class="topbar{' has-back' if back else ''}">
+  {back}<a class="brand" href="{up}index.html" aria-label="DEEPKIN"><img src="{up}../assets/img/deepkin_mark.png" alt="" width="22" height="22"><span>DEEPKIN</span></a>
+  {quicknav(lang, slug, up)}
   <nav class="mainnav" id="mainnav">{nav}<a class="navlang" href="{up}../{other}/{alt}.html" hreflang="{other}" data-setlang="{other}">{svg('globe')}<span>{u('switch_lang', lang)}</span></a></nav>
   {search_btn}
   <a class="lang" href="{up}../{other}/{alt}.html" hreflang="{other}" data-setlang="{other}">{svg('globe')}<span>{u('switch_lang', lang)}</span></a>
@@ -342,6 +402,7 @@ def page(lang, slug, title, body, desc=None, extra_head="", body_class="", alt=N
     <p class="search-hint">{e(u('search_hint', lang))}</p>
   </div>
 </div>
+{tabbar(lang, slug, up)}
 <script src="{up}../assets/js/site.js"></script>
 </body>
 </html>
@@ -832,8 +893,12 @@ def td(html_, v=None, numeric=False):
 
 def name_td(i, lang):
     art = icon(i["id"], "ticon", "") if has_icon(i["id"]) else '<span class="ticon icon-ph" aria-hidden="true"></span>'
+    # Cifra para comparar a la derecha del nombre (2026-12-26): sólo se ve en el celular, donde las columnas quedan fuera de pantalla.
+    WK, _MX = _wk()
+    k = WK.list_key(i, lang)
+    kh = f'<span class="tn-k"><b>{k[1]}</b><small>{e(k[0])}</small></span>' if k else ""
     return (f'<td class="tn" data-v="{e(i["display_name"].lower())}"><span class="tn-in">{art}<span class="tn-t">'
-            f'<a href="{SL.item(i["id"])}">{e(i["display_name"])}</a>{status_tag(i, lang)}</span></span></td>')
+            f'<a href="{SL.item(i["id"])}">{e(i["display_name"])}</a>{status_tag(i, lang)}</span>{kh}</span></td>')
 
 
 def pct_txt(ch, lang):
@@ -1837,6 +1902,22 @@ def sync():
     print("synced from", GAME_REPO)
 
 
+def manifest(lang):
+    """Manifiesto de app web por idioma (2026-12-26): "Agregar a inicio" abre el sitio a pantalla completa con el icono de DEEPKIN."""
+    en = lang == "en"
+    icons = [{"src": f"../assets/img/app/icon-{s}.png", "sizes": f"{s}x{s}", "type": "image/png", "purpose": "any"} for s in (192, 512)]
+    icons.append({"src": "../assets/img/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"})
+    return json.dumps({
+        "name": "DEEPKIN — Field Archive" if en else "DEEPKIN — Archivo de campo",
+        "short_name": "DEEPKIN",
+        "description": "Items, creatures, the world map and what's new in DEEPKIN." if en
+        else "Objetos, criaturas, el mapa del mundo y las novedades de DEEPKIN.",
+        "lang": lang, "id": f"./?lang={lang}", "start_url": "./index.html", "scope": "./", "display": "standalone",
+        "orientation": "any", "background_color": "#0b0d0c", "theme_color": "#0b0d0c", "icons": icons,
+        "shortcuts": [{"name": lab[lang], "url": href} for k, href, _i, lab in TABS if k != "index"],
+    }, ensure_ascii=False, indent=1) + "\n"
+
+
 def main():
     if "--sync" in sys.argv:
         sync()
@@ -1853,6 +1934,8 @@ def main():
         for old in OLD_PAGES:
             with open(os.path.join(ROOT, lang, old + ".html"), "w") as fh:
                 fh.write(redirect_page(lang, old))
+        with open(os.path.join(ROOT, lang, "manifest.webmanifest"), "w") as fh:
+            fh.write(manifest(lang))
     with open(os.path.join(ROOT, "index.html"), "w") as fh:
         fh.write(root_index())
     import wiki as WK

@@ -597,3 +597,13 @@ W = {
     "geo_skill": L("The first non-combat skill: it trains at the assay benches, every rock you split. No class is better at rock, and Geology is never lost on death. It raises the chance of a third unit of concentrate and the odds of rarer specimens.",
                    "La primera habilidad que no es de combate: se entrena en los bancos de ensayo, con cada roca que partís. Ninguna clase es mejor con la roca, y Geología nunca se pierde al morir. Sube la chance de una tercera unidad de concentrado y la de especímenes más raros."),
 }
+
+# Diseño tipo app (2026-12-26): cabecera de datos, filas comparables, orden y filtros. Español rioplatense, voseo.
+W.update({
+    "details": L("All stats", "Todos los datos"), "price": L("Price", "Precio"), "from_price": L("at a trader", "en un comerciante"),
+    "hit": L("Hit", "Golpe"), "hit_sub": L("opening / sustained", "apertura / régimen"), "per_hit_s": L("every {s}", "cada {s}"),
+    "home_sub": L("home class: {cls}", "clase natural: {cls}"), "dmg_s": L("Damage / s", "Daño / s"),
+    "sort": L("Sort", "Ordenar"), "sort_name": L("A–Z", "A–Z"), "sort_key": L("Key stat, high first", "Dato clave, de mayor a menor"),
+    "filter_all": L("All", "Todo"), "filter_lbl": L("Show", "Mostrar"),
+    "kills_to_lv": L("XP per kill", "XP por baja"), "armor_pts": L("Armor", "Armadura"),
+})

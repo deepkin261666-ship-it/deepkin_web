@@ -9,6 +9,12 @@
 <meta property="og:description" content="El archivo de campo oficial de DEEPKIN: historia, clases, armas, equipo, criaturas y sistemas de un RPG de acción cooperativo bajo tierra.">
 <meta property="og:image" content="../../assets/img/concept/hero.jpg">
 <meta name="theme-color" content="#0b0d0c">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../assets/img/app/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DEEPKIN">
 <link rel="alternate" hreflang="en" href="../../en/wiki/faction-mutants.html">
 <link rel="icon" href="../../assets/img/deepkin_mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,8 +26,9 @@
 </head>
 <body class="wiki-page" data-lang="es" data-root="../">
 <a class="skip" href="#main">Saltar al contenido</a>
-<header class="topbar">
-  <a class="brand" href="../index.html" aria-label="DEEPKIN"><img src="../../assets/img/deepkin_mark.png" alt="" width="22" height="22"><span>DEEPKIN</span></a>
+<header class="topbar has-back">
+  <a class="backbtn" href="creatures.html#factions" aria-label="Volver a Facciones"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5"/></svg><span>Facciones</span></a><a class="brand" href="../index.html" aria-label="DEEPKIN"><img src="../../assets/img/deepkin_mark.png" alt="" width="22" height="22"><span>DEEPKIN</span></a>
+  <nav class="quicknav" aria-label="Secciones principales"><a href="../items.html">Objetos</a><a href="../bestiary.html" aria-current="page">Criaturas</a><a href="../world.html#map">Mapa</a><a href="../news.html">Novedades</a><a href="../wiki/index.html">Wiki</a></nav>
   <nav class="mainnav" id="mainnav"><a href="../index.html">Inicio</a><a href="../story.html">Historia</a><a href="../classes.html">Clases</a><a href="../items.html">Objetos</a><a href="../resources.html">Recursos</a><a href="../bestiary.html">Bestiario</a><a href="../world.html">Mundo</a><a href="../manual.html">Manual de campo</a><a href="../news.html">Novedades</a><a href="../wiki/index.html" aria-current="page">Wiki</a><a class="navlang" href="../../en/wiki/faction-mutants.html" hreflang="en" data-setlang="en"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg><span>English</span></a></nav>
   <button class="searchbtn" type="button" data-search-open aria-label="Buscar"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Buscar</span><kbd>/</kbd></button>
   <a class="lang" href="../../en/wiki/faction-mutants.html" hreflang="en" data-setlang="en"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg><span>English</span></a>
@@ -51,6 +58,7 @@
     <p class="search-hint">↑ ↓ para moverte · Enter para abrir · / en cualquier página para buscar</p>
   </div>
 </div>
+<nav class="tabbar" aria-label="Secciones"><a href="../index.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg><span>Inicio</span></a><a href="../items.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7.5" width="16" height="12.5" rx="2"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5M4 12.5h16M10.5 12.5v2.5h3v-2.5"/></svg><span>Objetos</span></a><a href="../bestiary.html" aria-current="page"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13.5" rx="4.8" ry="6.3"/><path d="M12 9v10.5M9.2 4.5l1.3 2.6M14.8 4.5l-1.3 2.6M7.2 11H3.8M7.2 15H4.3M16.8 11h3.4M16.8 15h2.9M8.3 18.6l-2.3 2M15.7 18.6l2.3 2"/></svg><span>Criaturas</span></a><a href="../world.html#map"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5 3.5 6.8v13l5.5-2.3 6 2.3 5.5-2.3v-13L15 6.8 9 4.5Z"/><path d="M9 4.5v13M15 6.8v13"/></svg><span>Mapa</span></a><a href="../news.html"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span>Novedades</span></a></nav>
 <script src="../../assets/js/site.js"></script>
 </body>
 </html>
