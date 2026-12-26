@@ -1,0 +1,16 @@
+{
+  "id": "item.chip.long_shot",
+  "display_name": "Power Chip · Long Shot",
+  "equipment_slot": "modification_1",
+  "description": "A La Deriva-pattern combat chip that slots behind the ear (MOD I). C: Long Shot. Always on: Trailblazer (+8% on a target you hit in the last 4 s). Swap it only out of combat.",
+  "visual_id": "visual.chip.long_shot",
+  "chip": {
+    "power": "ability.long_shot",
+    "passive": "passive.trailblazer",
+    "key_skills": [
+      "skill.precision",
+      "skill.firearms"
+    ]
+  },
+  "weight": 0.1
+}

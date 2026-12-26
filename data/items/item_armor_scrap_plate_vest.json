@@ -1,0 +1,14 @@
+{
+  "id": "item.armor.scrap_plate_vest",
+  "display_name": "Scrap Plate Vest",
+  "equipment_slot": "chest",
+  "description": "Cut steel plates riveted into a carrier vest. Stops a lot; slows you down.",
+  "visual_id": "visual.armor.scrap_plate_vest",
+  "gear_tier": 2,
+  "properties": {
+    "armor_defense": 12,
+    "resistance_bonus": 2,
+    "speed_modifier": -0.1
+  },
+  "weight": 8.0
+}

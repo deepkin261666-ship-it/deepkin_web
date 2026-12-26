@@ -49,10 +49,17 @@
     },
     {
       "id": "weapon",
-      "objective": "Take up your weapon",
+      "objective": "Take up a weapon",
       "goal": {"type": "equip_slot", "slots": ["primary_weapon"]},
       "highlight": {"sign": "NEWCOMER CRATES"},
-      "lines": "Your weapon's in there too. Every hit trains its skill, K shows you how far along. C is your trade's own power, Q a quick dash out of trouble."
+      "lines": "Your weapons are in there too, a blade and a revolver. Blade on 1, revolver on 2. Swap when they get close. Every hit trains its skill, K shows you how far along. Q is a quick dash out of trouble."
+    },
+    {
+      "id": "chip",
+      "objective": "Take one power chip from the case and fit it (MOD I)",
+      "goal": {"type": "equip_slot", "slots": ["modification_1"]},
+      "highlight": {"sign": "NEWCOMER CRATES"},
+      "lines": "That flat case is chips. One slot behind your ear, four kinds, and the company pays for one. Bastion if you like standing in front, Long Shot if you'd rather not, Bloom keeps a crew breathing, Overload hits like a pipe bomb. Pick one. The others cost real coin in Dustline, so pick right. C fires it."
     },
     {
       "id": "drill",
@@ -66,7 +73,7 @@
       "objective": "Report back to Old Brannock",
       "goal": {"type": "talk_to", "target": "npc.miner_guide"},
       "highlight": {"npc": "npc.miner_guide"},
-      "lines": "Well, look at you. Pack, suit, light, weapon, drill. Almost look like you belong here. One more thing, company issue: a map tablet and a status device. M for the map, N for yourself. Don't lose them, I'm not signing for more.",
+      "lines": "Well, look at you. Pack, suit, light, weapons, chip, drill. Almost look like you belong here. One more thing, company issue: a map tablet and a status device. M for the map, N for yourself. Don't lose them, I'm not signing for more.",
       "grant": {"devices": ["device.map_tablet", "device.status_tablet"]},
       "reply": "All kitted out."
     },

@@ -17,40 +17,40 @@ const LEGACY_XP_INCREMENT_PER_LEVEL := 25
 # Fallback kill XP for a mob whose data has no "xp" (every authored mob has one).
 const XP_PER_NPC_KILL := 35
 const NPC_KILL_REWARD_ID := "reward.npc_kill"
-const BASE_HEALTH := 76
-const HEALTH_PER_ENDURANCE := 4
+# The operator baseline (2026-12-26, docs/design/OPERATORS.md §3): one body for every operator. Health grows a little
+# per level (Tibia-style) and gear does the rest; carry grows per level and with backpacks. Attributes and class
+# coefficients are gone: every factor that read them is neutral (attribute 10, coefficient 1.0); docs/OPERATORS.md.
+const BASE_HEALTH := 110
+const HEALTH_PER_LEVEL := 2
+const BASE_ARMOR := 10.0
+const BASE_RESISTANCE := 10.0
+const CARRY_BASE := 60.0
+const CARRY_PER_LEVEL := 2.0
+const NEUTRAL_ATTRIBUTE := 10
 const STAMINA_PER_ENDURANCE := 5
-const CARRY_CAPACITY_PER_MIGHT := 5
 const STAT_DAMAGE_STEP := 0.015
 const MAX_DAMAGE_REDUCTION := 0.75
 const GEAR_TIER_MIN_LEVELS := [1, 8, 15, 22, 29, 36]
 
 enum DamageType { PHYSICAL, ENERGY, BIOLOGICAL, ENVIRONMENTAL }
 
-static func attributes_for(class_id: String) -> Dictionary:
-	var definition := DeepkinClassCatalog.definition(class_id)
-	var attributes: Variant = definition.get("attributes", {})
-	return attributes.duplicate(true) if attributes is Dictionary else {}
+static func attributes_for() -> Dictionary:
+	return {"might": NEUTRAL_ATTRIBUTE, "endurance": NEUTRAL_ATTRIBUTE, "precision": NEUTRAL_ATTRIBUTE, "technology": NEUTRAL_ATTRIBUTE}
 
-static func attribute_for(class_id: String, attribute: String) -> int:
-	var attributes := attributes_for(class_id)
-	return clampi(int(attributes.get(attribute, 10)), 1, 20)
+static func attribute_for(_attribute: String) -> int:
+	return NEUTRAL_ATTRIBUTE
 
-static func max_health_for(class_id: String) -> int:
-	return BASE_HEALTH + attribute_for(class_id, "endurance") * HEALTH_PER_ENDURANCE
+## Max health of an operator at a level: 110 + 2 per level past 1 (110 at L1, 128 at L10, 180 at L36).
+static func max_health_for(level: int) -> int:
+	return BASE_HEALTH + HEALTH_PER_LEVEL * (clampi(level, 1, LEVEL_LIMIT) - 1)
 
-static func stamina_for(class_id: String) -> int:
-	return attribute_for(class_id, "endurance") * STAMINA_PER_ENDURANCE
+static func stamina_for() -> int:
+	return attribute_for("endurance") * STAMINA_PER_ENDURANCE
 
-# Carry cap in kg (2026-10-05): each class has its own base and growth per level (classes.json "carry");
-# heavy Foundry carries the most, light Relay the least. Classes without data fall back to Might.
-# Equipped items with carry_bonus (backpacks) add to it.
-static func carry_capacity_for(class_id: String, level: int = 1, equipment: EquipmentLoadout = null) -> float:
-	var carry: Variant = DeepkinClassCatalog.definition(class_id).get("carry", {})
-	var base := float(attribute_for(class_id, "might") * CARRY_CAPACITY_PER_MIGHT)
-	if carry is Dictionary and not carry.is_empty():
-		base = float(carry.get("base", 50.0)) + float(carry.get("per_level", 0.0)) * float(maxi(level, 1) - 1)
-	return base + _equipment_property_total(equipment, "carry_bonus")
+# Carry cap in kg (2026-12-26, docs/design/OPERATORS.md §3.1): 60 kg + 2 kg per level past 1 for every operator;
+# equipped items with carry_bonus (backpacks) add to it.
+static func carry_capacity_for(level: int = 1, equipment: EquipmentLoadout = null) -> float:
+	return CARRY_BASE + CARRY_PER_LEVEL * float(maxi(level, 1) - 1) + _equipment_property_total(equipment, "carry_bonus")
 
 ## Weight carried in the inventory plus everything equipped (kg).
 static func carried_weight(inventory: PlayerInventory, equipment: EquipmentLoadout) -> float:
@@ -65,31 +65,28 @@ static func carried_weight(inventory: PlayerInventory, equipment: EquipmentLoado
 static func stat_multiplier(value: int) -> float:
 	return clampf(1.0 + float(value - 10) * STAT_DAMAGE_STEP, 0.75, 1.25)
 
-static func ranged_accuracy_for(class_id: String) -> float:
-	return clampf(0.85 + float(attribute_for(class_id, "precision") - 10) * 0.01, 0.5, 1.0)
+static func ranged_accuracy_for() -> float:
+	return clampf(0.85 + float(attribute_for("precision") - 10) * 0.01, 0.5, 1.0)
 
-static func weakpoint_multiplier_for(class_id: String) -> float:
-	return clampf(1.0 + float(attribute_for(class_id, "precision") - 10) * 0.03, 0.7, 1.3)
+static func weakpoint_multiplier_for() -> float:
+	return clampf(1.0 + float(attribute_for("precision") - 10) * 0.03, 0.7, 1.3)
 
-static func stagger_multiplier_for(class_id: String) -> float:
-	return clampf(1.0 + float(attribute_for(class_id, "might") - 10) * 0.02, 0.7, 1.3)
+static func stagger_multiplier_for() -> float:
+	return clampf(1.0 + float(attribute_for("might") - 10) * 0.02, 0.7, 1.3)
 
-static func ability_cost_for(class_id: String, base_cost: float) -> float:
-	var technology := attribute_for(class_id, "technology")
+static func ability_cost_for(base_cost: float) -> float:
+	var technology := attribute_for("technology")
 	return maxf(base_cost * 0.7, base_cost * (1.0 - float(technology - 10) * 0.015))
 
-static func combat_coefficient_for(class_id: String, coefficient: String) -> float:
-	var definition := DeepkinClassCatalog.definition(class_id)
-	var coefficients: Variant = definition.get("combat_coefficients", {})
-	return maxf(0.0, float(coefficients.get(coefficient, 1.0))) if coefficients is Dictionary else 1.0
+static func combat_coefficient_for(_coefficient: String) -> float:
+	return 1.0
 
 static func outgoing_damage(
-	class_id: String,
 	weapon_type: String,
 	base_damage: int,
 	modifier: float = 1.0
 ) -> int:
-	var coefficient := combat_coefficient_for(class_id, weapon_type)
+	var coefficient := combat_coefficient_for(weapon_type)
 	var attribute := "technology"
 	match weapon_type:
 		"melee":
@@ -98,31 +95,23 @@ static func outgoing_damage(
 			attribute = "precision"
 		"ability":
 			attribute = "technology"
-	var scaled := float(base_damage) * coefficient * stat_multiplier(attribute_for(class_id, attribute)) * maxf(modifier, 0.0)
+	var scaled := float(base_damage) * coefficient * stat_multiplier(attribute_for(attribute)) * maxf(modifier, 0.0)
 	return maxi(1, roundi(scaled))
 
-static func armor_rating_for(class_id: String, equipment: EquipmentLoadout = null) -> float:
-	var definition := DeepkinClassCatalog.definition(class_id)
-	var rating := maxf(0.0, float(definition.get("base_armor", 0.0)))
-	rating += _equipment_property_total(equipment, "armor_defense")
-	return rating * combat_coefficient_for(class_id, "defense")
+static func armor_rating_for(equipment: EquipmentLoadout = null) -> float:
+	return BASE_ARMOR + _equipment_property_total(equipment, "armor_defense")
 
-static func resistance_rating_for(class_id: String, equipment: EquipmentLoadout = null) -> float:
-	var definition := DeepkinClassCatalog.definition(class_id)
-	var rating := maxf(0.0, float(definition.get("base_resistance", 0.0)))
-	rating += _equipment_property_total(equipment, "resistance_bonus")
-	rating += float(attribute_for(class_id, "endurance") - 8) * 0.5
-	return maxf(0.0, rating)
+static func resistance_rating_for(equipment: EquipmentLoadout = null) -> float:
+	return maxf(0.0, BASE_RESISTANCE + _equipment_property_total(equipment, "resistance_bonus"))
 
 static func mitigated_damage(
-	class_id: String,
 	equipment: EquipmentLoadout,
 	damage_type: int,
 	incoming_damage: int
 ) -> int:
 	if incoming_damage <= 0:
 		return 0
-	var rating := armor_rating_for(class_id, equipment) if damage_type == DamageType.PHYSICAL else resistance_rating_for(class_id, equipment)
+	var rating := armor_rating_for(equipment) if damage_type == DamageType.PHYSICAL else resistance_rating_for(equipment)
 	var reduction := minf(MAX_DAMAGE_REDUCTION, rating / (rating + 100.0))
 	return maxi(1, roundi(float(incoming_damage) * (1.0 - reduction)))
 
@@ -232,14 +221,10 @@ static func legacy_total_xp_for_level(level: int) -> int:
 
 static func meets_requirements(
 	item: ItemDefinition,
-	class_id: String,
 	level: int,
 	skills: Dictionary = {}
 ) -> bool:
 	if item == null or level < item.minimum_level or item.gear_tier > tier_for_level(level):
-		return false
-	var class_requirements: Array = item.requirements.get("class_ids", [])
-	if not class_requirements.is_empty() and not class_requirements.has(class_id):
 		return false
 	# A Tier-2+ weapon needs its own skill at the tier's level even if its data forgot it (2026-10-24).
 	if not item.weapon_type.is_empty() and WeaponSkills.is_family(item.weapon_family) and WeaponSkills.level_of(skills, item.weapon_family) < WeaponSkills.tier_skill_minimum(item.gear_tier):
@@ -248,12 +233,6 @@ static func meets_requirements(
 	if required_skills is Dictionary:
 		for family in required_skills:
 			if WeaponSkills.level_of(skills, str(family)) < int(required_skills[family]):
-				return false
-	var required_attributes: Variant = item.requirements.get("minimum_attributes", {})
-	if required_attributes is Dictionary:
-		var attributes := attributes_for(class_id)
-		for attribute in required_attributes:
-			if int(attributes.get(attribute, 0)) < int(required_attributes[attribute]):
 				return false
 	return true
 

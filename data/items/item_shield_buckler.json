@@ -1,0 +1,15 @@
+{
+  "id": "item.shield.buckler",
+  "display_name": "Buckler",
+  "equipment_slot": "secondary_weapon",
+  "description": "A small round iron-and-wood shield, rust-red. Little cover, no weight to speak of: it never slows you.",
+  "visual_id": "visual.shield.buckler",
+  "weapon_family": "skill.shielding",
+  "hands": 1,
+  "weight": 1.5,
+  "gear_tier": 1,
+  "properties": {
+    "armor_defense": 4,
+    "resistance_bonus": 1
+  }
+}

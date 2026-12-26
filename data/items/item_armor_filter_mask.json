@@ -1,0 +1,13 @@
+{
+  "id": "item.armor.filter_mask",
+  "display_name": "Filter Mask",
+  "equipment_slot": "head",
+  "description": "A rubber full-face mask with a screw-in filter. Little against a blow, a lot against spores, charge and bad air.",
+  "visual_id": "visual.armor.filter_mask",
+  "gear_tier": 2,
+  "properties": {
+    "armor_defense": 2,
+    "resistance_bonus": 6
+  },
+  "weight": 1.0
+}

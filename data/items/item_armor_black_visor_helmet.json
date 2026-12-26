@@ -2,12 +2,11 @@
   "id": "item.armor.black_visor_helmet",
   "display_name": "Black Visor Helmet",
   "equipment_slot": "head",
-  "description": "Sealed black shell with a mirrored visor. Not issued in the Outpost yet.",
+  "description": "Sealed black shell with a mirrored visor. Castoff Vanguards wear them; some come off.",
   "visual_id": "visual.armor.black_visor_helmet",
   "properties": {
     "armor_defense": 5,
     "resistance_bonus": 2
   },
-  "weight": 2.2,
-  "planned": true
+  "weight": 2.2
 }

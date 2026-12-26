@@ -1,0 +1,16 @@
+{
+  "id": "item.chip.overload",
+  "display_name": "Power Chip · Overload",
+  "equipment_slot": "modification_1",
+  "description": "A La Red-pattern combat chip that slots behind the ear (MOD I). C: Overload. Always on: Relay (Overload also feeds allies within 8 m energy and Dash time). Swap it only out of combat.",
+  "visual_id": "visual.chip.overload",
+  "chip": {
+    "power": "ability.overload",
+    "passive": "passive.relay",
+    "key_skills": [
+      "skill.tech",
+      "skill.blades"
+    ]
+  },
+  "weight": 0.1
+}

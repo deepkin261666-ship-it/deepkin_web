@@ -39,7 +39,8 @@
     "npc.underworks_doc_amari": {
       "bank": true,
       "goods": [
-        {"item": "item.consumable.health_capsule", "buy": 32, "stock": 12}
+        {"item": "item.consumable.health_capsule", "buy": 32, "stock": 12},
+        {"item": "item.armor.filter_mask", "buy": 200}
       ]
     }
   }

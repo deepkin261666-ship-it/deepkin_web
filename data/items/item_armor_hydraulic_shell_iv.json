@@ -6,14 +6,12 @@
   "visual_id": "visual.armor.hydraulic_shell",
   "gear_tier": 4,
   "requirements": {
-    "minimum_level": 22,
-    "minimum_attributes": {
-      "might": 12
-    }
+    "minimum_level": 22
   },
   "properties": {
     "armor_defense": 26,
-    "resistance_bonus": 8
+    "resistance_bonus": 8,
+    "speed_modifier": -0.15
   },
   "retired": true
 }

@@ -17,7 +17,6 @@ import random
 
 from i18n import L
 import slugs
-from wiki_es_p8 import ZONE_SUMMARY_ES
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PATH = os.path.join(ROOT, "data", "world", "world_map.json")
@@ -218,11 +217,7 @@ def e(s):
 def load():
     if not os.path.exists(PATH):
         return None
-    data = json.load(open(PATH))
-    for z in data["zones"]:
-        if z["id"] in ZONE_SUMMARY_ES:
-            z["summary"]["es"] = ZONE_SUMMARY_ES[z["id"]]
-    return data
+    return json.load(open(PATH))
 
 
 def icon_svg(kind, cls="wm-ico", table=None):

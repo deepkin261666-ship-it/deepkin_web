@@ -6,10 +6,7 @@
   "visual_id": "visual.armor.relay_signal_helmet",
   "gear_tier": 3,
   "requirements": {
-    "minimum_level": 20,
-    "class_ids": [
-      "class.relay"
-    ]
+    "minimum_level": 20
   },
   "properties": {
     "armor_defense": 9,

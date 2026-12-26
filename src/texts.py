@@ -6,8 +6,8 @@ PILLARS = [
                                              "Cavernas conectadas, superficie abierta y ruinas selladas. Cada ruta que encontrás es conocimiento que conservas.")),
     ("drill", L("Excavate", "Excavar"), L("Drilling is how you discover the world: it opens passages, pulls ore from the rock and reveals what was buried.",
                                            "Perforar es la forma de descubrir el mundo: abre pasajes, saca mineral de la roca y revela lo que estaba enterrado.")),
-    ("gear", L("Equip", "Equiparse"), L("Thirteen gear slots, no class locks. Weapon, armor, battery and light are your build.",
-                                         "Trece ranuras de equipo, sin bloqueos de clase. Arma, armadura, batería y luz son tu build.")),
+    ("gear", L("Equip", "Equiparse"), L("One body for everyone, a power chip behind the ear. Weapon, armor, battery and light are your build.",
+                                         "Un cuerpo para todos y un chip de poder detrás de la oreja. Arma, armadura, batería y luz son tu build.")),
     ("crew", L("Cooperate", "Cooperar"), L("Four civilisations, four roles. A crew that covers each other goes deeper and comes back.",
                                             "Cuatro civilizaciones, cuatro roles. Un equipo que se cubre llega más hondo y vuelve.")),
 ]
@@ -237,10 +237,10 @@ CONCEPT_REGIONS = [
 ]
 
 MACHINES = [
-    ("machine_mule", "MULE", "class.foundry", L("Heavy · rugged", "Pesada · robusta")),
-    ("machine_wraith", "WRAITH", "class.drift", L("Fast · precise", "Rápida · precisa")),
-    ("machine_rootbreaker", "ROOTBREAKER", "class.verdant", L("Adaptive · biological", "Adaptativa · biológica")),
-    ("machine_switchback", "SWITCHBACK", "class.relay", L("Modular · automated", "Modular · automatizada")),
+    ("machine_mule", "MULE", "item.chip.bastion", L("Heavy · rugged", "Pesada · robusta")),
+    ("machine_wraith", "WRAITH", "item.chip.long_shot", L("Fast · precise", "Rápida · precisa")),
+    ("machine_rootbreaker", "ROOTBREAKER", "item.chip.bloom", L("Adaptive · biological", "Adaptativa · biológica")),
+    ("machine_switchback", "SWITCHBACK", "item.chip.overload", L("Modular · automated", "Modular · automatizada")),
 ]
 
 CONTROLS = [
@@ -249,7 +249,7 @@ CONTROLS = [
     ("RMB", L("Hold to aim (melee strikes along the cursor's arc)", "Mantener para apuntar (cuerpo a cuerpo golpea en el arco del cursor)")),
     ("Space", L("Melee: quick attack on the nearest enemy · ranged: fire at the cursor", "Cuerpo a cuerpo: ataque rápido al enemigo más cercano · a distancia: disparar al cursor")),
     ("Q", L("Mobility skill (Dash)", "Habilidad de movilidad (Dash)")),
-    ("C", L("Class power", "Poder de clase")),
+    ("C", L("Power of the worn chip", "Poder del chip que llevás")),
     ("T", L("Toggle lantern", "Encender / apagar linterna")),
     ("F", L("Hold to drill", "Mantener para perforar")),
     ("E", L("Pick up loot · use a terminal or pump computer", "Recoger botín · usar una terminal o la computadora del surtidor")),
@@ -263,10 +263,10 @@ CONTROLS = [
 ]
 
 FIRST_STEPS = [
-    (L("Open your crates", "Abrí tus cajones"), L("Two newcomer crates wait in the Outpost. The Supply Crate has a backpack, the Leather Suit and a K6-3 helmet; the Gear Crate has your starting weapon (and rounds), a lantern, a battery and the Big Daddy drill. What's inside is yours alone.",
-                                                  "Dos cajones para recién llegados te esperan en el Outpost. El Supply Crate trae una mochila, el Leather Suit y un casco K6-3; el Gear Crate trae tu arma inicial (y munición), una linterna, una batería y el taladro Big Daddy. Lo de adentro es sólo tuyo.")),
-    (L("Equip everything", "Equipate todo"), L("Press I and drag each item onto its slot. Battery first: without it, your lantern and abilities have no energy.",
-                                               "Presioná I y arrastrá cada objeto a su ranura. La batería primero: sin ella, tu linterna y tus habilidades no tienen energía.")),
+    (L("Open your crates", "Abrí tus cajones"), L("Two newcomer crates wait in the Outpost. The Supply Crate has a backpack, the Leather Suit and a K6-3 helmet; the Gear Crate has a Scrapblade, an Aether Spark Revolver with 60 rounds, a lantern, batteries and the Big Daddy drill. Beside them, the chip case: take one power chip. What's inside is yours alone.",
+                                                  "Dos cajones para recién llegados te esperan en el Outpost. El Supply Crate trae una mochila, el Leather Suit y un casco K6-3; el Gear Crate trae una Scrapblade, un Aether Spark Revolver con 60 balas, una linterna, baterías y el taladro Big Daddy. Al lado está el estuche de chips: llevate un chip de poder. Lo de adentro es sólo tuyo.")),
+    (L("Equip everything", "Equipate todo"), L("Press I and drag each item onto its slot, the chip into MOD I. Battery first: without it, your lantern and powers have no energy.",
+                                               "Presioná I y arrastrá cada objeto a su ranura, el chip a MOD I. La batería primero: sin ella, tu linterna y tus poderes no tienen energía.")),
     (L("Try the drill", "Probá el taladro"), L("Two drill sites sit by the shaft. Hold F at one and watch the rock give way.",
                                                "Hay dos puntos de perforación junto al pozo. Mantené F en uno y mirá cómo cede la roca.")),
     (L("Take the lift", "Tomá el elevador"), L("Press G at the Shaft 3 elevator. The Threshold is quiet; The Shallows are not.",

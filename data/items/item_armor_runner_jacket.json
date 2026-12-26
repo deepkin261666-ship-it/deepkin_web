@@ -1,0 +1,14 @@
+{
+  "id": "item.armor.runner_jacket",
+  "display_name": "Runner's Jacket",
+  "equipment_slot": "chest",
+  "description": "A light padded jacket with a high collar. Less armour than leather, but it moves with you.",
+  "visual_id": "visual.armor.runner_jacket",
+  "gear_tier": 2,
+  "properties": {
+    "armor_defense": 4,
+    "resistance_bonus": 2,
+    "speed_modifier": 0.03
+  },
+  "weight": 1.5
+}

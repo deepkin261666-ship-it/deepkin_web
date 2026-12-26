@@ -1,0 +1,14 @@
+{
+  "id": "item.armor.runner_boots",
+  "display_name": "Runner's Boots",
+  "equipment_slot": "boots",
+  "description": "Light soft-soled boots with a sprung heel. Barely any armour, but you cover ground faster in them.",
+  "visual_id": "visual.armor.runner_boots",
+  "gear_tier": 1,
+  "properties": {
+    "armor_defense": 1,
+    "resistance_bonus": 0,
+    "speed_modifier": 0.08
+  },
+  "weight": 1.0
+}

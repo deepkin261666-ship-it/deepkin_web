@@ -4,8 +4,8 @@
     python3 build.py           # genera en/ es/ index.html
     python3 build.py --sync    # antes copia data/entities del repo del juego (../deepkin)
 
-Los numeros de clases y armas usan las mismas formulas que el servidor
-(shared/gameplay/rpg_rules.gd, weapon_skills.gd, combat_skills.gd del juego).
+Los numeros de operadores y armas usan las mismas formulas que el servidor
+(shared/gameplay/rpg_rules.gd, weapon_skills.gd, combat_skills.gd, power_chips.gd del juego).
 """
 import glob
 import html
@@ -18,7 +18,7 @@ import sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 
-from i18n import (ATTR_DESC, ATTRS, CLASSES, DASH, FACTION, FAMILIES, FAMILY_DESC, FOUND_IN, ITEM_EN_FALLBACK,  # noqa: E402
+from i18n import (ATTRS, FACTION, FAMILIES, FAMILY_DESC, FOUND_IN, ITEM_EN_FALLBACK,  # noqa: E402
                   ITEM_ES, MATERIAL_NAMES_ES, MOBS, NAV, SLOTS, TRAITS, UI, L)
 from story import STORY  # noqa: E402
 import gdconst as GD  # noqa: E402
@@ -29,8 +29,9 @@ import worldmap as WM  # noqa: E402
 import atlas as AT  # noqa: E402
 import lore as LO  # noqa: E402
 import news as NEWS  # noqa: E402
+import operators as OP  # noqa: E402
 from wiki_i18n import MOB_ES, MOB_SHOTS  # noqa: E402
-from wiki_es_p8 import HABITAT_EN, ITEM_ES_P8, MOB_ES_P8  # noqa: E402
+from wiki_es_p8 import ITEM_ES_P8, MOB_ES_P8  # noqa: E402
 
 ITEM_ES.update(ITEM_ES_P8)  # Fase 8 (2026-10-23): textos en español del contenido nuevo, tambien para Arsenal/Equipo/Bestiario
 MOB_ES.update(MOB_ES_P8)
@@ -39,13 +40,9 @@ LANGS = ("en", "es")
 GAME_REPO = os.path.join(os.path.dirname(ROOT), "deepkin")
 
 # --- Reglas del juego (copiadas de shared/gameplay/*.gd) -------------------
-BASE_HEALTH, HEALTH_PER_END, STAMINA_PER_END = 76, 4, 5
 GEAR_TIER_LEVELS = GD.RPG.get("GEAR_TIER_MIN_LEVELS", [1, 8, 15, 22, 29, 36])
 # Sin tope de nivel desde 2026-10-10 (curva de Tibia): el deslizador de la calculadora llega a 100.
 MAX_LEVEL = 100
-POWER_COOLDOWNS = {"ability.bastion": 14, "ability.long_shot": 12, "ability.bloom": 16, "ability.overload": 12}
-POWER_MULT = {"ability.long_shot": 2.5, "ability.overload": 3.0}
-DASH_COOLDOWN, DASH_COST, POWER_COST = 5, 6, 15
 SKILL_MAX = 100
 
 
@@ -53,39 +50,8 @@ def clamp(v, lo, hi):
     return max(lo, min(hi, v))
 
 
-def stat_mult(v):
-    return clamp(1 + (v - 10) * 0.015, 0.75, 1.25)
-
-
-def class_damage(c, w, ammo=None, skill=1, level=1):
-    """Golpe base (sin rasgo) con la municion propia del arma: src/combat_math.py."""
-    return CM.hit(c, w, ITEMS, 0.0, skill, level)
-
-
 def base_damage(w):
     return w.get("properties", {}).get("base_damage", 0)
-
-
-def derived(c):
-    a = c["attributes"]
-    armor = c["base_armor"] * c["combat_coefficients"]["defense"]
-    res = c["base_resistance"] + (a["endurance"] - 8) * 0.5
-    return {
-        "health": BASE_HEALTH + a["endurance"] * HEALTH_PER_END,
-        "stamina": a["endurance"] * STAMINA_PER_END,
-        "armor": round(armor, 1),
-        "armor_pct": round(100 * min(0.75, armor / (armor + 100))),
-        "res": round(res, 1),
-        "res_pct": round(100 * min(0.75, res / (res + 100))),
-        "speed": c["movement_speed"],
-        "energy": int(c["energy_capacity"]),
-        "carry": c["carry"]["base"],
-        "carry_lvl": c["carry"]["per_level"],
-        "accuracy": round(100 * clamp(0.85 + (a["precision"] - 10) * 0.01, 0.5, 1.0)),
-        "weakpoint": round(clamp(1 + (a["precision"] - 10) * 0.03, 0.7, 1.3), 2),
-        "stagger": round(clamp(1 + (a["might"] - 10) * 0.02, 0.7, 1.3), 2),
-        "power_cost": round(max(0.7, 1 - (a["technology"] - 10) * 0.015) * GD.COMBAT.get("POWER_ENERGY_COSTS", {}).get(c["ability_id"], POWER_COST), 1),
-    }
 
 
 def rule_const(name, default):
@@ -106,7 +72,6 @@ def skill_xp_for(level):
 
 # --- Datos -------------------------------------------------------------------
 def load():
-    classes = json.load(open(os.path.join(ROOT, "data/classes/classes.json")))["classes"]
     items = {}
     for f in sorted(glob.glob(os.path.join(ROOT, "data/items/*.json"))):
         d = json.load(open(f))
@@ -115,10 +80,10 @@ def load():
     npcs = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(ROOT, "data/npcs/*.json")))]
     mats = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(ROOT, "data/materials/*.json")))]
     factions = json.load(open(os.path.join(ROOT, "data/factions/factions.json")))["factions"]
-    return classes, items, npcs, mats, factions
+    return items, npcs, mats, factions
 
 
-CLASSES_DATA, ITEMS, NPCS, MATS, FACTIONS = load()
+ITEMS, NPCS, MATS, FACTIONS = load()
 ROLE_ES = {"swarm": "Enjambre", "brute": "Bruto", "skirmisher": "Hostigador"}
 from wiki_i18n import ROLES as _ROLES  # noqa: E402  roles nuevos (Fases 2-3, 2026-10-23): a distancia, controlador, jefe...
 ROLE_ES.update({k: v["es"] for k, v in _ROLES.items() if k not in ROLE_ES})
@@ -132,21 +97,14 @@ def merge_mob_texts():
             continue
         M = MOBS.setdefault(n["id"], {})
         M["lore"] = L(n["lore"].replace("PROVISIONAL. ", ""), es["lore"])
-        M["habitat"] = L(HABITAT_EN.get(n["id"], n["habitat"]), es["habitat"])
+        M["habitat"] = L(n["habitat"], es["habitat"])
         M["rules"] = L(n["rules"], es["rules"])
         if "role" not in M:
             M["role"] = L(n.get("role", "").title(), ROLE_ES.get(n.get("role"), n.get("role", "").title()))
 
 
 merge_mob_texts()
-CLASS_BY_ID = {c["id"]: c for c in CLASSES_DATA}
-CLASS_KEY = {"class.foundry": "foundry", "class.drift": "drift", "class.verdant": "verdant", "class.relay": "relay"}
 WEAPONS = [i for i in ITEMS.values() if i.get("equipment_slot") == "primary_weapon"]
-STARTER_OF = {}
-for _c in CLASSES_DATA:
-    for _w in _c["starter_weapons"]:
-        STARTER_OF.setdefault(_w, []).append(_c["id"])
-STARTING_OF = {v["weapon_id"]: c["id"] for c in CLASSES_DATA for v in c["variants"]}
 
 
 # --- Helpers de HTML ---------------------------------------------------------
@@ -214,15 +172,19 @@ def bar(value, maximum, color="var(--amber)"):
     return f'<span class="bar"><span style="width:{pct:.1f}%;background:{color}"></span></span>'
 
 
-def class_color(cid):
-    return "#" + CLASS_BY_ID[cid]["visual_color"]
+def chip_color(cid):
+    """Colour of a power chip (the accent its old class wore; OP.CHIPS)."""
+    return "#" + OP.CHIPS[cid]["color"]
 
 
-def class_chip(cid, lang, link=True):
-    c = CLASS_BY_ID[cid]
-    inner = f'<i style="background:{class_color(cid)}"></i>{e(c["name"])}'
+def chip_name(cid):
+    return OP.POWER_NAMES.get(OP.CHIPS[cid]["power"], cid.split(".")[-1].title())
+
+
+def chip_chip(cid, lang, link=True):
+    inner = f'<i style="background:{chip_color(cid)}"></i>{e(chip_name(cid))}'
     if link:
-        return f'<a class="chip" href="classes.html#{CLASS_KEY[cid]}">{inner}</a>'
+        return f'<a class="chip" href="operators.html#{OP.CHIPS[cid]["key"]}">{inner}</a>'
     return f'<span class="chip">{inner}</span>'
 
 
@@ -252,7 +214,7 @@ TABS = [("index", "index.html", "t_home", L("Home", "Inicio")), ("items", "items
 
 
 def tab_of(slug):
-    if slug in ("index", "story", "classes", "manual"):
+    if slug in ("index", "story", "operators", "manual"):
         return "index"
     if slug in ("items", "resources", "wiki/items", "wiki/geology") or slug.startswith(("wiki/item-", "wiki/material-")):
         return "items"
@@ -294,29 +256,6 @@ def back_link(body, lang):
 def svg(name, cls="ico"):
     return (f'<svg class="{cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{SVG_ICONS[name]}</svg>')
-
-
-def radar(c, lang, size=180):
-    """Radar de 4 atributos (maximo 20)."""
-    order = ["might", "endurance", "precision", "technology"]
-    cx = cy = size / 2
-    r = size / 2 - 22
-    pts_axis = [(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)]
-    rings = ""
-    for k in (0.25, 0.5, 0.75, 1):
-        p = " ".join(f"{cx + (x - cx) * k:.1f},{cy + (y - cy) * k:.1f}" for x, y in pts_axis)
-        rings += f'<polygon points="{p}" class="ring"/>'
-    axes = "".join(f'<line x1="{cx}" y1="{cy}" x2="{x:.1f}" y2="{y:.1f}" class="axis"/>' for x, y in pts_axis)
-    vals = [c["attributes"][a] / 20 for a in order]
-    p = " ".join(f"{cx + (x - cx) * v:.1f},{cy + (y - cy) * v:.1f}" for (x, y), v in zip(pts_axis, vals))
-    col = class_color(c["id"])
-    labels = ""
-    pos = [(cx, 12, "middle"), (size - 2, cy + 4, "end"), (cx, size - 4, "middle"), (2, cy + 4, "start")]
-    short = ["MIG", "END", "PRE", "TEC"] if lang == "en" else ["FUE", "VIG", "PRE", "TEC"]
-    for (x, y, anchor), s, a in zip(pos, short, order):
-        labels += f'<text x="{x}" y="{y}" text-anchor="{anchor}">{s} {c["attributes"][a]}</text>'
-    return (f'<svg class="radar" viewBox="0 0 {size} {size}" role="img" aria-label="attributes">{rings}{axes}'
-            f'<polygon points="{p}" fill="{col}33" stroke="{col}" stroke-width="2"/>{labels}</svg>')
 
 
 # --- Intro de terminal (2026-10-11): sólo portada, primera visita; ver site.js ----------------
@@ -447,19 +386,19 @@ def page_index(lang):
     loop = "".join(
         f'<li class="reveal"><span class="loop-n">0{i + 1}</span><h3>{e(n[lang])}</h3><p>{e(d[lang])}</p></li>'
         for i, (n, d) in enumerate(TX.LOOP))
+    # Operadores (0.10.0): una tarjeta por chip de poder, con el operador que lo lleva (el render del kit de su patron).
     cards = ""
-    for c in CLASSES_DATA:
-        k = CLASS_KEY[c["id"]]
-        txt = CLASSES[c["id"]]
-        dv = derived(c)
-        cards += f"""<a class="ccard reveal" href="classes.html#{k}" style="--c:{class_color(c['id'])}">
-  <picture><source media="(max-width: 720px)" srcset="../assets/img/classes/class_{k}_600.webp"><img src="../assets/img/classes/class_{k}.webp" alt="{e(c['name'])}" width="960" height="1200" loading="lazy" decoding="async"></picture>
+    for cid in OP.CHIP_IDS:
+        ch, sp = OP.CHIPS[cid], OP.chip_spec(ITEMS, cid)
+        k, pw = ch["portrait"], ch["power"]
+        cards += f"""<a class="ccard reveal" href="operators.html#{ch['key']}" style="--c:{chip_color(cid)}">
+  <picture><source media="(max-width: 720px)" srcset="../assets/img/classes/class_{k}_600.webp"><img src="../assets/img/classes/class_{k}.webp" alt="{e(chip_name(cid))}" width="960" height="1200" loading="lazy" decoding="async"></picture>
   <div class="ccard-body">
-    <p class="ccard-civ">{e(txt['title'][lang])}</p>
-    <h3>{e(c['name'])}</h3>
-    <p class="ccard-role">{e(txt['role'][lang])}</p>
-    <p class="ccard-motto">{e(txt['motto'][lang])}</p>
-    <dl class="ccard-stats"><div><dt>{u('hp', lang)}</dt><dd>{dv['health']}</dd></div><div><dt>{u('speed', lang)}</dt><dd>{num(dv['speed'], lang)}</dd></div><div><dt>{u('energy', lang)}</dt><dd>{dv['energy']}</dd></div></dl>
+    <p class="ccard-civ">{'Power chip' if lang == 'en' else 'Chip de poder'}</p>
+    <h3>{e(chip_name(cid).upper())}</h3>
+    <p class="ccard-role">{e(ch['role'][lang])}</p>
+    <p class="ccard-motto">{e(OP.passive_name(sp.get('passive', '')))}</p>
+    <dl class="ccard-stats"><div><dt>{u('energy', lang)}</dt><dd>{num(OP.power_cost(pw), lang)}</dd></div><div><dt>{u('cooldown', lang)}</dt><dd>{num(OP.power_cooldown(pw), lang)} s</dd></div><div><dt>{'Key' if lang == 'en' else 'Tecla'}</dt><dd>C</dd></div></dl>
   </div>
 </a>"""
     wlist = sorted([w for w in WEAPONS if not w.get("planned") and "provisional" not in w["id"] and has_icon(w["id"])], key=lambda w: -base_damage(w))[:8]
@@ -470,7 +409,7 @@ def page_index(lang):
     for r in TX.REGIONS:
         route += f'<li><a href="world.html#{r["id"]}"><span class="route-n">{r["depth"]}</span><span class="route-name">{e(r["name"])}</span><span class="route-kind">{e(r["kind"][lang])}</span></a></li>'
     # Galeria (2026-10-10): capturas actuales del mundo en webp; las de interfaz siguen siendo las jpg de la UI.
-    gallery_imgs = ["shots/world_scarp", "shots/world_shallows", "shots/class_select_terminal.jpg",
+    gallery_imgs = ["shots/world_scarp", "shots/world_shallows", "shots/world_dustline_market",
                     "shots/world_dustline_gate", "shots/skill_tree.jpg", "shots/world_outpost"]
     gallery = "".join(f'<figure class="reveal"><img src="../assets/img/{g}" alt="" loading="lazy"></figure>' if g.endswith(".jpg")
                       else f'<figure class="reveal">{shot(g)}</figure>' for g in gallery_imgs)
@@ -492,7 +431,7 @@ def page_index(lang):
     <p class="hero-sub">{'A cooperative underground action RPG. Explore, drill, equip — and decide when to come back.' if lang == 'en' else 'Un RPG de acción cooperativo bajo tierra. Explorá, perforá, equipate… y decidí cuándo volver.'}</p>
     <div class="cta">
       <a class="btn btn-solid" href="story.html">{u('read_story', lang)} {svg('arrow')}</a>
-      <a class="btn" href="classes.html">{u('meet_classes', lang)}</a>
+      <a class="btn" href="operators.html">{u('meet_operators', lang)}</a>
     </div>
   </div>
   <p class="hero-hint">{'move your light' if lang == 'en' else 'mové tu luz'}</p>
@@ -511,14 +450,14 @@ def page_index(lang):
 
 <section class="block block-dark">
   <div class="wrap">
-    {section_title('classes', '02', u('meet_classes', lang), 'Four civilisations survived the Collapse. Each one sends its own kind of operator below.' if lang == 'en' else 'Cuatro civilizaciones sobrevivieron al Colapso. Cada una manda abajo a su propio tipo de operador.')}
+    {section_title('operators', '02', u('meet_operators', lang), 'Every operator goes down in the same body. Your gear sets how hard you hit and how fast you move; the power chip behind your ear sets what C does.' if lang == 'en' else 'Todo operador baja con el mismo cuerpo. Tu equipo define cuánto pegás y qué tan rápido te movés; el chip de poder detrás de la oreja define qué hace la C.')}
     <div class="ccards">{cards}</div>
   </div>
 </section>
 
 <section class="wrap block split">
   <div>
-    {section_title('arsenal', '03', 'Arsenal', 'Hammers, scatterguns, spore projectors and relay blades. Any class can carry any of them.' if lang == 'en' else 'Martillos, escopetas, proyectores de esporas y cuchillas de La Red. Cualquier clase puede llevar cualquiera.')}
+    {section_title('arsenal', '03', 'Arsenal', 'Hammers, scatterguns, spore projectors and relay blades. Anyone can carry any of them.' if lang == 'en' else 'Martillos, escopetas, proyectores de esporas y cuchillas de La Red. Cualquiera puede llevar cualquiera.')}
     <a class="btn" href="items.html#weapons">{u('open_archive', lang)} {svg('arrow')}</a>
   </div>
   <div class="wthumbs">{weapons}</div>
@@ -640,6 +579,11 @@ def latest_card(lang):
 """
 
 
+def civ_pattern(cid, lang):
+    """"Bastion pattern" / "patrón Bastion": the chip a civilisation's workshops cut."""
+    return f"{chip_name(cid)} pattern" if lang == "en" else f"patrón {chip_name(cid)}"
+
+
 def page_story(lang):
     S = STORY[lang]
     out = []
@@ -662,9 +606,8 @@ def page_story(lang):
             elif kind == "cities":
                 cards = ""
                 for cid, (city, line) in S["cities"].items():
-                    c = CLASS_BY_ID[cid]
-                    cards += (f'<a class="city reveal" href="classes.html#{CLASS_KEY[cid]}" style="--c:{class_color(cid)}">'
-                              f'<span class="city-name">{e(city)}</span><span class="city-civ">{e(c["name"])} · {e(CLASSES[cid]["title"][lang])}</span>'
+                    cards += (f'<a class="city reveal" href="operators.html#{OP.CHIPS[cid]["key"]}" style="--c:{chip_color(cid)}">'
+                              f'<span class="city-name">{e(city)}</span><span class="city-civ">{e(OP.CHIPS[cid]["civ"][lang])} · {e(civ_pattern(cid, lang))}</span>'
                               f'<span class="city-line">{e(line)}</span></a>')
                 parts.append(f'<div class="cities">{cards}</div>')
         out.append(f'<section class="chapter" id="{anchor}"><p class="chapter-n">{u("chapter", lang)} {["I", "II", "III", "IV"][i]}</p>'
@@ -684,142 +627,218 @@ def page_story(lang):
 <div class="story-end">
   <p class="big reveal">{e(S['ending'])}</p>
   <p class="decrypt reveal"><span class="scramble" data-text="261.6.66">261.6.66</span></p>
-  <a class="btn reveal" href="classes.html">{u('meet_classes', lang)} {svg('arrow')}</a>
+  <a class="btn reveal" href="operators.html">{u('meet_operators', lang)} {svg('arrow')}</a>
 </div>
 </article>
 """
     return page(lang, "story", S["title"], body, body_class="story-page")
 
 
-def class_section(c, lang):
-    k = CLASS_KEY[c["id"]]
-    txt = CLASSES[c["id"]]
-    dv = derived(c)
-    col = class_color(c["id"])
-    city = STORY[lang]["cities"][c["id"]][0]
-    attrs = ""
-    for a in ("might", "endurance", "precision", "technology"):
-        v = c["attributes"][a]
-        attrs += f'<div class="attr"><span class="attr-n">{e(ATTRS[a][lang])}</span>{bar(v, 20, col)}<b>{v}</b><small>{e(ATTR_DESC[a][lang])}</small></div>'
-    stats = [
-        (u("health", lang), dv["health"], ""), (u("stamina", lang), dv["stamina"], ""),
-        (u("armor", lang), num(dv["armor"], lang), f'−{dv["armor_pct"]}%'),
-        (u("resistance", lang), num(dv["res"], lang), f'−{dv["res_pct"]}%'),
-        (u("move_speed", lang), num(dv["speed"], lang), "m/s"), (u("energy", lang), dv["energy"], f'+{num(100 * rule_const("LEVEL_GROWTH", 0.015), lang)}%/{u("level", lang).lower()}'),
-        (u("carry", lang), f'{num(dv["carry"], lang)} kg', f'+{num(dv["carry_lvl"], lang)}/{u("level", lang).lower()}'),
-        ("Accuracy" if lang == "en" else "Puntería", f'{dv["accuracy"]}%', ""),
-    ]
-    stat_html = "".join(f'<div class="st"><dt>{e(n)}</dt><dd>{v}<small>{e(s)}</small></dd></div>' for n, v, s in stats)
-    power_id = c["ability_id"]
-    variants = ""
-    for v in c["variants"]:
-        w = ITEMS[v["weapon_id"]]
-        variants += f"""<div class="variant">
-  <a href="items.html#{e(w['id'])}" class="variant-w">{icon(w['id'], alt=w['display_name'])}</a>
-  <div><p class="kicker">{u('starting_weapon', lang)} · {e(FAMILIES[w['weapon_family']][lang])}</p><h4>{e(w['display_name'])}</h4><p>{e(FAMILY_DESC[w['weapon_family']][lang])}</p>
-  <p class="variant-meta"><a href="items.html#{e(w['id'])}">{e(w['display_name'])}</a> · {class_damage(c, w)} {u('damage', lang).lower()}</p></div>
-</div>"""
-    aff = ""
-    for fam in sorted(FAMILIES, key=lambda f: -c["skill_affinity"].get(f, 0.5)):
-        val = c["skill_affinity"].get(fam, 0.5)
-        hot = " hot" if val >= 1.4 else (" cold" if val < 0.9 else "")
-        aff += f'<li class="aff{hot}"><span>{e(FAMILIES[fam][lang])}</span>{bar(val, 1.5, col if val >= 1 else "var(--dim)")}<b>×{num(val, lang)}</b></li>'
-    starters = "".join(
-        f'<a class="mini" href="items.html#{e(wid)}">{icon(wid, alt=ITEMS[wid]["display_name"])}<span>{e(ITEMS[wid]["display_name"])}</span></a>'
-        for wid in c["starter_weapons"] if wid in ITEMS)
-    power_mult = POWER_MULT.get(power_id)
-    return f"""<section class="cls" id="{k}" style="--c:{col}">
+# --- Operadores (0.10.0, 2026-12-26): sin clases. Un cuerpo para todos, el aspecto, los chips de poder en MOD I y la
+# velocidad que da el equipo. Datos: los chips (data/items/item_chip_*.json), data/appearance y las constantes de las
+# reglas (src/operators.py). Reemplaza a la pagina de clases; classes.html redirige aca.
+def chip_sources(cid, lang):
+    """Where a chip comes from: the chip case, traders (price), crates and caches with their chance (wiki data)."""
+    WK, MX = _wk()
+    en = lang == "en"
+    out = []
+    for kind, a, q, extra in WK.FOUND.get(cid, []):
+        if kind == "crate":
+            pick = (ITEMS.get(a) or {}).get("pick")
+            where = [x[1] for x in WK.FOUND.get(a, []) if x[0] == "placed"]
+            at = (" · " + ", ".join(WK.lk(z, here="") for z in where)) if where else ""
+            if isinstance(extra, tuple) and extra[0] == "one_of":
+                out.append(f'{WK.lk(a, here="")}{at} <small>{pct_txt(extra[1], lang)} {"one random chip" if en else "un chip al azar"}</small>')
+            elif pick:
+                out.append(f'{WK.lk(a, here="")}{at} <small>{"free: take one of the four, once" if en else "gratis: elegís uno de los cuatro, una vez"}</small>')
+            else:
+                out.append(f'{WK.lk(a, here="")}{at}')
+        elif kind == "cache":
+            share = f' {"one random chip" if en else "un chip al azar"}' if len(extra) > 2 else ""
+            out.append(f'<a href="wiki/excavations.html#caches">{"VDI excavation caches" if en else "Cofres de excavación VDI"}</a> '
+                       f'<small>{"tier" if en else "rango"} {WK.cache_tiers(extra, lang)} · {pct_txt(q, lang)}{share}</small>')
+    for npc, b, sl, stock in MX.shop_rows_for(cid):
+        bits = []
+        if b is not None:
+            bits.append(f'{num(b, lang)} Metal')
+        if sl is not None:
+            bits.append(f'{"buys back at" if en else "lo recompra a"} {num(sl, lang)}')
+        if stock:
+            bits.append(f'{"stock" if en else "stock"} {num(stock, lang)}')
+        out.append(f'{WK.lk(npc, here="")} <small>{" · ".join(bits)}</small>')
+    return out
+
+
+def chip_section(cid, lang):
+    en = lang == "en"
+    ch, it, sp = OP.CHIPS[cid], ITEMS[cid], OP.chip_spec(ITEMS, cid)
+    pw, col, k = ch["power"], chip_color(cid), ch["portrait"]
+    b = OP.body()
+    mult = OP.POWER_MULT.get(pw)
+    acc, hg = OP.accent(ch["accent"]), OP.headgear(ch["headgear"])
+    keys = ", ".join(f'<a href="wiki/skills.html#{SL.skill_anchor(f)}">{e(FAMILIES.get(f, {}).get(lang, f))}</a>' for f in sp.get("key_skills", []))
+    src = "".join(f"<li>{x}</li>" for x in chip_sources(cid, lang))
+    look = (f'Shown in the {acc["name"]} accent and the {hg["name"]} headgear, the look old {ch["old_class"]} operators kept.' if en
+            else f'Acá con el acento {acc["name"]} y el equipo de cabeza {hg["name"]}, el aspecto que conservaron los operadores que eran {ch["old_class"]}.')
+    return f"""<section class="cls" id="{ch['key']}" style="--c:{col}">
   <div class="cls-top">
-    <figure class="cls-art"><picture><source media="(max-width: 720px)" srcset="../assets/img/classes/class_{k}_600.webp"><img src="../assets/img/classes/class_{k}.webp" alt="{e(c['name'])} · {e(ITEMS[c['variants'][0]['weapon_id']]['display_name'])}" width="960" height="1200" loading="lazy" decoding="async"></picture></figure>
+    <figure class="cls-art"><picture><source media="(max-width: 720px)" srcset="../assets/img/classes/class_{k}_600.webp"><img src="../assets/img/classes/class_{k}.webp" alt="{e(look)}" width="960" height="1200" loading="lazy" decoding="async"></picture></figure>
     <div class="cls-intro">
-      <p class="kicker">{e(txt['title'][lang])} · {u('home', lang)}: {e(city)}</p>
-      <h2>{e(c['name'])}</h2>
-      <p class="cls-fantasy">{e(txt['fantasy'][lang])}</p>
-      <p>{e(txt['pitch'][lang])}</p>
-      <p class="cls-role"><span>{u('role', lang)}</span>{e(txt['role'][lang])}</p>
+      <p class="kicker">{'Power chip' if en else 'Chip de poder'} · {e(civ_pattern(cid, lang))}</p>
+      <h2>{e(chip_name(cid).upper())}</h2>
+      <p class="cls-fantasy">{e(ch['role'][lang])}</p>
+      <p>{e(ch['pitch'][lang])}</p>
+      <p class="cls-role"><span>{'Look shown' if en else 'Aspecto'}</span>{e(acc['name'])} · {e(hg['name'])}</p>
     </div>
-    <div class="cls-radar">{radar(c, lang)}</div>
-  </div>
-  <div class="cls-grid">
-    <div class="panel"><h3>{u('attributes', lang)}</h3>{attrs}</div>
-    <div class="panel"><h3>{'Field profile' if lang == 'en' else 'Perfil de campo'}</h3><dl class="stats">{stat_html}</dl></div>
+    <div class="cls-radar cls-chipart"><a href="{SL.item(cid)}">{icon(cid, alt=it['display_name'])}</a><p><a href="{SL.item(cid)}">{e(it['display_name'])}</a><small>MOD I · {num(it.get('weight', 0), lang)} kg</small></p></div>
   </div>
   <div class="cls-grid three">
-    <div class="panel skill"><p class="key">C</p><p class="kicker">{u('power', lang)}</p><h4>{e(c['ability_name'])}</h4><p>{e(txt['power_desc'][lang])}</p>
-      <p class="skill-meta">{u('cooldown', lang)} {POWER_COOLDOWNS[power_id]} s · {num(dv['power_cost'], lang)} {u('energy', lang).lower()}{f' · ×{num(power_mult, lang)}' if power_mult else ''}</p></div>
-    <div class="panel skill"><p class="key">Q</p><p class="kicker">{u('mobility', lang)}</p><h4>{e(DASH['name'][lang])}</h4><p>{e(DASH['desc'][lang])}</p>
-      <p class="skill-meta">{u('cooldown', lang)} {DASH_COOLDOWN} s · {DASH_COST} {u('energy', lang).lower()}</p></div>
-    <div class="panel skill"><p class="key key-p">P</p><p class="kicker">{u('passive', lang)}</p><h4>{e(c['passive_name'])}</h4><p>{e(txt['passive_desc'][lang])}</p></div>
+    <div class="panel skill"><p class="key">C</p><p class="kicker">{'Power' if en else 'Poder'}</p><h4>{e(chip_name(cid))}</h4><p>{e(ch['power_desc'][lang])}</p>
+      <p class="skill-meta">{u('cooldown', lang)} {num(OP.power_cooldown(pw), lang)} s · {num(OP.power_cost(pw), lang)} {u('energy', lang).lower()}{f' · ×{num(mult, lang)}' if mult else ''}</p></div>
+    <div class="panel skill"><p class="key key-p">P</p><p class="kicker">{u('passive', lang)}</p><h4>{e(OP.passive_name(sp.get('passive', '')))}</h4><p>{e(ch['passive_desc'][lang])}</p>
+      <p class="skill-meta">{'Always on while the chip is worn' if en else 'Siempre activa mientras llevás el chip'}</p></div>
+    <div class="panel skill"><p class="kicker">{'Key skills' if en else 'Habilidades clave'}</p><h4>{'Cheaper energy' if en else 'Energía más barata'}</h4>
+      <p>{keys}</p><p>{(f'Your best key skill cuts every energy cost you pay (Dash, power, energy-weapon shots) by up to {num(round(b["max_eff"] * 100), lang)}% at skill {b["eff_skill"]}.' if en
+          else f'Tu mejor habilidad clave baja todo costo de energía que pagás (Dash, poder, disparos de armas de energía) hasta un {num(round(b["max_eff"] * 100), lang)}% con habilidad {b["eff_skill"]}.')}</p></div>
   </div>
-  <figure class="cls-power"><picture><source media="(max-width: 720px)" srcset="../assets/img/classes/class_{k}_power_600.webp"><img src="../assets/img/classes/class_{k}_power.webp" alt="{e(c['ability_name'])}" width="1200" height="675" loading="lazy" decoding="async"></picture>
-    <figcaption><b>{e(c['ability_name'])}</b> · {e(txt['power_desc'][lang])}</figcaption></figure>
-  <div class="cls-kit"><figure class="cls-concept"><img src="../assets/img/concept/class_{k}.jpg" alt="" loading="lazy"><figcaption>{'Concept art' if lang == 'en' else 'Arte conceptual'}</figcaption></figure>
-    <div><p class="kicker">{'Headgear & emblem' if lang == 'en' else 'Equipo de cabeza y emblema'}</p><p>{e(HEADGEAR[k][lang])}</p></div></div>
-  <h3 class="sub">{u('starting_weapons', lang)}</h3>
-  <div class="variants">{variants}</div>
-  <div class="cls-grid">
-    <div class="panel"><h3>{u('skill_affinity', lang)}</h3><ul class="affs">{aff}</ul></div>
-    <div class="panel"><h3>{'Starter weapons' if lang == 'en' else 'Armas iniciales'}</h3><div class="minis">{starters}</div></div>
-  </div>
+  <figure class="cls-power"><picture><source media="(max-width: 720px)" srcset="../assets/img/classes/class_{k}_power_600.webp"><img src="../assets/img/classes/class_{k}_power.webp" alt="{e(chip_name(cid))}" width="1200" height="675" loading="lazy" decoding="async"></picture>
+    <figcaption><b>{e(chip_name(cid))}</b> · {e(ch['power_desc'][lang])}</figcaption></figure>
+  <div class="panel"><h3>{'Where to get it' if en else 'Dónde conseguirlo'}</h3><ul class="srclist">{src}</ul></div>
 </section>"""
 
 
-def page_classes(lang):
-    entries = [("compare", "Compare" if lang == "en" else "Comparar"), ("choose", "Two steps" if lang == "en" else "Dos pasos")] + [(CLASS_KEY[c["id"]], c["name"]) for c in CLASSES_DATA]
-    dvs = {c["id"]: derived(c) for c in CLASSES_DATA}
-    rows = [
-        (u("health", lang), "health", ""), (u("armor", lang), "armor", ""), (u("resistance", lang), "res", ""),
-        (u("move_speed", lang), "speed", " m/s"), (u("energy", lang), "energy", ""), (u("carry", lang), "carry", " kg"),
-    ]
-    thead = "".join(f'<th style="--c:{class_color(c["id"])}"><a href="#{CLASS_KEY[c["id"]]}">{e(c["name"])}</a></th>' for c in CLASSES_DATA)
-    tbody = ""
-    for label, key, suf in rows:
-        mx = max(dvs[c["id"]][key] for c in CLASSES_DATA)
-        cells = "".join(
-            f'<td>{bar(dvs[c["id"]][key], mx, class_color(c["id"]))}<b>{num(dvs[c["id"]][key], lang)}{suf}</b></td>' for c in CLASSES_DATA)
-        tbody += f"<tr><th>{e(label)}</th>{cells}</tr>"
-    tbody += "<tr><th>" + u("power", lang) + "</th>" + "".join(f"<td><b>{e(c['ability_name'])}</b></td>" for c in CLASSES_DATA) + "</tr>"
-    compare = f"""{section_title('compare', 'Four disciplines' if lang == 'en' else 'Cuatro disciplinas', 'Compare' if lang == 'en' else 'Comparar', u('variants_note', lang))}
-<div class="tablewrap"><table class="cmp"><thead><tr><th></th>{thead}</tr></thead><tbody>{tbody}</tbody></table></div>"""
-    # Eleccion en dos pasos y armas iniciales (2026-10-11, docs/CLASSES.md "Class screen").
+def page_operators(lang):
     en = lang == "en"
-    starters = []
-    for c in CLASSES_DATA:
-        for wid in c.get("starter_weapons", [v["weapon_id"] for v in c["variants"]]):
-            if wid in ITEMS and wid not in starters:
-                starters.append(wid)
-    best = {c["id"]: max(c["skill_affinity"].get(ITEMS[w].get("weapon_family"), 0.5) for w in starters) for c in CLASSES_DATA}
-    srows = ""
-    for w in starters:
-        fam = ITEMS[w].get("weapon_family")
-        cells = ""
-        for c in CLASSES_DATA:
-            v = c["skill_affinity"].get(fam, 0.5)
-            rec = v >= best[c["id"]]
-            cells += f'<td class="{"rec" if rec else ("off" if v < 0.9 else "")}">{"★ " if rec else ""}×{num(v, lang)}</td>'
-        srows += (f'<tr><th><a class="mini-w" href="items.html#{e(w)}">{icon(w, alt=ITEMS[w]["display_name"])}<span>{e(ITEMS[w]["display_name"])}</span></a>'
-                  f'<small>{e(FAMILIES[fam][lang])}</small></th>{cells}</tr>')
-    steps = [("01", "Choose your discipline" if en else "Elegí tu disciplina",
-              "Four cards with a playstyle fingerprint — durability, melee, ranged, mobility, tech — the class power, the passive and the skills it trains fast. Hold Tab to compare all four; D opens the full dossier."
-              if en else "Cuatro tarjetas con la huella de cada estilo (resistencia, cuerpo a cuerpo, distancia, movilidad, tecnología), el poder, la pasiva y las habilidades que entrena rápido. Mantené Tab para comparar las cuatro; D abre la ficha completa."),
-             ("02", "Choose your starting weapon" if en else "Elegí tu arma inicial",
-              "Every class's starter is on offer. ★ RECOMMENDED ones train at your discipline's best rate and the first is pre-selected; the others say OFF-DISCIPLINE and train at ×0.5. It waits for you in the Outpost gear crate."
-              if en else "Se ofrecen las iniciales de todas las clases. Las ★ RECOMENDADAS entrenan al mejor ritmo de tu disciplina y la primera viene elegida; las otras dicen OFF-DISCIPLINE y entrenan a ×0.5. Te espera en el cajón de equipo del Outpost.")]
-    steps_html = "".join(f'<li><span class="loop-n">{n_}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for n_, a, b in steps)
-    choose = (section_title("choose", "Class screen" if en else "Pantalla de clase", "Two steps" if en else "Dos pasos",
-                            "Role first, then tool. Weapons are never locked: the class only sets how fast you train each one." if en
-                            else "Primero el rol, después la herramienta. Las armas nunca se bloquean: la clase sólo define qué tan rápido entrenás cada una.")
-              + f'<ol class="loop loop-2">{steps_html}</ol>'
-              + f'<div class="tablewrap"><table class="cmp starters"><thead><tr><th>{"Starting weapon · skill" if en else "Arma inicial · habilidad"}</th>{thead}</tr></thead><tbody>{srows}</tbody></table></div>'
-              + f'<p class="note">{"★ recommended for that discipline · the number is how fast it trains the weapon's skill." if en else "★ recomendada para esa disciplina · el número es qué tan rápido entrena la habilidad del arma."}</p>')
-    compare += choose
-    sections = "".join(class_section(c, lang) for c in CLASSES_DATA)
-    body = wiki_header(lang, "Classes" if lang == "en" else "Clases", "Choose your discipline" if lang == "en" else "Elegí tu disciplina",
-                       "Your class sets your body, your power and how fast you learn each weapon. Your gear does the rest." if lang == "en"
-                       else "Tu clase define tu cuerpo, tu poder y qué tan rápido aprendés cada arma. Tu equipo hace el resto.",
-                       "shots/class_select_terminal.jpg")
-    body += wiki(lang, entries, compare + sections)
-    return page(lang, "classes", u("meet_classes", lang), body)
+    b = OP.body()
+    lvl = u("level", lang).lower()
+    entries = [("body", "The operator" if en else "El operador"), ("look", "Your look" if en else "Tu aspecto"),
+               ("chips", "Power chips" if en else "Chips de poder")]
+    entries += [(OP.CHIPS[c]["key"], chip_name(c)) for c in OP.CHIP_IDS]
+    entries += [("speed", "Speed from gear" if en else "Velocidad del equipo"), ("kit", "Starter kit" if en else "Equipo inicial"),
+                ("classes", "Played before 0.10.0?" if en else "¿Jugabas antes de la 0.10.0?")]
+    # El cuerpo
+    def lvl_txt(v, unit=""):
+        return f'+{num(v, lang)}{unit}/{lvl}'
+    stats = [(u("health", lang), num(b["health"], lang), lvl_txt(b["health_lvl"])),
+             (u("energy", lang), num(int(b["energy"]), lang), f'+{num(round(b["energy_lvl"] * 100, 1), lang)}%/{lvl}'),
+             (u("carry", lang), f'{num(int(b["carry"]), lang)} kg', lvl_txt(b["carry_lvl"], " kg")),
+             (u("move_speed", lang), num(b["speed"], lang), "m/s × " + ("gear" if en else "equipo")),
+             (u("armor", lang), num(int(b["armor"]), lang), "+ " + ("gear" if en else "equipo")),
+             (u("resistance", lang), num(int(b["res"]), lang), "+ " + ("gear" if en else "equipo"))]
+    stat_html = "".join(f'<div class="st"><dt>{e(n_)}</dt><dd>{v}<small>{e(s_)}</small></dd></div>' for n_, v, s_ in stats)
+    body_sec = (section_title("body", "One body" if en else "Un cuerpo", "The operator" if en else "El operador",
+                              "There are no classes any more. Everyone goes down in the same body and grows the same way; your gear decides how hard you hit, how much you shrug off and how fast you move."
+                              if en else "Ya no hay clases. Todos bajan con el mismo cuerpo y crecen igual; tu equipo decide cuánto pegás, cuánto aguantás y qué tan rápido te movés.")
+                + f"""<div class="cls-grid">
+  <div class="panel"><h3>{'At level 1' if en else 'En nivel 1'}</h3><dl class="stats">{stat_html}</dl>
+    <p class="note">{(f'Energy is with Battery Cell I (rating 100); better cells multiply it. Level 10: {num(b["health"] + 9 * b["health_lvl"], lang)} health, {num(int(b["carry"] + 9 * b["carry_lvl"]), lang)} kg.' if en
+        else f'La energía es con la Battery Cell I (potencia 100); las mejores celdas la multiplican. Nivel 10: {num(b["health"] + 9 * b["health_lvl"], lang)} de vida, {num(int(b["carry"] + 9 * b["carry_lvl"]), lang)} kg.')}</p></div>
+  <div class="panel"><h3>{'What that means' if en else 'Qué significa'}</h3><ul class="plain">
+    <li>{'Your hit is weapon × skill × traits: no class coefficient, no attribute bonus.' if en else 'Tu golpe es arma × habilidad × rasgos: sin coeficiente de clase ni bono de atributo.'}</li>
+    <li>{'Every weapon skill trains at the same rate. Pick up anything and get good with it.' if en else 'Toda habilidad de arma entrena al mismo ritmo. Agarrá cualquier arma y mejorá con ella.'}</li>
+    <li>{(f'Q is Dash for everyone: {num(b["dash_cd"], lang)} s cooldown, {num(b["dash_cost"], lang)} energy at level 1.' if en else f'La Q es el Dash para todos: {num(b["dash_cd"], lang)} s de recarga, {num(b["dash_cost"], lang)} de energía en nivel 1.')}</li>
+    <li>{'C fires the power of the chip you wear. No chip, no power (the HUD reads NO CHIP).' if en else 'La C dispara el poder del chip que llevás. Sin chip no hay poder (el HUD dice NO CHIP).'}</li>
+  </ul><a class="textlink" href="items.html#calculator">{u('calc_title', lang)} {svg('arrow')}</a></div>
+</div>""")
+    # El aspecto
+    accs = "".join(f'<li class="swatch" style="--c:#{a["color"]}"><i></i><b>{e(a["name"])}</b></li>' for a in OP.LOOK.get("accents", []))
+    hgs = "".join(f'<div><dt>{e(h["name"])}</dt><dd>{e(h["description"] if en else OP.HEADGEAR_ES.get(h["id"], h["description"]))}</dd></div>' for h in OP.LOOK.get("headgear", []))
+    look_sec = (section_title("look", "Character creation" if en else "Creación del personaje", "Your look" if en else "Tu aspecto",
+                              "When you create an operator you pick an accent colour and a headgear. It is only looks: it changes nothing in a fight."
+                              if en else "Cuando creás un operador elegís un color de acento y un equipo de cabeza. Es sólo aspecto: no cambia nada en una pelea.")
+                + f"""<div class="cls-grid">
+  <div class="panel"><h3>{'Accent' if en else 'Acento'}</h3><p>{'The glow of your suit lines, lenses and headgear.' if en else 'El brillo de las líneas del traje, los lentes y el equipo de cabeza.'}</p><ul class="swatches">{accs}</ul>
+    <p class="note">{'Your shoulder emblem follows the chip you wear: anvil, chevron, leaf or three nodes; none without a chip. The look cannot be changed later yet.' if en else 'El emblema del hombro sigue al chip que llevás: yunque, galón, hoja o tres nodos; ninguno sin chip. Por ahora el aspecto no se puede cambiar después.'}</p></div>
+  <div class="panel"><h3>{'Headgear' if en else 'Equipo de cabeza'}</h3><dl class="kv kv-col">{hgs}</dl></div>
+</div>""")
+    # Los chips
+    chips_lead = (f'A power chip slots behind the ear, in MOD I. It gives you the power on C and that power\'s passive, always on. MOD II stays locked for now.'
+                  if en else 'Un chip de poder va detrás de la oreja, en MOD I. Te da el poder de la C y la pasiva de ese poder, siempre activa. MOD II por ahora está bloqueada.')
+    rules = [
+        (f'Swap chips from the inventory (I), but not in a fight: within {num(b["lock"], lang)} s of a hit dealt or taken the swap is refused.' if en
+         else f'Cambiá de chip desde el inventario (I), pero no en plena pelea: si diste o recibiste un golpe en los últimos {num(b["lock"], lang)} s, el cambio se rechaza.'),
+        (f'A newly fitted chip boots: its power waits {num(b["boot"], lang)} s before it can fire. A chip worn when you log in is ready.' if en
+         else f'Un chip recién puesto arranca: su poder espera {num(b["boot"], lang)} s antes de poder dispararse. Si ya lo tenías puesto al entrar, está listo.'),
+        ('The chip you wear never drops when you die. Spare chips in your backpack do, like the rest of your cargo.' if en
+         else 'El chip que llevás puesto nunca se cae al morir. Los de repuesto en la mochila sí, como el resto de tu carga.'),
+        ('Power costs grow with your level (and the battery tier you are expected to wear), so a power costs about the same share of your pool all game. The numbers here are level 1.' if en
+         else 'El costo de los poderes crece con tu nivel (y con el rango de batería que se espera que lleves), así que un poder cuesta más o menos la misma parte de tu reserva todo el juego. Los números de acá son de nivel 1.'),
+    ]
+    rows = ""
+    for cid in OP.CHIP_IDS:
+        ch, sp = OP.CHIPS[cid], OP.chip_spec(ITEMS, cid)
+        pw = ch["power"]
+        mult = OP.POWER_MULT.get(pw)
+        rows += (f'<tr><th><a class="mini-w" href="#{ch["key"]}">{icon(cid, alt="")}<span>{e(chip_name(cid))}</span></a></th>'
+                 f'<td><b>{num(OP.power_cost(pw), lang)}</b></td><td><b>{num(OP.power_cooldown(pw), lang)} s</b></td>'
+                 f'<td>{f"×{num(mult, lang)}" if mult else "—"}</td><td>{e(OP.passive_name(sp.get("passive", "")))}</td>'
+                 f'<td>{", ".join(e(FAMILIES.get(f, {}).get(lang, f)) for f in sp.get("key_skills", []))}</td></tr>')
+    table = (f'<div class="tablewrap"><table class="cmp chips"><thead><tr><th>{"Chip" if en else "Chip"}</th><th>{u("energy", lang)}</th><th>{u("cooldown", lang)}</th>'
+             f'<th>{"Damage" if en else "Daño"}</th><th>{u("passive", lang)}</th><th>{"Key skills" if en else "Habilidades clave"}</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    case = ITEMS.get("item.container.chip_case")
+    where = [("Old Brannock hands you your first one: the chip case beside the newcomer crates at the Outpost holds all four, and you take one, free. Choose well." if en
+              else "El viejo Brannock te da el primero: el estuche de chips junto a los cajones de recién llegados en el Outpost tiene los cuatro, y te llevás uno, gratis. Elegí bien.")]
+    chips_sec = (section_title("chips", "MOD I", "Power chips" if en else "Chips de poder", chips_lead)
+                 + table + f'<ul class="plain rules">{"".join(f"<li>{e(r)}</li>" for r in rules)}</ul>'
+                 + f'<p class="note">{e(where[0])} {"The other three are bought in Dustline or found below; each chip page lists where." if en else "Los otros tres se compran en Dustline o se encuentran abajo; cada chip dice dónde."}'
+                 + (f' <a href="{SL.item(case["id"])}">{e(case["display_name"])}</a>' if case else "") + '</p>'
+                 + "".join(chip_section(c, lang) for c in OP.CHIP_IDS))
+    # Velocidad
+    sp_rows = "".join(f'<tr><th><a class="mini-w" href="{SL.item(i["id"])}">{icon(i["id"], alt="")}<span>{e(i["display_name"])}</span></a></th>'
+                      f'<td>{e(SLOTS.get(i.get("equipment_slot"), {}).get(lang, "—"))}</td>'
+                      f'<td><b>{"+" if i["properties"]["speed_modifier"] > 0 else "−"}{num(round(abs(i["properties"]["speed_modifier"]) * 100), lang)}%</b></td></tr>'
+                      for i in OP.speed_items(ITEMS))
+    lo, hi = b["speed"] * b["speed_min"], b["speed"] * b["speed_max"]
+    speed_sec = (section_title("speed", "Movement" if en else "Movimiento", "Speed from gear" if en else "Velocidad del equipo",
+                               "How fast you walk depends on what you wear. Light gear speeds you up a little; plate, big shields and a hauler frame slow you down."
+                               if en else "Qué tan rápido caminás depende de lo que llevás puesto. El equipo liviano te acelera un poco; las placas, los escudos grandes y un armazón de carga te frenan.")
+                 + f"""<div class="cls-grid">
+  <div class="panel formula"><p class="kicker">{'Walk speed' if en else 'Velocidad al caminar'}</p>
+    <p class="eq">{num(b['speed'], lang)} m/s × (1 + {'the sum of your gear\'s speed' if en else 'la suma de la velocidad de tu equipo'})</p>
+    <p>{(f'The total is held between −{num(round((1 - b["speed_min"]) * 100), lang)}% and +{num(round((b["speed_max"] - 1) * 100), lang)}%, so you always walk between {num(round(lo, 2), lang)} and {num(round(hi, 2), lang)} m/s; a full plate set hits the floor. While Bastion is up you move at ×{num(b["bastion_speed"], lang)}. Every creature is slower than the slowest operator.' if en
+        else f'El total queda entre −{num(round((1 - b["speed_min"]) * 100), lang)}% y +{num(round((b["speed_max"] - 1) * 100), lang)}%, así que siempre caminás entre {num(round(lo, 2), lang)} y {num(round(hi, 2), lang)} m/s; un juego de placas completo llega al piso. Con Bastion activo te movés a ×{num(b["bastion_speed"], lang)}. Toda criatura es más lenta que el operador más lento.')}</p></div>
+  <div class="tablewrap"><table class="data compact"><thead><tr><th>{'Item' if en else 'Objeto'}</th><th>{u('slot', lang)}</th><th>{u('move_speed', lang)}</th></tr></thead><tbody>{sp_rows}</tbody></table></div>
+</div>""")
+    # Equipo inicial
+    crate = ITEMS.get("item.container.gear_crate", {})
+    kit = ""
+    for entry in crate.get("crate_loot", []):
+        iid = entry["item"] if isinstance(entry, dict) else entry
+        q = entry.get("quantity", 1) if isinstance(entry, dict) else 1
+        if iid in ITEMS:
+            kit += (f'<a class="mini" href="{SL.item(iid)}">{icon(iid, alt=ITEMS[iid]["display_name"])}'
+                    f'<span>{e(ITEMS[iid]["display_name"])}{f" ×{num(q, lang)}" if q > 1 else ""}</span></a>')
+    chips_kit = "".join(f'<a class="mini" href="#{OP.CHIPS[c]["key"]}">{icon(c, alt=chip_name(c))}<span>{e(chip_name(c))}</span></a>' for c in OP.CHIP_IDS)
+    kit_sec = (section_title("kit", "The Outpost" if en else "El Outpost", "Starter kit" if en else "Equipo inicial",
+                             "Everyone starts with the same kit: a blade and a revolver, both one-handed, so the off-hand stays free for a shield when you find one."
+                             if en else "Todos arrancan con el mismo equipo: una hoja y un revólver, los dos de una mano, así la otra queda libre para un escudo cuando lo consigas.")
+               + f"""<div class="cls-grid">
+  <div class="panel"><h3><a href="{SL.item('item.container.gear_crate')}">{e(crate.get('display_name', 'Gear Crate'))}</a></h3><div class="minis">{kit}</div>
+    <p class="note">{'Blade on 1, revolver on 2, a capsule on 3: your hotkeys come set on your first arrival.' if en else 'Hoja en el 1, revólver en el 2, una cápsula en el 3: tus atajos vienen armados en tu primera llegada.'}</p></div>
+  <div class="panel"><h3>{e(case['display_name']) if case else 'Chip Case'}</h3><div class="minis">{chips_kit}</div>
+    <p class="note">{'Take one (or fit it straight from the case) and the case locks for you. Brannock\'s Fresh Boots quest walks you through it.' if en else 'Llevate uno (o ponételo directo desde el estuche) y el estuche se cierra para vos. La misión Fresh Boots de Brannock te guía.'} <a href="{SL.quest('quest.newcomer_kit')}">Fresh Boots</a></p></div>
+</div>""")
+    # Migracion
+    mig = "".join(f'<tr><th>{e(OP.CHIPS[c]["old_class"].upper())}</th><td>{chip_chip(c, lang)}</td>'
+                  f'<td>{e(OP.accent(OP.CHIPS[c]["accent"])["name"])} · {e(OP.headgear(OP.CHIPS[c]["headgear"])["name"])}</td></tr>' for c in OP.CHIP_IDS)
+    mig_sec = (section_title("classes", "Played before 0.10.0?" if en else "¿Jugabas antes de la 0.10.0?", "Classes became operators" if en else "Las clases pasaron a ser operadores",
+                             "Your character came over on its own. You kept your items, level, XP, skills, money, bank, vehicles and quests; your health now follows your level."
+                             if en else "Tu personaje pasó solo. Conservaste tus objetos, nivel, XP, habilidades, plata, banco, vehículos y misiones; tu vida ahora sigue a tu nivel.")
+               + f"""<div class="cls-grid">
+  <div class="tablewrap"><table class="data compact"><thead><tr><th>{'Your old class' if en else 'Tu clase vieja'}</th><th>{'Chip you got' if en else 'Chip que recibiste'}</th><th>{'Look you got' if en else 'Aspecto que recibiste'}</th></tr></thead><tbody>{mig}</tbody></table></div>
+  <div class="panel"><p>{'The chip of your old class went into MOD I (or your cargo, or the depot if both were full). If you carry more than the new body can, you keep it all, but you cannot pick anything else up until you are lighter.' if en
+      else 'El chip de tu clase vieja quedó en MOD I (o en tu inventario, o en el depósito si los dos estaban llenos). Si cargás más de lo que aguanta el cuerpo nuevo, te lo quedás todo, pero no podés levantar nada más hasta que estés más liviano.'}</p>
+    <p>{'Your old class weapon is no longer handed back at every login: what you own is what you have.' if en else 'Tu arma de clase ya no se te devuelve en cada ingreso: lo que tenés es lo que es tuyo.'}</p>
+    <a class="textlink" href="news.html#v0-10-0">{"What's new in 0.10.0" if en else 'Novedades de la 0.10.0'} {svg('arrow')}</a></div>
+</div>""")
+    body = wiki_header(lang, "Operators" if en else "Operadores", "One body. Your gear. Your chip." if en else "Un cuerpo. Tu equipo. Tu chip.",
+                       "Everyone is an operator now. Pick a look, wear what fits the job and slot the power chip that fits the way you fight." if en
+                       else "Ahora todos son operadores. Elegí un aspecto, ponete lo que pida el trabajo y enchufá el chip de poder que vaya con tu forma de pelear.",
+                       "shots/world_outpost.webp")
+    body += wiki(lang, entries, body_sec + look_sec + chips_sec + speed_sec + kit_sec + mig_sec)
+    return page(lang, "operators", "Operators" if en else "Operadores", body,
+                desc=("DEEPKIN operators: one body for everyone, your look, the four power chips with their real numbers, speed from gear and the starter kit." if en
+                      else "Operadores de DEEPKIN: un cuerpo para todos, tu aspecto, los cuatro chips de poder con sus números reales, la velocidad del equipo y el equipo inicial."))
 
 
 # --- Objetos (2026-10-24): Arsenal y Equipo unificados en una sola pagina con tablas por categoria -----------------
@@ -827,21 +846,24 @@ def page_classes(lang):
 # Numeros de armas: src/combat_math.py (formulas del servidor, docs/design/WEAPON_BALANCE.md del juego, seccion 8).
 ITEM_SECTIONS = [
     ("weapons", ("weapon",)), ("shields", ("shield",)), ("armor", ("armor",)), ("ammunition", ("ammunition",)),
-    ("lights", ("light",)), ("drones", ("drone",)), ("power", ("battery", "backpack")), ("tools", ("tool", "fuel")),
+    ("chips", ("chip",)), ("lights", ("light",)), ("drones", ("drone",)), ("power", ("battery", "backpack")), ("tools", ("tool", "fuel")),
     ("consumables", ("consumable", "food")), ("crates", ("container",)),
     ("resources", ("ore", "mineral", "salvage", "component", "currency")), ("geology", ("concentrate", "geode", "specimen")),
     ("records", ("log", "contract", "service")),
 ]
 ITEM_SEC_TEXT = {
     "weapons": (L("Weapons", "Armas"),
-                L("Any class can carry any weapon; the class sets how hard it hits and how fast it trains. Hit and DPS are for the weapon's home class (the one that trains its skill fastest) at skill 1 and level 1, sustained, with its own ammunition. Open a weapon for every class, or try the calculator below.",
-                  "Cualquier clase puede llevar cualquier arma; la clase define cuánto pega y qué tan rápido la entrena. Golpe y DPS son de la clase natural del arma (la que entrena su habilidad más rápido) con habilidad 1 y nivel 1, en régimen, con su propia munición. Abrí un arma para ver todas las clases, o probá la calculadora de abajo.")),
+                L("Anyone can carry any weapon, and every operator hits the same with it. Hit and DPS are at skill 1 and level 1, sustained, with its own ammunition and no chip. Open a weapon for its hit with a chip, or try the calculator below.",
+                  "Cualquiera puede llevar cualquier arma, y todo operador pega igual con ella. Golpe y DPS son con habilidad 1 y nivel 1, en régimen, con su propia munición y sin chip. Abrí un arma para ver su golpe con chip, o probá la calculadora de abajo.")),
+    "chips": (L("Power chips", "Chips de poder"),
+              L("Worn in MOD I: the chip sets your power on C and its passive. Brannock's chip case gives you one; Pell in Dustline sells all four, and a few turn up in the Warlord's strongbox and VDI caches.",
+                "Se llevan en MOD I: el chip define tu poder de la C y su pasiva. El estuche de chips de Brannock te da uno; Pell, en Dustline, vende los cuatro, y algunos aparecen en el cofre del Warlord y en los cofres de VDI.")),
     "shields": (L("Shields", "Escudos"),
                 L("Off-hand gear pairs with any one-handed weapon. Taking hits with a shield up trains Shielding: 8% less damage, up to 40%.",
                   "El equipo de mano secundaria combina con cualquier arma de una mano. Recibir golpes con el escudo en alto entrena Escudos: 8% menos daño, hasta 40%.")),
     "armor": (L("Armor", "Armadura"),
-              L("Head, chest, legs and boots are equipped separately. Armor reduces physical damage, resistance reduces everything else: reduction = rating ÷ (rating + 100), at most 75%.",
-                "Cabeza, torso, piernas y botas se equipan por separado. La armadura reduce el daño físico; la resistencia, todo lo demás: reducción = valor ÷ (valor + 100), como máximo 75%.")),
+              L("Head, chest, arms, legs and boots are equipped separately. Armor reduces physical damage, resistance reduces everything else: reduction = rating ÷ (rating + 100), at most 75%. Heavy pieces slow you down, light ones speed you up (Speed column).",
+                "Cabeza, torso, brazos, piernas y botas se equipan por separado. La armadura reduce el daño físico; la resistencia, todo lo demás: reducción = valor ÷ (valor + 100), como máximo 75%. Las piezas pesadas te frenan y las livianas te aceleran (columna Velocidad).")),
     "ammunition": (L("Ammunition", "Munición"),
                    L("A ranged weapon fires any ammunition of its family, the first stack in your cargo. Rounds feed the rifles and shotguns, spore cartridges poison, synapse darts wound enemies and heal operators. Tech weapons spend energy from the worn cell instead, and chainsaws burn gas from a can.",
                      "Un arma a distancia dispara cualquier munición de su familia, la primera pila de tu inventario. Las balas alimentan rifles y escopetas, los cartuchos de esporas envenenan y los dardos sinápticos hieren enemigos y curan operadores. Las armas de Tecnología gastan energía de la celda equipada, y las motosierras queman combustible de un bidón.")),
@@ -995,21 +1017,19 @@ def sec_weapons(lang):
     en = lang == "en"
     fams = list(FAMILIES)
     ws = sorted(WEAPONS, key=lambda w: (fams.index(w["weapon_family"]) if w.get("weapon_family") in fams else 99, bool(w.get("planned")),
-                                        -CM.row(CM.home_class(w["weapon_family"], CLASSES_DATA), w, ITEMS)["dps"]))
+                                        -CM.row(CM.OPERATOR, w, ITEMS)["dps"]))
     head = [(u("weapon", lang), "text"), ("Skill" if en else "Habilidad", "text"), (u("hands", lang), "num"), (u("damage", lang), "num"),
             (u("interval", lang) + " (s)", "num"), ("Reach (m)" if en else "Alcance (m)", "num"),
-            ("Hit · opening / sustained" if en else "Golpe · apertura / régimen", "num"), ("DPS · home class" if en else "DPS · clase natural", "num"),
+            ("Hit · opening / sustained" if en else "Golpe · apertura / régimen", "num"), ("DPS", "num"),
             ("Feeds on" if en else "Consume", "text"), ("Trait & specials" if en else "Rasgo y especiales", "text"),
             ("Tier · requires" if en else "Rango · requiere", "num"), (u("weight", lang) + " (kg)", "num"), ("Where to get" if en else "Dónde conseguirla", "text")]
     body, last = "", None
     for w in ws:
         fam = w["weapon_family"]
-        home = CM.home_class(fam, CLASSES_DATA)
         if fam != last:
-            body += group_row(f'<a href="wiki/skills.html#{SL.skill_anchor(fam)}">{e(FAMILIES[fam][lang])}</a>'
-                              f'<span class="grp-sub">{"home" if en else "clase natural"}: {class_chip(home["id"], lang)}</span>', len(head))
+            body += group_row(f'<a href="wiki/skills.html#{SL.skill_anchor(fam)}">{e(FAMILIES[fam][lang])}</a>', len(head))
             last = fam
-        r = CM.row(home, w, ITEMS)
+        r = CM.row(CM.OPERATOR, w, ITEMS)
         p = w["properties"]
         up, upv = upkeep_html(w, lang)
         cells = [name_td(w, lang),
@@ -1018,16 +1038,16 @@ def sec_weapons(lang):
                  td(num(CM.base(w), lang), CM.base(w), True), td(num(r["interval"], lang), r["interval"], True),
                  td(num(p.get("attack_range", 0), lang), p.get("attack_range", 0), True),
                  td(f'{r["opening"]} / {r["sustained"]}', r["sustained"], True),
-                 td(f'<span class="dps" style="--c:{class_color(home["id"])}">{num(r["dps"], lang, 1)}</span>', round(r["dps"], 2), True),
+                 td(f'<span class="dps">{num(r["dps"], lang, 1)}</span>', round(r["dps"], 2), True),
                  td(up, upv), td(e(CM.trait_text(w, ITEMS, lang, TRAITS)) or "—"), tier_td(w, lang), weight_td(w, lang), td(where_to_get(w, lang))]
-        body += item_row(w, cells, f'{FAMILIES[fam]["en"]} {FAMILIES[fam]["es"]} {home["name"]} {u(w.get("weapon_type", "melee"), lang)}')
+        body += item_row(w, cells, f'{FAMILIES[fam]["en"]} {FAMILIES[fam]["es"]} {u(w.get("weapon_type", "melee"), lang)}')
     traits = "".join(f'<li><b>{e(FAMILIES[f][lang])}</b><span>{e(FAMILY_DESC[f][lang])}</span></li>'
                      for f in fams if any(w.get("weapon_family") == f for w in WEAPONS))
     tb = num(round(CM.TRAILBLAZER * 100), lang)
     notes = (f'<details class="panel traitbox"><summary>{"How the numbers work" if en else "Cómo se calculan los números"}</summary>'
-             f'<p class="eq">{"hit = base × class coefficient × attribute bonus × skill & level bonus × ammo × (1 + trait %)" if en else "golpe = base × coeficiente de clase × bono de atributo × bono de habilidad y nivel × munición × (1 + rasgo %)"}</p>'
-             f'<p>{"Opening is the first hit; sustained is the steady state (Heat and Suppression at their cap, Range at 6 m+, Overcharge with the cell above half). Ambush counts on half the hits; the Drift adds Trailblazer +" + tb + "% on the same target; spore poison is added per second. Crush only applies to elites and bosses, so it is left out of DPS." if en else "Apertura es el primer golpe; régimen es el estado estable (Calor y Supresión al máximo, Alcance a 6 m o más, Sobrecarga con la celda sobre la mitad). La Emboscada cuenta en la mitad de los golpes; La Deriva suma Trailblazer +" + tb + "% al mismo blanco; el veneno de esporas se suma por segundo. Aplastar sólo aplica a élites y jefes, así que no entra en el DPS."}</p>'
-             f'<p>{"Every weapon trains its skill at the same rate per second of fighting: " if en else "Toda arma entrena su habilidad al mismo ritmo por segundo de pelea: "}{num(CM.XP_PER_ATTACK_SECOND, lang)} XP/s × {"class affinity" if en else "afinidad de clase"}. '
+             f'<p class="eq">{"hit = base × skill & level bonus × ammo × (1 + trait %)" if en else "golpe = base × bono de habilidad y nivel × munición × (1 + rasgo %)"}</p>'
+             f'<p>{"Opening is the first hit; sustained is the steady state (Heat and Suppression at their cap, Range at 6 m+, Overcharge with the cell above half). Ambush counts on half the hits; the Long Shot chip adds Trailblazer +" + tb + "% on the same target (left out of the table); spore poison is added per second. Crush only applies to elites and bosses, so it is left out of DPS." if en else "Apertura es el primer golpe; régimen es el estado estable (Calor y Supresión al máximo, Alcance a 6 m o más, Sobrecarga con la celda sobre la mitad). La Emboscada cuenta en la mitad de los golpes; el chip Long Shot suma Trailblazer +" + tb + "% al mismo blanco (no entra en la tabla); el veneno de esporas se suma por segundo. Aplastar sólo aplica a élites y jefes, así que no entra en el DPS."}</p>'
+             f'<p>{"Every weapon trains its skill at the same rate per second of fighting: " if en else "Toda arma entrena su habilidad al mismo ritmo por segundo de pelea: "}{num(CM.XP_PER_ATTACK_SECOND, lang)} XP/s{", for everyone" if en else ", para todos"}. '
              f'{"Tier 2 and up also ask for your skill: " if en else "Desde el rango 2 también piden tu habilidad: "}'
              f'{", ".join(f"T{t_ + 1} {s}" for t_, s in enumerate(CM.TIER_SKILL) if t_ > 0)}.</p>'
              f'<ul class="fams">{traits}</ul></details>')
@@ -1061,11 +1081,31 @@ def sec_generic(anchor, its, lang):
         def cells(i):
             p = i.get("properties", {})
             slot = SLOTS.get(i.get("equipment_slot"), {}).get(lang, "—")
+            spd = p.get("speed_modifier", 0)
+            spd_t = (("+" if spd > 0 else "−") + num(round(abs(spd) * 100), lang) + "%") if spd else "—"
             return [name_td(i, lang), td(e(slot), slot_order.get(i.get("equipment_slot"), 9)), td("+" + num(p.get("armor_defense", 0), lang), p.get("armor_defense", 0), True),
-                    td("+" + num(p.get("resistance_bonus", 0), lang), p.get("resistance_bonus", 0), True), tier_td(i, lang), weight_td(i, lang), td(where_to_get(i, lang))], slot
-        head = [name_h, (u("slot", lang), "text"), (u("armor", lang), "num"), (u("resistance", lang), "num"), tier_h, wt_h, where_h]
+                    td("+" + num(p.get("resistance_bonus", 0), lang), p.get("resistance_bonus", 0), True), td(spd_t, spd, True),
+                    tier_td(i, lang), weight_td(i, lang), td(where_to_get(i, lang))], slot
+        head = [name_h, (u("slot", lang), "text"), (u("armor", lang), "num"), (u("resistance", lang), "num"), (u("move_speed", lang), "num"), tier_h, wt_h, where_h]
         grp = (lambda i: SLOTS.get(i.get("equipment_slot"), {}).get(lang, "—")) if anchor == "armor" else None
         return simple_section(its, lang, anchor, head, cells, grp)
+    if anchor == "chips":
+        # 0.10.0: power chips (MOD I). Numbers from combat_skills.gd; src/operators.py.
+        order = {c: k for k, c in enumerate(OP.CHIP_IDS)}
+        its = sorted(its, key=lambda i: order.get(i["id"], 9))
+
+        def cells(i):
+            ch = OP.CHIPS.get(i["id"], {})
+            pw = ch.get("power", "")
+            sp = i.get("chip", {})
+            mult = OP.POWER_MULT.get(pw)
+            return [name_td(i, lang), td(f'<a href="operators.html#{ch.get("key", "")}">{e(OP.POWER_NAMES.get(pw, pw))}</a>' + (f' <small>×{num(mult, lang)}</small>' if mult else "")),
+                    td(num(OP.power_cost(pw), lang), OP.power_cost(pw), True), td(num(OP.power_cooldown(pw), lang) + " s", OP.power_cooldown(pw), True),
+                    td(e(OP.passive_name(sp.get("passive", "")))), td(", ".join(e(FAMILIES.get(f, {}).get(lang, f)) for f in sp.get("key_skills", []))),
+                    td(where_to_get(i, lang))], ""
+        head = [name_h, ("Power (C)" if en else "Poder (C)", "text"), (u("energy", lang), "num"), (u("cooldown", lang), "num"),
+                (u("passive", lang), "text"), ("Key skills" if en else "Habilidades clave", "text"), where_h]
+        return simple_section(its, lang, anchor, head, cells)
     if anchor == "ammunition":
         its = sorted(its, key=lambda a: (a.get("ammo_family", "rounds"), a.get("properties", {}).get("ammo_multiplier", 1), a["display_name"]))
         ranged = [w for w in WEAPONS if w.get("weapon_type") == "ranged" and not w.get("planned")]
@@ -1176,9 +1216,11 @@ def calculator(lang):
     ws = sorted(WEAPONS, key=lambda w: (list(FAMILIES).index(w["weapon_family"]) if w.get("weapon_family") in FAMILIES else 99, w["display_name"]))
     ammo = sorted([a for a in ITEMS.values() if WK.item_cat(a["id"]) == "ammunition"], key=lambda a: (a.get("ammo_family", "rounds"), a["display_name"]))
     calc_data = {
-        "classes": [{"id": c["id"], "name": c["name"], "color": class_color(c["id"]), "attributes": c["attributes"],
-                     "coef": c["combat_coefficients"], "power": c["ability_name"], "powerMult": POWER_MULT.get(c["ability_id"], 1)}
-                    for c in CLASSES_DATA],
+        # 0.10.0: no classes. The chip sets the power hit (Long Shot ×2.5 ranged only, Overload ×3) and Trailblazer.
+        "chips": [{"id": "", "name": u("no_chip", lang), "color": "#e0902a", "power": "", "powerMult": 1, "tb": False, "rangedOnly": False}]
+                 + [{"id": cid, "name": chip_name(cid), "color": chip_color(cid), "power": chip_name(cid),
+                     "powerMult": OP.POWER_MULT.get(OP.CHIPS[cid]["power"], 1), "tb": OP.chip_spec(ITEMS, cid).get("passive") == "passive.trailblazer",
+                     "rangedOnly": OP.CHIPS[cid]["power"] == "ability.long_shot"} for cid in OP.CHIP_IDS],
         "weapons": [{"id": w["id"], "name": w["display_name"], "type": w.get("weapon_type"), "base": CM.base(w), "interval": CM.interval(w),
                      "ammoFamily": MX.weapon_family(w) if w.get("ammo_item_id") else None, "ammoId": w.get("ammo_item_id"),
                      "trait": CM.trait_percent(w, "sustained"), "opening": CM.trait_percent(w, "opening"),
@@ -1188,18 +1230,16 @@ def calculator(lang):
                   "poison": a["properties"].get("poison_per_second", 0)} for a in ammo],
         "trailblazer": CM.TRAILBLAZER, "ambushPct": CM.AMBUSH, "ambushUptime": CM.AMBUSH_UPTIME,
         "skillStep": CM.k("DAMAGE_PER_SKILL_LEVEL", 0.01), "levelStep": CM.k("DAMAGE_PER_CHARACTER_LEVEL", 0.006),
-        "statStep": GD.RPG.get("STAT_DAMAGE_STEP", 0.015),
         "lang": lang,
-        "attrNames": {a: ATTRS[a][lang] for a in ATTRS},
     }
-    cls_opts = "".join(f'<option value="{c["id"]}">{e(c["name"])}</option>' for c in CLASSES_DATA)
+    cls_opts = "".join(f'<option value="{c["id"]}">{e(c["name"])}</option>' for c in calc_data["chips"])
     w_opts = "".join(f'<option value="{w["id"]}">{e(w["display_name"])}</option>' for w in ws)
     ammo_opts = "".join(f'<option value="{a["id"]}">{e(a["display_name"])}</option>' for a in ammo)
     return f"""{section_title('calculator', 'Tool' if lang == 'en' else 'Herramienta', u('calc_title', lang), u('calc_lead', lang))}
 <div class="calc panel" id="calc">
   <div class="calc-in">
-    <label>{u('class', lang)}<select id="c-class">{cls_opts}</select></label>
     <label>{u('weapon', lang)}<select id="c-weapon">{w_opts}</select></label>
+    <label>{u('chip', lang)}<select id="c-class">{cls_opts}</select></label>
     <label>{u('ammo', lang)}<select id="c-ammo">{ammo_opts}</select></label>
     <label>{u('skill_level', lang)} <output id="c-skill-o">1</output><input type="range" id="c-skill" min="1" max="{SKILL_MAX}" value="1"></label>
     <label>{u('char_level', lang)} <output id="c-lvl-o">1</output><input type="range" id="c-lvl" min="1" max="{MAX_LEVEL}" value="1"></label>
@@ -1236,11 +1276,11 @@ def page_items(lang):
         content += '</section>'
     entries.append(("calculator", u("calc_title", lang)))
     content += calculator(lang)
-    slots = ["head", "chest", "legs", "boots", "primary_weapon", "secondary_weapon", "tool_special", "backpack", "battery", "light"]
+    slots = ["head", "chest", "arms", "legs", "boots", "primary_weapon", "secondary_weapon", "tool_special", "backpack", "battery", "light", "modification_1"]
     slot_html = "".join(f"<li>{e(SLOTS[s][lang])}</li>" for s in slots)
     intro = f"""<div id="slots" class="panel slots"><h3>{'Your loadout' if en else 'Tu equipo'}</h3>
-<p>{'Ten slots you fill from the inventory (I). Your class never locks gear: only level, attribute and skill requirements do. Civilization + Weapon + Armor + Battery + Light = Build.' if en
-     else 'Diez ranuras que llenás desde el inventario (I). Tu clase nunca bloquea equipo: sólo los requisitos de nivel, atributo y habilidad. Civilización + Arma + Armadura + Batería + Luz = Build.'}</p>
+<p>{'The slots you fill from the inventory (I). Nothing is locked to a kind of operator: only level and skill requirements gate gear. Weapon + Armor + Battery + Light + Power chip = Build.' if en
+     else 'Las ranuras que llenás desde el inventario (I). Nada está reservado a un tipo de operador: sólo los requisitos de nivel y de habilidad limitan el equipo. Arma + Armadura + Batería + Luz + Chip de poder = Build.'}</p>
 <ul class="slotlist">{slot_html}</ul></div>
 <div class="ifilter" role="search"><label>{svg('search')}<span class="sr">{'Filter items' if en else 'Filtrar objetos'}</span>
 <input type="search" id="items-q" placeholder="{'Filter by name, skill, slot…' if en else 'Filtrá por nombre, habilidad, ranura…'}" autocomplete="off" spellcheck="false"></label>
@@ -1254,18 +1294,29 @@ def page_items(lang):
     return page(lang, "items", "Items" if en else "Objetos", body)
 
 
-# Las paginas viejas (Arsenal, Equipo) redirigen a su seccion en Objetos; las anclas por id de objeto se conservan.
+# Las paginas viejas redirigen: Arsenal y Equipo a su seccion en Objetos (las anclas por id de objeto se conservan) y, desde
+# la 0.10.0 (2026-12-26), Clases a Operadores (cada clase a su chip). (pagina destino, ancla por defecto, anclas viejas -> nuevas)
 OLD_PAGES = {
-    "arsenal": ("weapons", {"weapons": "weapons", "compare-table": "weapons", "offhand": "shields", "ammunition": "ammunition", "calculator": "calculator"}),
-    "gear": ("armor", {"slots": "slots", "armor": "armor", "lights": "lights", "power": "power", "tools": "tools", "drones": "drones",
-                       "field": "consumables", "crates": "crates"}),
+    "arsenal": ("items", "weapons", {"weapons": "weapons", "compare-table": "weapons", "offhand": "shields", "ammunition": "ammunition", "calculator": "calculator"}),
+    "gear": ("items", "armor", {"slots": "slots", "armor": "armor", "lights": "lights", "power": "power", "tools": "tools", "drones": "drones",
+                                "field": "consumables", "crates": "crates"}),
+    "classes": ("operators", "classes", {"foundry": "bastion", "drift": "long-shot", "verdant": "bloom", "relay": "overload",
+                                         "compare": "body", "choose": "kit"}),
 }
+OLD_TITLES = {"items": L("Items", "Objetos"), "operators": L("Operators", "Operadores")}
 
 
-def redirect_page(lang, slug):
-    default, mapping = OLD_PAGES[slug]
-    title = "Items" if lang == "en" else "Objetos"
-    msg = "This page moved to" if lang == "en" else "Esta página se mudó a"
+def redirect_page(lang, slug, up="", target=None, default=None, mapping=None):
+    """Pagina vieja que salta a la nueva (con nota visible por si el JS o el refresh no corren)."""
+    if target is None:
+        target, default, mapping = OLD_PAGES[slug]
+    title = OLD_TITLES[target][lang] if target in OLD_TITLES else target
+    if slug == "classes" or target.endswith("operators"):
+        msg = ("Classes are gone since 0.10.0: everyone is an operator now, and each old class became a power chip. This page moved to"
+               if lang == "en" else "Desde la 0.10.0 ya no hay clases: ahora todos son operadores y cada clase vieja pasó a ser un chip de poder. Esta página se mudó a")
+    else:
+        msg = "This page moved to" if lang == "en" else "Esta página se mudó a"
+    href = f"{target}.html"
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -1273,12 +1324,12 @@ def redirect_page(lang, slug):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · DEEPKIN</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="items.html">
-<script>(function(){{var m={json.dumps(mapping)},h=decodeURIComponent(location.hash.slice(1));location.replace("items.html#"+(m[h]||h||"{default}"));}})();</script>
-<meta http-equiv="refresh" content="0; url=items.html#{default}">
-<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="canonical" href="{href}">
+<script>(function(){{var m={json.dumps(mapping)},h=decodeURIComponent(location.hash.slice(1));location.replace("{href}#"+(m[h]||h||"{default}"));}})();</script>
+<meta http-equiv="refresh" content="0; url={href}#{default}">
+<link rel="stylesheet" href="{up}../assets/css/site.css">
 </head>
-<body class="gate"><main class="gate-in"><p>{msg} <a href="items.html#{default}">{title}</a>.</p></main></body>
+<body class="gate"><main class="gate-in"><p>{msg} <a href="{href}#{default}">{title}</a>.</p></main></body>
 </html>
 """
 
@@ -1465,18 +1516,6 @@ def page_bestiary(lang):
     return page(lang, "bestiary", "Bestiary" if lang == "en" else "Bestiario", body)
 
 
-# Equipo de cabeza por clase (2026-10-11, docs/CLASSES.md "Class visual identity"). Sólo apariencia.
-HEADGEAR = {
-    "foundry": L("A heavy welder's cap with a flipped-up welding lens glowing amber and a twin-filter respirator; anvil-and-hammer patch on the shoulder.",
-                 "Una gorra pesada de soldador con la lente levantada que brilla ámbar y un respirador de doble filtro; parche de yunque y martillo en el hombro."),
-    "drift": L("Expedition goggles with blue lenses over the cap and a sand scarf trailing over the left shoulder; chevron emblem.",
-               "Antiparras de expedición con lentes azules sobre la gorra y una bufanda de arena que cae sobre el hombro izquierdo; emblema de galón."),
-    "verdant": L("An organic filter mask with two seed-pod filters, fungal caps on the temple and two leaves at the crown; leaf emblem.",
-                 "Una máscara de filtro orgánica con dos filtros de vaina, hongos en la sien y dos hojas en la coronilla; emblema de hoja."),
-    "relay": L("A wrap-around violet visor and a headset with a mic boom and a glowing antenna tip; three-node network emblem.",
-               "Un visor violeta envolvente y un auricular con micrófono y la punta de la antena encendida; emblema de red de tres nodos."),
-}
-
 ATLAS_SIZES = {}
 
 
@@ -1517,8 +1556,8 @@ def lore_section(lang):
         more = f'<a class="textlink" href="{link}">{"Read more" if lang == "en" else "Leer más"} {svg("arrow")}</a>' if link else ""
         return (f'<article class="lore-e reveal" id="lore-{eid}"><p class="kicker">{e(kicker[lang])}</p><h3>{e(title[lang])}</h3>'
                 f'<p>{e(body[lang])}</p>{extra}{more}</article>')
-    civs = "".join(f'<a class="lore-civ" href="classes.html#{CLASS_KEY[cid]}" style="--c:{class_color(cid)}"><b>{e(name[lang])}</b>'
-                   f'<span>{e(CLASS_BY_ID[cid]["name"])} · {e(city)}</span><small>{e(line[lang])}</small></a>' for cid, name, city, line in LO.CIVS)
+    civs = "".join(f'<a class="lore-civ" href="operators.html#{OP.CHIPS[cid]["key"]}" style="--c:{chip_color(cid)}"><b>{e(name[lang])}</b>'
+                   f'<span>{e(civ_pattern(cid, lang))} · {e(city)}</span><small>{e(line[lang])}</small></a>' for cid, name, city, line in LO.CIVS)
     first = entry(*LO.ENTRIES[0])
     second = entry(*LO.ENTRIES[1], extra=f'<div class="lore-civs">{civs}</div>')
     rest = "".join(entry(*m) for m in LO.MORE)
@@ -1563,9 +1602,9 @@ def page_world(lang):
                     for img, n, d in TX.CONCEPT_REGIONS)
     cities = ""
     for cid, (city, line) in STORY[lang]["cities"].items():
-        cities += (f'<a class="city" href="classes.html#{CLASS_KEY[cid]}" style="--c:{class_color(cid)}"><span class="city-name">{e(city)}</span>'
-                   f'<span class="city-civ">{e(CLASS_BY_ID[cid]["name"])} · {e(CLASSES[cid]["title"][lang])}</span><span class="city-line">{e(line)}</span></a>')
-    machines = "".join(f'<figure class="machine" style="--c:{class_color(cid)}"><img src="../assets/img/concept/{img}.jpg" alt="{n}" loading="lazy"><figcaption><b>{n}</b><span>{e(CLASS_BY_ID[cid]["name"])} · {e(d[lang])}</span></figcaption></figure>'
+        cities += (f'<a class="city" href="operators.html#{OP.CHIPS[cid]["key"]}" style="--c:{chip_color(cid)}"><span class="city-name">{e(city)}</span>'
+                   f'<span class="city-civ">{e(OP.CHIPS[cid]["civ"][lang])} · {e(civ_pattern(cid, lang))}</span><span class="city-line">{e(line)}</span></a>')
+    machines = "".join(f'<figure class="machine" style="--c:{chip_color(cid)}"><img src="../assets/img/concept/{img}.jpg" alt="{n}" loading="lazy"><figcaption><b>{n}</b><span>{e(OP.CHIPS[cid]["civ"][lang])} · {e(d[lang])}</span></figcaption></figure>'
                        for img, n, cid, d in TX.MACHINES)
     content = (lore_section(lang)
                + section_title("route", "The way down" if lang == "en" else "El camino hacia abajo", "The starting region" if lang == "en" else "La región inicial",
@@ -1624,7 +1663,7 @@ def page_manual(lang):
                       for lv in (1, 2, 5, 10, 15, 20, 30, 40, 60, 100))
     mob_xp = {n["id"]: n.get("xp", 0) for n in NPCS}
     xps = num(CM.XP_PER_ATTACK_SECOND, lang)
-    fc = CLASS_BY_ID["class.foundry"]["combat_coefficients"]
+    ob = OP.body()
     skill_rows = "".join(f'<tr><td>{lv}</td><td class="n">{num(skill_xp_for(lv), lang)}</td><td class="n">{fight_time(skill_xp_for(lv) / CM.XP_PER_ATTACK_SECOND, lang)}</td><td class="n">+{lv - 1}%</td></tr>'
                          for lv in (2, 5, 10, 20, 35, 50, 70, 100))
     fam_list = "".join(f'<li><b>{e(FAMILIES[f][lang])}</b><span>{e(FAMILY_DESC[f][lang])}</span></li>' for f in FAMILIES)
@@ -1636,28 +1675,29 @@ def page_manual(lang):
 {section_title('controls', 'Keyboard & mouse' if en else 'Teclado y mouse', 'Controls' if en else 'Controles')}
 <div class="keys">{keys}</div>
 
-{section_title('attributes', 'Character' if en else 'Personaje', 'Attributes' if en else 'Atributos',
-               'Four attributes, set by your class. Level does not inflate them: your gear and your training do the growing.' if en
-               else 'Cuatro atributos, definidos por tu clase. El nivel no los infla: crecen tu equipo y tu entrenamiento.')}
+{section_title('operator', 'Character' if en else 'Personaje', 'The operator' if en else 'El operador',
+               'There are no classes: every operator has the same body. Your look is cosmetic, your gear sets damage, defence and speed, and the power chip in MOD I sets C.' if en
+               else 'No hay clases: todo operador tiene el mismo cuerpo. Tu aspecto es sólo estético, tu equipo define el daño, la defensa y la velocidad, y el chip de poder en MOD I define la C.')}
 <div class="cls-grid">
-  <div class="panel"><dl class="kv kv-col">{''.join(f'<div><dt>{e(ATTRS[a][lang])}</dt><dd>{e(ATTR_DESC[a][lang])}</dd></div>' for a in ATTRS)}</dl></div>
   <div class="panel formula">
     <p class="kicker">{'How it adds up' if en else 'Cómo se calcula'}</p>
-    <p><b>{u('health', lang)}</b> = 76 + 4 × {ATTRS['endurance'][lang]}</p>
-    <p><b>{u('stamina', lang)}</b> = 5 × {ATTRS['endurance'][lang]}</p>
-    <p><b>{'Attribute bonus' if en else 'Bono de atributo'}</b> = +1.5% {'per point above 10 (−25% … +25%)' if en else 'por punto sobre 10 (−25% … +25%)'}</p>
-    <p><b>{'Melee' if en else 'Cuerpo a cuerpo'}</b> {'uses' if en else 'usa'} {ATTRS['might'][lang]} · <b>{'Ranged' if en else 'A distancia'}</b> {'uses' if en else 'usa'} {ATTRS['precision'][lang]}</p>
-    <p><b>{'Power cost' if en else 'Costo de poderes'}</b> −1.5% {'per' if en else 'por'} {ATTRS['technology'][lang]} {'above 10 (max −30%)' if en else 'sobre 10 (máx. −30%)'}</p>
+    <p><b>{u('health', lang)}</b> = {ob['health']} + {ob['health_lvl']} × ({u('level', lang).lower()} − 1)</p>
+    <p><b>{u('carry', lang)}</b> = {num(int(ob['carry']), lang)} kg + {num(ob['carry_lvl'], lang)} kg × ({u('level', lang).lower()} − 1) {'+ backpack' if en else '+ mochila'}</p>
+    <p><b>{u('energy', lang)}</b> = {num(int(ob['energy']), lang)} × {'level factor × cell rating / 100' if en else 'factor de nivel × potencia de la celda / 100'}</p>
+    <p><b>{u('move_speed', lang)}</b> = {num(ob['speed'], lang)} m/s × {'gear (−25% … +15%)' if en else 'equipo (−25% … +15%)'}</p>
   </div>
+  <div class="panel"><p>{'Pick an accent and a headgear when you create your operator. Old Brannock lets you take one of four power chips from the case beside the newcomer crates: Bastion, Long Shot, Bloom or Overload. It goes in MOD I; swap it out of combat.' if en
+      else 'Al crear tu operador elegís un acento y un equipo de cabeza. El viejo Brannock te deja llevar uno de los cuatro chips de poder del estuche que está junto a los cajones de recién llegados: Bastion, Long Shot, Bloom u Overload. Va en MOD I; cambialo fuera de combate.'}</p>
+    <a class="textlink" href="operators.html">{u('meet_operators', lang)} {svg('arrow')}</a></div>
 </div>
 
 {section_title('combat', 'Combat' if en else 'Combate', 'Damage & defense' if en else 'Daño y defensa')}
 <div class="cls-grid">
   <div class="panel formula">
     <p class="kicker">{'Your hit' if en else 'Tu golpe'}</p>
-    <p class="eq">{'weapon base × class coefficient × attribute bonus × skill bonus × ammo × (1 + trait %)' if en else 'base del arma × coeficiente de clase × bono de atributo × bono de habilidad × munición × (1 + rasgo %)'}</p>
-    <p>{f'Each class has a melee, ranged, ability and defense coefficient. Foundry swings at ×{num(fc["melee"], lang)} but shoots at ×{num(fc["ranged"], lang)}; Drift is the reverse. Each weapon skill adds its trait as a percentage (Heat, Ambush, Range, Suppression, Overcharge, Crush).' if en
-        else f'Cada clase tiene un coeficiente cuerpo a cuerpo, a distancia, de habilidad y de defensa. La Forja golpea a ×{num(fc["melee"], lang)} pero dispara a ×{num(fc["ranged"], lang)}; La Deriva, al revés. Cada habilidad de arma suma su rasgo como porcentaje (Calor, Emboscada, Alcance, Supresión, Sobrecarga, Aplastar).'}</p>
+    <p class="eq">{'weapon base × skill & level bonus × ammo × (1 + trait %)' if en else 'base del arma × bono de habilidad y nivel × munición × (1 + rasgo %)'}</p>
+    <p>{'Every operator hits the same with the same weapon. Each weapon skill adds its trait as a percentage (Heat, Ambush, Range, Suppression, Overcharge, Crush); Long Shot and Overload multiply one hit.' if en
+        else 'Todo operador pega igual con la misma arma. Cada habilidad de arma suma su rasgo como porcentaje (Calor, Emboscada, Alcance, Supresión, Sobrecarga, Aplastar); Long Shot y Overload multiplican un golpe.'}</p>
     <a class="textlink" href="items.html#calculator">{u('calc_title', lang)} {svg('arrow')}</a>
   </div>
   <div class="panel formula">
@@ -1665,7 +1705,8 @@ def page_manual(lang):
     <p class="eq">{'reduction = rating ÷ (rating + 100), max 75%' if en else 'reducción = valor ÷ (valor + 100), máx. 75%'}</p>
     <p>{'Armor counts against physical damage, resistance against everything else. 100 armor halves a physical hit.' if en
         else 'La armadura cuenta contra el daño físico y la resistencia contra todo lo demás. 100 de armadura reduce un golpe físico a la mitad.'}</p>
-    <p>{'Foundry starts at 63 armor (−39%). Relay starts at 3.' if en else 'La Forja empieza con 63 de armadura (−39%). La Red empieza con 3.'}</p>
+    <p>{f'Everyone starts at {num(int(ob["armor"]), lang)} armor and {num(int(ob["res"]), lang)} resistance; the rest is gear. A full plate set is the most you can wear, and the slowest you can walk.' if en
+        else f'Todos arrancan con {num(int(ob["armor"]), lang)} de armadura y {num(int(ob["res"]), lang)} de resistencia; el resto es equipo. Un juego de placas completo es lo máximo que podés llevar, y lo más lento que podés caminar.'}</p>
   </div>
 </div>
 
@@ -1690,14 +1731,14 @@ def page_manual(lang):
 </div>
 
 {section_title('skills', 'Training' if en else 'Entrenamiento', 'Weapon skills' if en else 'Habilidades de arma',
-               'Skills belong to weapon families, not classes. Every hit that lands trains the family of the weapon that dealt it.' if en
-               else 'Las habilidades pertenecen a familias de armas, no a clases. Cada golpe que conectás entrena la familia del arma que lo dio.')}
+               'Skills belong to weapon families. Every hit that lands trains the family of the weapon that dealt it, at the same rate for everyone.' if en
+               else 'Las habilidades pertenecen a familias de armas. Cada golpe que conectás entrena la familia del arma que lo dio, al mismo ritmo para todos.')}
 <div class="cls-grid">
   <div class="panel"><ul class="fams">{fam_list}</ul></div>
   <div class="panel">
-    <p>{f'Skills train by time, not by hits: every weapon earns {xps} skill XP per second of attacking (a slow hammer blow is worth more than a quick knife cut), 8 per hit blocked with a shield. Your class affinity multiplies it (×1.5 for its specialties, ×0.5 for families it has no feel for). Each skill level adds +1% damage with that family, up to level 100. Every level costs 12.5% more than the one before (Tibia\'s curve): skill 10 takes about 20 minutes of fighting, 35 about ten hours, 70 is a long-term goal. From Tier 2 a weapon also asks for its skill: {", ".join(f"T{i + 1} {v}" for i, v in enumerate(CM.TIER_SKILL) if i > 0)}.' if en
-        else f'Las habilidades se entrenan por tiempo, no por golpes: toda arma da {xps} XP de habilidad por segundo de ataque (un golpe lento de martillo vale más que un corte rápido de cuchillo), 8 por golpe bloqueado con escudo. La afinidad de tu clase lo multiplica (×1,5 en sus especialidades, ×0,5 en las familias que no domina). Cada nivel suma +1% de daño con esa familia, hasta el nivel 100. Cada nivel cuesta un 12,5% más que el anterior (la curva de Tibia): la habilidad 10 lleva unos 20 minutos de pelea, la 35 unas diez horas, la 70 es una meta de largo plazo. Desde el rango 2 un arma también pide su habilidad: {", ".join(f"T{i + 1} {v}" for i, v in enumerate(CM.TIER_SKILL) if i > 0)}.'}</p>
-    <div class="tablewrap"><table class="data compact"><thead><tr><th>{'Skill' if en else 'Nivel'}</th><th>{'Total XP' if en else 'XP total'}</th><th>{'Fighting at ×1' if en else 'Pelea a ×1'}</th><th>{u('damage', lang)}</th></tr></thead><tbody>{skill_rows}</tbody></table></div>
+    <p>{f'Skills train by time, not by hits: every weapon earns {xps} skill XP per second of attacking (a slow hammer blow is worth more than a quick knife cut), 8 per hit blocked with a shield, the same for every operator and every family. Each skill level adds +1% damage with that family, up to level 100. Every level costs 12.5% more than the one before (Tibia\'s curve): skill 10 takes about 20 minutes of fighting, 35 about ten hours, 70 is a long-term goal. From Tier 2 a weapon also asks for its skill: {", ".join(f"T{i + 1} {v}" for i, v in enumerate(CM.TIER_SKILL) if i > 0)}.' if en
+        else f'Las habilidades se entrenan por tiempo, no por golpes: toda arma da {xps} XP de habilidad por segundo de ataque (un golpe lento de martillo vale más que un corte rápido de cuchillo), 8 por golpe bloqueado con escudo, igual para todo operador y toda familia. Cada nivel suma +1% de daño con esa familia, hasta el nivel 100. Cada nivel cuesta un 12,5% más que el anterior (la curva de Tibia): la habilidad 10 lleva unos 20 minutos de pelea, la 35 unas diez horas, la 70 es una meta de largo plazo. Desde el rango 2 un arma también pide su habilidad: {", ".join(f"T{i + 1} {v}" for i, v in enumerate(CM.TIER_SKILL) if i > 0)}.'}</p>
+    <div class="tablewrap"><table class="data compact"><thead><tr><th>{'Skill' if en else 'Nivel'}</th><th>{'Total XP' if en else 'XP total'}</th><th>{'Time fighting' if en else 'Tiempo de pelea'}</th><th>{u('damage', lang)}</th></tr></thead><tbody>{skill_rows}</tbody></table></div>
     <p class="note">{'Shielding: 8% damage reduction with a shield, +0.2% per level, up to 40%.' if en else 'Escudos: 8% de reducción con escudo, +0,2% por nivel, hasta 40%.'}</p>
   </div>
 </div>
@@ -1711,15 +1752,15 @@ def page_manual(lang):
   <div class="panel"><p class="eq">{'total XP for level L = 50/3 · (L³ − 6L² + 17L − 12)' if en else 'XP total para el nivel L = 50/3 · (L³ − 6L² + 17L − 12)'}</p>
   <p>{f'Level 40 takes {num(GD.total_xp(40), lang)} XP in total. A Crawler is worth {mob_xp.get("npc.burrowborn_crawler")}, a Ravager {mob_xp.get("npc.burrowborn_ravager")}, a Dragon {mob_xp.get("npc.dragon")}.' if en else f'El nivel 40 requiere {num(GD.total_xp(40), lang)} XP en total. Un Crawler vale {mob_xp.get("npc.burrowborn_crawler")}; un Ravager, {mob_xp.get("npc.burrowborn_ravager")}; un Dragon, {mob_xp.get("npc.dragon")}.'}</p>
   <a class="textlink" href="wiki/experience.html">{'XP calculator & kill XP' if en else 'Calculadora de XP y XP por criatura'} {svg('arrow')}</a>
-  <p>{'Gear can also ask for a minimum level or attribute. The class never locks an item.' if en else 'El equipo también puede pedir un nivel o atributo mínimo. La clase nunca bloquea un objeto.'}</p>
+  <p>{'Gear can also ask for a minimum level or skill. No item is locked to a kind of operator.' if en else 'El equipo también puede pedir un nivel o una habilidad mínima. Ningún objeto está reservado a un tipo de operador.'}</p>
   <p>{'Every award shows where it came from: a pale-gold +N XP rises over the creature that gave it (cyan, with PARTY SHARE, for a party split; over you for a quest reward).' if en
       else 'Cada premio muestra de dónde salió: un +N XP dorado pálido sube sobre la criatura que lo dio (celeste, con PARTY SHARE, si es reparto de grupo; sobre vos si es premio de una misión).'}</p></div>
 </div>
 
 {section_title('light', 'Survival' if en else 'Supervivencia', 'Light & energy' if en else 'Luz y energía')}
 <div class="cls-grid">
-  <div class="panel"><p>{'Your energy pool is your class × your level × your battery: it grows 1.5% per level, and better cells (Tiers I–VI) multiply it. The lantern drains it every second it is on, and Dash, powers and energy weapons spend it too. When it hits zero, the light goes out.' if en
-      else 'Tu reserva de energía es tu clase × tu nivel × tu batería: crece un 1,5% por nivel y las mejores celdas (rangos I–VI) la multiplican. La linterna la consume cada segundo que está encendida, y el Dash, los poderes y las armas de energía también gastan. Cuando llega a cero, la luz se apaga.'}</p>
+  <div class="panel"><p>{'Your energy pool is the operator core × your level × your battery: it grows 1.5% per level, and better cells (Tiers I–VI) multiply it. The lantern drains it every second it is on, and Dash, powers and energy weapons spend it too. When it hits zero, the light goes out.' if en
+      else 'Tu reserva de energía es el núcleo del operador × tu nivel × tu batería: crece un 1,5% por nivel y las mejores celdas (rangos I–VI) la multiplican. La linterna la consume cada segundo que está encendida, y el Dash, los poderes y las armas de energía también gastan. Cuando llega a cero, la luz se apaga.'}</p>
       <p>{'Out of combat, spare cells feed the worn one (the least-charged spare first); with no spares a slow natural trickle still brings energy back. In a fight, use a spare from its number key to quick-charge 30% of the pool at once, like a mana potion.' if en
       else 'Fuera de combate, las celdas de repuesto alimentan a la puesta (primero la de repuesto menos cargada); sin repuestos, un goteo natural lento igual devuelve energía. En una pelea, usá un repuesto con su tecla numérica para una carga rápida del 30% de la reserva de golpe, como una poción de maná.'}</p>
       <a class="textlink" href="wiki/batteries.html">{'Batteries, tiers & quick-charge' if en else 'Baterías, rangos y carga rápida'} {svg('arrow')}</a>
@@ -1738,8 +1779,8 @@ def page_manual(lang):
 </div>
 
 {section_title('carry', 'Logistics' if en else 'Logística', 'Carry weight' if en else 'Peso de carga')}
-<div class="panel"><p>{'Everything has weight: what you wear and what you haul. Foundry starts with 80 kg of carry and gains 2.5 per level; Relay starts with 45. A backpack adds 20 cells that travel with it and +15 kg. Drop the pack, and everything in it stays with the pack.' if en
-     else 'Todo pesa: lo que vestís y lo que acarreás. La Forja empieza con 80 kg de carga y suma 2,5 por nivel; La Red empieza con 45. Una mochila suma 20 celdas que viajan con ella y +15 kg. Si soltás la mochila, todo lo que tiene se queda con ella.'}</p></div>
+<div class="panel"><p>{f'Everything has weight: what you wear and what you haul. Every operator starts with {num(int(ob["carry"]), lang)} kg of carry and gains {num(ob["carry_lvl"], lang)} per level. A backpack adds 20 cells that travel with it and +15 kg; the Hauler Frame carries more and slows you down. Drop the pack, and everything in it stays with the pack.' if en
+     else f'Todo pesa: lo que vestís y lo que acarreás. Todo operador arranca con {num(int(ob["carry"]), lang)} kg de carga y suma {num(ob["carry_lvl"], lang)} por nivel. Una mochila suma 20 celdas que viajan con ella y +15 kg; el Hauler Frame carga más y te frena. Si soltás la mochila, todo lo que tiene se queda con ella.'}</p></div>
 
 
 {section_title('touch', 'Phones & tablets' if en else 'Teléfonos y tablets', 'Playing on touch' if en else 'Jugar en pantalla táctil')}
@@ -1755,7 +1796,7 @@ def page_manual(lang):
      else 'Windows: si el juego se cierra apenas arranca, abrilo de nuevo. Cuando Vulkan falla antes del título, el juego se pasa solo a DirectX 12 para siempre en esa PC y se vuelve a abrir una vez (nunca entra en un bucle). También podés elegirlo vos: Settings › Graphics › GRAPHICS API (AUTO, VULKAN o DIRECTX 12, sólo en Windows). La línea de abajo dice qué está corriendo ahora; un cambio se aplica la próxima vez que abras el juego.'}</p></div>
 """
     entries = [("first", "First descent" if en else "Primer descenso"), ("controls", "Controls" if en else "Controles"),
-               ("attributes", "Attributes" if en else "Atributos"), ("combat", "Combat" if en else "Combate"), ("aiming", "Aiming" if en else "Puntería"),
+               ("operator", "The operator" if en else "El operador"), ("combat", "Combat" if en else "Combate"), ("aiming", "Aiming" if en else "Puntería"),
                ("skills", "Weapon skills" if en else "Habilidades"), ("levels", "Levels" if en else "Niveles"),
                ("light", "Light" if en else "Luz"), ("drilling", "Drilling" if en else "Perforación"), ("carry", "Carry" if en else "Carga"),
                ("touch", "Touch" if en else "Táctil"), ("help", "Troubleshooting" if en else "Problemas")]
@@ -1808,7 +1849,7 @@ def root_index():
 
 # Lo que --sync copia del repo del juego (2026-10-10): entidades, mundo, dialogos, misiones y las reglas en .gd
 # (se leen las constantes, nunca se copian a mano).
-SYNC_ENTITIES = ("classes", "items", "npcs", "materials", "factions", "discoveries", "vehicles")
+SYNC_ENTITIES = ("appearance", "items", "npcs", "materials", "factions", "discoveries", "vehicles")
 SYNC_FILES = {
     "data/world/world_map.json": "world/world_map.json",
     "data/world/respawn_hubs.json": "world/respawn_hubs.json",
@@ -1822,6 +1863,9 @@ SYNC_FILES = {
     "server/death_penalty.gd": "rules/death_penalty.gd",
     # Geology (2026-12-25): the skill curve and the bench rules (wiki_mech.page_assay).
     "shared/gameplay/geology_rules.gd": "rules/geology_rules.gd",
+    # Operators (0.10.0, 2026-12-26): power chips, gear speed (operators page, wiki_mech).
+    "shared/gameplay/power_chips.gd": "rules/power_chips.gd",
+    "shared/gameplay/movement_rules.gd": "rules/movement_rules.gd",
 }
 # Tiendas, casas y plantillas de excavacion (Fases 3-7, 2026-10-23): los lee el wiki (comercio, casas, excavaciones).
 SYNC_DIRS = {"data/world/sets": "world/sets", "data/dialog": "dialog", "data/quests": "quests",
@@ -1845,7 +1889,7 @@ SYNC_CONSTANTS = [
     ("shared/gameplay/drone_rules.gd", "BLAST_EDGE_FACTOR"), ("shared/gameplay/drone_rules.gd", "TARGET_MEMORY"),
     ("shared/gameplay/execution_rules.gd", "EXECUTE_HEALTH_RATIO"),
     # Energia (2026-11-03): pozos por nivel, alimentacion de repuestos, goteo natural, carga rapida, eficiencia.
-    ("shared/gameplay/energy_rules.gd", "LEVEL_GROWTH"), ("shared/gameplay/energy_rules.gd", "FEED_FRACTION"),
+    ("shared/gameplay/energy_rules.gd", "OPERATOR_CORE"), ("shared/gameplay/energy_rules.gd", "LEVEL_GROWTH"), ("shared/gameplay/energy_rules.gd", "FEED_FRACTION"),
     ("shared/gameplay/energy_rules.gd", "TRICKLE_FRACTION"), ("shared/gameplay/energy_rules.gd", "HIT_DRAIN"),
     ("shared/gameplay/energy_rules.gd", "QUICK_CHARGE_FRACTION"), ("shared/gameplay/energy_rules.gd", "QUICK_CHARGE_EXHAUST"),
     ("shared/gameplay/energy_rules.gd", "MAX_EFFICIENCY"), ("shared/gameplay/energy_rules.gd", "EFFICIENCY_FULL_SKILL"),
@@ -1921,10 +1965,10 @@ def manifest(lang):
 def main():
     if "--sync" in sys.argv:
         sync()
-        global CLASSES_DATA, ITEMS, NPCS, MATS, FACTIONS
-        CLASSES_DATA, ITEMS, NPCS, MATS, FACTIONS = load()
+        global ITEMS, NPCS, MATS, FACTIONS
+        ITEMS, NPCS, MATS, FACTIONS = load()
     ATLAS_SIZES.update(AT.write_all())
-    builders = {"index": page_index, "story": page_story, "classes": page_classes, "items": page_items,
+    builders = {"index": page_index, "story": page_story, "operators": page_operators, "items": page_items,
                 "resources": page_resources, "bestiary": page_bestiary, "world": page_world, "manual": page_manual, "news": page_news}
     for lang in LANGS:
         os.makedirs(os.path.join(ROOT, lang), exist_ok=True)
@@ -1936,6 +1980,11 @@ def main():
                 fh.write(redirect_page(lang, old))
         with open(os.path.join(ROOT, lang, "manifest.webmanifest"), "w") as fh:
             fh.write(manifest(lang))
+        # Wiki: la vieja pagina de mecanicas "Clases" (2026-10-11) salta a "Operadores" (0.10.0).
+        os.makedirs(os.path.join(ROOT, lang, "wiki"), exist_ok=True)
+        with open(os.path.join(ROOT, lang, "wiki", "classes.html"), "w") as fh:
+            fh.write(redirect_page(lang, "wiki/classes", up="../", target="operators", default="chips",
+                                   mapping={"classes": "chips", "choose": "chips", "starters": "chips"}))
     with open(os.path.join(ROOT, "index.html"), "w") as fh:
         fh.write(root_index())
     import wiki as WK

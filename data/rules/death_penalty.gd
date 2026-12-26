@@ -9,7 +9,8 @@ extends RefCounted
 #   - The worn backpack ALWAYS drops, with everything in it, into the remains at the death spot.
 #   - Extra drops: with EXTRA_DROP_CHANCE one more item, then with SECOND_DROP_CHANCE a second, each picked uniformly
 #     from the worn items in EXTRA_DROP_SLOTS and the non-empty, non-bag pouch cells (a whole stack). The battery and
-#     the tool (drill) never drop: they are what gets an operator back on their feet.
+#     the tool (drill) never drop: they are what gets an operator back on their feet. Nor does the worn power chip
+#     (MOD I; MOD II is locked) since 2026-12-26 (docs/design/OPERATORS.md §4.3); spare chips in the bag drop with it.
 
 const XP_LOSS_FRACTION := 0.10
 const SKILL_XP_LOSS_FRACTION := 0.05
@@ -18,7 +19,7 @@ const SECOND_DROP_CHANCE := 0.25
 const EXTRA_DROP_SLOTS := [
 	EquipmentLoadout.SLOT_HEAD, EquipmentLoadout.SLOT_CHEST, EquipmentLoadout.SLOT_ARMS, EquipmentLoadout.SLOT_LEGS,
 	EquipmentLoadout.SLOT_BOOTS, EquipmentLoadout.SLOT_PRIMARY_WEAPON, EquipmentLoadout.SLOT_SECONDARY_WEAPON,
-	EquipmentLoadout.SLOT_LIGHT, EquipmentLoadout.SLOT_MODIFICATION_1, EquipmentLoadout.SLOT_MODIFICATION_2,
+	EquipmentLoadout.SLOT_LIGHT,
 ]
 ## Seconds the remains stay in the world before they (and whatever is still in them) crumble away.
 const CORPSE_DECAY_SECONDS := 1800.0
@@ -40,7 +41,7 @@ static func skills_after_death(skills: Dictionary) -> Dictionary:
 ## The character after a death, built on copies: {inventory, equipment, experience, skills, corpse_cells, items,
 ## skill_losses, xp_lost}. corpse_cells go into the remains (the backpack first, as a bag cell with its contents);
 ## items/skill_losses feed the DeathReport. rng decides the extra drops (seed it for tests).
-static func apply(inventory: PlayerInventory, equipment: EquipmentLoadout, total_xp: int, skills: Dictionary, rng: RandomNumberGenerator, class_id: String = "class.foundry") -> Dictionary:
+static func apply(inventory: PlayerInventory, equipment: EquipmentLoadout, total_xp: int, skills: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
 	var next_inventory := inventory.copy()
 	var next_equipment := equipment.copy()
 	var corpse_cells: Array = []
@@ -85,7 +86,7 @@ static func apply(inventory: PlayerInventory, equipment: EquipmentLoadout, total
 	var next_level := RpgRules.level_for_total_xp(next_xp)
 	for slot in EquipmentLoadout.SLOT_ORDER:
 		var worn_id := next_equipment.get_item(slot)
-		if worn_id.is_empty() or RpgRules.meets_requirements(ItemDefinition.load_by_id(worn_id), class_id, next_level, next_skills):
+		if worn_id.is_empty() or RpgRules.meets_requirements(ItemDefinition.load_by_id(worn_id), next_level, next_skills):
 			continue
 		next_equipment.slots.erase(slot)
 		var cell := {"item_id": worn_id, "quantity": 1}

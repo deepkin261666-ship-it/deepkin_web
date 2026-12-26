@@ -1,0 +1,19 @@
+{
+  "id": "item.weapon.aether_spark_revolver",
+  "display_name": "Aether Spark Revolver",
+  "equipment_slot": "primary_weapon",
+  "description": "A six-chamber sidearm from an Aether workshop. Fires ordinary Field Rounds; the spark is only the name. One-handed, so a shield still fits.",
+  "visual_id": "visual.weapon.aether_spark_revolver",
+  "weapon_type": "ranged",
+  "weapon_family": "skill.firearms",
+  "hands": 1,
+  "ammo_item_id": "item.ammunition.field_round",
+  "gear_tier": 1,
+  "properties": {
+    "base_damage": 13,
+    "attack_interval": 0.85,
+    "attack_range": 8.0,
+    "aim_width": 1.2
+  },
+  "weight": 1.4
+}

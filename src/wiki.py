@@ -10,15 +10,16 @@ import os
 import re
 
 import combat_math as CM
+import operators as OP
 import gdconst as G
 import slugs as S
 import texts as TX
 import worldmap as WM
-from i18n import ATTRS, CLASSES as CLASS_TXT, FACTION as FACTION_TXT, FAMILIES, FAMILY_DESC, ITEM_EN_FALLBACK, ITEM_ES, SLOTS, TRAITS, L
+from i18n import ATTRS, FACTION as FACTION_TXT, FAMILIES, FAMILY_DESC, ITEM_EN_FALLBACK, ITEM_ES, SLOTS, TRAITS, L
 from i18n import MOBS as MOB_TXT
 from wiki_i18n import (ABILITY_SHAPE, BILLBOARDS, CATS, FACTION_ES, LURE, MOB_ES, MOB_SHOTS, OWN_SERVICE, POSE, QUEST_ES, ROLES, SERVICE_STALL, SIGN_DISTRICT, W)
 from worldmap import floor_label
-from wiki_es_p8 import FACTION_ES_P8, HABITAT_EN, ITEM_ES_P8, MOB_ES_P8, QUEST_ES_P8, ZONE_SUMMARY_ES
+from wiki_es_p8 import FACTION_ES_P8, ITEM_ES_P8, MOB_ES_P8, QUEST_ES_P8
 
 # Fase 8 (2026-10-23): textos en español del contenido nuevo (src/wiki_es_p8.py).
 ITEM_ES.update(ITEM_ES_P8)
@@ -59,13 +60,8 @@ MATS = {d["id"]: d for d in _load_dir("materials")}
 DISCS = {d["id"]: d for d in _load_dir("discoveries")}
 VEHICLES = _load_dir("vehicles")
 FACTIONS = {f["id"]: f for f in (jload("factions/factions.json") or {"factions": []})["factions"]}
-CLASSES = (jload("classes/classes.json") or {"classes": []})["classes"]
-CLASS_BY_ID = {c["id"]: c for c in CLASSES}
-CLASS_KEY = {c["id"]: c["id"].split(".")[-1] for c in CLASSES}
+LOOK = jload("appearance/appearance.json") or {"accents": [], "headgear": []}  # 0.10.0: the operator look (accent, headgear)
 WORLD = jload("world/world_map.json") or {"zones": [], "connections": []}
-for _z in WORLD["zones"]:
-    if _z["id"] in ZONE_SUMMARY_ES:
-        _z["summary"]["es"] = ZONE_SUMMARY_ES[_z["id"]]
 ZONES = {z["id"]: z for z in WORLD["zones"]}
 REGIONS = {r["id"]: r for r in WORLD.get("regions", [])}
 REGION = jload("starting_region.json") or {"floors": [], "transitions": [], "entities": [], "spawn_groups": [], "discoveries": []}
@@ -170,15 +166,15 @@ def zone_signs(zone_id):
     return out
 
 
-PEOPLE = {}  # id -> {id, name, role, zone, pos, class, pose, lines, dialog}
+PEOPLE = {}  # id -> {id, name, role, zone, pos, look, pose, lines, dialog} (look: 0.10.0 accent + headgear)
 for _zid, _fl in FLOORS.items():
     for _w in _fl.get("workers", []):
-        PEOPLE[_w["id"]] = {"id": _w["id"], "zone": _zid, "pos": _w["position"], "class": _w.get("class"), "pose": _w.get("pose"), "kind": "worker"}
+        PEOPLE[_w["id"]] = {"id": _w["id"], "zone": _zid, "pos": _w["position"], "look": _w.get("look"), "pose": _w.get("pose"), "kind": "worker"}
     for _n in _fl.get("npcs", []):
-        PEOPLE[_n["id"]] = {"id": _n["id"], "zone": _zid, "pos": _n["position"], "class": _n.get("class"), "pose": _n.get("pose"),
+        PEOPLE[_n["id"]] = {"id": _n["id"], "zone": _zid, "pos": _n["position"], "look": _n.get("look"), "pose": _n.get("pose"),
                             "kind": "npc", "raw_name": _n.get("name", ""), "dialog": _n.get("dialog")}
 for _sid, _sp in SPEAKERS.items():
-    p = PEOPLE.setdefault(_sid, {"id": _sid, "zone": None, "pos": None, "class": None, "pose": None, "kind": "speaker"})
+    p = PEOPLE.setdefault(_sid, {"id": _sid, "zone": None, "pos": None, "look": None, "pose": None, "kind": "speaker"})
     p["raw_name"] = _sp.get("name", p.get("raw_name", ""))
     p["lines"] = _sp.get("lines", [])
     p["own_services"] = _sp.get("services", [])
@@ -245,7 +241,7 @@ _urls = [e.url for e in REG.values()]
 assert len(_urls) == len(set(_urls)), "duplicate wiki slugs"
 
 MECH = {  # paginas de mecanicas: slug -> clave de titulo
-    "experience": "m_experience", "death": "m_death", "skills": "m_skills", "classes": "m_classes",
+    "experience": "m_experience", "death": "m_death", "skills": "m_skills", "operators": "m_operators",
     "vehicles": "m_vehicles", "currency": "m_currency", "fuel": "m_fuel", "computers": "m_computers",
 }
 
@@ -293,8 +289,6 @@ def _aliases():
             out.append((d["name"]["en"], url))
             if d["name"]["en"].startswith("The "):
                 out.append((d["name"]["en"][4:], url))
-    for c in CLASSES:
-        out.append((c["name"].title(), "classes.html#" + CLASS_KEY[c["id"]]))
     seen, uniq = set(), []
     for a, u in sorted(out, key=lambda x: -len(x[0])):
         if a and a not in seen and len(a) > 2:
@@ -396,24 +390,23 @@ def _derive():
                 found.setdefault(y["item_id"], []).append(("drill", zid, y.get("quantity", 1), s["content_id"]))
     for c in ITEMS.values():
         for entry in c.get("crate_loot", []):
+            if isinstance(entry, dict) and entry.get("one_of"):
+                # 0.10.0: {"one_of": [...], "chance": p} gives one random item of the list (the Warlord's chip).
+                for iid in entry["one_of"]:
+                    found.setdefault(iid, []).append(("crate", c["id"], 1, ("one_of", float(entry.get("chance", 1.0)), len(entry["one_of"]))))
+                continue
             iid = entry["item"] if isinstance(entry, dict) else entry
             qty = entry.get("quantity", 1) if isinstance(entry, dict) else 1
-            if iid == "$starting_weapon":
-                for cl in CLASSES:
-                    for v in cl["variants"]:
-                        found.setdefault(v["weapon_id"], []).append(("crate", c["id"], 1, (cl["id"], v["id"])))
-            elif iid == "$starting_ammo":
-                ammo = CONST.get("STARTER_AMMUNITION_ID")
-                if ammo:
-                    found.setdefault(ammo, []).append(("crate", c["id"], CONST.get("STARTER_AMMUNITION_CRATE_QUANTITY", 1), "ranged"))
-            else:
-                found.setdefault(iid, []).append(("crate", c["id"], qty, None))
-    # VDI excavation reward caches (2026-11-03): each loot entry rolls only on floors of its tier band.
+            found.setdefault(iid, []).append(("crate", c["id"], qty, None))
+    # VDI excavation reward caches (2026-11-03): each loot entry rolls only on floors of its tier band. A "one_of" entry
+    # (0.10.0, the power chips) gives one random item of its list; extra gets a third value, "one_of".
     for f in sorted(glob.glob(os.path.join(ROOT, "data", "excavation", "templates", "*.json"))):
         tpl = json.load(open(f))
         for entry in (tpl.get("rewards") or {}).get("loot", []):
-            found.setdefault(entry["item"], []).append(("cache", tpl.get("id", ""), float(entry.get("chance", 1.0)),
-                                                        (int(entry.get("min_tier", 1)), entry.get("max_tier"))))
+            tiers = (int(entry.get("min_tier", 1)), entry.get("max_tier"))
+            for iid in entry.get("one_of") or [entry["item"]]:
+                found.setdefault(iid, []).append(("cache", tpl.get("id", ""), float(entry.get("chance", 1.0)),
+                                                  tiers + (("one_of",) if entry.get("one_of") else ())))
     # Geologia (2026-12-25): geodas al perforar (por material), lo que sale de un banco de ensayo y premios de misiones.
     for m in MATS.values():
         g = m.get("geode")
@@ -440,7 +433,7 @@ FOUND, DROPPED, ZONE_MOBS, DRILL = _derive()
 
 def cache_tiers(extra, lang):
     """Tier band of a cache entry: '3–4', or '8+' when it has no upper tier."""
-    lo, hi = extra
+    lo, hi = extra[0], extra[1]
     return f"{n(lo, lang)}–{n(hi, lang)}" if hi else f"{n(lo, lang)}+"
 
 
@@ -577,11 +570,12 @@ def rng(a, b, lang, unit=""):
     return (n(a, lang) if a == b else f"{n(a, lang)}–{n(b, lang)}") + unit
 
 
-def class_chip(cid, lang):
-    c = CLASS_BY_ID.get(cid)
-    if not c:
+def chip_chip(cid, lang):
+    """A power chip as a colour chip linking to its section of the Operators page (0.10.0)."""
+    ch = OP.CHIPS.get(cid)
+    if not ch:
         return ""
-    return f'<a class="chip" href="../classes.html#{CLASS_KEY[cid]}"><i style="background:#{c["visual_color"]}"></i>{e(c["name"])}</a>'
+    return f'<a class="chip" href="../operators.html#{ch["key"]}"><i style="background:#{ch["color"]}"></i>{e(OP.POWER_NAMES.get(ch["power"], cid))}</a>'
 
 
 def item_desc(it, lang):
@@ -602,8 +596,7 @@ def respawn_text(x, lang):
 def mob_text(m, key, lang):
     """lore/habitat/rules: ingles desde los datos; español desde la traduccion del sitio."""
     if lang == "en":
-        v = HABITAT_EN.get(m["id"]) if key == "habitat" else None
-        v = v or m.get(key)
+        v = m.get(key)
         if v:
             return v
         old = MOB_TXT.get(m["id"], {}).get(key)
@@ -620,9 +613,48 @@ def base_damage(w):
     return w.get("properties", {}).get("base_damage", 0)
 
 
-def class_damage(c, w):
+def op_damage(w):
     """Golpe base sin rasgo, con la municion propia (formulas del servidor: src/combat_math.py, 2026-10-24)."""
-    return CM.hit(c, w, ITEMS)
+    return CM.hit(CM.OPERATOR, w, ITEMS)
+
+
+def weapon_chip_section(it, lang):
+    """Hit and DPS at skill 1 and level 1 with its own ammunition: no chip, the Long Shot chip's Trailblazer on the same
+    target, and the hit of the two damage powers (Long Shot fires only with a ranged weapon). 0.10.0: no classes."""
+    r = CM.row(CM.OPERATOR, it, ITEMS)
+    rt = CM.row(CM.OPERATOR, it, ITEMS, trailblazer=True)
+    sus = CM.trait_percent(it, "sustained") if it.get("weapon_family") != "skill.blades" else CM.AMBUSH
+    rows = [[e(t("no_chip_row", lang)), f'{r["opening"]} / {r["sustained"]}', n(r["dps"], lang, 1)],
+            [chip_chip("item.chip.long_shot", lang) + " " + e(t("tb_row", lang)), f'{rt["opening"]} / {rt["sustained"]}', n(rt["dps"], lang, 1)]]
+    for cid in ("item.chip.long_shot", "item.chip.overload"):
+        pw = OP.CHIPS[cid]["power"]
+        if pw == "ability.long_shot" and it.get("weapon_type") != "ranged":
+            continue
+        mult = OP.POWER_MULT[pw]
+        h = CM.hit(CM.OPERATOR, it, ITEMS, sus + (CM.TRAILBLAZER if pw == "ability.long_shot" else 0.0), mult=mult)
+        rows.append([chip_chip(cid, lang) + " " + e(t("power_row", lang, m=n(mult, lang))), str(h), "—"])
+    return sec("damage-chips", t("dmg_chips", lang),
+               f'<p>{e(t("dmg_chips_lead", lang))} <a href="../items.html#calculator">{e(t("calc", lang))}</a>.</p>'
+               + table([(t("chip_col", lang), "text"), (t("hit_os", lang), "num"), (t("dps", lang), "num")], rows, sortable=False))
+
+
+def chip_item_section(it, lang):
+    """A power chip's page (0.10.0): its power on C, its passive, its key skills and the rules of MOD I."""
+    ch = OP.CHIPS.get(it["id"])
+    if not ch:
+        return ""
+    sp, b = it.get("chip", {}), OP.body()
+    pw = ch["power"]
+    mult = OP.POWER_MULT.get(pw)
+    rows = [[f'<b>C · {e(OP.POWER_NAMES.get(pw, pw))}</b>', e(ch["power_desc"][lang]),
+             e(t("chip_power_meta", lang, cd=n(OP.power_cooldown(pw), lang), en=n(OP.power_cost(pw), lang))) + (f" · ×{n(mult, lang)}" if mult else "")],
+            [f'<b>{e(OP.passive_name(sp.get("passive", "")))}</b>', e(ch["passive_desc"][lang]), e(t("chip_always", lang))],
+            [f'<b>{e(t("chip_keys", lang))}</b>', ", ".join(f'<a href="skills.html#{S.skill_anchor(f)}">{e(FAMILIES.get(f, {}).get(lang, f))}</a>' for f in sp.get("key_skills", [])),
+             e(t("chip_eff", lang, p=n(round(b["max_eff"] * 100), lang), s=n(b["eff_skill"], lang)))]]
+    rules = [t("chip_r_slot", lang), t("chip_r_swap", lang, s=n(b["lock"], lang)), t("chip_r_boot", lang, s=n(b["boot"], lang)), t("chip_r_death", lang)]
+    return sec("chip", t("chip_sec", lang),
+               table([(t("name", lang), "text"), (t("description", lang), "text"), ("", "text")], rows, sortable=False, cls="wrap-cells")
+               + ul([e(x) for x in rules]) + f'<p><a href="../operators.html#{ch["key"]}">{e(t("chip_more", lang))}</a></p>')
 
 
 def stack_of(it):
@@ -654,9 +686,8 @@ def item_page(it, lang):
         itv = CM.interval(it)
         rows += [(t("damage", lang), n(base_damage(it), lang)), (t("interval", lang), secs(itv, lang)), (t("range", lang), n(p.get("attack_range", 0), lang) + " m")]
         if fam and it.get("equipment_slot") == "primary_weapon":
-            home = CM.home_class(fam, CLASSES)
-            r = CM.row(home, it, ITEMS)
-            rows += [(t("hit_os", lang), f'{r["opening"]} / {r["sustained"]}'), (t("dps_home", lang, cls=home["name"]), n(r["dps"], lang, 1))]
+            r = CM.row(CM.OPERATOR, it, ITEMS)
+            rows += [(t("hit_os", lang), f'{r["opening"]} / {r["sustained"]}'), (t("dps", lang), n(r["dps"], lang, 1))]
             tr = CM.trait_text(it, ITEMS, lang, TRAITS)
             if tr:
                 rows.append((t("trait", lang), e(tr)))
@@ -722,8 +753,6 @@ def item_page(it, lang):
         reqs.append(f'{ATTRS[a][lang]} {v}')
     for f, v in (req.get("minimum_skills") or {}).items():
         reqs.append(f'{FAMILIES[f][lang]} {v}')
-    if req.get("class_ids"):
-        reqs.append(", ".join(CLASS_BY_ID[c]["name"] for c in req["class_ids"] if c in CLASS_BY_ID))
     rows.append((t("requires", lang), e(" · ".join(reqs)) if reqs else e(t("none_req", lang))))
     if it.get("fixed"):
         rows.append((t("pickup", lang), e(t("fixed", lang))))
@@ -736,23 +765,12 @@ def item_page(it, lang):
     body = sec("description", t("description", lang), f'<p class="wk-lead2">{L_(item_desc(it, lang))}</p>' if item_desc(it, lang) else "")
     if it.get("planned"):
         body += f'<p class="wk-note">{e(t("planned_item", lang))}</p>'
-    # Armas: daño por clase
+    # Armas: el golpe con y sin chip (0.10.0: sin clases; Long Shot suma Trailblazer, Long Shot y Overload multiplican)
     if base_damage(it) and it.get("equipment_slot") == "primary_weapon":
-        rows_c = []
-        for c in CLASSES:
-            r = CM.row(c, it, ITEMS)
-            rows_c.append([class_chip(c["id"], lang), n(c["combat_coefficients"].get(it.get("weapon_type", "melee"), 1), lang),
-                           f'{r["opening"]} / {r["sustained"]}', n(r["dps"], lang, 1),
-                           "×" + n(c["skill_affinity"].get(fam, G.SKILLS.get("DEFAULT_AFFINITY", 0.5)), lang)])
-        body += sec("by-class", t("damage_by_class", lang),
-                    f'<p>{e(t("by_class_lead", lang))} <a href="../items.html#calculator">{e(t("calc", lang))}</a>.</p>'
-                    + table([(t("class", lang), "text"), (t("coef", lang), "num"), (t("hit_os", lang), "num"), (t("dps", lang), "num"),
-                             (t("skill_train", lang), "num")], rows_c))
-        starts = [(cl, v) for cl in CLASSES for v in cl["variants"] if v["weapon_id"] == iid]
-        starters = [cl for cl in CLASSES if iid in cl.get("starter_weapons", [])]
-        lis = [t("starting_of", lang, cls=class_chip(cl["id"], lang), variant=e(v["id"].split(".")[-1].title())) for cl, v in starts]
-        lis += [t("starter_of", lang, cls=class_chip(cl["id"], lang)) for cl in starters]
-        body += sec("starting", t("starting_title", lang), ul(lis))
+        body += weapon_chip_section(it, lang)
+    # Chips de poder (0.10.0): poder, pasiva, habilidades clave
+    if it.get("chip"):
+        body += chip_item_section(it, lang)
     # Lo sueltan
     drops = DROPPED.get(iid, [])
     if drops:
@@ -765,10 +783,10 @@ def item_page(it, lang):
     for kind, a, q, extra in FOUND.get(iid, []):
         if kind == "crate":
             who = ""
-            if isinstance(extra, tuple):
-                who = " — " + t("for_variant", lang, cls=CLASS_BY_ID[extra[0]]["name"], variant=extra[1].split(".")[-1].title())
-            elif extra == "ranged":
-                who = " — " + t("if_ranged", lang)
+            if isinstance(extra, tuple) and extra[0] == "one_of":
+                who = " — " + t("one_of", lang, p=pct(extra[1], lang), n=n(extra[2], lang))
+            elif ITEMS.get(a, {}).get("pick"):
+                who = " — " + t("pick_one", lang, n=n(ITEMS[a].get("pick", 1), lang))
             where = [x[1] for x in FOUND.get(a, []) if x[0] == "placed"]
             lis.append(f'{lk(a)} ×{n(q, lang)}{e(who)}' + (" · " + ", ".join(lk(z) for z in where) if where else ""))
         elif kind == "ground":
@@ -778,7 +796,8 @@ def item_page(it, lang):
         elif kind == "drill":
             lis.append(t("drilled_in", lang, site=lk(extra), zone=lk(a), q=n(q, lang)))
         elif kind == "cache":
-            lis.append(t("in_cache", lang, url="excavations.html#caches", tiers=cache_tiers(extra, lang), p=pct(q, lang)))
+            lis.append(t("in_cache", lang, url="excavations.html#caches", tiers=cache_tiers(extra, lang), p=pct(q, lang))
+                       + (" " + e(t("one_random", lang)) if len(extra) > 2 else ""))
         elif kind == "drill_geode":
             lis.append(t("geo_drill", lang, mat=lk(a), p=pct(q, lang)))
         elif kind == "bench":
@@ -796,17 +815,14 @@ def item_page(it, lang):
     if it.get("crate_loot"):
         lis = []
         for entry in it["crate_loot"]:
+            if isinstance(entry, dict) and entry.get("one_of"):
+                lis.append(f'<b>{e(t("one_of_list", lang, p=pct(entry.get("chance", 1.0), lang)))}</b>: ' + ", ".join(lk(x) for x in entry["one_of"]))
+                continue
             cid = entry["item"] if isinstance(entry, dict) else entry
             q = entry.get("quantity", 1) if isinstance(entry, dict) else 1
-            if cid == "$starting_weapon":
-                vs = ", ".join(f'{lk(v["weapon_id"])} ({e(cl["name"])})' for cl in CLASSES for v in cl["variants"])
-                lis.append(f'<b>{e(t("your_weapon", lang))}</b>: {vs}')
-            elif cid == "$starting_ammo":
-                a = CONST.get("STARTER_AMMUNITION_ID")
-                lis.append(f'<b>{e(t("your_ammo", lang))}</b>: {lk(a)} ×{n(CONST.get("STARTER_AMMUNITION_CRATE_QUANTITY", 1), lang)}')
-            else:
-                lis.append(f'{img(cid, "wk-ticon", 40)}{lk(cid)}' + (f" ×{n(q, lang)}" if q > 1 else ""))
-        body += sec("contents", t("contents", lang), f'<p>{e(t("crate_note", lang))}</p>' + ul(lis, "wk-list wk-items"))
+            lis.append(f'{img(cid, "wk-ticon", 40)}{lk(cid)}' + (f" ×{n(q, lang)}" if q > 1 else ""))
+        note = t("crate_note", lang) + (" " + t("pick_note", lang, n=n(it["pick"], lang)) if it.get("pick") else "")
+        body += sec("contents", t("contents", lang), f'<p>{e(note)}</p>' + ul(lis, "wk-list wk-items"))
     # Comercio y ejecuciones (Fase 8, 2026-10-23: wiki_mech.py)
     import wiki_mech as MX
     body += MX.item_trade_section(it, lang) + MX.execution_section(it, lang)
@@ -874,9 +890,8 @@ def item_figs(it, lang):
     out = []
     if base_damage(it):
         if fam and it.get("equipment_slot") == "primary_weapon":
-            home = CM.home_class(fam, CLASSES)
-            r = CM.row(home, it, ITEMS)
-            out += [(t("dps", lang), n(r["dps"], lang, 1), e(t("home_sub", lang, cls=home["name"]))),
+            r = CM.row(CM.OPERATOR, it, ITEMS)
+            out += [(t("dps", lang), n(r["dps"], lang, 1), e(t("dps_sub", lang))),
                     (t("hit", lang), f'{r["opening"]}<i>/</i>{r["sustained"]}', e(t("hit_sub", lang)))]
         else:
             out.append((t("damage", lang), n(base_damage(it), lang), e(t("per_hit_s", lang, s=secs(CM.interval(it), lang)))))
@@ -919,7 +934,7 @@ def list_key(i, lang):
     p = i.get("properties", {})
     fam = i.get("weapon_family")
     if base_damage(i) and fam and i.get("equipment_slot") == "primary_weapon":
-        r = CM.row(CM.home_class(fam, CLASSES), i, ITEMS)
+        r = CM.row(CM.OPERATOR, i, ITEMS)
         return (t("dps", lang), n(r["dps"], lang, 1), round(r["dps"], 2))
     if base_damage(i):
         return (t("damage", lang), n(base_damage(i), lang), base_damage(i))
@@ -999,8 +1014,7 @@ def used_for(it, lang):
             goal = step.get("goal", {})
             hit = (goal.get("type") == "open_container" and iid in goal.get("targets", [])) or \
                   (goal.get("type") == "equip_slot" and it.get("equipment_slot") in goal.get("slots", []) and
-                   any(iid in [(x["item"] if isinstance(x, dict) else x) for x in c.get("crate_loot", [])] or
-                       (it.get("equipment_slot") == "primary_weapon" and any(v["weapon_id"] == iid for cl in CLASSES for v in cl["variants"]))
+                   any(iid in [(x["item"] if isinstance(x, dict) else x) for x in c.get("crate_loot", []) if not (isinstance(x, dict) and x.get("one_of"))]
                        for c in ITEMS.values() if c.get("crate_loot")))
             if hit:
                 out.append(t("quest_step", lang, quest=lk(q["id"]), n=i + 1))
@@ -1325,12 +1339,12 @@ def person_page(p, lang):
     rows = [(t("role", lang), e(p["role"] or "—")), (t("zone", lang), lk(p["zone"]) if p.get("zone") else "—"),
             (t("district", lang), f'<a href="{rel(S.zone(city["zone"]))}#{S.district_anchor(district)}">{e(dname)}</a>' if dname and district.startswith("district.") else (e(dname) if dname else "")),
             (t("location", lang), e(t("near_sign", lang, sign=sign)) if sign else ""),
-            (t("civilisation", lang), class_chip(p["class"], lang) if p.get("class") else ""),
+            (t("look", lang), OP.look_chip(p.get("look"), lang)),
             (t("pose", lang), e(POSE.get(p.get("pose"), {}).get(lang, p.get("pose") or "")) if p.get("pose") else ""),
             (t("talk", lang), e(t("talk_e", lang))),
             (t("quests", lang), ", ".join(lk(q["id"]) for q in gives) if gives else ""),
             ("ID", f"<code>{e(pid)}</code>")]
-    col = "#" + CLASS_BY_ID[p["class"]]["visual_color"] if p.get("class") in CLASS_BY_ID else "var(--amber)"
+    col = OP.look_color(p.get("look")) or "var(--amber)"
     art = f'<span class="wk-icon wk-ph wk-person" style="--c:{col}">{e(p["name"][:1])}</span>'
     box = infobox(p["name"], art, rows)
     # Donde
@@ -1414,12 +1428,12 @@ def people_index(lang):
                 d = next((x for x in city["districts"] + city["entrances"] if x["id"] == district), None)
                 dn = d["name"][lang] if d else ""
             rows.append([f'<a href="{rel(S.person(p["id"]))}">{e(p["name"])}</a>', e(p["role"] or "—"), e(dn or sign or "—"),
-                         class_chip(p["class"], lang) if p.get("class") else "—",
+                         OP.look_chip(p.get("look"), lang) or "—",
                          ", ".join(lk(q["id"]) for q in QUESTS if q.get("giver") == p["id"]) or "—"])
         title = ZONES[zid]["name"] if zid in ZONES else t("unplaced_t", lang)
         body += sec("z-" + (S.tail(zid) if zid else "none"), title + f" ({len(ps)})",
                     (f'<p>{lk(zid)}</p>' if zid else "") + table([(t("name", lang), "text"), (t("role", lang), "text"), (t("location", lang), "text"),
-                                                                  (t("civilisation", lang), "text"), (t("quests", lang), "text")], rows))
+                                                                  (t("look", lang), "text"), (t("quests", lang), "text")], rows))
     return article(lang, [(t("people", lang), None)], e(t("category_k", lang)), t("people", lang), e(t("people_lead", lang, n=len(PEOPLE))), "", body, secs_toc(body))
 
 
@@ -1529,7 +1543,7 @@ def zone_page(z, lang):
         cards = ""
         for p in sorted(ppl, key=lambda x: x["name"]):
             sign, _, _ = person_place(p)
-            col = "#" + CLASS_BY_ID[p["class"]]["visual_color"] if p.get("class") in CLASS_BY_ID else "var(--amber)"
+            col = OP.look_color(p.get("look")) or "var(--amber)"
             cards += (f'<a class="wk-card" href="{rel(S.person(p["id"]))}"><span class="wk-cicon wk-ph wk-person" style="--c:{col}">{e(p["name"][:1])}</span>'
                       f'<span><b>{e(p["name"])}</b><small>{e(" · ".join(x for x in (p["role"], sign) if x) or "—")}</small></span></a>')
         body += sec("people", t("people", lang), f'<div class="wk-cards">{cards}</div>')
@@ -1781,10 +1795,11 @@ def page_experience(lang):
              for i, lv in enumerate(tiers)]
     body += sec("tiers", t("gear_tiers", lang), f'<p>{e(t("tiers_lead", lang))}</p>' + table([(t("tier", lang), "text"), (t("from_level", lang), "num"), (t("items", lang), "text")], trows, sortable=False))
     per_lvl = G.SKILLS.get("DAMAGE_PER_CHARACTER_LEVEL", 0.006)
-    crow = [[class_chip(c["id"], lang), n(c["carry"]["base"], lang) + " kg", "+" + n(c["carry"]["per_level"], lang) + " kg",
-             n(c["carry"]["base"] + c["carry"]["per_level"] * 19, lang) + " kg"] for c in CLASSES]
+    b = OP.body()  # 0.10.0: one body for every operator (RpgRules)
+    crow = [[e(t("health", lang)), n(b["health"], lang), "+" + n(b["health_lvl"], lang), n(b["health"] + b["health_lvl"] * 19, lang)],
+            [e(t("carry", lang)), n(b["carry"], lang) + " kg", "+" + n(b["carry_lvl"], lang) + " kg", n(b["carry"] + b["carry_lvl"] * 19, lang) + " kg"]]
     body += sec("per-level", t("per_level_t", lang), f'<p>{e(t("per_level_lead", lang, p=pct(per_lvl, lang, 1)))}</p>'
-                + table([(t("class", lang), "text"), (t("carry", lang), "text"), (t("per_level", lang), "text"), (t("at_level", lang, l=20), "text")], crow, sortable=False))
+                + table([("", "text"), (t("at_level", lang, l=1), "text"), (t("per_level", lang), "text"), (t("at_level", lang, l=20), "text")], crow, sortable=False))
     body += seealso(lang, [f'<a href="death.html">{e(t("m_death", lang))}</a>', f'<a href="skills.html">{e(t("m_skills", lang))}</a>', f'<a href="creatures.html">{e(t("creatures", lang))}</a>'])
     return mech_article(lang, "experience", t("xp_lead", lang), body)
 
@@ -1829,24 +1844,13 @@ def page_skills(lang):
         desc = K.get("DESCRIPTIONS", {}).get(f, "") if lang == "en" else FAMILY_DESC[f]["es"]
         later = K.get("LATER", {}).get(f, "") if lang == "en" else ""
         ws = [lk(w["id"]) for w in ITEMS.values() if w.get("weapon_family") == f]
-        best = max(CLASSES, key=lambda c: c["skill_affinity"].get(f, K.get("DEFAULT_AFFINITY", 0.5)))
         rows.append(f'<article class="wk-skill" id="{S.skill_anchor(f)}"><h3>{e(FAMILIES[f][lang])} <small>{e(K.get("NAMES", {}).get(f, ""))}</small></h3>'
                     f'<p>{e(desc)}</p>{"<p class=wk-sub>" + e(later) + "</p>" if later else ""}'
-                    f'<p class="wk-sub">{e(t("weapons", lang))}: {", ".join(ws) or "—"} · {e(t("trains_best", lang))} {class_chip(best["id"], lang)}</p></article>')
-    body = sec("families", t("families", lang), f'<p>{e(t("skills_lead2", lang, hit=n(CM.XP_PER_ATTACK_SECOND, lang), tiers=", ".join(f"T{i_ + 1} {s_}" for i_, s_ in enumerate(CM.TIER_SKILL) if i_ > 0), block=K.get("XP_PER_BLOCKED_HIT", 8), d=K.get("DEFAULT_AFFINITY", 0.5), max=K.get("MAX_LEVEL", 100), dmg=pct(K.get("DAMAGE_PER_SKILL_LEVEL", 0.01), lang)))}</p>' + "".join(rows))
+                    f'<p class="wk-sub">{e(t("weapons", lang))}: {", ".join(ws) or "—"}</p></article>')
+    body = sec("families", t("families", lang), f'<p>{e(t("skills_lead2", lang, hit=n(CM.XP_PER_ATTACK_SECOND, lang), tiers=", ".join(f"T{i_ + 1} {s_}" for i_, s_ in enumerate(CM.TIER_SKILL) if i_ > 0), block=K.get("XP_PER_BLOCKED_HIT", 8), max=K.get("MAX_LEVEL", 100), dmg=pct(K.get("DAMAGE_PER_SKILL_LEVEL", 0.01), lang)))}</p>' + "".join(rows))
     # Geologia (2026-12-25): la primera habilidad que no es de combate; su pagina es la de los bancos de ensayo.
     body += (f'<article class="wk-skill" id="{S.skill_anchor("geology")}"><h3>{e(t("geo_skill_t", lang))} <small>NON-COMBAT · NEVER LOST ON DEATH</small></h3>'
              f'<p>{e(t("geo_skill", lang))}</p><p class="wk-sub"><a href="assay.html#skill">{e(t("m_assay", lang))}</a></p></article>')
-    head = [(t("skill", lang), "text")] + [(c["name"], "num") for c in CLASSES]
-    arows = []
-    for f in fams:
-        cells = []
-        for c in CLASSES:
-            v = c["skill_affinity"].get(f, K.get("DEFAULT_AFFINITY", 0.5))
-            cls = "hot" if v >= 1.4 else ("cold" if v < 0.9 else "")
-            cells.append(f'<span class="aff-v {cls}">×{n(v, lang)}</span>')
-        arows.append([f'<a href="#{S.skill_anchor(f)}">{e(FAMILIES[f][lang])}</a>'] + cells)
-    body += sec("affinity", t("affinity", lang), f'<p>{e(t("affinity_lead", lang))}</p>' + table(head, arows))
     def fight(sec_):
         mins = sec_ / 60
         return f"{n(max(1, round(mins)), lang)} min" if mins < 90 else f"{n(round(mins / 60, 1 if mins < 600 else None), lang)} h"
@@ -1857,72 +1861,51 @@ def page_skills(lang):
     C = G.COMBAT
     prow = []
     for sid in C.get("ALL", []):
-        owner = [c for c in CLASSES if c.get("ability_id") == sid]
-        prow.append([f'<b>{e(C["NAMES"].get(sid, sid))}</b>', ", ".join(class_chip(c["id"], lang) for c in owner) or e(t("every_class", lang)),
+        owner = [cid for cid in OP.CHIP_IDS if OP.CHIPS[cid]["power"] == sid]
+        prow.append([f'<b>{e(C["NAMES"].get(sid, sid))}</b>', ", ".join(chip_chip(cid, lang) for cid in owner) or e(t("every_class", lang)),
                      e("Q" if sid in C.get("MOBILITY", []) else "C"), secs(C.get("DASH_COOLDOWN") if sid == C.get("DASH") else C.get("POWER_COOLDOWNS", {}).get(sid, C.get("ABILITY_COOLDOWN", 12)), lang),
                      n(C.get("DASH_ENERGY_COST") if sid == C.get("DASH") else C.get("POWER_ENERGY_COSTS", {}).get(sid, C.get("ABILITY_ENERGY_COST", 15)), lang),
                      e(C.get("DESCRIPTIONS", {}).get(sid, "")) if lang == "en" else e(power_es(sid))])
-    body += sec("powers", t("powers", lang), f'<p>{e(t("powers_lead", lang))}</p>' + table([(t("name", lang), ""), (t("class", lang), ""), (t("key", lang), ""), (t("cooldown", lang), ""), (t("energy", lang), ""), (t("description", lang), "")], prow, sortable=False, cls="wrap-cells"))
-    pas = [[class_chip(c["id"], lang), f'<b>{e(c["passive_name"])}</b>', e(c.get("passive_description", "")) if lang == "en" else e(CLASS_TXT[c["id"]]["passive_desc"]["es"])] for c in CLASSES]
-    body += sec("passives", t("passives", lang), table([(t("class", lang), ""), (t("name", lang), ""), (t("description", lang), "")], pas, sortable=False, cls="wrap-cells"))
-    body += seealso(lang, [f'<a href="classes.html">{e(t("m_classes", lang))}</a>', f'<a href="../items.html#calculator">{e(t("calc", lang))}</a>', f'<a href="death.html">{e(t("m_death", lang))}</a>'])
+    body += sec("powers", t("powers", lang), f'<p>{e(t("powers_lead", lang))}</p>' + table([(t("name", lang), ""), (t("chip_col", lang), ""), (t("key", lang), ""), (t("cooldown", lang), ""), (t("energy", lang), ""), (t("description", lang), "")], prow, sortable=False, cls="wrap-cells"))
+    pas = [[chip_chip(cid, lang), f'<b>{e(OP.passive_name(ITEMS.get(cid, {}).get("chip", {}).get("passive", "")))}</b>', e(OP.CHIPS[cid]["passive_desc"][lang])]
+           for cid in OP.CHIP_IDS]
+    body += sec("passives", t("passives", lang), table([(t("chip_col", lang), ""), (t("name", lang), ""), (t("description", lang), "")], pas, sortable=False, cls="wrap-cells"))
+    body += seealso(lang, [f'<a href="operators.html">{e(t("m_operators", lang))}</a>', f'<a href="../items.html#calculator">{e(t("calc", lang))}</a>', f'<a href="death.html">{e(t("m_death", lang))}</a>'])
     return mech_article(lang, "skills", t("skills_lead", lang), body)
 
 
 def power_es(sid):
-    m = {c["ability_id"]: CLASS_TXT[c["id"]]["power_desc"]["es"] for c in CLASSES}
+    m = {ch["power"]: ch["power_desc"]["es"] for ch in OP.CHIPS.values()}
     if sid in m:
         return m[sid]
     return "Te impulsás unos metros en la dirección en la que te movés (o mirás)." if sid == G.COMBAT.get("DASH") else ""
 
 
-def class_img(k, size=600):
-    """Retrato renderizado de la clase (2026-10-11) si existe; si no, el arte conceptual."""
-    if os.path.exists(os.path.join(ROOT, "assets", "img", "classes", f"class_{k}_600.webp")):
-        return f"../../assets/img/classes/class_{k}_600.webp"
-    return f"../../assets/img/concept/class_{k}.jpg"
-
-
-def page_classes(lang):
-    K = G.SKILLS
-    starters = []
-    for c in CLASSES:
-        for wid in c.get("starter_weapons", [v["weapon_id"] for v in c["variants"]]):
-            if wid in ITEMS and wid not in starters:
-                starters.append(wid)
-    cards = ""
-    for c in CLASSES:
-        k = CLASS_KEY[c["id"]]
-        top = sorted(c["skill_affinity"].items(), key=lambda x: -x[1])[:3]
-        starts = ", ".join(lk(v["weapon_id"]) for v in c["variants"])
-        aff = lambda w: c["skill_affinity"].get(ITEMS[w].get("weapon_family"), K.get("DEFAULT_AFFINITY", 0.5))  # noqa: E731
-        best = max(aff(w) for w in starters) if starters else 1
-        rec = [w for w in starters if aff(w) >= best]
-        cards += (f'<article class="wk-class" style="--c:#{c["visual_color"]}" id="{k}"><img src="{class_img(k)}" alt="{e(c["name"])}" loading="lazy">'
-                  f'<div><p class="kicker">{e(CLASS_TXT[c["id"]]["title"][lang])} · {e(CLASS_TXT[c["id"]]["role"][lang])}</p><h3><a href="../classes.html#{k}">{e(c["name"])}</a></h3>'
-                  f'<p>{e(CLASS_TXT[c["id"]]["fantasy"][lang])}</p>'
-                  f'<dl class="kv"><div><dt>{e(t("power", lang))}</dt><dd><a href="skills.html#powers">{e(c["ability_name"])}</a></dd></div>'
-                  f'<div><dt>{e(t("passive", lang))}</dt><dd><a href="skills.html#passives">{e(c["passive_name"])}</a></dd></div>'
-                  f'<div><dt>{e(t("carry", lang))}</dt><dd>{n(c["carry"]["base"], lang)} kg</dd></div></dl>'
-                  f'<p class="wk-sub">★ {e(t("recommended", lang))}: {", ".join(lk(w) for w in rec)} <small>(×{n(best, lang)})</small></p>'
-                  f'<p class="wk-sub">{e(t("starting_title", lang))}: {starts}</p>'
-                  f'<p class="wk-sub">{e(t("headgear", lang))}: {e(t("hg_" + k, lang))}</p>'
-                  f'<p class="wk-sub">{e(t("trains_fast", lang))}: ' + ", ".join(f'<a href="skills.html#{S.skill_anchor(f)}">{e(FAMILIES[f][lang])}</a> ×{n(v, lang)}' for f, v in top) + "</p></div></article>")
-    body = sec("classes", t("m_classes", lang), f'<div class="wk-classes">{cards}</div><p class="note">{e(t("hg_note", lang))}</p><p><a class="btn" href="../classes.html">{e(t("full_classes", lang))}</a></p>')
-    body += sec("choose", t("choose_t", lang), '<ol class="wk-steps wk-plain">' + "".join(f"<li>{e(x)}</li>" for x in W["choose_steps"][lang]) + "</ol>"
-                + f'<p>{e(t("choose_why", lang))}</p>')
-    head = [(t("starters_t", lang), "text"), (t("skill", lang), "text")] + [(c["name"], "num") for c in CLASSES]
-    rows = []
-    for w in starters:
-        fam = ITEMS[w].get("weapon_family")
-        cells = []
-        for c in CLASSES:
-            v = c["skill_affinity"].get(fam, K.get("DEFAULT_AFFINITY", 0.5))
-            hot = v >= max(c["skill_affinity"].get(ITEMS[x].get("weapon_family"), 0.5) for x in starters)
-            cells.append(f'<span class="aff-v {"hot" if hot else ("cold" if v < 0.9 else "")}">{"★ " if hot else ""}×{n(v, lang)}</span>')
-        rows.append([f'<span class="tn-in">{img(w, "wk-ticon", 40)}{lk(w)}</span>', f'<a href="skills.html#{S.skill_anchor(fam)}">{e(FAMILIES[fam][lang])}</a>'] + cells)
-    body += sec("starters", t("starters_t", lang), table(head, rows, sortable=False))
-    return mech_article(lang, "classes", t("classes_lead", lang), body)
+def page_operators(lang):
+    """Operators (0.10.0, 2026-12-26): the one body, the four chips, the look. The full page is ../operators.html."""
+    b = OP.body()
+    rows = [[e(t("health", lang)), n(b["health"], lang), "+" + n(b["health_lvl"], lang)],
+            [e(t("energy", lang)), n(int(b["energy"]), lang), "+" + pct(b["energy_lvl"], lang, 1)],
+            [e(t("carry", lang)), n(int(b["carry"]), lang) + " kg", "+" + n(b["carry_lvl"], lang) + " kg"],
+            [e(t("armor", lang)) + " / " + e(t("resistance", lang)), n(int(b["armor"]), lang) + " / " + n(int(b["res"]), lang), "—"],
+            [e(t("op_speed", lang)), n(b["speed"], lang) + " m/s", "—"]]
+    body = sec("body", t("op_body", lang), f'<p>{e(t("op_body_lead", lang))}</p>'
+               + table([("", "text"), (t("at_level", lang, l=1), "text"), (t("per_level", lang), "text")], rows, sortable=False))
+    crow = []
+    for cid in OP.CHIP_IDS:
+        ch, it = OP.CHIPS[cid], ITEMS.get(cid, {})
+        pw = ch["power"]
+        crow.append([f'<span class="tn-in">{img(cid, "wk-ticon", 40)}{lk(cid)}</span>', f'<b>{e(OP.POWER_NAMES.get(pw, pw))}</b> · {e(ch["power_desc"][lang])}',
+                     n(OP.power_cost(pw), lang), secs(OP.power_cooldown(pw), lang), e(OP.passive_name(it.get("chip", {}).get("passive", "")))])
+    body += sec("chips", t("op_chips", lang), f'<p>{e(t("op_chips_lead", lang))}</p>'
+                + table([(t("chip_col", lang), "text"), (t("power", lang), "text"), (t("energy", lang), "num"), (t("cooldown", lang), "num"), (t("passive", lang), "text")], crow, sortable=False, cls="wrap-cells"))
+    accs = " ".join(f'<span class="chip"><i style="background:#{a["color"]}"></i>{e(a["name"])}</span>' for a in LOOK.get("accents", []))
+    hgs = ", ".join(e(h["name"]) for h in LOOK.get("headgear", []))
+    body += sec("look", t("op_look", lang), f'<p>{e(t("op_look_lead", lang))}</p><p>{accs}</p><p class="wk-sub">{e(t("headgear", lang))}: {hgs}</p>')
+    body += f'<p><a class="btn" href="../operators.html">{e(t("full_operators", lang))}</a></p>'
+    body += seealso(lang, [f'<a href="skills.html#powers">{e(t("m_skills", lang))}</a>', f'<a href="batteries.html">{e(t("m_batteries", lang))}</a>' if "m_batteries" in W else "",
+                           lk("item.container.chip_case")])
+    return mech_article(lang, "operators", t("operators_lead", lang), body)
 
 
 # page_vehicles vive en wiki_mech.py desde 2026-10-23 (dos motos, el taller, la grua y el baul).
@@ -2028,7 +2011,7 @@ def wiki_index(lang):
             ("geology.html", t("geology", lang), len(MATS), t("geology_d", lang))]
     cards = "".join(f'<a class="wk-cat" href="{u_}"><b>{n(c, lang)}</b><h3>{e(a)}</h3><p>{e(d)}</p></a>' for u_, a, c, d in cats)
     mech = "".join(f'<a class="wk-card" href="{k}.html"><span><b>{e(t(v, lang))}</b><small>{e(t(v + "_d", lang))}</small></span></a>' for k, v in MECH.items())
-    start = [lk("zone.outpost"), lk("npc.miner_guide"), lk(QUESTS[0]["id"]) if QUESTS else "", lk("item.container.gear_crate"), lk("zone.dustline"), lk("npc.dragon"), lk("zone.dragon_lair")]
+    start = [lk("zone.outpost"), lk("npc.miner_guide"), lk(QUESTS[0]["id"]) if QUESTS else "", lk("item.container.gear_crate"), lk("item.container.chip_case"), lk("zone.dustline"), lk("npc.dragon"), lk("zone.dragon_lair")]
     search = (f'<button type="button" class="wk-search" data-search-open><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">'
               f'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>{e(t("search_wiki", lang))}</span><kbd>/</kbd></button>')
     pages = len(REG) + len(MECH) + 7
@@ -2038,7 +2021,7 @@ def wiki_index(lang):
 <section class="wk-sec" id="categories"><h2>{e(t("categories", lang))}</h2><div class="wk-cats">{cards}</div></section>
 <section class="wk-sec" id="mechanics"><h2>{e(t("mechanics", lang))}</h2><div class="wk-cards">{mech}</div></section>
 <section class="wk-sec" id="start"><h2>{e(t("start_here", lang))}</h2><p class="wk-see">{" · ".join(x for x in start if x)}</p></section>
-<section class="wk-sec" id="guides"><h2>{e(t("guides", lang))}</h2><p class="wk-see"><a href="../manual.html">{e(t("manual", lang))}</a> · <a href="../classes.html">{e(t("full_classes", lang))}</a> · <a href="../items.html">{e(t("gear", lang))}</a> · <a href="../bestiary.html">{e(t("bestiary", lang))}</a> · <a href="../world.html">{e(t("world_map", lang))}</a> · <a href="../story.html">{e(t("story", lang))}</a></p></section>
+<section class="wk-sec" id="guides"><h2>{e(t("guides", lang))}</h2><p class="wk-see"><a href="../manual.html">{e(t("manual", lang))}</a> · <a href="../operators.html">{e(t("full_operators", lang))}</a> · <a href="../items.html">{e(t("gear", lang))}</a> · <a href="../bestiary.html">{e(t("bestiary", lang))}</a> · <a href="../world.html">{e(t("world_map", lang))}</a> · <a href="../story.html">{e(t("story", lang))}</a></p></section>
 </div>"""
     return body
 
@@ -2067,9 +2050,10 @@ def search_index(lang):
         out.append({"n": t(v, lang), "s": t("mechanics", lang), "u": f"wiki/{k}.html", "k": "mech", "i": ""})
     for f in FAMILIES:
         out.append({"n": FAMILIES[f][lang], "s": t("skill", lang), "u": f"wiki/skills.html#{S.skill_anchor(f)}", "k": "mech", "i": ""})
-    for c in CLASSES:
-        out.append({"n": c["name"].title(), "s": t("class", lang) + " · " + CLASS_TXT[c["id"]]["title"][lang], "u": f"classes.html#{CLASS_KEY[c['id']]}", "k": "class", "i": ""})
-        out.append({"n": c["ability_name"], "s": t("power", lang) + " · " + c["name"].title(), "u": "wiki/skills.html#powers", "k": "mech", "i": ""})
+    for cid in OP.CHIP_IDS:  # 0.10.0: the four powers lead to their chip on the Operators page
+        pw = OP.CHIPS[cid]["power"]
+        out.append({"n": OP.POWER_NAMES.get(pw, pw), "s": t("power", lang) + " · " + t("chip_sec", lang), "u": f"operators.html#{OP.CHIPS[cid]['key']}", "k": "mech", "i": ""})
+    out.append({"n": t("m_operators", lang), "s": t("page", lang), "u": "operators.html", "k": "page", "i": ""})
     city = WORLD.get("dustline")
     if city:
         for d in city["districts"]:
@@ -2109,7 +2093,7 @@ def build(page):
             out[S.material(m["id"])[5:-5]] = (m["display_name"], material_page(m, lang), None)
         for q in QUESTS:
             out[S.quest(q["id"])[5:-5]] = (q["title"].title(), quest_page(q, lang), None)
-        builders = {"experience": page_experience, "death": page_death, "skills": page_skills, "classes": page_classes,
+        builders = {"experience": page_experience, "death": page_death, "skills": page_skills, "operators": page_operators,
                     "currency": page_currency, "fuel": page_fuel, "computers": page_computers}
         builders.update(MX.BUILDERS)  # vehiculos, grupo, drones, casas, excavaciones, contratos, comercio, comida, registros, municion, baterias
         for k, fn in builders.items():

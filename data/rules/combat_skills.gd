@@ -4,11 +4,12 @@ extends RefCounted
 # Two skill buttons (2026-10-07, docs/design/COMBAT_ROLES_PROPOSAL.md §6):
 #   Q — mobility slot: Dash for every class today; learnable alternatives (e.g. Grapple) come later and are swapped
 #       from the loadout screen while out of combat.
-#   C — class power: one per class, always available, its own cooldown.
-#       Foundry  Bastion  — provokes nearby enemies onto the Foundry and takes 30% less damage for 4 s.
-#       Drift    Long Shot — the next shot within 4 s deals x2.5 damage with +50% range.
-#       Verdant  Bloom    — heals the Verdant and nearby allies over 6 s (with a Spores weapon: poisons nearby enemies).
-#       Relay    Overload — the next hit within 3 s deals x3 damage, and the next Dash is ready at once.
+#   C — chip power (2026-12-26, docs/design/OPERATORS.md §4): the power of the chip worn in MOD I (PowerChips), its own
+#       cooldown; no chip, no power.
+#       Bastion chip   Bastion   — provokes nearby enemies onto you and takes 30% less damage for 4 s.
+#       Long Shot chip Long Shot — the next shot within 4 s deals x2.5 damage with +50% range.
+#       Bloom chip     Bloom     — heals you and nearby allies over 6 s (with a Spores weapon: poisons nearby enemies).
+#       Overload chip  Overload  — the next hit within 3 s deals x3 damage, and the next Dash is ready at once.
 # Greater skills, learned by level and bought in class cities, will slot into Q or C later.
 # Grapple was removed (2026-10-09): it was wired to C but no class had it. A learnable Q mobility returns with the
 # loadout screen's alternatives. ALL's order is the wire index for SELECT_SKILL / CharacterStatus.
@@ -37,12 +38,14 @@ const DASH_SPEED := 15.0
 const ABILITY_COOLDOWN := 12.0
 ## Fallback base cost of a power without its own entry below.
 const ABILITY_ENERGY_COST := 15.0
-## Base energy of each class power at level 1 (2026-10-27, docs/design/ENERGY.md): about a third of the class's level-1
-## pool, so a full pool holds 2–4 casts in a 10–15 s fight at every tier and level band. EnergyRules.skill_cost scales
-## it (and the Dash's) with the character level and the expected battery tier and applies the key-skill efficiency;
-## tools/energy_balance.gd checks the 2–4 band (tests/energy_tests.gd gate).
+## Base energy of each chip power at level 1 (2026-12-26, docs/design/OPERATORS.md §3.2): re-authored for the one
+## 110 operator core so a full level-1 pool holds 2–4 casts after a typical fight's spend (tools/energy_balance.gd).
+## The spec's provisional 30 / 33 / 36 / 40 failed that gate (Bloom 1.85 casts, Bastion 4.03 at T6, one quick-charge
+## under 0.75 of a Bloom or Overload), so they were tuned to 31 / 33 / 34 / 35 (2026-12-26).
+## EnergyRules.skill_cost scales it (and the Dash's) with the character level and the expected battery tier and applies
+## the chip's key-skill efficiency; tools/energy_balance.gd checks the 2–4 band (tests/energy_tests.gd gate).
 const POWER_ENERGY_COSTS := {
-	"ability.bastion": 20.0, "ability.long_shot": 32.0, "ability.bloom": 45.0, "ability.overload": 39.5,
+	"ability.bastion": 31.0, "ability.long_shot": 33.0, "ability.bloom": 35.0, "ability.overload": 34.0,
 }
 # Power tuning.
 const BASTION_SECONDS := 4.0
@@ -58,26 +61,26 @@ const BLOOM_RADIUS := 5.0
 const BLOOM_HEAL_SELF := 6
 const BLOOM_HEAL_ALLY := 5
 const BLOOM_POISON := 3
-# Class passives (2026-10-09): always on for the class, whatever weapon it holds. Momentum and Trailblazer live in
-# CombatSystem, Relay in the server's Overload, Regrowth here.
+# Chip passives (2026-10-09; on the chip since 2026-12-26): always on while the chip is worn, whatever weapon is held.
+# Momentum and Trailblazer live in CombatSystem, Relay in the server's Overload, Regrowth here.
 const REGROWTH_HEAL := 2
 const REGROWTH_INTERVAL := 2.0
 # Seconds since the last hit dealt or taken before the Q slot can be changed.
 const COMBAT_LOCK_SECONDS := 5.0
 
-## Skills the Q (mobility) slot can hold for this class.
-static func available_for(class_id: String) -> Array[String]:
+## Skills the Q (mobility) slot can hold (every operator: Dash).
+static func available_for() -> Array[String]:
 	var result: Array[String] = []
 	result.assign(MOBILITY)
 	return result
 
-static func is_available(class_id: String, skill_id: String) -> bool:
-	return available_for(class_id).has(skill_id)
+static func is_available(skill_id: String) -> bool:
+	return available_for().has(skill_id)
 
-## The class power on C.
-static func power_for(class_id: String) -> String:
-	var ability_id := str(DeepkinClassCatalog.definition(class_id).get("ability_id", ""))
-	return ability_id if ALL.has(ability_id) and ability_id != DASH else ""
+## The power on C: the worn chip's (PowerChips), "" without one.
+static func power_for(loadout: EquipmentLoadout) -> String:
+	var power := PowerChips.power_of(loadout)
+	return power if ALL.has(power) and power != DASH else ""
 
 static func display_name(skill_id: String) -> String:
 	return str(NAMES.get(skill_id, skill_id))

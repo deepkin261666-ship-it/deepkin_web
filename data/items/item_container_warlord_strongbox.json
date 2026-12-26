@@ -9,7 +9,9 @@
   "fixed": true,
   "crate_loot": [
     "item.log.castoff_warlord_orders",
-    "item.armor.pilots_helmet"
+    "item.armor.pilots_helmet",
+    "item.armor.plated_gauntlets",
+    {"one_of": ["item.chip.bastion", "item.chip.long_shot", "item.chip.bloom", "item.chip.overload"], "chance": 0.25}
   ],
   "weight": 0.0
 }

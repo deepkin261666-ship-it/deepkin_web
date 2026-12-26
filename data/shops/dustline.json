@@ -1,5 +1,5 @@
 {
-  "comment": "NPC trading (2026-10-13, docs/ECONOMY.md \"Trading\"). Keys are trader NPC ids (the talkers on the floors). Prices are whole Metal per unit from the player's side: \"buy\" = the player pays, \"sell\" = the trader pays. \"stock\" (optional) = units the trader can sell per server run. Provisional balance. Phase 3a (2026-10-13) added Pell (capsules & cells), Auntie Rhea (food), Sam (lanterns, backpacks) and Rask (Tier-1 weapons; buys Tier-1 armour). 2026-10-24: Rask also stocks the Rattler, Timber and Headsman chainsaws and gas cans to run them (docs/design/WEAPON_BALANCE.md). New Battery Cells stay far above Vesko's recharge (250 vs 30 + 1 Lumenita). 2026-10-27 (docs/design/ENERGY.md): Pell also stocks a few Tier-2 cells (Battery Cell II, Quickcell II; wearable from level 8); higher tiers come only from excavation caches and a few elite/boss drops. \"recharge\" (optional, 2026-10-13): the trader refills one empty battery cell (charge at or below empty_below) for price Metal plus reagent_quantity × reagent. \"bank\" (2026-11-02, docs/ECONOMY.md \"Bank shops\"): true = the trader charges carried coins first and the bank balance the rest, and pays sales into the bank; leave it out for a carried-coins-only trader.",
+  "comment": "NPC trading (2026-10-13, docs/ECONOMY.md \"Trading\"). Keys are trader NPC ids (the talkers on the floors). Prices are whole Metal per unit from the player's side: \"buy\" = the player pays, \"sell\" = the trader pays. \"stock\" (optional) = units the trader can sell per server run. Provisional balance. Phase 3a (2026-10-13) added Pell (capsules & cells), Auntie Rhea (food), Sam (lanterns, backpacks) and Rask (Tier-1 weapons; buys Tier-1 armour). 2026-12-26 (docs/design/OPERATORS.md §4.3, §18): Pell sells the four power chips (500, buys back at 125, one each); Rask the Aether Spark Revolver, the Buckler, the Breach Wall, the Scrap Plate set, Plated Gauntlets, Power Frame Boots and the K6 helmet; Sam Runner's Boots and Jacket, Work Gloves, the Hauler Frame and the Power Cell Lantern. 2026-10-24: Rask also stocks the Rattler, Timber and Headsman chainsaws and gas cans to run them (docs/design/WEAPON_BALANCE.md). New Battery Cells stay far above Vesko's recharge (250 vs 30 + 1 Lumenita). 2026-10-27 (docs/design/ENERGY.md): Pell also stocks a few Tier-2 cells (Battery Cell II, Quickcell II; wearable from level 8); higher tiers come only from excavation caches and a few elite/boss drops. \"recharge\" (optional, 2026-10-13): the trader refills one empty battery cell (charge at or below empty_below) for price Metal plus reagent_quantity × reagent. \"bank\" (2026-11-02, docs/ECONOMY.md \"Bank shops\"): true = the trader charges carried coins first and the bank balance the rest, and pays sales into the bank; leave it out for a carried-coins-only trader.",
   "shops": {
     "npc.dustline_scrap_buyer": {
       "bank": true,
@@ -44,7 +44,11 @@
         {"item": "item.consumable.health_capsule", "buy": 25},
         {"item": "item.battery.provisional_relay_cell", "buy": 250, "stock": 6},
         {"item": "item.battery.cell_ii", "buy": 650, "stock": 2},
-        {"item": "item.battery.quickcell_ii", "buy": 700, "stock": 1}
+        {"item": "item.battery.quickcell_ii", "buy": 700, "stock": 1},
+        {"item": "item.chip.bastion", "buy": 500, "sell": 125, "stock": 1},
+        {"item": "item.chip.long_shot", "buy": 500, "sell": 125, "stock": 1},
+        {"item": "item.chip.bloom", "buy": 500, "sell": 125, "stock": 1},
+        {"item": "item.chip.overload", "buy": 500, "sell": 125, "stock": 1}
       ]
     },
     "npc.dustline_trader_food": {
@@ -59,7 +63,12 @@
         {"item": "item.light.provisional_verdant_lumen", "buy": 60, "sell": 5},
         {"item": "item.light.storm_lantern", "buy": 180, "sell": 60},
         {"item": "item.light.brass_lantern", "buy": 260, "sell": 85},
-        {"item": "item.backpack.provisional_drift_pack", "buy": 150, "sell": 50}
+        {"item": "item.backpack.provisional_drift_pack", "buy": 150, "sell": 50},
+        {"item": "item.light.power_cell_lantern", "buy": 340},
+        {"item": "item.armor.runner_boots", "buy": 180},
+        {"item": "item.armor.runner_jacket", "buy": 240},
+        {"item": "item.armor.work_gloves", "buy": 60},
+        {"item": "item.backpack.hauler_frame", "buy": 600}
       ]
     },
     "npc.dustline_weapons_merchant": {
@@ -83,7 +92,17 @@
         {"item": "item.weapon.verdant_sporecaller", "buy": 190},
         {"item": "item.weapon.verdant_warden", "buy": 200},
         {"item": "item.shield.sentinel", "buy": 150},
-        {"item": "item.armor.combat_helmet_k6", "sell": 35},
+        {"item": "item.weapon.aether_spark_revolver", "buy": 90, "sell": 25},
+        {"item": "item.shield.buckler", "buy": 90},
+        {"item": "item.shield.breach_wall", "buy": 380},
+        {"item": "item.armor.scrap_plate_vest", "buy": 320},
+        {"item": "item.armor.scrap_plate_greaves", "buy": 260},
+        {"item": "item.armor.plated_gauntlets", "buy": 220},
+        {"item": "item.armor.power_frame_boots", "buy": 220},
+        {"item": "item.armor.combat_helmet_k6", "buy": 110, "sell": 35},
+        {"item": "item.armor.black_visor_helmet", "sell": 40},
+        {"item": "item.armor.runner_boots", "sell": 45},
+        {"item": "item.armor.work_gloves", "sell": 15},
         {"item": "item.armor.leather_suit_jacket", "sell": 45},
         {"item": "item.armor.leather_suit_trousers", "sell": 40},
         {"item": "item.armor.leather_boots", "sell": 30},

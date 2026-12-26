@@ -1,0 +1,16 @@
+{
+  "id": "item.shield.breach_wall",
+  "display_name": "Breach Wall",
+  "equipment_slot": "secondary_weapon",
+  "description": "A full-height riot shield. The heaviest cover an operator can carry: off hand only, and it slows you.",
+  "visual_id": "visual.shield.breach_wall",
+  "weapon_family": "skill.shielding",
+  "hands": 1,
+  "weight": 7.0,
+  "gear_tier": 2,
+  "properties": {
+    "armor_defense": 14,
+    "resistance_bonus": 4,
+    "speed_modifier": -0.1
+  }
+}

@@ -882,7 +882,10 @@
      ],
      "rotation": 200,
      "pose": "drill",
-     "class": "class.foundry"
+     "look": {
+      "accent": "accent.amber",
+      "headgear": "headgear.welder"
+     }
     },
     {
      "id": "npc.outpost_driller_east",
@@ -892,7 +895,10 @@
      ],
      "rotation": 150,
      "pose": "drill",
-     "class": "class.drift"
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     }
     },
     {
      "id": "npc.outpost_signal_west",
@@ -902,7 +908,10 @@
      ],
      "rotation": 90,
      "pose": "idle",
-     "class": "class.relay"
+     "look": {
+      "accent": "accent.violet",
+      "headgear": "headgear.visor"
+     }
     },
     {
      "id": "npc.outpost_hauler",
@@ -912,7 +921,10 @@
      ],
      "rotation": 220,
      "pose": "carry",
-     "class": "class.verdant"
+     "look": {
+      "accent": "accent.moss",
+      "headgear": "headgear.filter_mask"
+     }
     },
     {
      "id": "npc.outpost_gate_guard",
@@ -922,7 +934,10 @@
      ],
      "rotation": 135,
      "pose": "idle",
-     "class": "class.foundry"
+     "look": {
+      "accent": "accent.amber",
+      "headgear": "headgear.welder"
+     }
     }
    ],
    "npcs": [
@@ -3656,6 +3671,52 @@
       ],
       "rotation": 45
      }
+    ],
+    "level": [
+     {
+      "center": [
+       -5.92,
+       -4.52
+      ],
+      "size": [
+       12.28,
+       3.0
+      ],
+      "rotation": 45
+     },
+     {
+      "center": [
+       1.24,
+       2.64
+      ],
+      "size": [
+       12.28,
+       3.0
+      ],
+      "rotation": 45
+     },
+     {
+      "center": [
+       -5.69,
+       2.41
+      ],
+      "size": [
+       3.0,
+       7.13
+      ],
+      "rotation": 45
+     },
+     {
+      "center": [
+       1.01,
+       -4.29
+      ],
+      "size": [
+       3.0,
+       7.13
+      ],
+      "rotation": 45
+     }
     ]
    },
    "pieces": [],
@@ -5406,7 +5467,10 @@
      ],
      "rotation": -90.2,
      "pose": "idle",
-     "class": "class.drift"
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     }
     },
     {
      "id": "npc.frontier_caravan_guard",
@@ -5416,7 +5480,10 @@
      ],
      "rotation": 141.1,
      "pose": "idle",
-     "class": "class.foundry"
+     "look": {
+      "accent": "accent.amber",
+      "headgear": "headgear.welder"
+     }
     }
    ],
    "links": "res://data/world/sets/links_frontier_road_east.json",
@@ -5841,7 +5908,10 @@
      ],
      "rotation": -106.6,
      "pose": "idle",
-     "class": "class.foundry"
+     "look": {
+      "accent": "accent.amber",
+      "headgear": "headgear.welder"
+     }
     },
     {
      "id": "npc.dustline_outer_gate_guard",
@@ -5851,7 +5921,10 @@
      ],
      "rotation": 11.1,
      "pose": "idle",
-     "class": "class.foundry"
+     "look": {
+      "accent": "accent.amber",
+      "headgear": "headgear.welder"
+     }
     },
     {
      "id": "npc.dustline_inspector",
@@ -5861,7 +5934,10 @@
      ],
      "rotation": 158.2,
      "pose": "idle",
-     "class": "class.relay",
+     "look": {
+      "accent": "accent.violet",
+      "headgear": "headgear.visor"
+     },
      "wander": {
       "radius": 2.5
      }
@@ -5874,7 +5950,10 @@
      ],
      "rotation": -89.1,
      "pose": "idle",
-     "class": "class.drift",
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     },
      "wander": {
       "radius": 3.0
      }
@@ -5887,7 +5966,10 @@
      ],
      "rotation": -50.4,
      "pose": "carry",
-     "class": "class.verdant",
+     "look": {
+      "accent": "accent.moss",
+      "headgear": "headgear.filter_mask"
+     },
      "wander": {
       "radius": 4.0
      }
@@ -5900,7 +5982,10 @@
      ],
      "rotation": -90.2,
      "pose": "idle",
-     "class": "class.verdant"
+     "look": {
+      "accent": "accent.moss",
+      "headgear": "headgear.filter_mask"
+     }
     },
     {
      "id": "npc.dustline_trader_ammo",
@@ -5910,7 +5995,10 @@
      ],
      "rotation": -90.8,
      "pose": "idle",
-     "class": "class.foundry"
+     "look": {
+      "accent": "accent.amber",
+      "headgear": "headgear.welder"
+     }
     },
     {
      "id": "npc.dustline_trader_meds",
@@ -5920,7 +6008,10 @@
      ],
      "rotation": -47.0,
      "pose": "idle",
-     "class": "class.relay",
+     "look": {
+      "accent": "accent.violet",
+      "headgear": "headgear.visor"
+     },
      "model": "characters/dustline/street_medic",
      "height": 1.74
     },
@@ -5932,7 +6023,10 @@
      ],
      "rotation": 141.9,
      "pose": "idle",
-     "class": "class.drift",
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     },
      "model": "characters/dustline/ps2_drifter",
      "height": 1.78
     },
@@ -5944,7 +6038,10 @@
      ],
      "rotation": -90.2,
      "pose": "idle",
-     "class": "class.relay",
+     "look": {
+      "accent": "accent.violet",
+      "headgear": "headgear.visor"
+     },
      "model": "characters/dustline/old_man",
      "height": 1.68
     },
@@ -5956,7 +6053,10 @@
      ],
      "rotation": -90.6,
      "pose": "idle",
-     "class": "class.relay",
+     "look": {
+      "accent": "accent.violet",
+      "headgear": "headgear.visor"
+     },
      "wander": {
       "radius": 2.5
      }
@@ -5969,7 +6069,10 @@
      ],
      "rotation": 44.6,
      "pose": "drill",
-     "class": "class.foundry"
+     "look": {
+      "accent": "accent.amber",
+      "headgear": "headgear.welder"
+     }
     },
     {
      "id": "npc.dustline_scrap_buyer",
@@ -5979,7 +6082,10 @@
      ],
      "rotation": -90.7,
      "pose": "idle",
-     "class": "class.drift",
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     },
      "model": "characters/dustline/street_medic",
      "height": 1.7
     },
@@ -5991,7 +6097,10 @@
      ],
      "rotation": 7.6,
      "pose": "idle",
-     "class": "class.foundry"
+     "look": {
+      "accent": "accent.amber",
+      "headgear": "headgear.welder"
+     }
     },
     {
      "id": "npc.dustline_warren_watch",
@@ -6001,7 +6110,10 @@
      ],
      "rotation": -90.2,
      "pose": "idle",
-     "class": "class.foundry"
+     "look": {
+      "accent": "accent.amber",
+      "headgear": "headgear.welder"
+     }
     },
     {
      "id": "npc.dustline_townsfolk_a",
@@ -6011,7 +6123,10 @@
      ],
      "rotation": 70.9,
      "pose": "idle",
-     "class": "class.verdant",
+     "look": {
+      "accent": "accent.moss",
+      "headgear": "headgear.filter_mask"
+     },
      "model": "characters/dustline/ps2_drifter",
      "height": 1.74,
      "wander": {
@@ -6026,7 +6141,10 @@
      ],
      "rotation": 54.9,
      "pose": "carry",
-     "class": "class.drift",
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     },
      "wander": {
       "radius": 5.0
      }
@@ -6039,7 +6157,10 @@
      ],
      "rotation": -88.6,
      "pose": "idle",
-     "class": "class.drift",
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     },
      "model": "-",
      "tag_height": 1.75
     },
@@ -6051,7 +6172,10 @@
      ],
      "rotation": -90.4,
      "pose": "idle",
-     "class": "class.verdant",
+     "look": {
+      "accent": "accent.moss",
+      "headgear": "headgear.filter_mask"
+     },
      "model": "characters/dustline/old_man",
      "height": 1.66
     },
@@ -6063,7 +6187,10 @@
      ],
      "rotation": -89.0,
      "pose": "idle",
-     "class": "class.drift",
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     },
      "model": "characters/dustline/ps2_drifter",
      "height": 1.72
     },
@@ -6075,7 +6202,10 @@
      ],
      "rotation": -45.0,
      "pose": "idle",
-     "class": "class.relay"
+     "look": {
+      "accent": "accent.violet",
+      "headgear": "headgear.visor"
+     }
     },
     {
      "id": "npc.dustline_camp_matriarch",
@@ -6085,7 +6215,10 @@
      ],
      "rotation": -87.4,
      "pose": "idle",
-     "class": "class.drift",
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     },
      "model": "characters/dustline/street_medic",
      "height": 1.66
     },
@@ -6097,7 +6230,10 @@
      ],
      "rotation": -88.0,
      "pose": "idle",
-     "class": "class.foundry",
+     "look": {
+      "accent": "accent.amber",
+      "headgear": "headgear.welder"
+     },
      "model": "characters/dustline/old_man",
      "height": 1.7
     },
@@ -6109,7 +6245,10 @@
      ],
      "rotation": -111.1,
      "pose": "idle",
-     "class": "class.drift",
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     },
      "model": "characters/dustline/ps2_drifter",
      "height": 1.76,
      "wander": {
@@ -6124,7 +6263,10 @@
      ],
      "rotation": 45.0,
      "pose": "idle",
-     "class": "class.verdant",
+     "look": {
+      "accent": "accent.moss",
+      "headgear": "headgear.filter_mask"
+     },
      "wander": {
       "radius": 2.5
      }
@@ -6137,7 +6279,10 @@
      ],
      "rotation": -8.7,
      "pose": "idle",
-     "class": "class.verdant",
+     "look": {
+      "accent": "accent.moss",
+      "headgear": "headgear.filter_mask"
+     },
      "wander": {
       "radius": 3.0
      }
@@ -6150,7 +6295,10 @@
      ],
      "rotation": 94.9,
      "pose": "idle",
-     "class": "class.relay",
+     "look": {
+      "accent": "accent.violet",
+      "headgear": "headgear.visor"
+     },
      "model": "characters/dustline/ps2_drifter",
      "height": 1.72,
      "wander": {
@@ -6165,7 +6313,10 @@
      ],
      "rotation": -45.0,
      "pose": "idle",
-     "class": "class.foundry"
+     "look": {
+      "accent": "accent.amber",
+      "headgear": "headgear.welder"
+     }
     },
     {
      "id": "npc.dustline_camp_guard_west",
@@ -6175,7 +6326,10 @@
      ],
      "rotation": -87.5,
      "pose": "idle",
-     "class": "class.foundry"
+     "look": {
+      "accent": "accent.amber",
+      "headgear": "headgear.welder"
+     }
     },
     {
      "id": "npc.dustline_house_agent",
@@ -6185,7 +6339,10 @@
      ],
      "rotation": -91.4,
      "pose": "idle",
-     "class": "class.relay",
+     "look": {
+      "accent": "accent.violet",
+      "headgear": "headgear.visor"
+     },
      "model": "characters/dustline/street_medic",
      "height": 1.72
     },
@@ -6197,7 +6354,10 @@
      ],
      "rotation": -89.4,
      "pose": "idle",
-     "class": "class.relay",
+     "look": {
+      "accent": "accent.violet",
+      "headgear": "headgear.visor"
+     },
      "model": "characters/dustline/vdi_agent",
      "height": 0.7,
      "hover": 1.45,
@@ -6211,7 +6371,10 @@
      ],
      "rotation": -80.3,
      "pose": "idle",
-     "class": "class.drift"
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     }
     },
     {
      "id": "npc.dustline_stove_keeper",
@@ -6221,7 +6384,10 @@
      ],
      "rotation": 161.8,
      "pose": "idle",
-     "class": "class.drift"
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     }
     }
    ],
    "computers": [
@@ -17666,6 +17832,19 @@
    ],
    "quantity": 1,
    "claim": "claim.outpost_gear_crate"
+  },
+  {
+   "entity_id": 926,
+   "entity_type": 4,
+   "content_id": "item.container.chip_case",
+   "zone_id": "zone.outpost",
+   "position": [
+    -130.1,
+    0.16,
+    101.48
+   ],
+   "quantity": 1,
+   "claim": "claim.outpost_chip_case"
   },
   {
    "entity_id": 32,

@@ -1,0 +1,14 @@
+{
+  "id": "item.armor.plated_gauntlets",
+  "display_name": "Plated Gauntlets",
+  "equipment_slot": "arms",
+  "description": "Tactical gloves with plate over the knuckles and forearms.",
+  "visual_id": "visual.armor.plated_gauntlets",
+  "gear_tier": 2,
+  "properties": {
+    "armor_defense": 4,
+    "resistance_bonus": 1,
+    "speed_modifier": -0.02
+  },
+  "weight": 1.5
+}

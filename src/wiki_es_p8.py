@@ -1,6 +1,23 @@
 # Textos en español (voseo rioplatense) para el contenido de las Fases 1-7 del juego (2026-10-23, Fase 8 del sitio).
 # Se fusionan sobre ITEM_ES / MOB_ES / FACTION_ES / QUEST_ES en wiki.py. Mismo formato que esos diccionarios.
 ITEM_ES_P8 = {
+    # 0.10.0 (2026-12-26): operadores sin clase; chips de poder, equipo nuevo y el revólver inicial.
+    "item.chip.bastion": "Un chip de combate con el patrón de La Forja que va detrás de la oreja (MOD I). C: Bastion. Siempre activa: Momentum (cada tercer golpe que recibís te afirma a vos y a los aliados cercanos). Cambialo sólo fuera de combate.",
+    "item.chip.long_shot": "Un chip de combate con el patrón de La Deriva que va detrás de la oreja (MOD I). C: Long Shot. Siempre activa: Trailblazer (+8% contra un blanco al que le pegaste en los últimos 4 s). Cambialo sólo fuera de combate.",
+    "item.chip.bloom": "Un chip de combate con el patrón de Lo Vivo que va detrás de la oreja (MOD I). C: Bloom. Siempre activa: Regrowth (2 de vida cada 2 s fuera de combate). Cambialo sólo fuera de combate.",
+    "item.chip.overload": "Un chip de combate con el patrón de La Red que va detrás de la oreja (MOD I). C: Overload. Siempre activa: Relay (Overload también les da energía y tiempo de Dash a los aliados a 8 m). Cambialo sólo fuera de combate.",
+    "item.container.chip_case": "Un estuche chato de VDI con cuatro chips de poder sobre goma espuma. La empresa paga uno: llevate uno y el estuche se te cierra.",
+    "item.armor.filter_mask": "Una máscara de goma de cara completa con un filtro a rosca. Poco contra un golpe, mucho contra esporas, descargas y aire viciado.",
+    "item.armor.plated_gauntlets": "Guantes tácticos con placas sobre los nudillos y los antebrazos.",
+    "item.armor.work_gloves": "Guantes gruesos de cuero para trabajar. Te mantienen las manos en el taladro y lejos de la roca.",
+    "item.armor.runner_boots": "Botas livianas de suela blanda con taco de resorte. Casi no tienen armadura, pero con ellas avanzás más rápido.",
+    "item.armor.runner_jacket": "Una campera liviana acolchada de cuello alto. Menos armadura que el cuero, pero se mueve con vos.",
+    "item.armor.scrap_plate_vest": "Placas de acero cortadas y remachadas en un chaleco portaplacas. Para mucho; te frena.",
+    "item.armor.scrap_plate_greaves": "Rodilleras y canilleras de placa atadas sobre un pantalón de trabajo. Pesadas, pero aguantan los golpes que recibe el que va adelante.",
+    "item.backpack.hauler_frame": "Un armazón rígido de carga con una mochila sellada: treinta y dos celdas y 35 kg más de carga, a cambio de algo de velocidad.",
+    "item.shield.buckler": "Un escudo chico y redondo de hierro y madera, rojo óxido. Cubre poco y casi no pesa: nunca te frena.",
+    "item.shield.breach_wall": "Un escudo antidisturbios de altura completa. La cobertura más pesada que puede llevar un operador: sólo en la mano secundaria, y te frena.",
+    "item.weapon.aether_spark_revolver": "Un arma corta de seis recámaras de un taller Aether. Dispara Field Rounds comunes; la chispa es sólo el nombre. Se usa con una mano, así que igual entra un escudo.",
     # Geologia (juego 2026-12-25): concentrados, geodas y el drive de la recompensa SALT IN THE WOUND.
     "item.concentrate.hematite": "Hematita Redvein abierta en un banco de ensayo y separada a mano: escamas rojas y densas, sin la cáscara gris. La compran Vesko, Mama Zuri y Fuse.",
     "item.concentrate.limonite": "Limonita de pantano partida por su veta y limpia de roca madre: un puñado de migas ocres, dos o tres veces lo que vale el terrón crudo. La compran Vesko, Mama Zuri y Fuse.",
@@ -342,16 +359,6 @@ QUEST_ES_P8 = {
         "redeem": "Cobrá tu pago con Lister en el tablero de contratos",
     },
 }
-
-# Texto del juego atrasado respecto de lo que ya salio (2026-11-04): el dato se corrige en el repo del juego; hasta entonces
-# el sitio muestra esto. Habitat en ingles por criatura y resumen en español por mapa.
-HABITAT_EN = {
-    "npc.burrowborn_pit_wyrm": "The Underworks, Old Workings (-1): the north-east lair behind ADIT 1 on the Salt Pit floor. An occasional boss: it does not always come up.",
-}
-ZONE_SUMMARY_ES = {
-    "zone.salt_pit": "PROVISIONAL. Una vieja cantera a cielo abierto de sal y mineral en los salares blancos al sur de Frontier Road: terrazas de roca rojiza, un camino de acarreo hasta el fondo 30 m más abajo, camiones destrozados y un cementerio de máquinas, cuadrillas de chatarreros Castoff, robots Rustbound que siguen trabajando la trituradora. El ADIT 1 del fondo volvió a abrirse: sus escaleras bajan a las Old Workings inundadas.",
-}
-
 
 # Especimenes de geologia (juego 2026-12-25): la linea del catalogo en español; la descripcion del objeto es la linea + SPECIMEN_TAIL_ES.
 SPECIMEN_LORE_ES = {

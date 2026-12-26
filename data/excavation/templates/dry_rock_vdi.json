@@ -204,6 +204,7 @@
   "collider": [1.4, 1.0, 1.0],
   "loot": [
    {"min_tier": 1, "item": "item.consumable.health_capsule", "quantity": [1, 2], "per_tier": 0.5, "chance": 1.0},
+   {"min_tier": 1, "one_of": ["item.chip.bastion", "item.chip.long_shot", "item.chip.bloom", "item.chip.overload"], "chance": 0.05},
    {"min_tier": 1, "item": "item.ammunition.field_round", "quantity": [15, 25], "per_tier": 8, "chance": 1.0},
    {"min_tier": 1, "item": "item.scrap_component", "quantity": [2, 4], "per_tier": 0.5, "chance": 0.7},
    {"min_tier": 2, "item": "item.battery.provisional_relay_cell", "quantity": [1, 1], "chance": 0.5},

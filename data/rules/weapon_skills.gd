@@ -2,8 +2,8 @@ class_name WeaponSkills
 extends RefCounted
 
 # Weapon-use skills (D-01/D-02, 2026-10-05): skills belong to weapon families, not to classes. Every landed hit
-# trains the family of the weapon that dealt it; taking a hit with a shield equipped trains Shielding. The class
-# sets how fast each family trains (skill_affinity in classes.json; untrained families learn at 0.5x). Skill level
+# trains the family of the weapon that dealt it; taking a hit with a shield equipped trains Shielding. Every family
+# trains at the same rate for every operator (2026-12-26: class affinity removed). Skill level
 # and character level both feed the shared damage formula, and items may require a family level.
 
 const FAMILIES := [
@@ -40,14 +40,13 @@ const LATER := {
 	"skill.shielding": "Later: active block and parry.",
 }
 const MAX_LEVEL := 100
-## Base XP of one training event that is not a weapon hit (a heal, a drone hit): × class affinity.
+## Base XP of one training event that is not a weapon hit (a heal, a drone hit).
 const XP_PER_HIT := 10
 ## Weapon hits train by time, not by count (2026-10-24, docs/design/WEAPON_BALANCE.md 5.4): a landed hit is worth
-## XP_PER_ATTACK_SECOND × the weapon's attack interval × class affinity, so every weapon trains its skill at the same
+## XP_PER_ATTACK_SECOND × the weapon's attack interval, so every weapon trains its skill at the same
 ## XP per second of fighting. Fractions carry over between hits on the server (PlayerSession.skill_xp_carry).
 const XP_PER_ATTACK_SECOND := 10.0
 const XP_PER_BLOCKED_HIT := 8
-const DEFAULT_AFFINITY := 0.5
 const DAMAGE_PER_SKILL_LEVEL := 0.01
 const DAMAGE_PER_CHARACTER_LEVEL := 0.006
 # Shielding: armor-style mitigation of incoming damage while a shield is equipped.
@@ -98,8 +97,8 @@ static func description(family: String) -> String:
 
 # Skill curve (2026-10-27, docs/design/ENERGY.md "Skill curve"; save schema v20): Tibia-style, every level costs
 # XP_RATIO times the one before: XP from L to L + 1 = round(XP_BASE × XP_RATIO^(L − 1)). At XP_PER_ATTACK_SECOND (10)
-# and affinity 1.0: skill 10 in ~20 min of fighting, 20 in ~1.5 h, 35 in ~9.6 h, 50 in ~57 h, 70 in ~600 h. The class
-# affinity divides those times like Tibia's vocation multiplier. tools/skill_curve_report.gd prints the table.
+# (the same for every operator since 2026-12-26): skill 10 in ~20 min of fighting, 20 in ~1.5 h, 35 in ~9.6 h, 50 in
+# ~57 h, 70 in ~600 h. tools/skill_curve_report.gd prints the table.
 const XP_BASE := 800.0
 const XP_RATIO := 1.125
 ## The curve before 2026-10-27 (schema < 20): total XP = round(30 × (L − 1)^1.7). Only migration reads it.
@@ -176,19 +175,16 @@ static func progress(xp: int) -> float:
 	var start := xp_for_level(level)
 	return clampf(float(xp - start) / float(maxi(1, xp_to_next(level))), 0.0, 1.0)
 
-static func affinity(class_id: String, family: String) -> float:
-	var table: Variant = DeepkinClassCatalog.definition(class_id).get("skill_affinity", {})
-	return maxf(0.0, float(table.get(family, DEFAULT_AFFINITY))) if table is Dictionary else DEFAULT_AFFINITY
-
-## XP a class earns in family for one training event of base_xp.
-static func gain(class_id: String, family: String, base_xp: int = XP_PER_HIT) -> int:
-	return maxi(1, roundi(float(base_xp) * affinity(class_id, family)))
+## XP one training event of base_xp earns in a family: the same for every family and every operator (2026-12-26,
+## docs/design/OPERATORS.md §3.3: no class affinity).
+static func gain(_family: String, base_xp: int = XP_PER_HIT) -> int:
+	return maxi(1, base_xp)
 
 ## Returns a copy of skills with xp added to family (capped).
 ## Skill XP one landed weapon hit is worth (a fraction; the server carries the remainder): equal XP per second of
-## attacking for every weapon, XP_PER_ATTACK_SECOND × affinity.
-static func hit_xp(class_id: String, family: String, attack_interval: float) -> float:
-	return XP_PER_ATTACK_SECOND * maxf(attack_interval, 0.0) * affinity(class_id, family)
+## attacking for every weapon and every operator, XP_PER_ATTACK_SECOND × the interval.
+static func hit_xp(_family: String, attack_interval: float) -> float:
+	return XP_PER_ATTACK_SECOND * maxf(attack_interval, 0.0)
 
 ## Adds xp (fractional) to carry[family] and returns the whole XP to grant now; the fraction stays in carry.
 static func take_whole_xp(carry: Dictionary, family: String, xp: float) -> int:

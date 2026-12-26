@@ -6,7 +6,7 @@
 #   ("beat", texto)     linea corta con aire (golpe narrativo)
 #   ("big", texto)      frase destacada
 #   ("q", [lineas])     grupo de preguntas / tal vez
-#   ("cities", None)    las cuatro civilizaciones (se arma con datos de clases)
+#   ("cities", None)    las cuatro civilizaciones (claves: el chip de poder de su patron, src/operators.py)
 
 STORY = {
     "es": {
@@ -80,10 +80,10 @@ STORY = {
         ],
         "ending": "¿Qué hay debajo?",
         "cities": {
-            "class.foundry": ("Ironhaven", "Las sociedades industriales de Ironhaven creen que la supervivencia depende de construir, mantener y resistir."),
-            "class.drift": ("Dustline", "Los habitantes de la frontera de Dustline creen que la información, el comercio y la exploración son las claves de la prosperidad."),
-            "class.verdant": ("Verdant Reach", "En Verdant Reach, sus habitantes aprendieron a convivir con los extraños ecosistemas subterráneos, combinando biología y tecnología."),
-            "class.relay": ("Relay Nine", "Y en Relay Nine, una civilización entera se dedicó a estudiar los restos de la antigua Red y la tecnología del mundo perdido."),
+            "item.chip.bastion": ("Ironhaven", "Las sociedades industriales de Ironhaven creen que la supervivencia depende de construir, mantener y resistir."),
+            "item.chip.long_shot": ("Dustline", "Los habitantes de la frontera de Dustline creen que la información, el comercio y la exploración son las claves de la prosperidad."),
+            "item.chip.bloom": ("Verdant Reach", "En Verdant Reach, sus habitantes aprendieron a convivir con los extraños ecosistemas subterráneos, combinando biología y tecnología."),
+            "item.chip.overload": ("Relay Nine", "Y en Relay Nine, una civilización entera se dedicó a estudiar los restos de la antigua Red y la tecnología del mundo perdido."),
         },
     },
     "en": {
@@ -157,10 +157,10 @@ STORY = {
         ],
         "ending": "What lies below?",
         "cities": {
-            "class.foundry": ("Ironhaven", "The industrial societies of Ironhaven believe survival depends on building, maintaining and enduring."),
-            "class.drift": ("Dustline", "The frontier people of Dustline believe information, trade and exploration are the keys to prosperity."),
-            "class.verdant": ("Verdant Reach", "In Verdant Reach, people learned to live alongside the strange underground ecosystems, weaving biology and technology together."),
-            "class.relay": ("Relay Nine", "And in Relay Nine, an entire civilisation devoted itself to studying the remains of the old Network and the technology of the lost world."),
+            "item.chip.bastion": ("Ironhaven", "The industrial societies of Ironhaven believe survival depends on building, maintaining and enduring."),
+            "item.chip.long_shot": ("Dustline", "The frontier people of Dustline believe information, trade and exploration are the keys to prosperity."),
+            "item.chip.bloom": ("Verdant Reach", "In Verdant Reach, people learned to live alongside the strange underground ecosystems, weaving biology and technology together."),
+            "item.chip.overload": ("Relay Nine", "And in Relay Nine, an entire civilisation devoted itself to studying the remains of the old Network and the technology of the lost world."),
         },
     },
 }

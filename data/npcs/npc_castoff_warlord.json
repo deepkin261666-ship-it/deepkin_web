@@ -162,6 +162,7 @@
         1
       ],
       "chance": 0.12
-    }
+    },
+    {"item": "item.armor.scrap_plate_vest", "quantity": [1, 1], "chance": 0.25}
   ]
 }

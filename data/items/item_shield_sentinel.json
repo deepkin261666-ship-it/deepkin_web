@@ -10,6 +10,7 @@
   "gear_tier": 1,
   "properties": {
     "armor_defense": 8,
-    "resistance_bonus": 2
+    "resistance_bonus": 2,
+    "speed_modifier": -0.05
   }
 }

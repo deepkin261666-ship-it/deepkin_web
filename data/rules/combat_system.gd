@@ -86,7 +86,6 @@ func resolve_attack(
 		# Percent traits and passives (2026-10-24) add up and scale the hit once, with the class and skill factors.
 		var bonus := _passive_damage_percent(source, target, server_time) + _weapon_trait_percent(source, target, weapon, server_time)
 		requested_damage = RpgRules.outgoing_damage(
-			source.state.class_id,
 			weapon.weapon_type if weapon != null and not weapon.weapon_type.is_empty() else "melee",
 			requested_damage,
 			damage_scale * (1.0 + bonus)
@@ -95,7 +94,7 @@ func resolve_attack(
 	if target.state.entity_type == EntityState.TYPE_PLAYER:
 		var loadout := EquipmentLoadout.new()
 		loadout.slots = target.state.equipment.duplicate(true)
-		requested_damage = RpgRules.mitigated_damage(target.state.class_id, loadout, damage_type, requested_damage)
+		requested_damage = RpgRules.mitigated_damage(loadout, damage_type, requested_damage)
 		requested_damage = maxi(1, roundi(float(requested_damage) * _damage_multiplier(target, server_time) * (1.0 - float(_damage_reduction.get(target.state.entity_id, 0.0)))))
 	# Short Blades finishing blow on a low-health humanoid mob (ExecutionRules, Phase 2c): always kills.
 	var execution := source.state.entity_type == EntityState.TYPE_PLAYER and ExecutionRules.can_execute(weapon, target)
@@ -107,7 +106,7 @@ func resolve_attack(
 		return _rejected("target_dead")
 	if target.state.entity_type == EntityState.TYPE_PLAYER:
 		_record_bulwark_momentum(target, server_time)
-	if source.state.entity_type == EntityState.TYPE_PLAYER and source.state.class_id == "class.drift":
+	if source.state.entity_type == EntityState.TYPE_PLAYER and PowerChips.passive_in(source.state.equipment) == PowerChips.TRAILBLAZER:
 		_pathfinder_marks[source.state.entity_id] = {"target": target.state.entity_id, "expires": server_time + TRAILBLAZER_WINDOW}
 	var staggered := 0.0
 	if source.state.entity_type == EntityState.TYPE_PLAYER and not target.health.is_dead():
@@ -263,7 +262,7 @@ func apply_npc_hit(source_entity_id: int, target: WorldEntity, damage: int, dama
 		return null
 	var loadout := EquipmentLoadout.new()
 	loadout.slots = target.state.equipment.duplicate(true)
-	var amount := RpgRules.mitigated_damage(target.state.class_id, loadout, damage_type, damage)
+	var amount := RpgRules.mitigated_damage(loadout, damage_type, damage)
 	amount = maxi(1, roundi(float(amount) * _damage_multiplier(target, server_time) * (1.0 - float(_damage_reduction.get(target.state.entity_id, 0.0)))))
 	var applied := target.health.apply_damage(amount)
 	if applied <= 0:
@@ -386,10 +385,27 @@ func _damage_multiplier(target: WorldEntity, server_time: float) -> float:
 		_defense_windows[target.state.entity_id] = active
 	return multiplier
 
-# Foundry passive Momentum (2026-10-09: every Foundry, not only the old Bulwark start): every third hit taken
-# braces the Foundry (x0.65 damage taken) and allies within 5 m (x0.8) for 2 s.
+## A chip change resets Momentum's hit counter and drops the Trailblazer mark (2026-12-26, docs/design/OPERATORS.md §4.2).
+## Ends the defense windows of one source (matched by its multiplier), e.g. Bastion's brace when its chip comes out
+## (2026-12-26). Windows from other sources (Momentum, an ally's brace) stay.
+func end_defense(entity_id: int, damage_multiplier: float) -> void:
+	var active: Array = []
+	for window in _defense_windows.get(entity_id, []):
+		if not is_equal_approx(float(window.multiplier), damage_multiplier):
+			active.append(window)
+	if active.is_empty():
+		_defense_windows.erase(entity_id)
+	else:
+		_defense_windows[entity_id] = active
+
+func reset_chip_passives(entity_id: int) -> void:
+	_bulwark_hits.erase(entity_id)
+	_pathfinder_marks.erase(entity_id)
+
+# Passive Momentum (the Bastion chip's; 2026-12-26 on the chip, was the Foundry's): every third hit taken braces the
+# wearer (x0.65 damage taken) and allies within 5 m (x0.8) for 2 s.
 func _record_bulwark_momentum(target: WorldEntity, server_time: float) -> void:
-	if target.state.class_id != "class.foundry":
+	if PowerChips.passive_in(target.state.equipment) != PowerChips.MOMENTUM:
 		return
 	var hits := int(_bulwark_hits.get(target.state.entity_id, 0)) + 1
 	if hits >= 3:
@@ -403,9 +419,9 @@ func _record_bulwark_momentum(target: WorldEntity, server_time: float) -> void:
 	else:
 		_bulwark_hits[target.state.entity_id] = hits
 
-# Drift passive Trailblazer: +8 % on the target the Drift hit within the last 4 s.
+# Passive Trailblazer (the Long Shot chip's): +8 % on the target the wearer hit within the last 4 s.
 func _passive_damage_percent(source: WorldEntity, target: WorldEntity, server_time: float) -> float:
-	if source.state.class_id == "class.drift":
+	if PowerChips.passive_in(source.state.equipment) == PowerChips.TRAILBLAZER:
 		var mark: Dictionary = _pathfinder_marks.get(source.state.entity_id, {})
 		return TRAILBLAZER_PERCENT if int(mark.get("target", 0)) == target.state.entity_id and float(mark.get("expires", 0.0)) >= server_time else 0.0
 	return 0.0

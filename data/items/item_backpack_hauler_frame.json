@@ -1,0 +1,17 @@
+{
+  "id": "item.backpack.hauler_frame",
+  "display_name": "Hauler Frame",
+  "equipment_slot": "backpack",
+  "description": "A rigid load frame with a sealed pack: thirty-two cells and 35 kg more carry capacity, at the cost of some speed.",
+  "visual_id": "visual.backpack.hauler_frame",
+  "gear_tier": 2,
+  "properties": {
+    "capacity_modifier": 32,
+    "carry_bonus": 35.0,
+    "speed_modifier": -0.08
+  },
+  "container": {
+    "cells": 32
+  },
+  "weight": 5.0
+}

@@ -294,7 +294,6 @@
     var el = { cls: $("#c-class"), w: $("#c-weapon"), ammo: $("#c-ammo"), skill: $("#c-skill"), lvl: $("#c-lvl"),
       skillO: $("#c-skill-o"), lvlO: $("#c-lvl-o"), hit: $("#c-hit"), dps: $("#c-dps"), pow: $("#c-pow"), powL: $("#c-pow-l"), note: $("#c-note") };
     var byId = function (arr, id) { for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i]; };
-    var statMult = function (v) { return Math.min(1.25, Math.max(0.75, 1 + (v - 10) * D.statStep)); };
     var powLabel = el.powL.textContent;
     var ammoOpts = $$("option", el.ammo);
     var lastW = null;
@@ -309,17 +308,16 @@
       if (any) el.ammo.value = w.ammoId; else el.ammo.selectedIndex = -1;
     }
     function calc() {
-      var c = byId(D.classes, el.cls.value), w = byId(D.weapons, el.w.value);
+      // 0.10.0: sin clases; el chip elegido define el golpe de poder y Trailblazer (Long Shot).
+      var c = byId(D.chips, el.cls.value) || D.chips[0], w = byId(D.weapons, el.w.value);
       if (w !== lastW) { syncAmmo(w); lastW = w; }
       var skill = +el.skill.value, lvl = +el.lvl.value;
       el.skillO.textContent = skill; el.lvlO.textContent = lvl;
       var a = w.ammoFamily ? byId(D.ammo, el.ammo.value) : null;
       var ammo = a ? a.mult : 1, poison = a ? a.poison : 0;
-      var attr = w.type === "melee" ? "might" : "precision";
-      var coef = c.coef[w.type] || 1;
       var factor = 1 + D.skillStep * (skill - 1) + D.levelStep * (lvl - 1);
-      var raw = w.base * coef * statMult(c.attributes[attr]) * ammo * factor;
-      var tb = c.id === "class.drift" ? D.trailblazer : 0;
+      var raw = w.base * ammo * factor;
+      var tb = c.tb ? D.trailblazer : 0;
       var hitOf = function (bonus, mult) { return Math.max(1, Math.round(raw * (mult || 1) * (1 + bonus))); };
       var sustained, avg, bonus;
       if (w.ambush) {
@@ -331,10 +329,10 @@
       }
       el.hit.textContent = sustained;
       el.dps.textContent = fmt(avg / w.interval + poison, 1);
-      el.pow.textContent = c.powerMult > 1 ? hitOf(bonus, c.powerMult) : "—";
-      el.powL.textContent = c.power + (c.powerMult > 1 ? " ×" + fmt(c.powerMult, 1).replace(/[.,]0$/, "") : "") + " · " + powLabel;
-      el.note.textContent = "Base " + w.base + " × " + "coef. " + fmt(coef, 2) + " (" + (w.type === "melee" ? (es ? "cuerpo a cuerpo" : "melee") : (es ? "a distancia" : "ranged")) + ")" +
-        " × " + fmt(statMult(c.attributes[attr]), 3) + " (" + (D.attrNames[attr] || attr) + " " + c.attributes[attr] + ")" +
+      var canPow = c.powerMult > 1 && !(c.rangedOnly && w.type !== "ranged");
+      el.pow.textContent = canPow ? hitOf(bonus, c.powerMult) : "—";
+      el.powL.textContent = (c.power ? c.power + (c.powerMult > 1 ? " ×" + fmt(c.powerMult, 1).replace(/[.,]0$/, "") : "") + " · " : "") + powLabel;
+      el.note.textContent = "Base " + w.base +
         (a ? " × " + fmt(ammo, 2) + (es ? " (munición)" : " (ammo)") : "") +
         " × " + fmt(factor, 3) + (es ? " (habilidad y nivel)" : " (skill & level)") +
         (bonus ? " × " + fmt(1 + bonus, 2) + (es ? " (rasgo" : " (trait") + (tb ? " + Trailblazer" : "") + ")" : "") +

@@ -1,0 +1,20 @@
+{
+  "comment": "Operator look (2026-12-26, docs/design/OPERATORS.md §7): chosen at character creation, cosmetic only. Ids are stable; colours are hex RGB for the emissive suit lines, lenses and the headgear's glowing parts. Headgear kits are built by player/operator_headgear.gd. The first entry of each list is the default.",
+  "accents": [
+    {"id": "accent.amber", "name": "AMBER", "color": "e0902a"},
+    {"id": "accent.sky", "name": "SKY", "color": "3aa8e0"},
+    {"id": "accent.moss", "name": "MOSS", "color": "5cc25a"},
+    {"id": "accent.violet", "name": "VIOLET", "color": "9a6be0"},
+    {"id": "accent.rust", "name": "RUST", "color": "c0502a"},
+    {"id": "accent.bone", "name": "BONE", "color": "d8cfb8"},
+    {"id": "accent.teal", "name": "TEAL", "color": "2ab8a8"},
+    {"id": "accent.signal", "name": "SIGNAL", "color": "e04050"}
+  ],
+  "headgear": [
+    {"id": "headgear.cap", "name": "CAP", "description": "The plain baseball cap."},
+    {"id": "headgear.welder", "name": "WELDER", "description": "Welder's cap with a flipped-up lens and a twin-filter respirator."},
+    {"id": "headgear.goggles", "name": "GOGGLES", "description": "Expedition goggles on a strap and a sand scarf."},
+    {"id": "headgear.filter_mask", "name": "SPORE MASK", "description": "Organic filter mask with seed-pod filters and fungal caps."},
+    {"id": "headgear.visor", "name": "VISOR", "description": "Wrap-around visor and an antenna headset."}
+  ]
+}

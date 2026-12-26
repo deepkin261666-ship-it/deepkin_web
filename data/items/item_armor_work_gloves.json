@@ -1,0 +1,13 @@
+{
+  "id": "item.armor.work_gloves",
+  "display_name": "Work Gloves",
+  "equipment_slot": "arms",
+  "description": "Thick leather work gloves. They keep your hands on the drill and off the rock.",
+  "visual_id": "visual.armor.work_gloves",
+  "gear_tier": 1,
+  "properties": {
+    "armor_defense": 1,
+    "resistance_bonus": 0
+  },
+  "weight": 0.5
+}

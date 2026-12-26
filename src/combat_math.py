@@ -28,6 +28,13 @@ TIER_SKILL = k("TIER_SKILL_MINIMUMS", [1, 10, 20, 35, 50, 70])
 TIER_LEVEL = RPG.get("GEAR_TIER_MIN_LEVELS", [1, 8, 15, 22, 29, 36])
 DEFAULT_INTERVAL = k("PLAYER_ATTACK_COOLDOWN", 0.75, CS)
 
+# Since 0.10.0 (2026-12-26, the game's docs/OPERATORS.md) there are no classes: every operator has the same body, the
+# attributes read as the neutral 10 and every combat coefficient is 1.0, so a hit is weapon x skill x traits. The worn
+# Long Shot chip adds Trailblazer (row(..., trailblazer=True)).
+OPERATOR = {"id": "operator", "name": "Operator",
+            "attributes": {a: RPG.get("NEUTRAL_ATTRIBUTE", 10) for a in ("might", "endurance", "precision", "technology")},
+            "combat_coefficients": {"melee": 1.0, "ranged": 1.0, "ability": 1.0, "defense": 1.0}}
+
 
 def roundi(x):
     """roundi de Godot: redondea la mitad hacia afuera (Python round() redondea al par)."""
@@ -95,19 +102,19 @@ def trait_percent(w, mode):
     return 0.0
 
 
-def hit(c, w, items, bonus=0.0, skill=1, level=1):
-    """Un golpe como lo redondea el servidor (RpgRules.outgoing_damage)."""
+def hit(c, w, items, bonus=0.0, skill=1, level=1, mult=1.0):
+    """Un golpe como lo redondea el servidor (RpgRules.outgoing_damage). c: OPERATOR; mult: Long Shot / Overload."""
     wtype = w.get("weapon_type") or "melee"
     attr = {"melee": "might", "ranged": "precision"}.get(wtype, "technology")
     coef = max(0.0, c["combat_coefficients"].get(wtype, 1.0))
-    scale = damage_factor(skill, level) * ammo_mult(w, items) * (1 + bonus)
+    scale = damage_factor(skill, level) * ammo_mult(w, items) * mult * (1 + bonus)
     return max(1, roundi(base(w) * coef * stat_mult(c["attributes"][attr]) * scale))
 
 
-def row(c, w, items, skill=1, level=1):
-    """Golpe de apertura, golpe sostenido y DPS sostenido (tools/weapon_balance.gd row_for)."""
+def row(c, w, items, skill=1, level=1, trailblazer=False):
+    """Golpe de apertura, golpe sostenido y DPS sostenido (tools/weapon_balance.gd row_for); trailblazer: chip Long Shot puesto."""
     itv = interval(w)
-    tb = TRAILBLAZER if c["id"] == "class.drift" else 0.0
+    tb = TRAILBLAZER if trailblazer else 0.0
     opening = hit(c, w, items, trait_percent(w, "opening"), skill, level)
     sustained = hit(c, w, items, trait_percent(w, "sustained") + tb, skill, level)
     avg = float(sustained)
@@ -120,16 +127,6 @@ def row(c, w, items, skill=1, level=1):
     return {"opening": opening, "sustained": sustained, "dps": avg / itv + pz, "poison": pz, "interval": itv}
 
 
-def home_class(fam, classes):
-    """La clase con mayor afinidad por la familia (empates: orden de ids, como DeepkinClassCatalog.class_ids)."""
-    best, aff = None, -1.0
-    for c in sorted(classes, key=lambda x: x["id"]):
-        a = c.get("skill_affinity", {}).get(fam, k("DEFAULT_AFFINITY", 0.5))
-        if a > aff:
-            best, aff = c, a
-    return best
-
-
 def tier_requirement(w):
     """(nivel, nivel de habilidad) que pide el arma: el rango abre el nivel, la habilidad lo gana (WeaponSkills 5.5)."""
     tier = max(1, min(int(w.get("gear_tier", 1) or 1), len(TIER_LEVEL)))
@@ -140,8 +137,9 @@ def tier_requirement(w):
     return lv, sk
 
 
-def xp_per_second(c, w):
-    return XP_PER_ATTACK_SECOND * c.get("skill_affinity", {}).get(w.get("weapon_family"), k("DEFAULT_AFFINITY", 0.5))
+def xp_per_second(w):
+    """Every weapon family trains at the same rate since 0.10.0 (no affinity)."""
+    return XP_PER_ATTACK_SECOND
 
 
 def _p(v):

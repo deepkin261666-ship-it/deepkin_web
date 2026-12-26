@@ -1,0 +1,16 @@
+{
+  "id": "item.chip.bloom",
+  "display_name": "Power Chip · Bloom",
+  "equipment_slot": "modification_1",
+  "description": "A Lo Vivo-pattern combat chip that slots behind the ear (MOD I). C: Bloom. Always on: Regrowth (2 health every 2 s out of combat). Swap it only out of combat.",
+  "visual_id": "visual.chip.bloom",
+  "chip": {
+    "power": "ability.bloom",
+    "passive": "passive.regrowth",
+    "key_skills": [
+      "skill.vitalism",
+      "skill.spores"
+    ]
+  },
+  "weight": 0.1
+}

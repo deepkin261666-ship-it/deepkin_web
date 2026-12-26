@@ -1,0 +1,18 @@
+{
+  "id": "item.container.chip_case",
+  "display_name": "Chip Case",
+  "description": "A flat VDI case with four power chips under foam. The company pays for one: take one and the case locks for you.",
+  "visual_id": "visual.container.chip_case",
+  "container": {
+    "cells": 4
+  },
+  "fixed": true,
+  "pick": 1,
+  "crate_loot": [
+    "item.chip.bastion",
+    "item.chip.long_shot",
+    "item.chip.bloom",
+    "item.chip.overload"
+  ],
+  "weight": 0.0
+}

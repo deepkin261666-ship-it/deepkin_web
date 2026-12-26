@@ -1,0 +1,17 @@
+{
+  "id": "item.chip.bastion",
+  "display_name": "Power Chip · Bastion",
+  "equipment_slot": "modification_1",
+  "description": "A La Forja-pattern combat chip that slots behind the ear (MOD I). C: Bastion. Always on: Momentum (every third hit you take braces you and nearby allies). Swap it only out of combat.",
+  "visual_id": "visual.chip.bastion",
+  "chip": {
+    "power": "ability.bastion",
+    "passive": "passive.momentum",
+    "key_skills": [
+      "skill.shielding",
+      "skill.blunt",
+      "skill.edge"
+    ]
+  },
+  "weight": 0.1
+}

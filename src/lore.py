@@ -14,22 +14,23 @@ ENTRIES = [
        "Cerca de 2148 el mundo conectado se vino abajo: guerras, infraestructura que fallaba, máquinas que dejaron de comportarse y una teoría que nadie puede probar: que una inteligencia general había llegado de verdad. Los archivos desaparecieron, los satélites se callaron y la vieja Internet se partió en la Red: nodos dispersos, servidores olvidados, sistemas que todavía contestan. Ciento setenta años después nadie sabe quién, o qué, escucha en 261.6.66."),
      "story.html#ch1", None),
     ("below", L("The age below", "La era de abajo"), L("Four civilisations", "Cuatro civilizaciones"),
-     L("What was left of humanity went down. Shelters became cities, and cities became civilisations that agree on almost nothing — except that the surface belongs to the past. Each one sends its own kind of operator back up.",
-       "Lo que quedó de la humanidad bajó. Los refugios se volvieron ciudades, y las ciudades, civilizaciones que no coinciden en casi nada, salvo en que la superficie pertenece al pasado. Cada una manda de vuelta arriba a su propio tipo de operador."),
+     L("What was left of humanity went down. Shelters became cities, and cities became civilisations that agree on almost nothing — except that the surface belongs to the past. Each one sends operators back up, and each one cut its own pattern of power chip.",
+       "Lo que quedó de la humanidad bajó. Los refugios se volvieron ciudades, y las ciudades, civilizaciones que no coinciden en casi nada, salvo en que la superficie pertenece al pasado. Cada una manda operadores de vuelta arriba, y cada una talló su propio patrón de chip de poder."),
      "story.html#ch2", None),
 ]
 
+# Each civilisation keyed by the power chip cut to its pattern (0.10.0: classes became chips; the chip descriptions say so).
 CIVS = [
-    ("class.foundry", L("The Foundry", "La Forja"), "Ironhaven",
+    ("item.chip.bastion", L("The Foundry", "La Forja"), "Ironhaven",
      L("Furnaces, rail yards and the heaviest machines in the world. Survival is something you build, maintain and endure.",
        "Hornos, playas ferroviarias y las máquinas más pesadas del mundo. Sobrevivir es algo que se construye, se mantiene y se aguanta.")),
-    ("class.drift", L("The Drift", "La Deriva"), "Dustline",
+    ("item.chip.long_shot", L("The Drift", "La Deriva"), "Dustline",
      L("Frontier people, caravans and cartographers. Information, trade and exploration are the keys to prosperity.",
        "Gente de frontera, caravanas y cartógrafos. La información, el comercio y la exploración son las llaves de la prosperidad.")),
-    ("class.verdant", L("The Verdant", "Lo Vivo"), "Verdant Reach",
+    ("item.chip.bloom", L("The Verdant", "Lo Vivo"), "Verdant Reach",
      L("Gardens grown over old reservoirs. They learned to live with the strange underground ecosystems, weaving biology and technology.",
        "Jardines crecidos sobre viejos reservorios. Aprendieron a convivir con los extraños ecosistemas de abajo, tejiendo biología y tecnología.")),
-    ("class.relay", L("The Relay", "La Red"), "Relay Nine",
+    ("item.chip.overload", L("The Relay", "La Red"), "Relay Nine",
      L("A city wired into an ancient relay station that still answers. They study what is left of the old Network.",
        "Una ciudad conectada a una antigua estación de relé que todavía contesta. Estudian lo que queda de la vieja Red.")),
 ]

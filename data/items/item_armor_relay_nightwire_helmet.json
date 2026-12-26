@@ -6,10 +6,7 @@
   "visual_id": "visual.armor.relay_nightwire_helmet",
   "gear_tier": 4,
   "requirements": {
-    "minimum_level": 35,
-    "class_ids": [
-      "class.relay"
-    ]
+    "minimum_level": 35
   },
   "properties": {
     "armor_defense": 12,

@@ -171,12 +171,12 @@ TX = {
         "The weapon loads the first stack of its family in your top-level cargo; other families are skipped (a Spore Projector never fires Field Rounds).",
         "The stronger kind of a family (Hardened, Virulent, Surge) is drawn heavier for everyone.",
         "The HUD ammo panel names the family and the loaded kind (ROUNDS · FIELD, SPORES · VIRULENT, SYNAPSE · SURGE); for an energy weapon it reads CELL · cost per shot.",
-        "Ammunition multipliers scale the weapon hit; poison ticks and heals are flat (no class or skill scaling).",
+        "Ammunition multipliers scale the weapon hit; poison ticks and heals are flat (no skill scaling).",
     ], [
         "El arma carga la primera pila de su familia en las celdas de primer nivel de tu inventario; las otras familias se saltean (un Spore Projector nunca dispara Field Rounds).",
         "La variante fuerte de cada familia (Hardened, Virulent, Surge) se dibuja más pesada para todos.",
         "El panel de munición del HUD nombra la familia y lo que está cargado (ROUNDS · FIELD, SPORES · VIRULENT, SYNAPSE · SURGE); con un arma de energía dice CELL · costo por disparo.",
-        "Los multiplicadores de munición escalan el golpe del arma; los ticks de veneno y las curas son fijos (no escalan con clase ni habilidad).",
+        "Los multiplicadores de munición escalan el golpe del arma; los ticks de veneno y las curas son fijos (no escalan con la habilidad).",
     ]),
     "ammo_fams": L("The families", "Las familias"), "ammo_family": L("Family", "Familia"), "ammo_weapons": L("Weapons", "Armas"),
     "ammo_effect": L("Effect", "Efecto"), "ammo_mult": L("Damage", "Daño"),
@@ -200,11 +200,11 @@ TX = {
     "exec_p": L("Any Short Blades hit (Twin Blades, Relay Knife) on a humanoid creature at or below {p} of its health finishes it: the hit deals at least its remaining health and plays an execution. The server decides it; dragons, Burrowborn and other non-humanoids are never executed.",
                 "Cualquier golpe de Hojas cortas (Twin Blades, Relay Knife) a una criatura humanoide con {p} de vida o menos la remata: el golpe hace por lo menos la vida que le queda y se ve una ejecución. Lo decide el servidor; los dragones, los Burrowborn y otros no humanoides nunca se ejecutan."),
     # baterias
-    "bat_lead": L("Your battery is your energy pool: lights, drones, energy weapons, Dash and class powers all draw from the cell you wear. How big the pool is depends on your class, your level and the cell.",
-                  "Tu batería es tu reserva de energía: las luces, los drones, las armas de energía, el Dash y los poderes de clase sacan de la celda que llevás puesta. Qué tan grande es depende de tu clase, tu nivel y la celda."),
+    "bat_lead": L("Your battery is your energy pool: lights, drones, energy weapons, Dash and chip powers all draw from the cell you wear. How big the pool is depends on your level and the cell.",
+                  "Tu batería es tu reserva de energía: las luces, los drones, las armas de energía, el Dash y los poderes de los chips sacan de la celda que llevás puesta. Qué tan grande es depende de tu nivel y de la celda."),
     "bat_pool_t": L("Your energy pool", "Tu reserva de energía"),
-    "bat_pool": L("Max energy = your class's energy × (1 + {g} per level above 1) × the cell's rating / 100. Battery Cell I (rating 100) is the reference, so at level 1 with it each class has exactly its own energy. Every term multiplies, so Foundry < Drift < Relay < Verdant holds at every level and with every cell. No cell, no pool. Spare cells hold energy the same way, so moving charge never makes or loses any; every login refills the worn cell.",
-                  "Energía máxima = la energía de tu clase × (1 + {g} por nivel arriba del 1) × la potencia de la celda / 100. La Battery Cell I (potencia 100) es la referencia: en nivel 1 con ella cada clase tiene exactamente su energía. Todo se multiplica, así que Foundry < Drift < Relay < Verdant se cumple en todo nivel y con toda celda. Sin celda no hay reserva. Las celdas de repuesto guardan energía igual, así que pasar carga nunca crea ni pierde nada; cada inicio de sesión llena la celda puesta."),
+    "bat_pool": L("Max energy = the operator core ({core}, the same for everyone) × (1 + {g} per level above 1) × the cell's rating / 100. Battery Cell I (rating 100) is the reference, so at level 1 with it you have exactly {core}. No cell, no pool. Spare cells hold energy the same way, so moving charge never makes or loses any; every login refills the worn cell.",
+                  "Energía máxima = el núcleo del operador ({core}, igual para todos) × (1 + {g} por nivel arriba del 1) × la potencia de la celda / 100. La Battery Cell I (potencia 100) es la referencia: en nivel 1 con ella tenés exactamente {core}. Sin celda no hay reserva. Las celdas de repuesto guardan energía igual, así que pasar carga nunca crea ni pierde nada; cada inicio de sesión llena la celda puesta."),
     "bat_pool_tbl": L("Max energy with each tier's standard cell, at the level that unlocks the tier", "Energía máxima con la celda estándar de cada rango, en el nivel que desbloquea el rango"),
     "bat_cell": L("Cell", "Celda"), "bat_rating": L("Rating", "Potencia"), "bat_trait": L("Trait", "Rasgo"),
     "bat_tiers_t": L("Battery tiers I–VI", "Rangos de batería I–VI"),
@@ -228,13 +228,13 @@ TX = {
     "bat_regen": L([
         "Spare cells in your pouch or worn backpack (never inside a spare bag) feed the worn cell out of combat at {feed} of your pool a second, with no loss: a full refill takes about two minutes at any size. Combat pauses it (5 s after the last hit given or taken).",
         "The least-charged spare that still holds charge feeds first, until it is empty, then the next; full spares stay full until they are the only ones left.",
-        "With no spare feeding, every class still recovers {trickle} of its pool a second out of combat (a quarter of the spare feed, full from empty in about eight minutes), so nobody is stuck at zero. The trickle is off while your lantern is on or a drone flies; quick cells run it three times faster and keep it in combat.",
+        "With no spare feeding, everyone still recovers {trickle} of their pool a second out of combat (a quarter of the spare feed, full from empty in about eight minutes), so nobody is stuck at zero. The trickle is off while your lantern is on or a drone flies; quick cells run it three times faster and keep it in combat.",
         "A hit that takes a share of your health drains {drain} of that share from your energy (losing half your health costs 7.5% of the pool). Stable cells lose nothing. Heals never drain.",
         "Spares keep their charge across logins. The Outpost Gear Crate gives three cells.",
     ], [
         "Las celdas de repuesto en la bolsa o en la mochila puesta (nunca dentro de una bolsa de repuesto) alimentan a la celda puesta fuera de combate a {feed} de tu reserva por segundo, sin pérdida: llenarla toda lleva unos dos minutos, sea del tamaño que sea. El combate la pausa (5 s después del último golpe dado o recibido).",
         "Primero alimenta el repuesto menos cargado que todavía tenga carga, hasta vaciarlo, y después el siguiente; los repuestos llenos se quedan llenos hasta que sean los únicos que quedan.",
-        "Sin repuestos alimentando, toda clase igual recupera {trickle} de su reserva por segundo fuera de combate (un cuarto de lo que dan los repuestos; de vacía a llena en unos ocho minutos), así nadie se queda en cero. El goteo se corta mientras tu linterna está prendida o vuela un dron; las celdas rápidas lo hacen tres veces más rápido y lo mantienen en combate.",
+        "Sin repuestos alimentando, todos igual recuperan {trickle} de su reserva por segundo fuera de combate (un cuarto de lo que dan los repuestos; de vacía a llena en unos ocho minutos), así nadie se queda en cero. El goteo se corta mientras tu linterna está prendida o vuela un dron; las celdas rápidas lo hacen tres veces más rápido y lo mantienen en combate.",
         "Un golpe que te saca una parte de la vida te drena {drain} de esa parte en energía (perder media vida cuesta el 7,5% de la reserva). Las celdas estables no pierden nada. Las curas nunca drenan.",
         "Los repuestos conservan la carga entre sesiones. El Gear Crate del Outpost trae tres celdas.",
     ]),
@@ -253,15 +253,15 @@ TX = {
         "Para cambiar la celda puesta, equipala en el equipo (o arrastrala a la ranura de batería): una batería en una tecla numérica ahora hace carga rápida.",
     ]),
     "bat_eff_t": L("Skill efficiency", "Eficiencia por habilidad"),
-    "bat_eff": L("Your class's key skill cuts every energy cost it pays (Dash, power, energy-weapon shots) by up to {mx}, linearly from skill 1 to skill {sk}; the best of its key skills counts. Lantern and drone drains are not discounted.",
-                 "La habilidad clave de tu clase baja todo costo de energía que paga (Dash, poder, disparos de armas de energía) hasta un {mx}, de forma lineal desde habilidad 1 hasta habilidad {sk}; cuenta la mejor de sus habilidades clave. Lo que gastan la linterna y los drones no se descuenta."),
+    "bat_eff": L("The key skills of the chip you wear cut every energy cost you pay (Dash, power, energy-weapon shots) by up to {mx}, linearly from skill 1 to skill {sk}; the best of them counts. No chip, no discount. Lantern and drone drains are not discounted.",
+                 "Las habilidades clave del chip que llevás bajan todo costo de energía que pagás (Dash, poder, disparos de armas de energía) hasta un {mx}, de forma lineal desde habilidad 1 hasta habilidad {sk}; cuenta la mejor. Sin chip no hay descuento. Lo que gastan la linterna y los drones no se descuenta."),
     "bat_key_skills": L("Key skills", "Habilidades clave"),
-    "bat_costs_note": L("Dash and class powers grow with your level (and the tier you are expected to wear), so a power costs about the same share of the pool at every level; the costs above are the base costs at level 1 and skill 1 (your Technology moves them a few percent). A better cell than your level expects buys more casts, an outdated one fewer. Lantern, drones and energy shots are flat item costs, so a bigger pool runs them longer.",
-                        "El Dash y los poderes de clase suben con tu nivel (y con el rango que se espera que lleves), así que un poder cuesta más o menos la misma parte de la reserva en todo nivel; los costos de arriba son los de base en nivel 1 y habilidad 1 (tu Tecnología los mueve unos pocos puntos). Una celda mejor de lo que espera tu nivel da más usos, una vieja menos. La linterna, los drones y los disparos de energía tienen un costo fijo del objeto, así que una reserva más grande los aguanta más."),
+    "bat_costs_note": L("Dash and chip powers grow with your level (and the tier you are expected to wear), so a power costs about the same share of the pool at every level; the costs above are the base costs at level 1 and skill 1. A better cell than your level expects buys more casts, an outdated one fewer. Lantern, drones and energy shots are flat item costs, so a bigger pool runs them longer.",
+                        "El Dash y los poderes de los chips suben con tu nivel (y con el rango que se espera que lleves), así que un poder cuesta más o menos la misma parte de la reserva en todo nivel; los costos de arriba son los de base en nivel 1 y habilidad 1. Una celda mejor de lo que espera tu nivel da más usos, una vieja menos. La linterna, los drones y los disparos de energía tienen un costo fijo del objeto, así que una reserva más grande los aguanta más."),
     "bat_drains": L("What drains it", "Qué la consume"), "bat_source": L("Source", "Fuente"), "bat_cost": L("Cost", "Costo"),
     "bat_lasts": L("A full cell lasts", "Una celda llena dura"),
     "per_s": L("{v} per second", "{v} por segundo"), "per_shot_v": L("{v} per shot", "{v} por disparo"), "per_use": L("{v} per use", "{v} por uso"),
-    "bat_power": L("Class power", "Poder de clase"), "bat_dash": L("Dash", "Dash"),
+    "bat_power": L("Chip power", "Poder del chip"), "bat_max": L("Max energy", "Energía máxima"), "bat_dash": L("Dash", "Dash"),
     "bat_spares_t": L("Spare cells", "Celdas de repuesto"),
     "bat_spares": L("Carry spare cells in your pouch or worn backpack (never inside a spare bag) and the server moves charge from the fullest spare into the worn cell at {r} energy a second, with no loss. Regen pauses in combat (5 s after the last hit given or taken): the spares are a reserve between fights, not a heal. Spares keep their charge across logins. The Outpost Gear Crate gives three cells.",
                      "Llevá celdas de repuesto en la bolsa o en la mochila puesta (nunca dentro de una bolsa de repuesto) y el servidor pasa carga de la más llena a la celda puesta a {r} de energía por segundo, sin pérdida. La regeneración se pausa en combate (5 s después del último golpe dado o recibido): los repuestos son una reserva entre peleas, no una cura. Los repuestos conservan la carga entre sesiones. El Gear Crate del Outpost trae tres celdas."),
@@ -311,7 +311,7 @@ TX = {
     "party_ex_ok": L("{lo} ≥ 2/3 × {hi} = {lim}: each gets {each} XP.", "{lo} ≥ 2/3 × {hi} = {lim}: cada uno recibe {each} XP."),
     "party_ex_no": L("With levels {a} and {b}: {a} < 2/3 × {b} = {lim}, so the panel shows LV GAP and each keeps their own share.",
                      "Con niveles {a} y {b}: {a} < 2/3 × {b} = {lim}, así que el panel muestra LV GAP y cada uno se queda con su parte."),
-    "callsign_note": L("Operators have no chosen names yet: the party shows a callsign like RELAY·001 (class and number).", "Los operadores todavía no eligen nombre: el grupo muestra un indicativo como RELAY·001 (clase y número)."),
+    "callsign_note": L("The party shows each member by a callsign like OPERATOR·001.", "El grupo muestra a cada integrante con un indicativo como OPERATOR·001."),
     # drones
     "dr_lead": L("Drones are cargo items you launch to fly for a while: a lamp, a gun, a scout or a bomb.", "Los drones son objetos del inventario que lanzás para que vuelen un rato: una lámpara, un arma, un explorador o una bomba."),
     "dr_rules": L([
@@ -517,13 +517,13 @@ TX = {
     "as_skill_t": L("The Geology skill", "La habilidad Geología"),
     "as_skill": L([
         "Every finished job pays Geology XP ({ore} for an ore, {geode} for a geode, more for a cleaner split). It is shown as its own amber constellation in the skill tree (K).",
-        "No class is better at rock, and Geology is never lost on death.",
+        "Everyone trains it at the same rate, and Geology is never lost on death.",
         "Third unit of concentrate on a clean split: {base} at level 1, +{per} per level, at most {cap}.",
         "Rarer specimens: +{shift} per level moved into the rare and exceptional pool, at most +{shcap}.",
         "Deep Geodes open on their full table from Geology {deep}; below that they open like a Rough Geode, never refused.",
     ], [
         "Cada trabajo terminado da XP de Geología ({ore} por un mineral, {geode} por una geoda, más cuanto más limpio el corte). Aparece como su propia constelación ámbar en el árbol de habilidades (K).",
-        "Ninguna clase es mejor con la roca, y Geología nunca se pierde al morir.",
+        "Todos la entrenan al mismo ritmo, y Geología nunca se pierde al morir.",
         "Tercera unidad de concentrado en un corte limpio: {base} en el nivel 1, +{per} por nivel, como máximo {cap}.",
         "Especímenes más raros: +{shift} por nivel pasa a la bolsa de raros y excepcionales, como máximo +{shcap}.",
         "Las Deep Geodes se abren con su tabla completa desde Geología {deep}; antes se abren como una Rough Geode, nunca se rechazan.",
@@ -753,7 +753,7 @@ def execution_section(it, lang):
 
 
 # --- Baterias ------------------------------------------------------------------------------------------------------
-# 2026-11-03 (juego 2026-10-27 a 11-02, docs/design/ENERGY.md): reserva por clase y nivel, rangos I-VI con variantes,
+# 2026-11-03 (juego 2026-10-27 a 11-02, docs/design/ENERGY.md; 0.10.0: un nucleo para todos): reserva por nivel, rangos I-VI con variantes,
 # goteo natural, repuestos del menos cargado al mas cargado, carga rapida como pocion de mana, eficiencia por habilidad.
 STANDARD_CELLS = ["item.battery.provisional_relay_cell", "item.battery.cell_ii", "item.battery.cell_iii",
                   "item.battery.canister_iv", "item.battery.canister_v", "item.battery.canister_vi"]
@@ -798,8 +798,9 @@ def page_batteries(lang):
     cap = cell.get("properties", {}).get("battery_capacity", 100)
     growth = C("LEVEL_GROWTH", 0.015)
     gates = K.G.RPG.get("GEAR_TIER_MIN_LEVELS", [1, 8, 15, 22, 29, 36])
-    # La reserva: clase x nivel x celda.
-    order = sorted(K.CLASSES, key=lambda c: c["energy_capacity"])
+    # La reserva: nucleo del operador x nivel x celda (0.10.0: el mismo nucleo para todos).
+    core = C("OPERATOR_CORE", 110.0)
+    chips = [cid for cid in K.OP.CHIP_IDS if cid in ITEMS]
     rows_p = []
     for tier, cid in enumerate(STANDARD_CELLS):
         it = ITEMS.get(cid)
@@ -807,11 +808,10 @@ def page_batteries(lang):
             continue
         rating = it["properties"]["battery_capacity"]
         for lv in ([gates[tier]] if tier < 5 else [gates[tier], 100]):
-            rows_p.append([f"T{tier + 1}", ilink(cid), n(rating, lang), n(lv, lang)]
-                          + [n(round(c["energy_capacity"] * (1 + growth * (lv - 1)) * rating / 100), lang) for c in order])
-    body = sec("pool", t("bat_pool_t", lang), f'<p>{e(t("bat_pool", lang, g=pct(growth, lang, 1)))}</p><h3>{e(t("bat_pool_tbl", lang))}</h3>'
-               + table([(t("tier", lang), "text"), (t("bat_cell", lang), "text"), (t("bat_rating", lang), "num"), (t("level", lang), "num")]
-                       + [(c["name"], "num") for c in order], rows_p, sortable=False))
+            rows_p.append([f"T{tier + 1}", ilink(cid), n(rating, lang), n(lv, lang), n(round(core * (1 + growth * (lv - 1)) * rating / 100), lang)])
+    body = sec("pool", t("bat_pool_t", lang), f'<p>{e(t("bat_pool", lang, g=pct(growth, lang, 1), core=n(int(core), lang)))}</p><h3>{e(t("bat_pool_tbl", lang))}</h3>'
+               + table([(t("tier", lang), "text"), (t("bat_cell", lang), "text"), (t("bat_rating", lang), "num"), (t("level", lang), "num"),
+                        (t("bat_max", lang), "num")], rows_p, sortable=False))
     # Rangos y variantes.
     q, qb = C("QUICK_CHARGE_FRACTION", 0.3), C("QUICK_CHARGE_FRACTION", 0.3) + 0.05
     rows_t = []
@@ -841,11 +841,11 @@ def page_batteries(lang):
             rows.append([ilink(it["id"]), e(t("per_shot_v", lang, v=n(v, lang))), n(math.floor(cap / v), lang) + " " + t("shots_cell", lang).lower()])
     costs = K.G.COMBAT.get("POWER_ENERGY_COSTS", {})
     names = K.G.COMBAT.get("NAMES", {})
-    for c in order:
-        aid = c.get("ability_id")
+    for cid in chips:
+        aid = K.OP.CHIPS[cid]["power"]
         base = costs.get(aid, K.G.COMBAT.get("ABILITY_ENERGY_COST", 15))
-        rows.append([f'{e(t("bat_power", lang))}: <b>{e(names.get(aid, aid))}</b> ({K.class_chip(c["id"], lang)})', e(t("per_use", lang, v=n(base, lang))),
-                     n(math.floor(c["energy_capacity"] / base), lang) + "×"])
+        rows.append([f'{e(t("bat_power", lang))}: <b>{e(names.get(aid, aid))}</b> ({K.chip_chip(cid, lang)})', e(t("per_use", lang, v=n(base, lang))),
+                     n(math.floor(core / base), lang) + "×"])
     dash = K.G.COMBAT.get("DASH_ENERGY_COST", 6)
     rows.append([e(t("bat_dash", lang)), e(t("per_use", lang, v=n(dash, lang))), n(math.floor(cap / dash), lang) + "×"])
     body += sec("drains", t("bat_drains", lang), table([(t("bat_source", lang), "text"), (t("bat_cost", lang), "text"), (t("bat_lasts", lang), "text")], rows, sortable=False)
@@ -854,9 +854,9 @@ def page_batteries(lang):
                                                                          trickle=pct(C("TRICKLE_FRACTION", 0.002), lang, 1), drain=pct(C("HIT_DRAIN", 0.15), lang))]))
     body += sec("quick-charge", t("bat_quick_t", lang), ul([e(x) for x in lst("bat_quick", lang, q=pct(q, lang), qb=pct(qb, lang),
                                                                              ex=n(C("QUICK_CHARGE_EXHAUST", 1.5), lang))]))
-    rows_e = [[K.class_chip(c["id"], lang), ", ".join(e(FAMILIES.get(sk, {}).get(lang, sk)) for sk in c.get("energy_skills", []))] for c in order]
+    rows_e = [[K.chip_chip(cid, lang), ", ".join(e(FAMILIES.get(sk, {}).get(lang, sk)) for sk in ITEMS[cid].get("chip", {}).get("key_skills", []))] for cid in chips]
     body += sec("efficiency", t("bat_eff_t", lang), f'<p>{e(t("bat_eff", lang, mx=pct(C("MAX_EFFICIENCY", 0.2), lang), sk=n(C("EFFICIENCY_FULL_SKILL", 70), lang)))}</p>'
-                + table([(t("class", lang), "text"), (t("bat_key_skills", lang), "text")], rows_e, sortable=False)
+                + table([(t("chip_col", lang), "text"), (t("bat_key_skills", lang), "text")], rows_e, sortable=False)
                 + f'<p class="wk-sub"><a href="skills.html">{e(t("m_skills", lang))}</a></p>')
     rc_npc, rc = next(((k, v["recharge"]) for k, v in SHOPS.items() if v.get("recharge")), (None, None))
     if rc:
@@ -974,7 +974,9 @@ def page_excavations(lang):
     for f in sorted(glob.glob(os.path.join(ROOT, "data", "excavation", "templates", "*.json"))):
         for entry in (json.load(open(f)).get("rewards") or {}).get("loot", []):
             qmin, qmax = entry.get("quantity", [1, 1])
-            loot.append((int(entry.get("min_tier", 1)), [ilink(entry["item"]), K.cache_tiers((int(entry.get("min_tier", 1)), entry.get("max_tier")), lang),
+            # 0.10.0: {"one_of": [...]} gives one item of the list at random (the power chips).
+            what = ilink(entry["item"]) if entry.get("item") else (e(t("one_of_cell", lang)) + " " + ", ".join(lk(x) for x in entry.get("one_of", [])))
+            loot.append((int(entry.get("min_tier", 1)), [what, K.cache_tiers((int(entry.get("min_tier", 1)), entry.get("max_tier")), lang),
                                                          pct(float(entry.get("chance", 1.0)), lang), K.rng(qmin, qmax, lang)]))
     if loot:
         body += sec("caches", t("ex_caches_t", lang), f'<p>{e(t("ex_caches", lang, mx=9))}</p>'

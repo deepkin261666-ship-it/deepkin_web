@@ -1,0 +1,14 @@
+{
+  "id": "item.armor.scrap_plate_greaves",
+  "display_name": "Scrap Plate Greaves",
+  "equipment_slot": "legs",
+  "description": "Plate knee and shin guards strapped over work trousers. Heavy, but they take the hits a frontliner takes.",
+  "visual_id": "visual.armor.scrap_plate_greaves",
+  "gear_tier": 2,
+  "properties": {
+    "armor_defense": 8,
+    "resistance_bonus": 1,
+    "speed_modifier": -0.05
+  },
+  "weight": 5.0
+}

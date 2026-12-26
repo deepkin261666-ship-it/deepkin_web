@@ -1386,3 +1386,19 @@ thead th { color: var(--soft); }
 @keyframes dk-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @keyframes dk-out { to { opacity: 0; } }
 @keyframes dk-fade { from { opacity: 0; } }
+
+/* Operators page (0.10.0): accent swatches, chip art, plain lists, chip sources. */
+.swatches { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.swatch { display: flex; align-items: center; gap: 8px; font: 500 12px/1.2 var(--mono); color: var(--muted); }
+.swatch i { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.swatch b { font-weight: 500; }
+.cls-chipart { text-align: center; }
+.cls-chipart img { width: 100%; max-width: 160px; height: auto; image-rendering: auto; }
+.cls-chipart p { margin: 8px 0 0; font-size: 13px; }
+.cls-chipart small { display: block; font: 400 11px/1.4 var(--mono); color: var(--dim); }
+ul.plain { margin: 0 0 12px; padding-left: 18px; }
+ul.plain li { margin: 6px 0; }
+ul.srclist { margin: 8px 0 0; padding-left: 18px; }
+ul.srclist li { margin: 4px 0; }
+.cmp.chips tbody th { white-space: nowrap; padding-right: 14px; min-width: 150px; }
+.cmp.chips td { min-width: 96px; }

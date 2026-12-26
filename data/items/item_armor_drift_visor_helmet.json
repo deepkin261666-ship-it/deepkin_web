@@ -6,10 +6,7 @@
   "visual_id": "visual.armor.drift_visor_helmet",
   "gear_tier": 3,
   "requirements": {
-    "minimum_level": 20,
-    "class_ids": [
-      "class.drift"
-    ]
+    "minimum_level": 20
   },
   "properties": {
     "armor_defense": 10,

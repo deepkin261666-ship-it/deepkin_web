@@ -17,6 +17,112 @@ from i18n import L
 
 RELEASES = [
     {
+        "id": "v0-10-0",
+        "version": "0.10.0",
+        "date": "2026-12-26",
+        "when": L("26 December 2026", "26 de diciembre de 2026"),
+        "headline": L("No more classes.", "Se terminaron las clases."),
+        "cover": ("img", "classes/class_relay_power.webp"),
+        "lead": L("Everyone is an operator now. What you wear decides how you fight, and a power chip behind the ear gives you your power.",
+                  "Ahora todos son operadores. Lo que llevás puesto define cómo peleás, y un chip de poder detrás de la oreja te da tu poder."),
+        "cards": [
+            {
+                "media": ("img", "classes/class_foundry.webp"),
+                "title": L("Classless operators", "Operadores sin clase"),
+                "text": L("There are no classes any more. Every operator has the same body: 110 health, the same armour, carry and energy to start, "
+                          "and every weapon and skill works the same for everyone. You no longer pick a discipline when you create your operator: "
+                          "you pick how you look. What you carry, what you wear and the chip you slot decide how you play, and you can change all of it.",
+                          "Ya no hay clases. Todo operador tiene el mismo cuerpo: 110 de vida y la misma armadura, carga y energía para arrancar, "
+                          "y toda arma y habilidad funciona igual para todos. Al crear tu operador ya no elegís una disciplina: "
+                          "elegís cómo te ves. Lo que llevás, lo que vestís y el chip que te ponés definen cómo jugás, y podés cambiar todo."),
+                "link": ("operators.html", L("Meet the operators", "Conocer a los operadores")),
+            },
+            {
+                "media": ("icon", "item.chip.long_shot"),
+                "title": L("Four power chips", "Cuatro chips de poder"),
+                "text": L("The old class powers live on as power chips worn in MOD I: Bastion, Long Shot, Bloom and Overload, each with its power on C and an always-on passive. "
+                          "Old Brannock lets you take one from the case beside the newcomer crates. Pell in Dustline sells all four, and they also turn up in the Warlord's strongbox and in VDI caches. "
+                          "Swap chips only out of combat; after a swap the chip needs a few seconds to boot. The chip you wear is never lost on death.",
+                          "Los poderes de las viejas clases siguen como chips de poder que van en MOD I: Bastion, Long Shot, Bloom y Overload, cada uno con su poder en la C y una pasiva siempre activa. "
+                          "El viejo Brannock te deja llevarte uno del estuche que está junto a los cajones de recién llegados. Pell, en Dustline, vende los cuatro, que también aparecen en el cofre del Warlord y en los cofres de VDI. "
+                          "Cambiá de chip sólo fuera de combate; después del cambio, el chip tarda unos segundos en arrancar. El chip que llevás puesto nunca se pierde al morir."),
+                "link": ("operators.html#chips", L("The four chips", "Los cuatro chips")),
+            },
+            {
+                "media": ("icon", "item.armor.runner_boots"),
+                "title": L("Speed comes from your gear", "La velocidad sale de tu equipo"),
+                "text": L("Heavy gear slows you down and light gear speeds you up: plate, the Breach Wall shield and the Hauler Frame cost you pace, runner boots and jacket give it back. "
+                          "New gear joins the trade: plate vest and greaves, the first gloves for the arms slot (work gloves and plated gauntlets), a filter mask, a buckler, a heavy riot shield and a big hauler pack.",
+                          "El equipo pesado te frena y el liviano te acelera: las placas, el escudo Breach Wall y el Hauler Frame te cuestan ritmo, y las botas y la campera de corredor te lo devuelven. "
+                          "Llega equipo nuevo a los puestos: chaleco y grebas de placa, los primeros guantes para la ranura de brazos (de trabajo y con placas), una máscara de filtro, un broquel, un escudo antidisturbios pesado y una mochila de carga grande."),
+                "link": ("operators.html#speed", L("Gear and speed", "Equipo y velocidad")),
+            },
+            {
+                "media": ("icon", "item.weapon.aether_spark_revolver"),
+                "title": L("The same starter kit for everyone", "El mismo kit inicial para todos"),
+                "text": L("The Gear Crate now holds the same kit for every newcomer: a Scrapblade, an Aether Spark Revolver with 60 Field Rounds, a lantern, three battery cells, the drill and two health capsules. "
+                          "The revolver is one-handed, so the Supply Crate's shield still fits.",
+                          "El Gear Crate ahora trae el mismo kit para todos los recién llegados: una Scrapblade, un Aether Spark Revolver con 60 Field Rounds, una linterna, tres celdas de batería, el taladro y dos cápsulas de vida. "
+                          "El revólver se usa con una mano, así que el escudo del Supply Crate igual entra."),
+                "link": ("operators.html#kit", L("The starter kit", "El kit inicial")),
+            },
+            {
+                "media": None,
+                "title": L("Played before? You keep your operator", "¿Ya jugabas? Conservás tu operador"),
+                "text": L("Your operator, level, skills and items carry over. Your old class becomes its chip, already in MOD I, and its colours: "
+                          "Foundry becomes Bastion, Drift becomes Long Shot, Verdant becomes Bloom and Relay becomes Overload.",
+                          "Tu operador, tu nivel, tus habilidades y tus objetos se mantienen. Tu clase vieja pasa a ser su chip, ya puesto en MOD I, y sus colores: "
+                          "Forja pasa a Bastion, Deriva a Long Shot, Lo Vivo a Bloom y La Red a Overload."),
+                "link": ("operators.html#classes", L("Classes became operators", "Las clases pasaron a ser operadores")),
+            },
+            {
+                "media": None,
+                "title": L("Android fixes", "Arreglos en Android"),
+                "text": L("The Inventory no longer locks up and crashes the game on Android at large UI sizes (around 180 %). "
+                          "The APK now shows its real version in Android's app info, so installing a new build over the old one updates it properly.",
+                          "El inventario ya no se traba ni cierra el juego en Android con la interfaz grande (alrededor del 180 %). "
+                          "El APK ahora muestra su versión real en la información de la app de Android, así que instalar una versión nueva encima de la vieja la actualiza bien."),
+                "link": None,
+            },
+        ],
+    },
+    {
+        "id": "v0-9-1",
+        "version": "0.9.1",
+        "date": "2026-12-26",
+        "when": L("26 December 2026", "26 de diciembre de 2026"),
+        "headline": L("See every hit.", "Mirá cada golpe."),
+        "lead": L("Big damage numbers, a damage readout on the N tablet and a fix at the Scarp shaft head.",
+                  "Números de daño grandes, una lectura de daño en la tablet N y un arreglo en la boca del pozo de la Scarp."),
+        "cards": [
+            {
+                "media": None,
+                "title": L("Damage numbers", "Números de daño"),
+                "text": L("Your hits now pop in large amber numbers. Power hits, heavy hits and kills get their own size, colour and tag, and quick hits stack instead of piling on top of each other. "
+                          "A small plate beside the action bar shows your last hit and your damage per second.",
+                          "Tus golpes ahora saltan en números grandes de color ámbar. Los golpes de poder, los golpes pesados y las bajas tienen su propio tamaño, color y etiqueta, y los golpes rápidos se apilan en vez de encimarse. "
+                          "Una placa chica al lado de la barra de acciones muestra tu último golpe y tu daño por segundo."),
+                "link": None,
+            },
+            {
+                "media": None,
+                "title": L("Measured damage on the N tablet", "Daño medido en la tablet N"),
+                "text": L("The N tablet opens with what you actually dealt this session: last and best hit, damage per second over the last 10 s and your best 10 s, hits, kills and total damage, "
+                          "next to the damage per second your sheet promises. Its rows also wrap now, so nothing hides under the bezel at large UI sizes.",
+                          "La tablet N arranca con lo que realmente hiciste en la sesión: último golpe y mejor golpe, daño por segundo de los últimos 10 s y tus mejores 10 s, golpes, bajas y daño total, "
+                          "al lado del daño por segundo que promete tu ficha. Además, sus filas ahora se acomodan, así que nada queda tapado por el borde con la interfaz grande."),
+                "link": None,
+            },
+            {
+                "media": None,
+                "title": L("Fixes", "Arreglos"),
+                "text": L("Your boots no longer sink into the pad when the lift drops you at the Scarp shaft head.",
+                          "Tus botas ya no se hunden en la plataforma cuando el elevador te deja en la boca del pozo de la Scarp."),
+                "link": None,
+            },
+        ],
+    },
+    {
         "id": "v0-9-0",
         "version": "0.9.0",
         "date": "2026-12-25",
@@ -316,5 +422,9 @@ COMING = {
     "items": [
         (L("More for the tablet", "Más para la tablet"),
          L("RADIO and BESTIARY are still locked on WAYFARER OS.", "RADIO y BESTIARY todavía están bloqueadas en WAYFARER OS.")),
+        (L("A second chip slot", "Una segunda ranura de chip"),
+         L("MOD II is on the loadout but still locked, and every chip is MOD I for now.", "MOD II ya está en el equipo pero sigue bloqueada, y por ahora todos los chips son MOD I.")),
+        (L("A first-arrival intro", "Una intro de llegada"),
+         L("A short arrival for new operators before the Outpost.", "Una llegada corta para los operadores nuevos antes del Outpost.")),
     ],
 }
