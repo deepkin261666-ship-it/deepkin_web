@@ -714,8 +714,7 @@ def page_operators(lang):
     entries = [("body", "The operator" if en else "El operador"), ("look", "Your look" if en else "Tu aspecto"),
                ("chips", "Power chips" if en else "Chips de poder")]
     entries += [(OP.CHIPS[c]["key"], chip_name(c)) for c in OP.CHIP_IDS]
-    entries += [("speed", "Speed from gear" if en else "Velocidad del equipo"), ("kit", "Starter kit" if en else "Equipo inicial"),
-                ("classes", "Played before 0.10.0?" if en else "¿Jugabas antes de la 0.10.0?")]
+    entries += [("speed", "Speed from gear" if en else "Velocidad del equipo"), ("kit", "Starter kit" if en else "Equipo inicial")]
     # El cuerpo
     def lvl_txt(v, unit=""):
         return f'+{num(v, lang)}{unit}/{lvl}'
@@ -818,24 +817,11 @@ def page_operators(lang):
   <div class="panel"><h3>{e(case['display_name']) if case else 'Chip Case'}</h3><div class="minis">{chips_kit}</div>
     <p class="note">{'Take one (or fit it straight from the case) and the case locks for you. Brannock\'s Fresh Boots quest walks you through it.' if en else 'Llevate uno (o ponételo directo desde el estuche) y el estuche se cierra para vos. La misión Fresh Boots de Brannock te guía.'} <a href="{SL.quest('quest.newcomer_kit')}">Fresh Boots</a></p></div>
 </div>""")
-    # Migracion
-    mig = "".join(f'<tr><th>{e(OP.CHIPS[c]["old_class"].upper())}</th><td>{chip_chip(c, lang)}</td>'
-                  f'<td>{e(OP.accent(OP.CHIPS[c]["accent"])["name"])} · {e(OP.headgear(OP.CHIPS[c]["headgear"])["name"])}</td></tr>' for c in OP.CHIP_IDS)
-    mig_sec = (section_title("classes", "Played before 0.10.0?" if en else "¿Jugabas antes de la 0.10.0?", "Classes became operators" if en else "Las clases pasaron a ser operadores",
-                             "Your character came over on its own. You kept your items, level, XP, skills, money, bank, vehicles and quests; your health now follows your level."
-                             if en else "Tu personaje pasó solo. Conservaste tus objetos, nivel, XP, habilidades, plata, banco, vehículos y misiones; tu vida ahora sigue a tu nivel.")
-               + f"""<div class="cls-grid">
-  <div class="tablewrap"><table class="data compact"><thead><tr><th>{'Your old class' if en else 'Tu clase vieja'}</th><th>{'Chip you got' if en else 'Chip que recibiste'}</th><th>{'Look you got' if en else 'Aspecto que recibiste'}</th></tr></thead><tbody>{mig}</tbody></table></div>
-  <div class="panel"><p>{'The chip of your old class went into MOD I (or your cargo, or the depot if both were full). If you carry more than the new body can, you keep it all, but you cannot pick anything else up until you are lighter.' if en
-      else 'El chip de tu clase vieja quedó en MOD I (o en tu inventario, o en el depósito si los dos estaban llenos). Si cargás más de lo que aguanta el cuerpo nuevo, te lo quedás todo, pero no podés levantar nada más hasta que estés más liviano.'}</p>
-    <p>{'Your old class weapon is no longer handed back at every login: what you own is what you have.' if en else 'Tu arma de clase ya no se te devuelve en cada ingreso: lo que tenés es lo que es tuyo.'}</p>
-    <a class="textlink" href="news.html">{"What's new" if en else 'Novedades'} {svg('arrow')}</a></div>
-</div>""")
     body = wiki_header(lang, "Operators" if en else "Operadores", "One body. Your gear. Your chip." if en else "Un cuerpo. Tu equipo. Tu chip.",
-                       "Everyone is an operator now. Pick a look, wear what fits the job and slot the power chip that fits the way you fight." if en
-                       else "Ahora todos son operadores. Elegí un aspecto, ponete lo que pida el trabajo y enchufá el chip de poder que vaya con tu forma de pelear.",
+                       "Everyone is an operator. Pick a look, wear what fits the job and slot the power chip that fits the way you fight." if en
+                       else "Todos son operadores. Elegí un aspecto, ponete lo que pida el trabajo y enchufá el chip de poder que vaya con tu forma de pelear.",
                        "shots/world_outpost.webp")
-    body += wiki(lang, entries, body_sec + look_sec + chips_sec + speed_sec + kit_sec + mig_sec)
+    body += wiki(lang, entries, body_sec + look_sec + chips_sec + speed_sec + kit_sec)
     return page(lang, "operators", "Operators" if en else "Operadores", body,
                 desc=("DEEPKIN operators: one body for everyone, your look, the four power chips with their real numbers, speed from gear and the starter kit." if en
                       else "Operadores de DEEPKIN: un cuerpo para todos, tu aspecto, los cuatro chips de poder con sus números reales, la velocidad del equipo y el equipo inicial."))

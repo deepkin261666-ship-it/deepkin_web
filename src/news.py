@@ -68,9 +68,9 @@ RELEASES = [
             {
                 "media": ("icon", "item.drone.scan"),
                 "title": L("Party, drones and bikes", "Grupo, drones y motos"),
-                "text": L("Right-click another operator to invite them: your party shows on the radar, shares the kills on its bounties and splits the experience. "
+                "text": L("Right-click another operator to invite them: your party shows on the radar, shares the kills on its bounties and, if the leader turns it on, shares the experience. "
                           "Launch drones for light, firepower, a scout's eye or a bomb, ride your own motorcycle between the zones, and when you have the Metal, buy a container apartment in Dustline.",
-                          "Clic derecho sobre otro operador para invitarlo: tu grupo aparece en el radar, comparte las bajas de las recompensas y se reparte la experiencia. "
+                          "Clic derecho sobre otro operador para invitarlo: tu grupo aparece en el radar, comparte las bajas de las recompensas y, si el líder lo activa, comparte la experiencia. "
                           "Lanzá drones para tener luz, potencia de fuego, un ojo explorador o una bomba, andá en tu propia moto entre las zonas y, cuando juntes el Metal, comprate un departamento contenedor en Dustline."),
                 "link": ("wiki/party.html", L("Party", "Grupo")),
             },
