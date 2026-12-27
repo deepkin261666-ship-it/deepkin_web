@@ -1948,29 +1948,25 @@ def page_death(lang):
 
 def page_skills(lang):
     K = G.SKILLS
+    import skills_page as SP  # 2026-12-27: perks in numbers, benchmarks, time to kill, calculator, milestones, where to train
     fams = K.get("FAMILIES", list(FAMILIES))
-    rows = []
-    for f in fams:
-        desc = K.get("DESCRIPTIONS", {}).get(f, "") if lang == "en" else FAMILY_DESC[f]["es"]
-        later = K.get("LATER", {}).get(f, "") if lang == "en" else ""
-        ws = [lk(w["id"]) for w in ITEMS.values() if w.get("weapon_family") == f]
-        rows.append(f'<article class="wk-skill" id="{S.skill_anchor(f)}"><h3>{e(FAMILIES[f][lang])} <small>{e(K.get("NAMES", {}).get(f, ""))}</small></h3>'
-                    f'<p>{e(desc)}</p>{"<p class=wk-sub>" + e(later) + "</p>" if later else ""}'
-                    f'<p class="wk-sub">{e(t("weapons", lang))}: {", ".join(ws) or "—"}</p></article>')
-    body = sec("families", t("families", lang), f'<p>{e(t("skills_lead2", lang, hit=n(CM.XP_PER_ATTACK_SECOND, lang), tiers=", ".join(f"T{i_ + 1} {s_}" for i_, s_ in enumerate(CM.TIER_SKILL) if i_ > 0), block=K.get("XP_PER_BLOCKED_HIT", 8), max=K.get("MAX_LEVEL", 100), dmg=pct(K.get("DAMAGE_PER_SKILL_LEVEL", 0.01), lang)))}</p>' + "".join(rows))
+    rows = [SP.family_card(f, lang) for f in fams]
+    suits, extra = SP.body(lang)
+    body = suits + sec("families", t("families", lang), f'<p>{e(t("skills_lead2", lang, hit=n(CM.XP_PER_ATTACK_SECOND, lang), tiers=", ".join(f"T{i_ + 1} {s_}" for i_, s_ in enumerate(CM.TIER_SKILL) if i_ > 0), block=K.get("XP_PER_BLOCKED_HIT", 8), max=K.get("MAX_LEVEL", 100), dmg=pct(K.get("DAMAGE_PER_SKILL_LEVEL", 0.01), lang)))}</p>' + "".join(rows))
     # Geologia (2026-12-25): la primera habilidad que no es de combate; su pagina es la de los bancos de ensayo.
-    body += (f'<article class="wk-skill" id="{S.skill_anchor("geology")}"><h3>{e(t("geo_skill_t", lang))} <small>NON-COMBAT · NEVER LOST ON DEATH</small></h3>'
+    body += (f'<article class="wk-skill" id="{S.skill_anchor("geology")}"><h3>{e(t("geo_skill_t", lang))} <small>{"NON-COMBAT · NEVER LOST ON DEATH" if lang == "en" else "NO ES DE COMBATE · NUNCA SE PIERDE AL MORIR"}</small></h3>'
              f'<p>{e(t("geo_skill", lang))}</p><p class="wk-sub"><a href="assay.html#skill">{e(t("m_assay", lang))}</a></p></article>')
     # Radio (0.12.0): la segunda habilidad que no es de combate; su pagina es la de la radio.
-    body += (f'<article class="wk-skill" id="{S.skill_anchor("radio")}"><h3>{e(t("rad_skill_t", lang))} <small>NON-COMBAT · NEVER LOST ON DEATH</small></h3>'
-             f'<p>{e(t("rad_skill", lang))}</p><p class="wk-sub"><a href="radio.html#skill">{e(t("m_radio", lang))}</a></p></article>')
+    body += (f'<article class="wk-skill" id="{S.skill_anchor("radio")}"><h3>{e(t("rad_skill_t", lang))} <small>{"NON-COMBAT · NEVER LOST ON DEATH" if lang == "en" else "NO ES DE COMBATE · NUNCA SE PIERDE AL MORIR"}</small></h3>'
+             f'<p>{e(t("rad_skill", lang))}</p>{SP.radio_planned(lang)}<p class="wk-sub"><a href="radio.html#skill">{e(t("m_radio", lang))}</a></p></article>')
     def fight(sec_):
         mins = sec_ / 60
         return f"{n(max(1, round(mins)), lang)} min" if mins < 90 else f"{n(round(mins / 60, 1 if mins < 600 else None), lang)} h"
     srows = [[n(lv, lang), n(G.skill_xp_to_next(lv), lang), n(G.skill_xp_for(lv), lang), fight(G.skill_xp_for(lv) / CM.XP_PER_ATTACK_SECOND), "+" + pct(K.get("DAMAGE_PER_SKILL_LEVEL", 0.01) * (lv - 1), lang)]
              for lv in (2, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 70, 100)]
+    body += extra
     body += sec("curve", t("skill_curve", lang), f'<p class="eq">xp(L → L+1) = {n(G.SKILLS.get("XP_BASE", 800), lang)} × {n(G.SKILLS.get("XP_RATIO", 1.125), lang)}^(L − 1)</p><p>{e(t("skill_curve_lead", lang))}</p>' + table([(t("skill_level", lang), "num"), (t("xp_next", lang), "num"), (t("total_xp", lang), "num"), (t("hits", lang), "num"), (t("damage", lang), "text")], srows, sortable=False)
-                + f'<p class="note">{e(t("shield_note", lang, base=pct(K.get("SHIELD_REDUCTION_BASE", 0.08), lang), per=pct(K.get("SHIELD_REDUCTION_PER_LEVEL", 0.002), lang, 1)))}</p>')
+                + f'<p class="note">{e(t("shield_note", lang, base=pct(K.get("SHIELD_REDUCTION_BASE", 0.08), lang), per=pct(K.get("SHIELD_REDUCTION_PER_LEVEL", 0.002), lang, 1), top=pct(SP.shield_red(K.get("MAX_LEVEL", 100)), lang, 1), max=K.get("MAX_LEVEL", 100)))}</p>')
     C = G.COMBAT
     prow = []
     for sid in C.get("ALL", []):
@@ -2229,7 +2225,8 @@ def build(page):
         for k, fn in builders.items():
             out[k] = (t(MECH[k], lang), fn(lang), None)
         for slug, (title, body, desc) in out.items():
-            extra = '<script defer src="../../assets/js/wiki.js"></script>' if slug == "experience" else ""
+            extra = ('<script defer src="../../assets/js/wiki.js"></script>' if slug == "experience" else
+                     '<script defer src="../../assets/js/skills.js"></script>' if slug == "skills" else "")
             with open(os.path.join(ROOT, lang, "wiki", slug + ".html"), "w") as fh:
                 fh.write(page(lang, "wiki/" + slug, title, body, desc=desc, extra_head=extra, body_class="wiki-page"))
         with open(os.path.join(ROOT, lang, "wiki", "search.js"), "w") as fh:

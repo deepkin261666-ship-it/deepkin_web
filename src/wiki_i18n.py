@@ -462,7 +462,7 @@ W = {
     "xp_popup": L("Every award is shown where it came from: a pale-gold +N XP rises over the creature that gave it for a moment, cyan with PARTY SHARE when it is your share of a party split, and over you for a quest reward. Only you see your own.",
                   "Cada premio se ve donde se ganó: un +N XP dorado pálido sube un momento sobre la criatura que lo dio, celeste con PARTY SHARE cuando es tu parte de un reparto de grupo, y sobre vos cuando es premio de una misión. Sólo vos ves los tuyos."),
     "skill_curve": L("Skill levels", "Niveles de habilidad"), "skill_level": L("Skill level", "Nivel de habilidad"), "hits": L("Time fighting", "Tiempo de pelea"),
-    "shield_note": L("Shielding: {base} less damage with a shield, +{per} per level, up to 40%.", "Escudos: {base} menos daño con escudo, +{per} por nivel, hasta 40%."),
+    "shield_note": L("Shielding: {base} less damage with a shield, +{per} per level ({top} at skill {max}).", "Escudos: {base} menos daño con escudo, +{per} por nivel ({top} con habilidad {max})."),
     "powers": L("Chip powers & Dash", "Poderes de chip y Dash"),
     "powers_lead": L("Two buttons: Q is mobility (Dash for everyone), C is the power of the chip you wear in MOD I.", "Dos botones: Q es movilidad (Dash para todos), C es el poder del chip que llevás en MOD I."),
     "every_class": L("Everyone", "Todos"), "key": L("Key", "Tecla"), "passives": L("Chip passives", "Pasivas de los chips"),
