@@ -62,6 +62,15 @@ RELEASES = [
                 "link": ("wiki/zone-dustline.html", L("Dustline", "Dustline")),
             },
             {
+                "media": ("img", "news/bench_glint.webp"),
+                "title": L("Read the rock", "Leé la roca"),
+                "text": L("Your ore is worth more opened. At an assay bench, strike where the grain lines cross: out comes concentrate worth two to four times the raw lump, and sometimes a geode with one of eleven specimens inside. "
+                          "Every split trains Geology, a skill you never lose. Ore faces grow back on their own. Vesko's FIRST CUT, in Dustline's market, shows you how.",
+                          "Tu mineral vale más abierto. En un banco de ensayo, golpeá donde se cruzan las vetas: sale concentrado que vale de dos a cuatro veces el terrón crudo, y a veces una geoda con uno de once especímenes adentro. "
+                          "Cada corte entrena Geología, una habilidad que nunca perdés. Las vetas vuelven a crecer solas. FIRST CUT, de Vesko, en el mercado de Dustline, te muestra cómo."),
+                "link": ("wiki/assay.html", L("Geology & assay benches", "Geología y bancos de ensayo")),
+            },
+            {
                 "media": ("icon", "item.weapon.strata_katana"),
                 "title": L("Tier II and III weapons", "Armas de Rango II y III"),
                 "text": L("Ten new weapons across six skills. Rask sells seven Tier II pieces (level 8, weapon skill 10). The Strata Katana, Nightwire Knife and Press Hammer are Tier III (level 15, skill 20): elites, bosses and VDI caches drop them, and Fuse sells a katana and a hammer. Shops show what a piece needs before you buy, and traders buy their gear back at a quarter of the price.",
