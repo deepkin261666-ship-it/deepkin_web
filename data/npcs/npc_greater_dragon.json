@@ -1,12 +1,12 @@
 {
   "id": "npc.greater_dragon",
   "display_name": "Greater Dragon",
-  "max_health": 560,
+  "max_health": 600,
   "movement_speed": 2.4,
   "detection_range": 16.0,
   "attack_range": 3.2,
-  "attack_damage": 10,
-  "attack_cooldown": 1.8,
+  "attack_damage": 18,
+  "attack_cooldown": 1.6,
   "faction": "faction.wyrms",
   "species": "Greater Dragon",
   "role": "brute",
@@ -14,7 +14,7 @@
   "tier": "normal",
   "hunt_tier": 4,
   "threat": 18,
-  "xp": 520,
+  "xp": 700,
   "coins": [
     80,
     160

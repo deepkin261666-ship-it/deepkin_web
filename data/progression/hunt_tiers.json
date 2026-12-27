@@ -1,0 +1,22 @@
+{
+  "comment": "Hunting tiers (2026-12-27, docs/design/MOBS.md \"Hunting tiers and balance envelopes\"). One place for the numbers: shared/gameplay/hunt_tiers.gd (HuntTiers) reads it for the client's tier colour, tests/hunt_tier_tests.gd checks every mob against it, data/world/check_world_map.py reads the tier list. Tier N stands for the gear-tier level band (T1 = L1-7 ... T6 = L36-42); T7-T10 are reserved for the Ancient Ruins and the Abyss (not built). Players see only \"T3\" and a colour against their own level, never the level range. Envelopes per rank: health, basic damage per second (attack_damage / attack_cooldown, before armour; telegraphed abilities come on top and are dodgeable) and kill XP, as [low, high] targets; a mob passes when each value lies within [low x (1 - tolerance.below), high x (1 + tolerance.above)]. max_hit_share caps one telegraphed hit at that share of an operator's health at the band's lowest level. PROVISIONAL balance: tune by playing.",
+  "tolerance": {"below": 0.35, "above": 0.25},
+  "max_hit_share": {"normal": 0.4, "elite": 0.5, "boss": 0.75},
+  "colour": {
+    "comment": "Shade of a tier against the operator's level: grey when the level is more than grey_above levels past the band's top, green past the top, yellow inside the band, orange up to orange_below levels under the band's bottom, red further under.",
+    "grey_above": 8,
+    "orange_below": 6
+  },
+  "tiers": [
+    {"tier": 1, "levels": [1, 7], "normal": {"health": [25, 90], "dps": [3, 6], "xp": [10, 60]}, "elite": {"health": [75, 270], "dps": [4, 8], "xp": [30, 180]}, "boss": {"health": [600, 1400], "dps": [6, 12], "xp": [300, 900]}},
+    {"tier": 2, "levels": [8, 14], "normal": {"health": [90, 200], "dps": [6, 9], "xp": [60, 150]}, "elite": {"health": [270, 600], "dps": [7, 11], "xp": [180, 450]}, "boss": {"health": [1000, 2000], "dps": [9, 15], "xp": [600, 1500]}},
+    {"tier": 3, "levels": [15, 21], "normal": {"health": [200, 350], "dps": [9, 13], "xp": [150, 350]}, "elite": {"health": [600, 1050], "dps": [10, 15], "xp": [450, 1050]}, "boss": {"health": [1700, 3000], "dps": [11, 18], "xp": [1000, 3000]}},
+    {"tier": 4, "levels": [22, 28], "normal": {"health": [350, 550], "dps": [13, 18], "xp": [350, 700]}, "elite": {"health": [1050, 1650], "dps": [15, 22], "xp": [1050, 2100]}, "boss": {"health": [3000, 5000], "dps": [15, 24], "xp": [2500, 6000]}},
+    {"tier": 5, "levels": [29, 35], "normal": {"health": [550, 800], "dps": [18, 24], "xp": [700, 1200]}, "elite": {"health": [1650, 2400], "dps": [20, 28], "xp": [2100, 3600]}, "boss": {"health": [4500, 7500], "dps": [20, 30], "xp": [5000, 10000]}},
+    {"tier": 6, "levels": [36, 42], "normal": {"health": [800, 1100], "dps": [24, 30], "xp": [1200, 1900]}, "elite": {"health": [2400, 3300], "dps": [27, 35], "xp": [3600, 5700]}, "boss": {"health": [7000, 11000], "dps": [27, 38], "xp": [9000, 16000]}},
+    {"tier": 7, "levels": [45, 55], "normal": {"health": [1100, 1600], "dps": [30, 40], "xp": [2200, 4000]}, "elite": {"health": [3300, 4800], "dps": [34, 46], "xp": [6600, 12000]}, "boss": {"health": [12000, 18000], "dps": [34, 50], "xp": [20000, 40000]}},
+    {"tier": 8, "levels": [55, 70], "normal": {"health": [1600, 2400], "dps": [40, 52], "xp": [4000, 7500]}, "elite": {"health": [4800, 7200], "dps": [45, 60], "xp": [12000, 22500]}, "boss": {"health": [20000, 30000], "dps": [45, 65], "xp": [40000, 80000]}},
+    {"tier": 9, "levels": [70, 90], "normal": {"health": [2400, 3600], "dps": [52, 68], "xp": [7500, 13000]}, "elite": {"health": [7200, 10800], "dps": [58, 78], "xp": [22500, 39000]}, "boss": {"health": [30000, 50000], "dps": [58, 85], "xp": [80000, 150000]}},
+    {"tier": 10, "levels": [90, 0], "normal": {"health": [3600, 5400], "dps": [68, 88], "xp": [13000, 22000]}, "elite": {"health": [10800, 16200], "dps": [76, 100], "xp": [39000, 66000]}, "boss": {"health": [50000, 90000], "dps": [76, 110], "xp": [150000, 300000]}}
+  ]
+}

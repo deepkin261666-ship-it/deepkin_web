@@ -1,12 +1,12 @@
 {
   "id": "npc.rustbound_picket_walker",
   "display_name": "Picket Walker",
-  "max_health": 280,
+  "max_health": 360,
   "movement_speed": 0.6,
   "detection_range": 22.0,
   "attack_range": 3.2,
-  "attack_damage": 13,
-  "attack_cooldown": 2.0,
+  "attack_damage": 18,
+  "attack_cooldown": 1.7,
   "faction": "faction.rustbound",
   "species": "Picket Walker",
   "role": "artillery",
@@ -14,7 +14,7 @@
   "tier": "normal",
   "hunt_tier": 4,
   "threat": 11,
-  "xp": 220,
+  "xp": 460,
   "coins": [
     18,
     40

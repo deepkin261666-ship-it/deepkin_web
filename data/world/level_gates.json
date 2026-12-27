@@ -1,0 +1,13 @@
+{
+  "comment": "Level doors (2026-12-27, docs/WORLD.md \"Level doors\"), Tibia style. Each entry gates one passage (by its stable entity id in the region data) or one elevator floor: an operator below \"level\" is refused by the server (\"Requires level N\") and the passage label shows \"LV N+\". world/expedition_data.gd applies this table at load as \"minimum_level\" on the passage records (LevelGates.apply), so re-running an authoring tool never drops a gate. Only the way in is gated; the ways out stay open. PROVISIONAL placement: more gates come with new places.",
+  "passages": [
+    {"passage": 230, "level": 20, "why": "Frontier Road -> The Cinder Deep: the dragons are tier 4 (levels 22-28), right off the starting road."},
+    {"passage": 306, "level": 15, "why": "Castoff Hideout floor 3 -> floor 4, the Warlord's Hall: a tier-3 boss room."},
+    {"passage": 508, "level": 15, "why": "The Pump Works floor 3 -> floor 4, the Switchyard: the Chopper, a tier-3 boss."},
+    {"passage": 664, "level": 20, "why": "Salt Pit Old Workings -> Haul East: Hollow Men and Brutes, tier 4."},
+    {"passage": 762, "level": 20, "why": "C-3 Bore Station -> Bore Foot: Picket Walkers, tier 4, and the way to Haul Level 140."}
+  ],
+  "elevator_floors": [
+    {"elevator": "elevator.bore_cage", "zone": "zone.c3_bore_foot", "level": 20, "why": "The bore cage down to the Bore Foot, the same gate as the stairs (762)."}
+  ]
+}

@@ -1,12 +1,12 @@
 {
   "id": "npc.mutant_brute",
   "display_name": "Brute",
-  "max_health": 290,
+  "max_health": 380,
   "movement_speed": 2.1,
   "detection_range": 16.5,
   "attack_range": 2.2,
-  "attack_damage": 14,
-  "attack_cooldown": 1.8,
+  "attack_damage": 17,
+  "attack_cooldown": 1.6,
   "faction": "faction.mutants",
   "species": "Brute",
   "role": "brute",
@@ -14,7 +14,7 @@
   "tier": "normal",
   "hunt_tier": 4,
   "threat": 11,
-  "xp": 210,
+  "xp": 440,
   "coins": [
     18,
     40

@@ -14,6 +14,8 @@ CATS = {  # orden de las categorias de objetos
     "contract": L("Contracts", "Contratos"), "service": L("Services", "Servicios"),
     # Geologia (2026-12-25)
     "concentrate": L("Concentrates", "Concentrados"), "geode": L("Geodes", "Geodas"), "specimen": L("Specimens", "Especímenes"),
+    # 0.13.0: Brannock's Lantern Tag, the Fresh Boots keepsake
+    "keepsake": L("Keepsakes", "Recuerdos"),
 }
 
 ROLES = {  # role / archetype de los mobs
@@ -190,8 +192,11 @@ QUEST_ES = {
     "quest.newcomer_kit": {
         "crates": "Abrí el Starter Crate del palé", "backpack": "Ponete la mochila", "armor": "Ponete el Leather Suit y el casco",
         "battery": "Colocá la batería", "lantern": "Colgá la linterna y encendela (T)", "weapon": "Tomá tu arma", "chip": "Sacá un chip de poder del estuche y colocalo (MOD I)",
-        "drill": "Poné el taladro en la ranura de herramienta (mantené F para perforar)", "report": "Volvé a hablar con Old Brannock",
-        "lift": "Bajá en el elevador del pozo (G en la cabina)",
+        "drill": "Poné el taladro en la ranura de herramienta (mantené F para perforar)", "report": "Hablá con Old Brannock",
+        "lift": "Bajá en el elevador hasta el Threshold (G en la cabina)",
+        # Fresh Boots v2 (0.13.0)
+        "gear_up": "Equipate", "ore": "Perforá la veta marcada (mantené F)", "dark": "Algo se mueve en la oscuridad. Defendete",
+        "back": "Subile el mineral a Old Brannock", "road": "Andá a Dustline y hablá con Margo en la puerta exterior",
     }
 }
 
@@ -473,8 +478,8 @@ W = {
     "op_look": L("Your look", "Tu aspecto"),
     "op_look_lead": L("Chosen when you create the operator, looks only: an accent colour and a headgear.", "Se elige al crear el operador, sólo aspecto: un color de acento y un equipo de cabeza."),
     "trains_fast": L("Trains fastest", "Entrena más rápido"),
-    "vehicles_lead": L("Buy a bike at Oksana's shop in Dustline: seven models from 1,500 to 12,000 Metal, on fuel, battery or both. Lend it with a key; the crane brings a stranded bike home.",
-              "Comprá una moto en el taller de Oksana, en Dustline: siete modelos de 1.500 a 12.000 Metal, a combustible, a batería o con las dos. Prestala con una llave; la grúa te trae una moto varada."),
+    "vehicles_lead": L("Buy a bike at Oksana's shop in Dustline: seven models from $1,500 to $12,000, on fuel, battery or both. Lend it with a key; the crane brings a stranded bike home.",
+              "Comprá una moto en el taller de Oksana, en Dustline: siete modelos de $1.500 a $12.000, a combustible, a batería o con las dos. Prestala con una llave; la grúa te trae una moto varada."),
     "seats": L("Seats", "Asientos"), "max_speed": L("Top speed", "Velocidad máxima"), "accel": L("Acceleration", "Aceleración"), "decel": L("Braking", "Frenado"),
     "turn": L("Turn rate", "Giro"), "fuel": L("Fuel (start / max)", "Combustible (inicio / máx.)"), "fuel_per_m": L("Fuel per metre", "Combustible por metro"),
     "range_start": L("Range on the first tank", "Alcance con el primer tanque"), "range_full": L("Range on a full tank", "Alcance con tanque lleno"),
@@ -499,7 +504,7 @@ W = {
     "v_planned": L(["A pillion seat: a party member rides behind you and shoots while you steer", "Bikes that stay in the world while you are offline", "A six-wheeled expedition rover for a crew of 2 to 4", "Upgrades: tank, battery, engine, frame, storage, scanner, lights", "Damage, wear and repair"],
               ["Asiento de acompañante: alguien de tu grupo va atrás y dispara mientras vos manejás", "Motos que se quedan en el mundo mientras no estás", "Un rover de expedición de seis ruedas para un equipo de 2 a 4", "Mejoras: tanque, batería, motor, chasis, almacenamiento, escáner, luces", "Daño, desgaste y reparación"]),
     "excavators": L("Excavators (concept)", "Excavadoras (concepto)"),
-    "currency_lead": L("DEEPKIN money: creatures drop Metal Coins; the bank keeps your balance safe and pays out in Metal, Lumen Coins and Shards.", "El dinero de DEEPKIN: las criaturas sueltan Metal Coins; el banco guarda tu saldo a salvo y paga en Metal, Lumen Coins y Shards."),
+    "currency_lead": L("DEEPKIN money is Metal, written with a $ in front ($1,250): creatures drop Metal Coins; the bank keeps your balance safe and pays out in Metal, Lumen Coins and Shards. Shops show a big TOTAL, with what you carry and what is in the bank under it.", "El dinero de DEEPKIN es el Metal, que se escribe con $ adelante ($1.250): las criaturas sueltan Metal Coins; el banco guarda tu saldo a salvo y paga en Metal, Lumen Coins y Shards. Las tiendas muestran un TOTAL grande y, abajo, lo que llevás encima y lo que hay en el banco."),
     "coins_t": L("Denominations", "Denominaciones"), "full_stack": L("Full stack", "Pila llena"),
     "coin_sources": L("Where coins come from", "De dónde salen las monedas"),
     "coin_sources_lead": L("Every creature drops a random amount in its range when it dies, next to the scrap.", "Cada criatura suelta una cantidad al azar dentro de su rango al morir, junto a la chatarra."),
@@ -561,11 +566,11 @@ W = {
     "pump_steps": L(["Park your own motorcycle within {r} m of a pump and get off (G).",
                      "Stand in front of the pump computer ({c} m, screen side) and press E: PUMP COMPUTER · GATE FUEL. No login needed.",
                      "The screen shows the price, your bank balance, your tank (with the cost to fill it) and the first gas can you carry.",
-                     "1 FILL TANK · 2 FILL GAS CAN · 3 BUY GAS CAN ({can} Metal) · Esc to leave. Keys F, C and B work too."],
+                     "1 FILL TANK · 2 FILL GAS CAN · 3 BUY GAS CAN (${can}) · Esc to leave. Keys F, C and B work too."],
                     ["Estacioná tu moto a menos de {r} m de un surtidor y bajate (G).",
                      "Parate frente a la computadora del surtidor ({c} m, del lado de la pantalla) y apretá E: PUMP COMPUTER · GATE FUEL. No hace falta loguearse.",
                      "La pantalla muestra el precio, tu saldo del banco, tu tanque (con lo que cuesta llenarlo) y el primer bidón que llevás.",
-                     "1 FILL TANK · 2 FILL GAS CAN · 3 BUY GAS CAN ({can} Metal) · Esc para salir. También sirven F, C y B."]),
+                     "1 FILL TANK · 2 FILL GAS CAN · 3 BUY GAS CAN (${can}) · Esc para salir. También sirven F, C y B."]),
     "pump_pay": L("Everything is paid from your bank balance, never from the coins you carry. A fill buys as many litres as your balance pays for, up to what the tank or can holds, rounded up to whole Metal.",
                   "Todo se paga con el saldo del banco, nunca con las monedas que llevás. Una carga compra los litros que alcance a pagar tu saldo, hasta lo que entre en el tanque o el bidón, redondeado a Metal entero."),
     "fill_cost": L("Cost to fill", "Costo de llenar"), "litres": L("Litres", "Litros"), "metal": L("Metal", "Metal"),
@@ -622,6 +627,24 @@ W = {
     "from_rock": L("From {rock}", "De {rock}"),
     "geode_k": L("Geode", "Geoda"),
     "g_kill": L("Kill {n}:", "Matá {n}:"), "or": L("or", "o"),
+    # Hunting tiers and level doors (0.13.0). Never a level range for a tier: the game keeps that a mystery.
+    "hunting_t": L("Hunting tier", "Rango de caza"), "level_door": L("Level door", "Puerta de nivel"),
+    "level_plus": L("Level {n}+", "Nivel {n}+"),
+    "hunting_tiers_t": L("Hunting tiers", "Rangos de caza"), "level_doors_t": L("Level doors", "Puertas de nivel"),
+    "hunt_lead": L("Every creature has a hunting tier, from T1 up. In the game its T badge takes a colour against your own level:",
+                   "Cada criatura tiene un rango de caza, desde T1. En el juego, su insignia T toma un color según tu nivel:"),
+    "hunt_lead_short": L('T is the hunting tier. In the game it takes a colour against your level, from grey (easy) to red (deadly): <a href="experience.html#hunting-tiers">how it works</a>.',
+                         'T es el rango de caza. En el juego toma un color según tu nivel, de gris (fácil) a rojo (mortal): <a href="experience.html#hunting-tiers">cómo funciona</a>.'),
+    "shade_grey": L("Far below you.", "Muy por debajo tuyo."), "shade_green": L("An easy hunt.", "Una caza fácil."),
+    "shade_yellow": L("A fair fight at your level.", "Una pelea pareja para tu nivel."), "shade_orange": L("A hard fight. Good gear can make it.", "Una pelea dura. Con buen equipo se puede."),
+    "shade_red": L("Deadly for you.", "Mortal para vos."),
+    "hunt_zones": L("Each map shows the tiers you will meet there (HUNTING T2–T4 on the map card and when you arrive).",
+                    "Cada mapa muestra los rangos que vas a cruzar (HUNTING T2–T4 en la ficha del mapa y al llegar)."),
+    "doors_lead": L("Some ways in need a level: below it the door says “Requires level N” and stays shut. The way out is always open.",
+                    "Algunas entradas piden nivel: si no llegás, la puerta dice “Requires level N” y no abre. La salida siempre está abierta."),
+    # Fresh Boots v2 (0.13.0): checklist, drill and deliver goals; items a step hands over.
+    "g_check": L("Checklist:", "Lista:"), "g_drill": L("Drill the marked face in", "Perforá la veta marcada en"),
+    "g_deliver": L("Give {n} to {who}:", "Dale {n} a {who}:"), "g_grant": L("You get", "Recibís"),
     "svc_radio": L("Fits the RX-1 radio", "Instala la radio RX-1"),
     "g_tune": L("Lock a station on the <a href=\"{url}\">radio</a>:", "Enganchá una estación en la <a href=\"{url}\">radio</a>:"),
     "rad_skill_t": L("Radio", "Radio"),

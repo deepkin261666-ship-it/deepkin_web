@@ -1,11 +1,11 @@
 {
   "id": "npc.rustbound_sapper_pod",
   "display_name": "Sapper Pod",
-  "max_health": 80,
+  "max_health": 130,
   "movement_speed": 3.3,
   "detection_range": 12.0,
   "attack_range": 1.4,
-  "attack_damage": 5,
+  "attack_damage": 9,
   "attack_cooldown": 1.5,
   "faction": "faction.rustbound",
   "species": "Sapper Pod",
@@ -14,7 +14,7 @@
   "tier": "normal",
   "hunt_tier": 3,
   "threat": 5,
-  "xp": 70,
+  "xp": 110,
   "coins": [
     4,
     10

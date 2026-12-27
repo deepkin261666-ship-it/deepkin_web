@@ -1,11 +1,11 @@
 {
   "id": "npc.burrowborn_red_mandible",
   "display_name": "Red Mandible",
-  "max_health": 70,
+  "max_health": 100,
   "movement_speed": 3.0,
   "detection_range": 9.0,
   "attack_range": 1.5,
-  "attack_damage": 7,
+  "attack_damage": 8,
   "attack_cooldown": 1.1,
   "faction": "faction.burrowborn",
   "species": "Red Mandible",
@@ -14,7 +14,7 @@
   "tier": "normal",
   "hunt_tier": 2,
   "threat": 4,
-  "xp": 45,
+  "xp": 70,
   "coins": [
     3,
     8

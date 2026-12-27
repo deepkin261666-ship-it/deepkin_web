@@ -12,6 +12,7 @@
   "role": "swarm",
   "archetype": "skirmisher",
   "tier": "normal",
+  "hunt_tier": 1,
   "threat": 2,
   "xp": 14,
   "coins": [

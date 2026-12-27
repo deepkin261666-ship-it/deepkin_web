@@ -1,11 +1,11 @@
 {
   "id": "npc.mutant_spitter",
   "display_name": "Acid Spitter",
-  "max_health": 95,
+  "max_health": 150,
   "movement_speed": 2.4,
   "detection_range": 17.0,
   "attack_range": 1.6,
-  "attack_damage": 7,
+  "attack_damage": 12,
   "attack_cooldown": 1.4,
   "faction": "faction.mutants",
   "species": "Acid Spitter",
@@ -14,7 +14,7 @@
   "tier": "normal",
   "hunt_tier": 3,
   "threat": 6,
-  "xp": 110,
+  "xp": 170,
   "coins": [
     7,
     16

@@ -1,6 +1,8 @@
 # Textos en español (voseo rioplatense) para el contenido de las Fases 1-7 del juego (2026-10-23, Fase 8 del sitio).
 # Se fusionan sobre ITEM_ES / MOB_ES / FACTION_ES / QUEST_ES en wiki.py. Mismo formato que esos diccionarios.
 ITEM_ES_P8 = {
+    # 0.13.0: the Fresh Boots keepsake.
+    "item.keepsake.brannock_lantern_tag": "Una chapita de bronce gastada, con el sello SHAFT 3 · B. El viejo Brannock la tuvo colgada de su lámpara treinta años y le da una a cada recién llegado que vuelve de su primer turno. No hace nada. Nadie vende la suya.",
     # 0.10.0 (2026-12-26): operadores sin clase; chips de poder, equipo nuevo y el revólver inicial.
     "item.chip.bastion": "Un chip de combate con el patrón de La Forja que va detrás de la oreja (MOD I). C: Bastion. Siempre activa: Momentum (cada tercer golpe que recibís te afirma a vos y a los aliados cercanos). Cambialo sólo fuera de combate.",
     "item.chip.long_shot": "Un chip de combate con el patrón de La Deriva que va detrás de la oreja (MOD I). C: Long Shot. Siempre activa: Trailblazer (+8% contra un blanco al que le pegaste en los últimos 4 s). Cambialo sólo fuera de combate.",
@@ -101,6 +103,13 @@ ITEM_ES_P8 = {
 }
 
 MOB_ES_P8 = {
+    # 0.13.0: the Fresh Boots crawler (one per newcomer, spawned by the server for that operator alone).
+    "npc.burrowborn_shaft_crawler": {
+        "lore": "Un Crawler viejo que engordó con el calor de las lámparas del pozo del elevador. Va primero por la luz y después por el minero. Brannock jura que siempre es el mismo.",
+        "habitat": "The Threshold, detrás de las rejas junto al elevador: sólo lo ve un recién llegado en su primer turno (Fresh Boots).",
+        "rules": ["Lento y blando: una primera pelea, no una difícil.",
+                  "Sólo caza al recién llegado al que se le apagaron las luces."],
+    },
     "npc.burrowborn_red_mandible": {
         "lore": "Un cazador Burrowborn de caparazón rojo óxido y un par de pinzas que se cierran como las mandíbulas de una perforadora. Pega, retrocede y vuelve a entrar.",
         "habitat": "La bahía sur de The Shallows y el fondo oscuro de la primera cámara de The Deep Survey.",

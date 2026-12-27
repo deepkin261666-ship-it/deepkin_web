@@ -265,12 +265,12 @@ def station_prices(st, lang):
     """Lo que vende una estacion (0.11.0): combustible y bidon, y/o carga electrica y power pack (un poste de carga no vende nafta)."""
     bits = []
     if "price_per_litre" in st:
-        bits += [f'{n(st["price_per_litre"], lang)} Metal/L', f'{e(t("can_price", lang))} {n(st["can_price"], lang)} Metal']
+        bits += [f'${n(st["price_per_litre"], lang)}/L', f'{e(t("can_price", lang))} ${n(st["can_price"], lang)}']
     ch = st.get("charge") or {}
     if ch:
-        bits.append(f'{n(ch["price_per_kwh"], lang)} Metal/kWh')
+        bits.append(f'${n(ch["price_per_kwh"], lang)}/kWh')
         if ch.get("pack_price"):
-            bits.append(f'{e(t("pack_price", lang))} {n(ch["pack_price"], lang)} Metal')
+            bits.append(f'{e(t("pack_price", lang))} ${n(ch["pack_price"], lang)}')
     return " · ".join(bits)
 TRANSITIONS = {x["entity_id"]: x for x in REGION.get("transitions", [])}
 
@@ -626,7 +626,8 @@ def mob_text(m, key, lang):
     if lang == "en":
         v = m.get(key)
         if v:
-            return v
+            # The data sometimes points at the game's docs ("(Fresh Boots, docs/QUESTS.md)"): players get the quest name only.
+            return re.sub(r",\s*docs/[\w./-]+\)", ")", v) if isinstance(v, str) else v
         old = MOB_TXT.get(m["id"], {}).get(key)
         return old["en"] if old else ([] if key == "rules" else "")
     v = MOB_ES.get(m["id"], {}).get(key)
@@ -753,7 +754,7 @@ def item_page(it, lang):
         rows.append((t("heals", lang), "+" + n(p["heal_amount"], lang) + " " + t("health", lang).lower()))
         rows.append((t("use_cooldown", lang), secs(p.get("use_cooldown", 0), lang)))
     if p.get("currency_value"):
-        rows.append((t("value", lang), n(p["currency_value"], lang) + " Metal"))
+        rows.append((t("value", lang), "$" + n(p["currency_value"], lang)))
     if CM.stagger_seconds(it):
         rows.append((t("stagger", lang), secs(round(CM.stagger_seconds(it), 2), lang)))
     if CM.crush(it):
@@ -970,10 +971,10 @@ def item_figs(it, lang):
         out += [(t("heals", lang), "+" + n(p["heal_amount"], lang), e(t("health", lang).lower())),
                 (t("use_cooldown", lang), n(p.get("use_cooldown", 0), lang) + "<i>s</i>", "")]
     if p.get("currency_value"):
-        out.append((t("value", lang), n(p["currency_value"], lang), "Metal"))
+        out.append((t("value", lang), "$" + n(p["currency_value"], lang), ""))
     pr = min_price(iid)
     if pr is not None:
-        out.append((t("price", lang), n(pr, lang), "Metal · " + e(t("from_price", lang))))
+        out.append((t("price", lang), "$" + n(pr, lang), e(t("from_price", lang))))
     if len(out) < 3:
         out.append((t("weight", lang), n(it.get("weight", 0), lang) + "<i>kg</i>", ""))
     if len(out) < 3 and stack_of(it) > 1:
@@ -1133,7 +1134,7 @@ def key_stat(i, lang):
     if p.get("heal_amount"):
         return f'+{p["heal_amount"]} {t("health", lang).lower()}'
     if p.get("currency_value"):
-        return f'{n(p["currency_value"], lang)} Metal'
+        return f'${n(p["currency_value"], lang)}'
     if "ammo_multiplier" in p:
         return f'×{n(p["ammo_multiplier"], lang)}'
     if i.get("container"):
@@ -1191,6 +1192,10 @@ def ability_rows(m, lang):
     return out, tips
 
 
+# Mobs the server spawns for one operator only (0.13.0: the Fresh Boots crawler), so no spawn group places them.
+PRIVATE_MOBS = {"npc.burrowborn_shaft_crawler"}
+
+
 def mob_page(m, lang):
     mid = m["id"]
     url = S.mob(mid)
@@ -1199,6 +1204,7 @@ def mob_page(m, lang):
     fac = m.get("faction")
     rows = [(t("faction", lang), lk(fac) if fac else "—"), (t("species", lang), e(m.get("species", "—"))),
             (t("role", lang), e(role_name(m.get("role"), lang))), (t("archetype", lang), e(role_name(m.get("archetype"), lang))),
+            (t("hunting_t", lang), f'<a href="experience.html#hunting-tiers">T{m["hunt_tier"]}</a>' if m.get("hunt_tier") else "—"),
             (t("threat", lang), n(m["threat"], lang) if m.get("threat") else "—"),
             (t("hp", lang), n(m["max_health"], lang)), (t("speed", lang), n(m["movement_speed"], lang) + " m/s"),
             (t("xp", lang), f'<a href="experience.html#kill-xp">{n(m.get("xp", G.RPG.get("XP_PER_NPC_KILL", 35)), lang)}</a>'),
@@ -1281,7 +1287,7 @@ def mob_page(m, lang):
     hab = mob_text(m, "habitat", lang)
     where = (f'<p>{L_(hab)}</p>' if hab else "") + (table([(t("zone", lang), "text"), (t("count", lang), "num"), (t("respawn", lang), "text"),
                                                            (t("safe_radius", lang), "text"), (t("spawn_group", lang), "text")], rows_w) if rows_w else "")
-    if not rows_w:
+    if not rows_w and mid not in PRIVATE_MOBS:
         gap(f"{mid} is not placed anywhere in data/starting_region.json (no spawn group or entity).")
         where += f'<p class="wk-note">{e(t("not_placed", lang))}</p>'
     body += sec("where", t("where_to_find", lang), where)
@@ -1299,6 +1305,8 @@ def mob_page(m, lang):
     chips = [(e(role_name(m["role"], lang)), "") if m.get("role") else None, (e(m["species"]), "") if m.get("species") and m["species"] != m["display_name"] else None]
     if fac in FACTIONS:
         chips.insert(0, (e(FACTIONS[fac]["name"]), "tier"))
+    if m.get("hunt_tier"):
+        chips.insert(0, (f'T{m["hunt_tier"]}', "htier"))
     figs = [(t("hp", lang), n(m["max_health"], lang), ""),
             (t("dmg_s", lang), n(m["attack_damage"] / m["attack_cooldown"], lang, 1),
              e(f'{n(m["attack_damage"], lang)} / {secs(m["attack_cooldown"], lang)}')),
@@ -1314,10 +1322,11 @@ def creatures_index(lang):
         zs = sorted({z for z, lst in ZONE_MOBS.items() for x in lst if x["mob"] == m["id"]})
         rows.append([f'<span class="tn-in">{img(m["id"], "wk-ticon", 40)}<a href="{rel(S.mob(m["id"]))}">{e(m["display_name"])}</a>'
                      f'<span class="tn-k"><b>{n(m["max_health"], lang)}</b><small>{e(t("hp", lang))}</small></span></span>',
+                     f'<span class="htier">T{m["hunt_tier"]}</span>' if m.get("hunt_tier") else "—",
                      lk(m["faction"]) if m.get("faction") else "—", n(m["max_health"], lang), n(m.get("xp", 0), lang),
                      rng(m["coins"][0], m["coins"][1], lang) if m.get("coins") else "—", n(m["attack_damage"] / m["attack_cooldown"], lang, 1),
                      n(m["movement_speed"], lang), n(len(m.get("abilities", [])), lang), ", ".join(lk(z) for z in zs) or "—"])
-    body = sec("list", t("creatures", lang), table([(t("name", lang), "text"), (t("faction", lang), "text"), (t("hp", lang), "num"),
+    body = sec("list", t("creatures", lang), f'<p>{t("hunt_lead_short", lang)}</p>' + table([(t("name", lang), "text"), (t("hunting_t", lang), "text"), (t("faction", lang), "text"), (t("hp", lang), "num"),
                                                     (t("xp", lang), "num"), (t("coins", lang), "text"), (t("dps", lang), "num"),
                                                     (t("speed", lang), "num"), (t("abilities", lang), "num"), (t("where", lang), "text")], rows))
     fac = "".join(f'<a class="wk-card" href="{rel(S.faction(f["id"]))}"><span><b>{e(f["name"])}</b><small>{e(t("st_" + f.get("status", "planned"), lang))}</small></span></a>'
@@ -1518,7 +1527,10 @@ def zone_page(z, lang):
             (t("layer", lang), e(WM.LAYER[z["layer"]][lang])),
             (t("depth", lang), (f"{n(depth, lang)} m" + (" " + e(t("below_surface", lang)) if depth else "")) if depth is not None else "—"),
             (t("map_level", lang), (n(z["level"], lang) + (f' · {e(floor_label(z))}' if floor_label(z) else "")) if "level" in z else "—"),
-            (t("tier", lang), f'<a href="experience.html#tiers">T{z["tier"]}</a>'), (t("danger", lang), meter + e(WM.DANGER[z["danger"]][lang])),
+            (t("tier", lang), f'<a href="experience.html#tiers">T{z["tier"]}</a>'),
+            (t("hunting_t", lang), f'<a href="experience.html#hunting-tiers">{WM.hunt_tiers(z)}</a>' if WM.hunt_tiers(z) else ""),
+            (t("level_door", lang), f'<a href="experience.html#level-doors">{e(t("level_plus", lang, n=n(WM.level_doors()[zid], lang)))}</a>' if zid in WM.level_doors() else ""),
+            (t("danger", lang), meter + e(WM.DANGER[z["danger"]][lang])),
             (t("status", lang), e(WM.STATUS[z["status"]][lang])), (t("region", lang), e(REGIONS[z["region"]]["name"][lang]) if z.get("region") in REGIONS else "—"),
             (t("size", lang), f'{z["size_m"][0]} × {z["size_m"][1]} m' if z.get("size_m") else ""),
             (t("floors", lang), n(z["floors"], lang) if z.get("floors") else ""),
@@ -1563,6 +1575,8 @@ def zone_page(z, lang):
         elif c.get("elevator") in WM.ELEVATOR_NAME:
             pres = WM.ELEVATOR_NAME[c["elevator"]][lang]
         lock = f' <small>({e(t("locked_until", lang))})</small>' if tr and tr.get("requires_drill_site_cleared") else ""
+        if mine.get("transition") in WM.gated_passages():
+            lock += f' <small>(<a href="experience.html#level-doors">{e(t("level_plus", lang, n=n(WM.gated_passages()[mine["transition"]], lang)))}</a>)</small>'
         bike = ((e(t("ride_yes", lang)) if rides_through(tr) else e(t("ride_no", lang))) if c["status"] == "playable" else "—")
         rows_x.append([lk(o["id"]), e(WM.CONN[c["kind"]][lang]) + (f" · {e(pres)}" if pres else ""), f'<span class="wk-sign">{e(mine["exit"])}</span>{lock}',
                        e(mine.get("edge", "")), f'<a href="vehicles.html#passages">{bike}</a>' if bike != "—" else bike, e(WM.STATUS[c["status"]][lang])])
@@ -1772,7 +1786,15 @@ def goal_html(goal, lang):
     if gt == "call_out":
         return t("g_call_out", lang, url="excavations.html") + (" " + lk(goal["target"]) if goal.get("target") else "")
     if gt == "kill":
-        return t("g_kill", lang, n=n(goal.get("count", 1), lang)) + " " + (" " + t("or", lang) + " ").join(lk(x) for x in goal.get("targets", []))
+        targets = goal.get("targets") or ([goal["target"]] if goal.get("target") else [])
+        return t("g_kill", lang, n=n(goal.get("count", 1), lang)) + " " + (" " + t("or", lang) + " ").join(lk(x) for x in targets)
+    if gt == "checklist":
+        return t("g_check", lang) + " " + " · ".join(e(x.get("label", "")) for x in goal.get("items", []))
+    if gt == "drill":
+        return t("g_drill", lang) + " " + lk(goal.get("zone"))
+    if gt == "deliver":
+        return (t("g_deliver", lang, n=n(goal.get("count", 1), lang), who=lk(goal.get("target")))
+                + " " + (" " + t("or", lang) + " ").join(lk(x) for x in goal.get("items", [])))
     if gt == "tune":
         st = next((x for x in (jload("wayfarer/radio.json") or {}).get("stations", []) if x["id"] == goal.get("target")), None)
         return t("g_tune", lang, url="radio.html#stations") + " " + (e(f'{st["name"]} · {n(st["khz"] / 1000, lang, 2)} MHz') if st else e(goal.get("target", "")))
@@ -1808,11 +1830,14 @@ def quest_page(q, lang):
         hl_txt = (t("hl_sign", lang, s=hl["sign"]) if hl.get("sign") else (t("hl_npc", lang, p=REG[hl["npc"]].name) if hl.get("npc") in REG else ""))
         steps += (f'<li><p class="wk-step-t"><b>{e(obj)}</b></p><p class="wk-sub">{goal_html(st.get("goal", {}), lang)}'
                   f'{" · " + e(hl_txt) if hl_txt else ""}</p><blockquote class="wk-quote">{L_(st.get("lines", ""))}</blockquote>'
-                  + (f'<p class="wk-opts-inline"><span>“{e(st["reply"])}”</span></p>' if st.get("reply") else "") + "</li>")
+                  + (f'<p class="wk-opts-inline"><span>“{e(st["reply"])}”</span></p>' if st.get("reply") else "")
+                  + (f'<p class="wk-sub">{e(t("g_grant", lang))}: ' + ", ".join(f'{lk(gi["item"])} ×{n(gi.get("quantity", 1), lang)}' for gi in st["grant"]["items"]) + "</p>"
+                     if (st.get("grant") or {}).get("items") else "") + "</li>")
     body += sec("steps", t("steps", lang), f'<ol class="wk-steps">{steps}</ol>')
     rw = f'<p>{t("reward_line", lang, xp=n(xp, lang), pct=pct(xp / max(1, G.xp_to_next(1)), lang))}</p>'
-    if q.get("reward_items"):
-        rw += ul([f'{img(ri["item"], "wk-ticon", 40)}{lk(ri["item"])} ×{n(ri.get("quantity", 1), lang)}' for ri in q["reward_items"]], "wk-list wk-items")
+    grants = [gi for st in q["steps"] for gi in (st.get("grant") or {}).get("items", [])]
+    if q.get("reward_items") or grants:
+        rw += ul([f'{img(ri["item"], "wk-ticon", 40)}{lk(ri["item"])} ×{n(ri.get("quantity", 1), lang)}' for ri in q.get("reward_items", []) + grants], "wk-list wk-items")
     if q.get("repeatable"):
         rw += f'<p>{t("repeat_line", lang, h=n(round(q["repeatable"].get("cooldown_seconds", 0) / 3600, 1), lang))}</p>'
     if any(st.get("goal", {}).get("type") == "kill" for st in q["steps"]):
@@ -1870,6 +1895,15 @@ def page_experience(lang):
     trows = [[f"T{i + 1}", n(lv, lang), ", ".join(lk(it["id"]) for it in ITEMS.values() if it.get("gear_tier") == i + 1 and not it.get("planned")) or "—"]
              for i, lv in enumerate(tiers)]
     body += sec("tiers", t("gear_tiers", lang), f'<p>{e(t("tiers_lead", lang))}</p>' + table([(t("tier", lang), "text"), (t("from_level", lang), "num"), (t("items", lang), "text")], trows, sortable=False))
+    # 0.13.0: hunting tiers (the T badge, a colour against your level, never a level range) and level doors.
+    shades = "".join(f'<li><span class="htier sh-{k}">T3</span>{e(t("shade_" + k, lang))}</li>' for k in ("grey", "green", "yellow", "orange", "red"))
+    hz = [[lk(z["id"]), f'<span class="htier">{WM.hunt_tiers(z)}</span>'] for z in sorted([z for z in WORLD["zones"] if (z.get("hunting") or {}).get("tiers")], key=lambda z: (z["hunting"]["tiers"][1], z["hunting"]["tiers"][0], z["name"]))
+          if z.get("status") == "playable" and WM.hunt_tiers(z)]
+    body += sec("hunting-tiers", t("hunting_tiers_t", lang), f'<p>{e(t("hunt_lead", lang))}</p><ul class="htier-key">{shades}</ul>'
+                + f'<p>{e(t("hunt_zones", lang))}</p>' + table([(t("zone", lang), "text"), (t("hunting_t", lang), "text")], hz))
+    doors = WM.level_doors()
+    drows = [[lk(zid), e(t("level_plus", lang, n=n(lv, lang)))] for zid, lv in sorted(doors.items(), key=lambda x: (x[1], ZONES[x[0]]["name"] if x[0] in ZONES else x[0]))]
+    body += sec("level-doors", t("level_doors_t", lang), f'<p>{e(t("doors_lead", lang))}</p>' + table([(t("zone", lang), "text"), (t("level_door", lang), "text")], drows, sortable=False))
     per_lvl = G.SKILLS.get("DAMAGE_PER_CHARACTER_LEVEL", 0.006)
     b = OP.body()  # 0.10.0: one body for every operator (RpgRules)
     crow = [[e(t("health", lang)), n(b["health"], lang), "+" + n(b["health_lvl"], lang), n(b["health"] + b["health_lvl"] * 19, lang)],
@@ -1992,7 +2026,7 @@ def page_operators(lang):
 
 def page_currency(lang):
     coins = sorted([i for i in ITEMS.values() if item_cat(i["id"]) == "currency"], key=lambda i: i["properties"]["currency_value"])
-    rows = [[f'<span class="tn-in">{img(c["id"], "wk-ticon", 40)}{lk(c["id"])}</span>', n(c["properties"]["currency_value"], lang) + " Metal",
+    rows = [[f'<span class="tn-in">{img(c["id"], "wk-ticon", 40)}{lk(c["id"])}</span>', "$" + n(c["properties"]["currency_value"], lang),
              n(c["properties"].get("stack_size", 1), lang), n(c.get("weight", 0), lang) + " kg",
              n(c.get("weight", 0) * c["properties"].get("stack_size", 1), lang) + " kg", e(t("soon", lang)) if c.get("planned") else e(t("in_game", lang))] for c in coins]
     body = sec("coins", t("coins_t", lang), table([(t("name", lang), "text"), (t("value", lang), "num"), (t("stack", lang), "num"), (t("weight", lang), "num"),
@@ -2033,9 +2067,9 @@ def page_fuel(lang):
     can = ITEMS.get("item.fuel.gas_can", {})
     cap = can.get("properties", {}).get("fuel_capacity", 20)
     def cell(v, unit):
-        return n(v, lang) + unit if v is not None else "—"
-    rows = [[lk(st["zone_id"]), f'<b>{e(st["name"])}</b>', cell(st.get("price_per_litre"), " Metal/L"), cell(st.get("can_price"), " Metal"),
-             cell((st.get("charge") or {}).get("price_per_kwh"), " Metal/kWh"), cell((st.get("charge") or {}).get("pack_price"), " Metal")] for st in FUEL_STATIONS]
+        return "$" + n(v, lang) + unit if v is not None else "—"
+    rows = [[lk(st["zone_id"]), f'<b>{e(st["name"])}</b>', cell(st.get("price_per_litre"), "/L"), cell(st.get("can_price"), ""),
+             cell((st.get("charge") or {}).get("price_per_kwh"), "/kWh"), cell((st.get("charge") or {}).get("pack_price"), "")] for st in FUEL_STATIONS]
     body = sec("stations", t("station_t", lang), table([(t("zone", lang), "text"), (t("name", lang), "text"), (t("price_l", lang), "text"), (t("can_price", lang), "text"),
                                                         (t("price_kwh", lang), "text"), (t("pack_price", lang), "text")], rows, sortable=False)
                + f'<p>{e(t("station_desc", lang))}</p><p class="ib-map">{map_link(lang, zone_id="zone.frontier_road_east")}</p>')
@@ -2066,8 +2100,8 @@ def page_fuel(lang):
                            lk("item.fuel.power_pack") if "item.fuel.power_pack" in ITEMS else "",
                            lk("zone.frontier_road_east"), lk("zone.dustline")])
     box = infobox(st.get("name", "GATE FUEL"), img("item.fuel.gas_can") if has_icon("item.fuel.gas_can") else "",
-                  [(t("zone", lang), lk(st.get("zone_id", "zone.frontier_road_east"))), (t("price_l", lang), n(pl, lang) + " Metal/L"),
-                   (t("can_price", lang), n(st["can_price"], lang) + " Metal"), ("ID", f'<code>{e(st.get("id", ""))}</code>')])
+                  [(t("zone", lang), lk(st.get("zone_id", "zone.frontier_road_east"))), (t("price_l", lang), "$" + n(pl, lang) + "/L"),
+                   (t("can_price", lang), "$" + n(st["can_price"], lang)), ("ID", f'<code>{e(st.get("id", ""))}</code>')])
     return mech_article(lang, "fuel", t("fuel_lead", lang), body, box)
 
 

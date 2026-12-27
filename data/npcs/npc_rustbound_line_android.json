@@ -1,11 +1,11 @@
 {
   "id": "npc.rustbound_line_android",
   "display_name": "Line Android",
-  "max_health": 130,
+  "max_health": 190,
   "movement_speed": 2.3,
   "detection_range": 15.0,
   "attack_range": 9.0,
-  "attack_damage": 6,
+  "attack_damage": 12,
   "attack_cooldown": 1.4,
   "faction": "faction.rustbound",
   "species": "Line Android",
@@ -14,7 +14,7 @@
   "tier": "normal",
   "hunt_tier": 3,
   "threat": 6,
-  "xp": 110,
+  "xp": 180,
   "coins": [
     7,
     16

@@ -41,7 +41,7 @@ def shop_rows_for(item_id):
 
 
 def price(v, lang):
-    return (n(v, lang) + " Metal") if v is not None else "—"
+    return ("$" + n(v, lang)) if v is not None else "—"
 
 
 def ilink(cid):
@@ -123,10 +123,10 @@ TX = {
     ]),
     "tr_traders": L("The traders", "Los comerciantes"), "tr_services": L("Services", "Servicios"),
     "tr_services_lead": L("Some counters sell services instead of goods.", "Algunos mostradores venden servicios en vez de mercadería."),
-    "tr_recharge": L("Recharges one empty battery cell: {price} Metal + {q} × {reagent}", "Recarga una celda de batería vacía: {price} Metal + {q} × {reagent}"),
-    "tr_vehicle": L("Sells the {v} for {price} Metal", "Vende la {v} a {price} Metal"),
+    "tr_recharge": L("Recharges one empty battery cell: ${price} + {q} × {reagent}", "Recarga una celda de batería vacía: ${price} + {q} × {reagent}"),
+    "tr_vehicle": L("Sells the {v} for ${price}", "Vende la {v} a ${price}"),
     "tr_crane": L("Crane service: hauls one of your stranded bikes to the shop for {p} of its price", "Servicio de grúa: trae al taller una de tus motos varadas por el {p} de su precio"),
-    "tr_property": L("Sells {what} for {price} Metal", "Vende {what} a {price} Metal"),
+    "tr_property": L("Sells {what} for ${price}", "Vende {what} a ${price}"),
     "tr_no_goods": L("Sells services only.", "Sólo vende servicios."),
     # comida
     "food_lead": L("Food heals slowly: the health of a meal is released evenly over its eating time instead of at once.",
@@ -145,7 +145,7 @@ TX = {
         "Morir corta la comida. Las comidas no se guardan: si te desconectás, perdés lo que faltaba.",
     ]),
     "food_t": L("Food and healing", "Comida y curación"), "food_heal": L("Heals", "Cura"), "food_time": L("Over", "Durante"),
-    "food_rate": L("Per second", "Por segundo"), "food_cost_hp": L("Metal per 10 HP", "Metal cada 10 PV"),
+    "food_rate": L("Per second", "Por segundo"), "food_cost_hp": L("$ per 10 HP", "$ cada 10 PV"),
     "food_instant": L("at once", "de golpe"),
     # registros
     "logs_lead": L("Reading Logs are tablets with text on them: field notes, ledgers, memos and telemetry left behind by VDI and the Castoffs.",
@@ -268,10 +268,10 @@ TX = {
     "bat_spares": L("Carry spare cells in your pouch or worn backpack (never inside a spare bag) and the server moves charge from the fullest spare into the worn cell at {r} energy a second, with no loss. Regen pauses in combat (5 s after the last hit given or taken): the spares are a reserve between fights, not a heal. Spares keep their charge across logins. The Outpost Starter Crate gives three cells.",
                      "Llevá celdas de repuesto en la bolsa o en la mochila puesta (nunca dentro de una bolsa de repuesto) y el servidor pasa carga de la más llena a la celda puesta a {r} de energía por segundo, sin pérdida. La regeneración se pausa en combate (5 s después del último golpe dado o recibido): los repuestos son una reserva entre peleas, no una cura. Los repuestos conservan la carga entre sesiones. El Starter Crate del Outpost trae tres celdas."),
     "bat_recharge_t": L("Recharge at the Alchemist", "Recarga en el Alquimista"),
-    "bat_recharge": L("{who} refills one empty cell (charge at or below {empty}) for {price} Metal (coins first, then the bank) + {q} × {reagent}; the same cell comes back full. It shows as a blue service row under BUY that names what is missing.",
-                      "{who} recarga una celda vacía (carga de {empty} o menos) por {price} Metal (primero monedas, después el banco) + {q} × {reagent}; la misma celda vuelve llena. Aparece como una fila azul de servicio bajo BUY que te dice qué te falta."),
-    "bat_buy": L("A new cell costs {price} Metal at {who}: more than eight recharges, so recharging is the cheap way to keep a cell and a new one is for when you have no Lumenita or want another spare.",
-                 "Una celda nueva cuesta {price} Metal en {who}: más que ocho recargas, así que recargar es la forma barata de mantener una celda y una nueva es para cuando no tenés Lumenita o querés otro repuesto."),
+    "bat_recharge": L("{who} refills one empty cell (charge at or below {empty}) for ${price} (coins first, then the bank) + {q} × {reagent}; the same cell comes back full. It shows as a blue service row under BUY that names what is missing.",
+                      "{who} recarga una celda vacía (carga de {empty} o menos) por ${price} (primero monedas, después el banco) + {q} × {reagent}; la misma celda vuelve llena. Aparece como una fila azul de servicio bajo BUY que te dice qué te falta."),
+    "bat_buy": L("A new cell costs ${price} at {who}: more than eight recharges, so recharging is the cheap way to keep a cell and a new one is for when you have no Lumenita or want another spare.",
+                 "Una celda nueva cuesta ${price} en {who}: más que ocho recargas, así que recargar es la forma barata de mantener una celda y una nueva es para cuando no tenés Lumenita o querés otro repuesto."),
     "bat_caches": L("VDI caches", "Cofres VDI"), "bat_tier": L("tier", "rango"),
     "bat_vdi": L("Empty cells are also what you pour into a VDI drillship's energy reserve (load energy).", "Las celdas también se vuelcan en la reserva de energía de un buque perforador VDI (load energy)."),
     "lumenita_src": L("Where Lumenita comes from", "De dónde sale la Lumenita"),
@@ -386,13 +386,13 @@ TX = {
     "ex_lead": L("Vantage Deep Industries will drop a drillship anywhere open you call it and bore floors for you: generated per call-out, not fixed zones.",
                  "Vantage Deep Industries te tira un buque perforador en cualquier lugar abierto donde lo llames y perfora pisos para vos: se generan en cada llamado, no son zonas fijas."),
     "ex_play": L([
-        "Get an Expedition Service: {agent} sells it for {price} Metal, and his contract {quest} gives the first one free.",
+        "Get an Expedition Service: {agent} sells it for ${price}, and his contract {quest} gives the first one free.",
         "Use it (double-click, its right-click menu or a hotkey): the ship lands {ahead} m ahead of you. Not in settlements, underground, on roads, near passages, arrivals or fuel stations, at a map's edge, within {sp} m of another ship, or on ground that is not open and clear. The service is spent; you are the Owner; one open excavation per owner.",
         "For {drop} s an amber ring marks the site while the ship falls; anyone under it is pushed to the edge. Then it stays: a huge cylinder with one door and a floor display.",
         "Roster members press E at the door: inside is the first-person control room (no combat). E at the terminal opens the VDI Excavation software; E at the door steps out on the floor the ship is on.",
         "The owner closes it (close, then close confirm): everyone is put back on the surface, the floors and everything in them are removed and the ground is free again.",
     ], [
-        "Conseguí un Expedition Service: {agent} lo vende a {price} Metal, y su contrato {quest} te da el primero gratis.",
+        "Conseguí un Expedition Service: {agent} lo vende a ${price}, y su contrato {quest} te da el primero gratis.",
         "Usalo (doble clic, su menú del clic derecho o una tecla rápida): el buque aterriza {ahead} m adelante tuyo. No en asentamientos, bajo tierra, en caminos, cerca de pasajes, llegadas o estaciones de combustible, en el borde del mapa, a menos de {sp} m de otro buque, ni en suelo que no esté abierto y libre. El servicio se gasta; sos el Owner; una excavación abierta por dueño.",
         "Durante {drop} s un anillo ámbar marca el lugar mientras el buque cae; a quien esté debajo lo empuja al borde. Después se queda: un cilindro enorme con una puerta y un cartel de piso.",
         "Los miembros de la lista apretan E en la puerta: adentro está la sala de control en primera persona (sin combate). E en la terminal abre el software VDI Excavation; E en la puerta te deja en el piso donde está el buque.",
@@ -1117,10 +1117,10 @@ def page_contracts(lang):
         if lang == "es":
             job = "; ".join(K.QUEST_ES.get(q["id"], {}).get(st["id"], st.get("objective", "")) for st in q["steps"][:-1])
         val = sum(ITEMS[d]["properties"]["drive_value"] for d in drives if d in ITEMS)
-        rows.append([lk(q["id"]), lk(q["giver"]), e(job), " + ".join(lk(d) for d in drives) + f" · {n(val, lang)} Metal", n(q.get("reward", {}).get("xp", 0), lang)])
+        rows.append([lk(q["id"]), lk(q["giver"]), e(job), " + ".join(lk(d) for d in drives) + f" · ${n(val, lang)}", n(q.get("reward", {}).get("xp", 0), lang)])
     body += sec("list", t("co_list", lang), table([(t("quest", lang), "text"), (t("co_giver", lang), "text"), (t("co_job", lang), "text"), (t("co_pays", lang), "text"),
                                                    (t("xp", lang), "num")], rows, sortable=False, cls="wrap-cells"))
-    drows = [[ilink(d["id"]), n(d["properties"]["drive_value"], lang) + " Metal", n(d.get("weight", 0), lang) + " kg", n(d["properties"].get("stack_size", 1), lang)]
+    drows = [[ilink(d["id"]), "$" + n(d["properties"]["drive_value"], lang), n(d.get("weight", 0), lang) + " kg", n(d["properties"].get("stack_size", 1), lang)]
              for d in sorted(ITEMS.values(), key=lambda d: d.get("properties", {}).get("drive_value", 0)) if item_cat(d["id"]) == "contract"]
     paid = {g for q in QUESTS for g in [x["item"] for st in q.get("steps", []) for x in (st.get("grant") or {}).get("items", [])] + [ri["item"] for ri in q.get("reward_items", [])]}
     unpaid = [d["id"] for d in ITEMS.values() if item_cat(d["id"]) == "contract" and d["id"] not in paid]
@@ -1198,10 +1198,10 @@ def v_power_list(v, lang):
     out = []
     if pt != "electric":
         cap = ITEMS.get("item.fuel.gas_can", {}).get("properties", {}).get("fuel_capacity", 20)
-        out += [f'{lk(st["zone_id"])}: <b>{e(st["name"])}</b> · {n(st["price_per_litre"], lang)} Metal/L' for st in K.FUEL_STATIONS if "price_per_litre" in st]
+        out += [f'{lk(st["zone_id"])}: <b>{e(st["name"])}</b> · ${n(st["price_per_litre"], lang)}/L' for st in K.FUEL_STATIONS if "price_per_litre" in st]
         out.append(t("vp_can", lang, can=lk("item.fuel.gas_can"), l=n(cap, lang), m=n(round(cap / v_engine(v)), lang)))
     if pt != "fuel":
-        out += [f'{lk(st["zone_id"])}: <b>{e(st["name"])}</b> · {n(st["charge"]["price_per_kwh"], lang)} Metal/kWh' for st in K.FUEL_STATIONS if st.get("charge")]
+        out += [f'{lk(st["zone_id"])}: <b>{e(st["name"])}</b> · ${n(st["charge"]["price_per_kwh"], lang)}/kWh' for st in K.FUEL_STATIONS if st.get("charge")]
         pk = ITEMS.get("item.fuel.power_pack", {}).get("properties", {}).get("charge_capacity")
         if pk:
             out.append(t("vp_pack", lang, pack=lk("item.fuel.power_pack"), k=n(pk, lang), m=n(round(pk / v["charge_per_meter"]), lang)))
@@ -1218,7 +1218,7 @@ def vehicle_page(v, lang):
     crane = math.ceil(cost * frac) if frac and cost else None
     chips = [(e(t("pw_" + pt, lang)), "tier"), (e(t("ve_stock1", lang)), "soon") if stock.get(vid) == 1 else ("", ""),
              (e(t("ve_hold", lang)) + " · " + t("ve_hold_v", lang, c=n(v["cargo_cells"], lang), kg=n(v["cargo_max_kg"], lang)), "") if v.get("cargo_cells") else ("", "")]
-    figs = [(t("vp_price", lang), n(cost, lang) if cost else "—", "Metal"), (t("max_speed", lang), n(v["max_speed"], lang), "m/s"),
+    figs = [(t("vp_price", lang), "$" + n(cost, lang) if cost else "—", ""), (t("max_speed", lang), n(v["max_speed"], lang), "m/s"),
             (t("ve_range", lang), "≈ " + n(v_reach_m(v), lang), "m")]
     rows = [(t("ve_power", lang), e(t("pw_" + pt, lang))), (t("ve_store", lang), v_store(v, lang, True)), (t("ve_use", lang), v_use(v, lang)),
             (t("ve_range", lang), v_reach(v, lang)), (t("max_speed", lang), n(v["max_speed"], lang) + " m/s"), (t("accel", lang), n(v["acceleration"], lang)),

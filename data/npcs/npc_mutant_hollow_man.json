@@ -1,12 +1,12 @@
 {
   "id": "npc.mutant_hollow_man",
   "display_name": "Hollow Man",
-  "max_health": 190,
+  "max_health": 260,
   "movement_speed": 2.0,
   "detection_range": 16.0,
   "attack_range": 1.9,
-  "attack_damage": 12,
-  "attack_cooldown": 1.5,
+  "attack_damage": 15,
+  "attack_cooldown": 1.4,
   "faction": "faction.mutants",
   "species": "Hollow Man",
   "role": "brute",
@@ -14,7 +14,7 @@
   "tier": "normal",
   "hunt_tier": 4,
   "threat": 7,
-  "xp": 160,
+  "xp": 380,
   "coins": [
     12,
     26

@@ -267,8 +267,9 @@ def site_name(t, lang):
 
 
 def is_hunting(z, region=None):
-    """Coto de caza: un bloque "hunting" en el mapa, o un mapa salvaje / "hunting spot" con grupos de aparicion."""
-    if z.get("hunting"):
+    """Coto de caza: un bloque "hunting" con nota en el mapa, o un mapa salvaje / "hunting spot" con grupos de aparicion.
+    Desde 0.13.0 todo mapa con criaturas tiene "hunting": {"tiers": [a, b]}; eso solo no lo vuelve coto (el mapa no cambia)."""
+    if (z.get("hunting") or {}).get("note"):
         return True
     region = region or _region()
     spawns = any(g.get("zone_id") == z["id"] for g in region.get("spawn_groups", []))
@@ -717,9 +718,9 @@ def layer_svg(w, lv, lang):
                 gx, gy = w.px(gate_c["exit_at"])
                 ax, ay = w.anchor(w.zones[zid])
                 fx, fy = gx + (ax - gx) * .3, gy + (ay - gy) * .3
-                tip = f'{st["name"]} · {L_(T["fuel"], lang)} · {st["price_per_litre"]} Metal/L'
+                tip = f'{st["name"]} · {L_(T["fuel"], lang)} · ${st["price_per_litre"]}/L'
                 if st.get("charge"):
-                    tip += f' · {st["charge"]["price_per_kwh"]} Metal/kWh'
+                    tip += f' · ${st["charge"]["price_per_kwh"]}/kWh'
                 extras.append(sc("wm-fuel", fx, fy, f'<circle class="wm-hit" r="14"/><circle class="wm-vl-bg" r="10"/>{glyph("fuel", 13, PASS_ICON)}', f' data-tip="{e(tip)}" data-id="{zid}"'))
     # Lugares (2026-10-23): el claro de excavaciones VDI junto a su mapa y la mira de los cotos de caza.
     region = _region()
@@ -1026,9 +1027,58 @@ PRES = {"tunnel": L("Tunnel", "Túnel"), "lift": L("Lift", "Elevador"), "stairs"
         "gate": L("Gate", "Puerta"), "road": L("Road", "Camino"), "tube": L("Tube", "Tubo")}
 
 
+def hunt_tiers(z):
+    """0.13.0: "T2–T4" (or "T3") from the zone's "hunting": {"tiers": [low, high]}; "" without one. Never a level range:
+    the game shows the tier and a colour against your own level (docs/design/MOBS.md, "Hunting tiers")."""
+    lo, hi = ((z.get("hunting") or {}).get("tiers") or [0, 0])[:2]
+    return "" if not lo else (f"T{lo}" if lo == hi else f"T{lo}–T{hi}")
+
+
+_DOORS = {}
+
+
+def level_doors(region=None):
+    """0.13.0 level doors (data/world/level_gates.json): {zone id: level} for the zones whose way in needs a level. A gated
+    passage gates the zone at its other end; a gated elevator floor gates that floor. Only the way in is gated."""
+    if "z" in _DOORS:
+        return _DOORS["z"]
+    p = os.path.join(ROOT, "data", "world", "level_gates.json")
+    if not os.path.exists(p):
+        return {}
+    gates = json.load(open(p))
+    by_pass = {g["passage"]: g["level"] for g in gates.get("passages", [])}
+    out = {}
+    for c in load().get("connections", []):
+        for a in c["ends"]:
+            if a.get("transition") in by_pass:
+                for b in c["ends"]:
+                    if b is not a:
+                        out[b["zone"]] = max(out.get(b["zone"], 0), by_pass[a["transition"]])
+    for g in gates.get("elevator_floors", []):
+        out[g["zone"]] = max(out.get(g["zone"], 0), g["level"])
+    _DOORS["z"] = out
+    return out
+
+
+def gated_passages():
+    """{transition entity id: level} for the gated ways in (the exits table marks them)."""
+    p = os.path.join(ROOT, "data", "world", "level_gates.json")
+    return {g["passage"]: g["level"] for g in json.load(open(p)).get("passages", [])} if os.path.exists(p) else {}
+
+
+HUNT_T = L("Hunting {t}", "Caza {t}")
+DOOR_T = L("Level door: level {n}+ to enter", "Puerta de nivel: nivel {n}+ para entrar")
+
+
 def zone_services(zid, region, hubs, lang):
     """Servicios reales de una zona jugable (2026-10-11): reaparicion, terminal 261.6.66 (banco y deposito), surtidor."""
     out = []
+    z = next((z for z in load()["zones"] if z["id"] == zid), {})
+    if hunt_tiers(z):
+        out.append(L_(HUNT_T, lang).format(t=hunt_tiers(z)))
+    door = level_doors().get(zid)
+    if door:
+        out.append(L_(DOOR_T, lang).format(n=door))
     fl = next((f for f in region["floors"] if f["zone_id"] == zid), {})
     if zid in STATION:
         out.append(f'{L_(STATION[zid], lang)} · {L_(T["safe_room"], lang).lower()}')
@@ -1038,9 +1088,9 @@ def zone_services(zid, region, hubs, lang):
         out.append(L_(L("261.6.66 terminal: bank & depot", "Terminal 261.6.66: banco y depósito"), lang))
     for st in fl.get("fuel_stations", []):
         if "price_per_litre" in st:
-            out.append(f'{st["name"]} · ' + L_(L("gas station, {p} Metal/L, gas can {c}", "estación de servicio, {p} Metal/L, bidón {c}"), lang).format(p=st["price_per_litre"], c=st["can_price"]))
+            out.append(f'{st["name"]} · ' + L_(L("gas station, ${p}/L, gas can ${c}", "estación de servicio, ${p}/L, bidón ${c}"), lang).format(p=st["price_per_litre"], c=st["can_price"]))
         if st.get("charge"):
-            out.append(f'{st["name"]} · ' + L_(L("charging post, {k} Metal/kWh", "poste de carga, {k} Metal/kWh"), lang).format(k=st["charge"]["price_per_kwh"]))
+            out.append(f'{st["name"]} · ' + L_(L("charging post, ${k}/kWh", "poste de carga, ${k}/kWh"), lang).format(k=st["charge"]["price_per_kwh"]))
     # Lugares del dato (2026-10-23): tiendas, motos, VDI, casa, claro de excavaciones; y el coto de caza.
     here = [t for t in SITES_ALL if t["zone"] == zid]
     shops = [site_name(t, lang) for t in here if t["kind"] == "shop"]

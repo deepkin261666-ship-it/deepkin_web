@@ -82,7 +82,7 @@ UI = {
     "attributes": L("Attributes", "Atributos"),
     "home": L("Home", "Hogar"),
     "role": L("Role", "Rol"),
-    "threat": L("Threat", "Amenaza"),
+    "threat": L("Threat", "Amenaza"), "hunt_tier": L("Hunting tier: its colour in the game depends on your level", "Rango de caza: en el juego su color depende de tu nivel"),
     "xp": L("XP", "XP"),
     "habitat": L("Habitat", "Hábitat"),
     "how_to_fight": L("How to fight it", "Cómo enfrentarlo"),

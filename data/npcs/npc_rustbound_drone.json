@@ -1,19 +1,20 @@
 {
   "id": "npc.rustbound_drone",
   "display_name": "War Drone",
-  "max_health": 90,
+  "max_health": 110,
   "movement_speed": 3.2,
   "detection_range": 13.0,
   "attack_range": 1.5,
-  "attack_damage": 5,
+  "attack_damage": 8,
   "attack_cooldown": 1.2,
   "faction": "faction.rustbound",
   "species": "War Drone",
   "role": "ranged",
   "archetype": "ranged",
   "tier": "normal",
+  "hunt_tier": 2,
   "threat": 5,
-  "xp": 100,
+  "xp": 90,
   "coins": [
     8,
     18

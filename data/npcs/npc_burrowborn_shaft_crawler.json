@@ -1,0 +1,74 @@
+{
+  "id": "npc.burrowborn_shaft_crawler",
+  "display_name": "Shaft Crawler",
+  "max_health": 36,
+  "movement_speed": 2.6,
+  "detection_range": 14.0,
+  "attack_range": 1.4,
+  "attack_damage": 3,
+  "attack_cooldown": 1.1,
+  "faction": "faction.burrowborn",
+  "species": "Crawler",
+  "role": "swarm",
+  "archetype": "skirmisher",
+  "tier": "normal",
+  "hunt_tier": 1,
+  "threat": 1,
+  "xp": 10,
+  "coins": [
+    1,
+    1
+  ],
+  "habitat": "The Threshold, behind the grates by the lift: only a newcomer on their first shift ever meets this one (Fresh Boots, docs/QUESTS.md)",
+  "lore": "An old Crawler grown fat on lamp-warmth from the lift well. It goes for the light first and the miner second. Brannock swears it is the same one every time.",
+  "verbs": [
+    "SKITTER",
+    "BITE"
+  ],
+  "rules": [
+    "Slow and soft: a first fight, not a hard one.",
+    "It only ever hunts the newcomer whose lights went out."
+  ],
+  "perception": {
+    "aggro_radius": 14.0,
+    "memory_seconds": 30.0,
+    "call_radius": 0.0
+  },
+  "movement": {
+    "preferred_range": [
+      0.0,
+      1.2
+    ],
+    "leash_radius": 40.0
+  },
+  "abilities": [],
+  "visual": {
+    "model": "res://assets/game/mobs/burrowborn/crawler.glb",
+    "size": 2.3,
+    "gait": "skitter",
+    "yaw": 90,
+    "tint": "4f4038",
+    "glow": {
+      "color": "ffb070",
+      "energy": 0.7,
+      "range": 3.0,
+      "height": 0.5
+    },
+    "gait_legs": {
+      "height": 0.62,
+      "stride": 0.12,
+      "lift": 0.07,
+      "pattern": "tripod"
+    }
+  },
+  "loot": [
+    {
+      "item": "item.ore.limonite",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.15
+    }
+  ]
+}

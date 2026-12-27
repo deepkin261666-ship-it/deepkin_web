@@ -1,12 +1,12 @@
 {
   "id": "npc.mutant_tribal_bug",
   "display_name": "Tribal Bug",
-  "max_health": 260,
+  "max_health": 330,
   "movement_speed": 2.2,
   "detection_range": 16.5,
   "attack_range": 2.2,
-  "attack_damage": 14,
-  "attack_cooldown": 1.8,
+  "attack_damage": 17,
+  "attack_cooldown": 1.6,
   "faction": "faction.mutants",
   "species": "Tribal Bug",
   "role": "brute",
@@ -14,7 +14,7 @@
   "tier": "normal",
   "hunt_tier": 4,
   "threat": 12,
-  "xp": 200,
+  "xp": 420,
   "coins": [
     20,
     45

@@ -1,12 +1,12 @@
 {
   "id": "npc.mutant_ripper",
   "display_name": "Ripper",
-  "max_health": 150,
+  "max_health": 220,
   "movement_speed": 2.8,
   "detection_range": 16.5,
   "attack_range": 1.8,
-  "attack_damage": 11,
-  "attack_cooldown": 1.3,
+  "attack_damage": 14,
+  "attack_cooldown": 1.2,
   "faction": "faction.mutants",
   "species": "Ripper",
   "role": "skirmisher",
@@ -14,7 +14,7 @@
   "tier": "normal",
   "hunt_tier": 3,
   "threat": 7,
-  "xp": 120,
+  "xp": 210,
   "coins": [
     8,
     18

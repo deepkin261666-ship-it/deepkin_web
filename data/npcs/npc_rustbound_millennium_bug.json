@@ -1,12 +1,12 @@
 {
   "id": "npc.rustbound_millennium_bug",
   "display_name": "Millennium Bug",
-  "max_health": 180,
+  "max_health": 250,
   "movement_speed": 2.4,
   "detection_range": 14.0,
   "attack_range": 2.2,
-  "attack_damage": 9,
-  "attack_cooldown": 1.4,
+  "attack_damage": 14,
+  "attack_cooldown": 1.3,
   "faction": "faction.rustbound",
   "species": "Millennium Bug",
   "role": "burrower",
@@ -14,7 +14,7 @@
   "tier": "normal",
   "hunt_tier": 3,
   "threat": 9,
-  "xp": 170,
+  "xp": 250,
   "coins": [
     12,
     28

@@ -25,6 +25,11 @@ const PASSIVE_DESCRIPTIONS := {
 }
 ## Seconds a newly fitted chip's power waits before it can fire (the C cooldown shows it): stops swap-fire-swap.
 const CHIP_BOOT_SECONDS := 6.0
+## The role each chip suits, one short line (2026-12-26, the first chip window, client/chip_picker.gd).
+const ROLES := {
+	"item.chip.bastion": "Frontline · take the hits", "item.chip.long_shot": "Range · hit from far",
+	"item.chip.bloom": "Support · keep the crew up", "item.chip.overload": "Burst · one huge hit",
+}
 ## Every chip in the game, in the chip case's order.
 const ALL := ["item.chip.bastion", "item.chip.long_shot", "item.chip.bloom", "item.chip.overload"]
 ## Shoulder emblem shape per chip (presentation; OperatorHeadgear draws it): anvil, chevron, leaf, three nodes.

@@ -1,12 +1,12 @@
 {
   "id": "npc.mutant_zombine",
   "display_name": "Zombine Miner",
-  "max_health": 120,
+  "max_health": 190,
   "movement_speed": 1.9,
   "detection_range": 16.5,
   "attack_range": 1.7,
-  "attack_damage": 10,
-  "attack_cooldown": 1.6,
+  "attack_damage": 14,
+  "attack_cooldown": 1.4,
   "faction": "faction.mutants",
   "species": "Zombine Miner",
   "role": "brute",
@@ -14,7 +14,7 @@
   "tier": "normal",
   "hunt_tier": 3,
   "threat": 6,
-  "xp": 95,
+  "xp": 180,
   "coins": [
     6,
     14

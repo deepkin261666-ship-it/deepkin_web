@@ -1,87 +1,96 @@
 {
   "id": "quest.newcomer_kit",
-  "version": 1,
+  "version": 2,
   "title": "FRESH BOOTS",
   "giver": "npc.miner_guide",
+  "beacon": true,
   "offer": {
-    "text": "New here? Fresh boots, clean hands, and nothing on your back. That won't last a minute down the shaft. Want me to walk you through your kit?",
-    "accept": "Show me.",
+    "text": "Fresh boots, clean hands, nothing on your back. Let's fix that. Kit, a chip, one quick shift below, then you're off to Dustline. Ready?",
+    "accept": "Ready.",
     "decline": "Later."
   },
   "reward": {
-    "xp": 60
+    "xp": 100
   },
   "steps": [
     {
       "id": "crates",
-      "objective": "Open the starter crate on the pallet",
+      "objective": "Open the Starter Crate on the pallet",
       "goal": {"type": "open_container", "targets": ["item.container.gear_crate"]},
       "highlight": {"sign": "NEWCOMER CRATES"},
-      "lines": "Crate on the pallet by the landing, that's yours. Pack, work clothes, blade, light, the lot, and it's yours once, so don't go selling it and coming back for more. Click it to open it."
+      "lines": "The big crate on the pallet is yours. Your whole kit, once. Click it to open it."
     },
     {
-      "id": "backpack",
-      "objective": "Wear the backpack",
-      "goal": {"type": "equip_slot", "slots": ["backpack"]},
+      "id": "gear_up",
+      "objective": "Gear up",
+      "goal": {
+        "type": "checklist",
+        "items": [
+          {"label": "Backpack on", "goal": {"type": "equip_slot", "slots": ["backpack"]}},
+          {"label": "Suit and helmet on", "goal": {"type": "equip_slot", "slots": ["chest", "legs", "head"]}},
+          {"label": "Battery fitted", "goal": {"type": "equip_slot", "slots": ["battery"]}},
+          {"label": "Lantern lit (T)", "goal": {"type": "light_on"}},
+          {"label": "Weapon in hand", "goal": {"type": "equip_slot", "slots": ["primary_weapon"]}},
+          {"label": "Drill in the tool slot", "goal": {"type": "equip_slot", "slots": ["tool_special"]}}
+        ]
+      },
       "highlight": {"sign": "NEWCOMER CRATES"},
-      "lines": "Pack goes on first. Without it you've four pockets; with it, twenty cells and more weight on your back. Double-click it in the crate."
-    },
-    {
-      "id": "armor",
-      "objective": "Put on the Leather Suit and the helmet",
-      "goal": {"type": "equip_slot", "slots": ["chest", "legs", "head"]},
-      "highlight": {"sign": "NEWCOMER CRATES"},
-      "lines": "Now the Leather Suit, jacket and trousers, and the helmet. Armour takes the edge off every hit. Boots too, if you've any sense."
-    },
-    {
-      "id": "battery",
-      "objective": "Fit the battery cell",
-      "goal": {"type": "equip_slot", "slots": ["battery"]},
-      "highlight": {"sign": "NEWCOMER CRATES"},
-      "lines": "Battery cell's in the crate too. It's your energy, the blue gauge under your health. Lamps and powers drink from it, and nothing down there tops it up."
-    },
-    {
-      "id": "lantern",
-      "objective": "Hang the lantern and switch it on (T)",
-      "goal": {"type": "light_on"},
-      "highlight": {"sign": "NEWCOMER CRATES"},
-      "lines": "Hang the lantern on, then T to light it. Light costs charge, so kill it when you don't need it. But in the dark, you'll need it."
-    },
-    {
-      "id": "weapon",
-      "objective": "Take up a weapon",
-      "goal": {"type": "equip_slot", "slots": ["primary_weapon"]},
-      "highlight": {"sign": "NEWCOMER CRATES"},
-      "lines": "Your weapons are in there too, a blade and a revolver. Blade on 1, revolver on 2. Swap when they get close. Every hit trains its skill, K shows you how far along. Q is a quick dash out of trouble."
+      "lines": "Now put it on. Double-click each piece. Pack first, for room. Suit and helmet. Battery: it feeds your lamp and your chip. Lantern on, T lights it. A weapon. Drill in the tool slot. The list ticks as you go."
     },
     {
       "id": "chip",
-      "objective": "Take one power chip from the case and fit it (MOD I)",
+      "objective": "Pick your power chip at the chip case",
       "goal": {"type": "equip_slot", "slots": ["modification_1"]},
-      "highlight": {"sign": "NEWCOMER CRATES"},
-      "lines": "That flat case is chips. One slot behind your ear, four kinds, and the company pays for one. Bastion if you like standing in front, Long Shot if you'd rather not, Bloom keeps a crew breathing, Overload hits like a pipe bomb. Pick one. The others cost real coin in Dustline, so pick right. C fires it."
-    },
-    {
-      "id": "drill",
-      "objective": "Put the drill in your tool slot (hold F to drill)",
-      "goal": {"type": "equip_slot", "slots": ["tool_special"]},
-      "highlight": {"sign": "NEWCOMER CRATES"},
-      "lines": "Last, the drill. Tool slot. Stand at a rock face and hold F. Ore pays, and rock is the only thing down there that doesn't fight back."
+      "highlight": {"point": [-130.1, 0.5, 101.48], "zone": "zone.outpost", "label": "CHIP CASE"},
+      "lines": "The flat case by the crate. One chip, on the company. Read all four, pick one. C fires it. The others cost real Metal in Dustline."
     },
     {
       "id": "report",
-      "objective": "Report back to Old Brannock",
+      "objective": "Talk to Old Brannock",
       "goal": {"type": "talk_to", "target": "npc.miner_guide"},
       "highlight": {"npc": "npc.miner_guide"},
-      "lines": "Well, look at you. Pack, suit, light, weapons, chip, drill. Almost look like you belong here. One more thing, company issue: a map tablet and a status device. M for the map, N for yourself. Don't lose them, I'm not signing for more.",
+      "radio": "Kitted out? Come here, I've got something for you.",
+      "lines": "Look at you. Company issue: a map tablet and a status device. M for the map, N for yourself. Now your first shift. One floor down, the Threshold. Drill the face I chalked by the lift and bring me the ore. Nothing deeper.",
       "grant": {"devices": ["device.map_tablet", "device.status_tablet"]},
-      "reply": "All kitted out."
+      "reply": "One floor. Got it."
     },
     {
       "id": "lift",
-      "objective": "Ride the shaft lift down (G on the car)",
+      "objective": "Ride the lift down to the Threshold (G on the car)",
       "goal": {"type": "enter_zone", "target": "zone.threshold"},
-      "lines": "The lift's the car in the well, up the landing. Walk onto it, press G. The Threshold's first. Stay in the light, and come back up with something."
+      "lines": "The lift's in the well behind me. Walk onto the car, press G, pick the Threshold."
+    },
+    {
+      "id": "ore",
+      "objective": "Drill the marked ore face (hold F)",
+      "goal": {"type": "drill", "zone": "zone.threshold", "sites": [927, 928]},
+      "highlight": {"point": [-7.4, 1.0, 95.4], "zone": "zone.threshold", "label": "ORE FACE"},
+      "lines": "See the chalk mark by the lift? That's your face. Stand at it and hold F till it breaks. Then pick up the ore."
+    },
+    {
+      "id": "dark",
+      "objective": "Something's in the dark. Fight it off",
+      "goal": {"type": "kill", "target": "npc.burrowborn_shaft_crawler"},
+      "lines": "Don't move. ...That's no rockfall. Lantern up, weapon out. It's coming for your light."
+    },
+    {
+      "id": "back",
+      "objective": "Bring the ore up to Old Brannock",
+      "goal": {"type": "deliver", "target": "npc.miner_guide", "items": ["item.ore.limonite", "item.ore.hematite", "item.ore.magnetite"], "count": 1},
+      "highlight": {"npc": "npc.miner_guide"},
+      "radio": "Breathe. Lights are back. Pick up your ore and ride up. Show me what you dug.",
+      "lines": "You came back up. Most do, the first time. Give that here: first ore goes on my wall, every one of them. Here's your pay. And this, my old lantern tag. Kept me lucky thirty years. Now go to Dustline. Lift up to the Scarp, east across the Saltpan, then Frontier Road to the gate. Ask for Margo.",
+      "grant": {"items": [{"item": "item.currency.metal_coin", "quantity": 80}, {"item": "item.keepsake.brannock_lantern_tag", "quantity": 1}]},
+      "reply": "Thanks, Brannock."
+    },
+    {
+      "id": "road",
+      "objective": "Go to Dustline and talk to Margo at the outer gate",
+      "goal": {"type": "talk_to", "target": "npc.dustline_outer_gate_guard"},
+      "highlight": {"npc": "npc.dustline_outer_gate_guard"},
+      "radio": "Lift up to the Scarp, east across the Saltpan, then Frontier Road to Dustline. Margo keeps the outer gate. Spend that pay on rounds.",
+      "lines": "Brannock's tag. He still hands those out? Then you're expected. Welcome to Dustline. Market's down Gate Road, the contract board's on the square. Keep your head down.",
+      "reply": "Thanks, Margo."
     }
   ]
 }

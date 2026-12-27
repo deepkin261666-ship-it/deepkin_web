@@ -1,11 +1,11 @@
 {
   "id": "npc.burrowborn_brine_grub",
   "display_name": "Brine Grub",
-  "max_health": 70,
+  "max_health": 130,
   "movement_speed": 3.2,
   "detection_range": 11.0,
   "attack_range": 1.4,
-  "attack_damage": 7,
+  "attack_damage": 9,
   "attack_cooldown": 1.0,
   "faction": "faction.burrowborn",
   "species": "Brine Grub",
@@ -14,7 +14,7 @@
   "tier": "normal",
   "hunt_tier": 3,
   "threat": 3,
-  "xp": 60,
+  "xp": 120,
   "coins": [
     4,
     9

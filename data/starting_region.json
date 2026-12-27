@@ -1921,7 +1921,62 @@
      "text": "SHAFT 3 ELEVATOR  ·  G\nscarp · outpost · threshold"
     }
    ],
-   "drill_sites": [],
+   "drill_sites": [
+    {
+     "entity_id": 927,
+     "content_id": "material.ore_limonite",
+     "position": [
+      -7.4,
+      0.9,
+      95.4
+     ],
+     "size": [
+      2.2,
+      1.7,
+      1.2
+     ],
+     "rotation": 0.15,
+     "yield": {
+      "item_id": "item.ore.limonite",
+      "quantity": 2,
+      "offset": [
+       0.0,
+       1.5
+      ]
+     },
+     "respawn": {
+      "min_seconds": 60,
+      "max_seconds": 120
+     }
+    },
+    {
+     "entity_id": 928,
+     "content_id": "material.ore_limonite",
+     "position": [
+      -9.6,
+      0.9,
+      96.6
+     ],
+     "size": [
+      2.0,
+      1.6,
+      1.2
+     ],
+     "rotation": 0.6,
+     "yield": {
+      "item_id": "item.ore.limonite",
+      "quantity": 2,
+      "offset": [
+       0.6,
+       1.4
+      ]
+     },
+     "respawn": {
+      "min_seconds": 60,
+      "max_seconds": 120
+     }
+    }
+   ],
    "set": "res://data/world/sets/threshold.json",
    "links": "res://data/world/sets/links_threshold.json",
    "extra_sets": [
@@ -17864,15 +17919,15 @@
    "content_id": "item.container.gear_crate",
    "zone_id": "zone.outpost",
    "position": [
-    -132.1,
+    -133.45,
     0.16,
     101.48
    ],
    "quantity": 1,
    "collider": [
-    1.4,
-    0.85,
-    0.85
+    2.5,
+    1.7,
+    2.0
    ],
    "claim": "claim.outpost_starter_crate",
    "claim_each_item": true,

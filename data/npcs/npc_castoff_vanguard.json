@@ -7,13 +7,13 @@
   "archetype": "brute",
   "tier": "elite",
   "hunt_tier": 3,
-  "max_health": 300,
+  "max_health": 460,
   "movement_speed": 2.5,
   "detection_range": 13.0,
   "attack_range": 1.9,
-  "attack_damage": 11,
-  "attack_cooldown": 1.5,
-  "xp": 260,
+  "attack_damage": 16,
+  "attack_cooldown": 1.4,
+  "xp": 460,
   "coins": [
     15,
     35

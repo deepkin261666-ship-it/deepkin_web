@@ -1,12 +1,12 @@
 {
   "id": "npc.dragon",
   "display_name": "Dragon",
-  "max_health": 280,
+  "max_health": 340,
   "movement_speed": 3.4,
   "detection_range": 18.0,
   "attack_range": 2.4,
-  "attack_damage": 6,
-  "attack_cooldown": 1.5,
+  "attack_damage": 14,
+  "attack_cooldown": 1.3,
   "faction": "faction.wyrms",
   "species": "Dragon",
   "role": "skirmisher",
@@ -14,7 +14,7 @@
   "tier": "normal",
   "hunt_tier": 4,
   "threat": 8,
-  "xp": 220,
+  "xp": 440,
   "coins": [
     30,
     60

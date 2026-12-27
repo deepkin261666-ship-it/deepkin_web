@@ -1,11 +1,11 @@
 {
   "id": "npc.burrowborn_pit_wyrm",
   "display_name": "Pit Wyrm",
-  "max_health": 1300,
+  "max_health": 1900,
   "movement_speed": 2.0,
   "detection_range": 18.0,
   "attack_range": 3.0,
-  "attack_damage": 15,
+  "attack_damage": 20,
   "attack_cooldown": 1.6,
   "faction": "faction.burrowborn",
   "species": "Pit Wyrm",
@@ -14,7 +14,7 @@
   "tier": "boss",
   "hunt_tier": 3,
   "threat": 32,
-  "xp": 1000,
+  "xp": 1700,
   "coins": [
     120,
     240

@@ -7,13 +7,13 @@
   "archetype": "ranged",
   "tier": "normal",
   "hunt_tier": 3,
-  "max_health": 180,
+  "max_health": 250,
   "movement_speed": 2.4,
   "detection_range": 14.0,
   "attack_range": 8.0,
-  "attack_damage": 8,
-  "attack_cooldown": 1.2,
-  "xp": 170,
+  "attack_damage": 12,
+  "attack_cooldown": 1.1,
+  "xp": 240,
   "coins": [
     10,
     22

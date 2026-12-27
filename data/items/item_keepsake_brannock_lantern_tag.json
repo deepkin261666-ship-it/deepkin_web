@@ -1,0 +1,10 @@
+{
+  "id": "item.keepsake.brannock_lantern_tag",
+  "display_name": "Brannock's Lantern Tag",
+  "description": "A brass tag worn smooth, stamped SHAFT 3 · B. Old Brannock hung it on his lamp for thirty years and gives one to every newcomer who comes back up from their first shift. It does nothing. Nobody sells theirs.",
+  "visual_id": "visual.keepsake.brannock_lantern_tag",
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.05
+}

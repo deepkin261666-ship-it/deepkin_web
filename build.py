@@ -700,7 +700,7 @@ def chip_sources(cid, lang):
     for npc, b, sl, stock in MX.shop_rows_for(cid):
         bits = []
         if b is not None:
-            bits.append(f'{num(b, lang)} Metal')
+            bits.append(f'${num(b, lang)}')
         if sl is not None:
             bits.append(f'{"buys back at" if en else "lo recompra a"} {num(sl, lang)}')
         if stock:
@@ -875,7 +875,7 @@ ITEM_SECTIONS = [
     ("chips", ("chip",)), ("lights", ("light",)), ("drones", ("drone",)), ("power", ("battery", "backpack")), ("tools", ("tool", "fuel")),
     ("consumables", ("consumable", "food")), ("crates", ("container",)),
     ("resources", ("ore", "mineral", "salvage", "component", "currency")), ("geology", ("concentrate", "geode", "specimen")),
-    ("records", ("log", "contract", "service")),
+    ("records", ("log", "contract", "service", "keepsake")),
 ]
 ITEM_SEC_TEXT = {
     "weapons": (L("Weapons", "Armas"),
@@ -961,7 +961,7 @@ def where_to_get(i, lang, limit=3):
     iid = i["id"]
     out = []
     for b, npc in sorted(((b, npc) for npc, b, _s, _st in MX.shop_rows_for(iid) if b is not None), key=lambda x: x[0]):
-        out.append(f'{WK.lk(npc, here="")} <small>{num(b, lang)} Metal</small>')
+        out.append(f'{WK.lk(npc, here="")} <small>${num(b, lang)}</small>')
     caches = []
     for kind, a, _q, extra in WK.FOUND.get(iid, []):
         if kind == "cache":
@@ -1228,9 +1228,9 @@ def sec_generic(anchor, its, lang):
         cat = WK.item_cat(i["id"])
         p = i.get("properties", {})
         if p.get("currency_value"):
-            key, v = num(p["currency_value"], lang) + " Metal", p["currency_value"]
+            key, v = "$" + num(p["currency_value"], lang), p["currency_value"]
         elif p.get("drive_value"):
-            key, v = num(p["drive_value"], lang) + " Metal", p["drive_value"]
+            key, v = "$" + num(p["drive_value"], lang), p["drive_value"]
         elif i.get("log"):
             key, v = e(i["log"].get("title", "")), 0
         else:
@@ -1316,7 +1316,7 @@ def page_items(lang):
         vrows += (f'<tr id="{e(v["id"])}" data-q="{e((v["display_name"] + " " + v["id"] + " bike moto vehicle vehículo " + pt).lower())}">'
                   f'<td class="tn" data-v="{e(v["display_name"].lower())}"><span class="tn-in">{vicon}<span class="tn-t">'
                   f'<a href="{SL.vehicle(v["id"])}">{e(v["display_name"])}</a></span></span></td>'
-                  + td(num(vprice.get(v["id"], 0), lang) + " Metal" + (f' <small>{e(_MX.t("ve_stock1", lang))}</small>' if vstock.get(v["id"]) == 1 else ""), vprice.get(v["id"], 0), True)
+                  + td("$" + num(vprice.get(v["id"], 0), lang) + (f' <small>{e(_MX.t("ve_stock1", lang))}</small>' if vstock.get(v["id"]) == 1 else ""), vprice.get(v["id"], 0), True)
                   + td(e(_MX.t("pw_" + pt, lang)), pt) + td(num(v["max_speed"], lang) + " m/s", v["max_speed"], True)
                   + td(_MX.v_reach(v, lang), _MX.v_reach_m(v), True) + td(_MX.v_store(v, lang), 0)
                   + td(num(v["max_durability"], lang), v["max_durability"], True) + "</tr>")
@@ -1501,7 +1501,7 @@ def page_bestiary(lang):
         return f"""<article class="mob" id="{e(n['id'])}">
   <div class="mob-art">{art}<div class="verbs">{verbs}</div></div>
   <div class="mob-main">
-    <p class="kicker">{e(faction)} · {e(M['role'][lang])}</p>
+    <p class="kicker">{f'<a class="htier" href="wiki/experience.html#hunting-tiers" title="{e(u("hunt_tier", lang))}">T{n["hunt_tier"]}</a> ' if n.get("hunt_tier") else ""}{e(faction)} · {e(M['role'][lang])}</p>
     <h3><a href="{SL.mob(n['id'])}">{e(n['display_name'])}</a></h3>
     <p class="mob-lore">{e(M['lore'][lang])}</p>
     <dl class="mob-stats">
@@ -1527,7 +1527,7 @@ def page_bestiary(lang):
         ms = [n for n in NPCS if n.get("faction") == fid and n["id"] in MOBS and MOBS[n["id"]].get("lore")]
         # El tier del dato es texto (normal / elite / boss): se ordena por rango, no alfabeticamente (2026-10-27).
         rank = {"normal": 0, "elite": 1, "boss": 2}
-        return "".join(mob(n) for n in sorted(ms, key=lambda n: (rank.get(n.get("tier"), 0), n.get("max_health", 0))))
+        return "".join(mob(n) for n in sorted(ms, key=lambda n: (n.get("hunt_tier", 0), rank.get(n.get("tier"), 0), n.get("max_health", 0))))
     burrow = of("faction.burrowborn")
     human = of("faction.castoffs")
     mutants = of("faction.mutants")
@@ -1774,8 +1774,8 @@ def page_manual(lang):
     <p>{'On a touchscreen, hold ATTACK: the aim line points at the nearest enemy in front of you. A short drag in any direction steers it (the aim follows your thumb, so turning right round is easy), release to fire, or slide back to where you pressed to cancel (it turns red).' if en
         else 'En pantalla táctil, mantené ATTACK: la línea de puntería apunta al enemigo más cercano delante tuyo. Un arrastre corto para cualquier lado la mueve (la puntería sigue a tu pulgar, así que darte vuelta es fácil), soltá para disparar, o volvé a donde apretaste para cancelar (se pone rojo).'}</p></div>
   <div class="panel"><p class="kicker">{'Melee weapons' if en else 'Cuerpo a cuerpo'}</p>
-    <p>{'Space strikes the nearest enemy; right-click plus left-click strikes along the cursor\'s arc. Each weapon swings its own way: knives flick, blades slash, hammers and axes swing wide and heavy, chainsaws grind. Long chains mix forehand, backhand, overheads and thrusts.' if en
-        else 'La barra espaciadora golpea al enemigo más cercano; clic derecho más clic izquierdo golpea en el arco del cursor. Cada arma golpea a su manera: los cuchillos cortan rápido, las hojas tajean, los martillos y las hachas barren amplio y pesado, las motosierras muelen. Las cadenas largas mezclan derechas, reveses, golpes por arriba y estocadas.'}</p></div>
+    <p>{'Space strikes the nearest enemy; right-click plus left-click strikes along the cursor\'s arc. Each weapon swings its own way: knives flick, blades slash, hammers and axes swing wide and heavy, chainsaws grind. Long chains mix forehand, backhand, overheads and thrusts. Hold Space (or ATTACK on a touchscreen) to keep striking at the weapon\'s pace; a press just before it is ready is kept, not lost.' if en
+        else 'La barra espaciadora golpea al enemigo más cercano; clic derecho más clic izquierdo golpea en el arco del cursor. Cada arma golpea a su manera: los cuchillos cortan rápido, las hojas tajean, los martillos y las hachas barren amplio y pesado, las motosierras muelen. Las cadenas largas mezclan derechas, reveses, golpes por arriba y estocadas. Mantené la barra espaciadora (o ATTACK en pantalla táctil) para seguir golpeando al ritmo del arma; si apretás justo antes de que esté lista, el golpe no se pierde.'}</p></div>
 </div>
 <div class="region-shots">
   <figure><a href="../assets/img/shots/combat_aim_desktop.webp"><img src="../assets/img/shots/combat_aim_desktop_800.webp" alt="{'A Scout Rifle shot aimed at the cursor: the aim line runs out to the weapon’s reach.' if en else 'Un disparo de Scout Rifle apuntado al cursor: la línea de puntería llega hasta el alcance del arma.'}" width="800" height="450" loading="lazy" decoding="async"></a>
@@ -1844,8 +1844,12 @@ def page_manual(lang):
 <div class="cls-grid">
   <div class="panel"><p>{'On a touchscreen the title says TOUCH ANYWHERE. On the login and name screens the form slides above the keyboard, so the field and the SIGN IN or CREATE button stay in view. The keyboard\'s Go jumps to the next empty field and signs in from the last one.' if en
       else 'En una pantalla táctil el título dice TOUCH ANYWHERE. En las pantallas de inicio de sesión y del nombre, el formulario sube por encima del teclado, así el campo y el botón SIGN IN o CREATE quedan a la vista. El Ir del teclado salta al siguiente campo vacío e inicia sesión desde el último.'}</p></div>
-  <div class="panel"><p>{'Walk with the stick on the left: it appears where your thumb lands, clear of the screen edges. Bottom right: ATTACK (shows your ammo), DASH, POWER (with a chip) and USE (near something usable). Under the radar: BAG, MAP, QUESTS and MORE. With a ranged weapon, hold ATTACK, drag to aim and release to fire; with a melee weapon, ATTACK strikes the nearest enemy. You keep walking while you aim. Tap your health plate for status, the radar for the map.' if en
-      else 'Caminá con el joystick de la izquierda: aparece donde apoyás el pulgar, lejos de los bordes. Abajo a la derecha: ATTACK (muestra tu munición), DASH, POWER (con un chip) y USE (cerca de algo que se pueda usar). Debajo del radar: BAG, MAP, QUESTS y MORE. Con un arma a distancia, mantené ATTACK, arrastrá para apuntar y soltá para disparar; con un arma cuerpo a cuerpo, ATTACK golpea al enemigo más cercano. Seguís caminando mientras apuntás. Tocá tu placa de vida para ver el estado y el radar para el mapa.'}</p></div>
+  <div class="panel"><p>{'Walk with the stick on the left: it appears where your thumb lands, clear of the screen edges. Bottom right: ATTACK (shows your ammo), DASH, POWER (with a chip) and USE (near something usable). Under the radar: BAG, MAP, QUESTS and MORE. With a ranged weapon, hold ATTACK, drag to aim and release to fire; with a melee weapon, ATTACK strikes the nearest enemy. You keep walking while you aim. Tap your health plate for status, the radar for the map. Your ammo has its own plate beside ATTACK. Dialog replies are big rows, made for a finger.' if en
+      else 'Caminá con el joystick de la izquierda: aparece donde apoyás el pulgar, lejos de los bordes. Abajo a la derecha: ATTACK (muestra tu munición), DASH, POWER (con un chip) y USE (cerca de algo que se pueda usar). Debajo del radar: BAG, MAP, QUESTS y MORE. Con un arma a distancia, mantené ATTACK, arrastrá para apuntar y soltá para disparar; con un arma cuerpo a cuerpo, ATTACK golpea al enemigo más cercano. Seguís caminando mientras apuntás. Tocá tu placa de vida para ver el estado y el radar para el mapa. Tu munición tiene su propia placa junto a ATTACK. Las respuestas de los diálogos son filas grandes, hechas para el dedo.'}</p></div>
+  <div class="panel"><p class="kicker">AUTO</p><p>{'For long walks, tap AUTO (top left, right of your health; R on a keyboard): you keep walking. Steer with the stick and let go, you keep going that way. To stop, tap AUTO again or pull the stick hard backwards; opening a window, talking, a new map or a wall stops it too.' if en
+      else 'Para las caminatas largas, tocá AUTO (arriba a la izquierda, junto a tu vida; R en el teclado): seguís caminando solo. Doblá con el joystick y soltalo: seguís para ese lado. Para frenar, tocá AUTO otra vez o tirá fuerte el joystick para atrás; abrir una ventana, hablar, un mapa nuevo o una pared también lo frenan.'}</p></div>
+  <div class="panel"><p class="kicker">{'Cancel a shot' if en else 'Cancelar un disparo'}</p><p>{'While you hold ATTACK to aim, a red ✕ CANCEL spot takes USE\'s place. Slide your thumb onto it and lift: no shot.' if en
+      else 'Mientras mantenés ATTACK para apuntar, un círculo rojo ✕ CANCEL ocupa el lugar de USE. Llevá el pulgar ahí y soltá: no dispara.'}</p></div>
 </div>
 
 <div class="cls-grid">
@@ -1853,8 +1857,8 @@ def page_manual(lang):
     <p>{'Press and hold any item (bag, depot, shop, quickbar) to open its card: stats compared with what you wear, what it needs and what traders pay back. A quick tap still selects; a drag still moves it.' if en
       else 'Mantené apretado cualquier objeto (bolsa, depósito, tienda, barra rápida) para abrir su ficha: estadísticas comparadas con lo que tenés puesto, qué pide y cuánto pagan los comerciantes. Un toque corto sigue seleccionando; arrastrar lo sigue moviendo.'}</p></div>
   <div class="panel"><p class="kicker">{'Shops' if en else 'Tiendas'}</p>
-    <p>{'The trade window lists the goods on the left. Tap one to read it, pick how many, and see your Metal after the buy before you press BUY. Your Metal on hand shows large at the top.' if en
-      else 'La ventana de comercio lista la mercadería a la izquierda. Tocá una para leerla, elegí cuántas y mirá cuánto Metal te queda antes de apretar BUY. Tu Metal encima se ve grande arriba.'}</p></div>
+    <p>{'The trade window lists the goods on the left; big shops add a category bar on top (rifles, blades, ammo…). Tap a good to read it, pick how many and see your money after the buy before you press BUY. Up top: a big TOTAL, with ON HAND and BANK under it. Money reads $1,250. At the bike shop, tap a bike for its stats, BUY and the crane.' if en
+      else 'La ventana de comercio lista la mercadería a la izquierda; las tiendas grandes suman arriba una barra de categorías (rifles, hojas, munición…). Tocá algo para leerlo, elegí cuántas y mirá cuánta plata te queda antes de apretar BUY. Arriba: un TOTAL grande y, abajo, ON HAND y BANK. La plata se lee $1.250. En el taller de motos, tocá una moto para ver sus datos, BUY y la grúa.'}</p></div>
 </div>
 
 {section_title('help', 'Troubleshooting' if en else 'Problemas', 'If the game will not start' if en else 'Si el juego no arranca')}
@@ -1936,6 +1940,9 @@ SYNC_FILES = {
     "shared/gameplay/movement_rules.gd": "rules/movement_rules.gd",
     # Radio (0.12.0): the LOCAL stations (wiki_mech.page_radio, the news page's radio demo).
     "data/wayfarer/radio.json": "wayfarer/radio.json",
+    # Hunting tiers and level doors (0.13.0): the T badge on creatures and zones, "Requires level N" on gated passages.
+    "data/progression/hunt_tiers.json": "progression/hunt_tiers.json",
+    "data/world/level_gates.json": "world/level_gates.json",
 }
 # Tiendas, casas y plantillas de excavacion (Fases 3-7, 2026-10-23): los lee el wiki (comercio, casas, excavaciones).
 SYNC_DIRS = {"data/world/sets": "world/sets", "data/dialog": "dialog", "data/quests": "quests",

@@ -503,7 +503,22 @@
       "label": [
         0.4,
         0.29
-      ]
+      ],
+      "hunting": {
+        "tiers": [
+          1,
+          2
+        ],
+        "factions": [
+          "faction.burrowborn",
+          "faction.castoffs"
+        ],
+        "spawn_groups": [
+          "spawn.shallows_crawler_nest",
+          "spawn.shallows_ravager_den",
+          "spawn.shallows_red_mandible"
+        ]
+      }
     },
     {
       "id": "zone.excavation_c3",
@@ -554,7 +569,20 @@
       "label": [
         0.43,
         0.335
-      ]
+      ],
+      "hunting": {
+        "tiers": [
+          1,
+          2
+        ],
+        "factions": [
+          "faction.burrowborn",
+          "faction.castoffs"
+        ],
+        "spawn_groups": [
+          "spawn.c3_red_mandible"
+        ]
+      }
     },
     {
       "id": "zone.excavation_c3_f2",
@@ -597,7 +625,20 @@
       "connections": [
         "conn.c3_f2",
         "conn.c3_f2_f3"
-      ]
+      ],
+      "hunting": {
+        "tiers": [
+          1,
+          3
+        ],
+        "factions": [
+          "faction.castoffs",
+          "faction.rustbound"
+        ],
+        "spawn_groups": [
+          "spawn.c3_f2_millennium_bugs"
+        ]
+      }
     },
     {
       "id": "zone.excavation_c3_f3",
@@ -645,6 +686,15 @@
         "zone": "zone.excavation_c3",
         "exit": "EXTRACTION TUBE · DEEP SURVEY FLOOR 1",
         "transition": 246
+      },
+      "hunting": {
+        "tiers": [
+          1,
+          1
+        ],
+        "factions": [
+          "faction.castoffs"
+        ]
       }
     },
     {
@@ -746,6 +796,23 @@
             "pit_m": 60
           }
         }
+      },
+      "hunting": {
+        "tiers": [
+          1,
+          3
+        ],
+        "factions": [
+          "faction.castoffs",
+          "faction.mutants",
+          "faction.rustbound"
+        ],
+        "spawn_groups": [
+          "spawn.c3_site_rim_camp",
+          "spawn.c3_site_south_broods",
+          "spawn.c3_site_substation_miners",
+          "spawn.c3_site_substation_turret"
+        ]
       }
     },
     {
@@ -821,7 +888,16 @@
         "conn.scarp_c3_site",
         "conn.shaft3_scarp_outpost",
         "conn.shaft3_scarp_threshold"
-      ]
+      ],
+      "hunting": {
+        "tiers": [
+          1,
+          1
+        ],
+        "factions": [
+          "faction.castoffs"
+        ]
+      }
     },
     {
       "id": "zone.surface_saltpan",
@@ -897,10 +973,11 @@
       ],
       "hunting": {
         "factions": [
+          "faction.castoffs",
           "faction.mutants"
         ],
         "tiers": [
-          2,
+          1,
           4
         ],
         "spawn_groups": [
@@ -1010,6 +1087,15 @@
       "game": {
         "file": "data/starting_region.json",
         "zone_id": "zone.frontier_road_east"
+      },
+      "hunting": {
+        "tiers": [
+          1,
+          1
+        ],
+        "factions": [
+          "faction.castoffs"
+        ]
       }
     },
     {
@@ -1052,7 +1138,20 @@
       "connections": [
         "conn.frontier_east_castoff_hideout",
         "conn.castoff_hideout_f1_f2"
-      ]
+      ],
+      "hunting": {
+        "tiers": [
+          1,
+          1
+        ],
+        "factions": [
+          "faction.castoffs"
+        ],
+        "spawn_groups": [
+          "spawn.castoff_hideout_f1_bunks",
+          "spawn.castoff_hideout_f1_yard"
+        ]
+      }
     },
     {
       "id": "zone.castoff_hideout_f2",
@@ -1094,7 +1193,20 @@
       "connections": [
         "conn.castoff_hideout_f1_f2",
         "conn.castoff_hideout_f2_f3"
-      ]
+      ],
+      "hunting": {
+        "tiers": [
+          1,
+          2
+        ],
+        "factions": [
+          "faction.castoffs"
+        ],
+        "spawn_groups": [
+          "spawn.castoff_hideout_f2_scrap_hall",
+          "spawn.castoff_hideout_f2_workshop"
+        ]
+      }
     },
     {
       "id": "zone.castoff_hideout_f3",
@@ -1136,7 +1248,21 @@
       "connections": [
         "conn.castoff_hideout_f2_f3",
         "conn.castoff_hideout_f3_f4"
-      ]
+      ],
+      "hunting": {
+        "tiers": [
+          1,
+          3
+        ],
+        "factions": [
+          "faction.castoffs"
+        ],
+        "spawn_groups": [
+          "spawn.castoff_hideout_f3_armoury",
+          "spawn.castoff_hideout_f3_hall",
+          "spawn.castoff_hideout_f3_quarters"
+        ]
+      }
     },
     {
       "id": "zone.castoff_hideout_f4",
@@ -1183,6 +1309,20 @@
         "zone": "zone.frontier_road_east",
         "exit": "TUBE · FRONTIER ROAD",
         "transition": 308
+      },
+      "hunting": {
+        "tiers": [
+          2,
+          3
+        ],
+        "factions": [
+          "faction.castoffs"
+        ],
+        "spawn_groups": [
+          "spawn.castoff_hideout_f4_antechamber",
+          "spawn.castoff_hideout_f4_hall_guard",
+          "spawn.castoff_hideout_f4_warlord"
+        ]
       }
     },
     {
@@ -1329,6 +1469,20 @@
       "game": {
         "file": "data/starting_region.json",
         "zone_id": "zone.the_sump"
+      },
+      "hunting": {
+        "tiers": [
+          1,
+          2
+        ],
+        "factions": [
+          "faction.castoffs",
+          "faction.rustbound"
+        ],
+        "spawn_groups": [
+          "spawn.sump_drones",
+          "spawn.sump_scavengers"
+        ]
       }
     },
     {
@@ -2362,7 +2516,20 @@
       },
       "connections": [
         "conn.floodlands_cellar"
-      ]
+      ],
+      "hunting": {
+        "tiers": [
+          1,
+          2
+        ],
+        "factions": [
+          "faction.burrowborn"
+        ],
+        "spawn_groups": [
+          "spawn.floodlands_cellar_crawlers",
+          "spawn.floodlands_cellar_ravager"
+        ]
+      }
     },
     {
       "id": "zone.dragon_lair",
@@ -2402,7 +2569,22 @@
       },
       "connections": [
         "conn.frontier_east_dragon_lair"
-      ]
+      ],
+      "hunting": {
+        "tiers": [
+          4,
+          4
+        ],
+        "factions": [
+          "faction.wyrms"
+        ],
+        "spawn_groups": [
+          "spawn.cinder_gallery",
+          "spawn.cinder_hall",
+          "spawn.cinder_nest",
+          "spawn.cinder_nest_mouth"
+        ]
+      }
     },
     {
       "id": "zone.salt_pit",
@@ -2506,6 +2688,23 @@
           "zone.salt_pit_terraces",
           "zone.salt_pit_floor"
         ]
+      },
+      "hunting": {
+        "tiers": [
+          1,
+          3
+        ],
+        "factions": [
+          "faction.burrowborn",
+          "faction.castoffs",
+          "faction.rustbound"
+        ],
+        "spawn_groups": [
+          "spawn.salt_pit_brine_scorpions",
+          "spawn.salt_pit_conveyor_turret",
+          "spawn.salt_pit_crusher_miners",
+          "spawn.salt_pit_lookout"
+        ]
       }
     },
     {
@@ -2579,7 +2778,23 @@
         "exit": "TUBE · THE SALTPAN",
         "transition": 665
       },
-      "boss": "npc.burrowborn_pit_wyrm"
+      "boss": "npc.burrowborn_pit_wyrm",
+      "hunting": {
+        "tiers": [
+          3,
+          3
+        ],
+        "factions": [
+          "faction.burrowborn"
+        ],
+        "spawn_groups": [
+          "spawn.underworks_old_workings_brine_gallery",
+          "spawn.underworks_old_workings_pans",
+          "spawn.underworks_old_workings_pillar_gallery",
+          "spawn.underworks_old_workings_salt_hall",
+          "spawn.underworks_old_workings_wyrm_lair"
+        ]
+      }
     },
     {
       "id": "zone.salt_pit_haul_east",
@@ -2651,6 +2866,23 @@
         "zone": "zone.salt_pit_old_workings",
         "exit": "BRINE LIFT · THE OLD WORKINGS",
         "transition": 684
+      },
+      "hunting": {
+        "tiers": [
+          3,
+          4
+        ],
+        "factions": [
+          "faction.burrowborn",
+          "faction.mutants"
+        ],
+        "spawn_groups": [
+          "spawn.underworks_haul_east_barracks",
+          "spawn.underworks_haul_east_brood_nest",
+          "spawn.underworks_haul_east_loading_dock",
+          "spawn.underworks_haul_east_ore_bunkers",
+          "spawn.underworks_haul_east_rail_yard"
+        ]
       }
     },
     {
@@ -2718,7 +2950,24 @@
           0.3651,
           0.7373
         ]
-      ]
+      ],
+      "hunting": {
+        "tiers": [
+          3,
+          4
+        ],
+        "factions": [
+          "faction.burrowborn",
+          "faction.mutants",
+          "faction.rustbound"
+        ],
+        "spawn_groups": [
+          "spawn.underworks_haul_level_140_brood_siding",
+          "spawn.underworks_haul_level_140_crawler_siding",
+          "spawn.underworks_haul_level_140_flooded_cut",
+          "spawn.underworks_haul_level_140_sapper_cut"
+        ]
+      }
     },
     {
       "id": "zone.c3_bore_station",
@@ -2786,7 +3035,23 @@
           0.2559,
           0.7123
         ]
-      ]
+      ],
+      "hunting": {
+        "tiers": [
+          3,
+          3
+        ],
+        "factions": [
+          "faction.rustbound"
+        ],
+        "spawn_groups": [
+          "spawn.underworks_bore_station_charging_bay",
+          "spawn.underworks_bore_station_control_room",
+          "spawn.underworks_bore_station_pump_gallery",
+          "spawn.underworks_bore_station_spoil_heap",
+          "spawn.underworks_bore_station_workshop"
+        ]
+      }
     },
     {
       "id": "zone.c3_bore_foot",
@@ -2855,7 +3120,22 @@
           0.2609,
           0.7573
         ]
-      ]
+      ],
+      "hunting": {
+        "tiers": [
+          3,
+          4
+        ],
+        "factions": [
+          "faction.rustbound"
+        ],
+        "spawn_groups": [
+          "spawn.underworks_bore_foot_bore_sump",
+          "spawn.underworks_bore_foot_drill_gallery",
+          "spawn.underworks_bore_foot_long_hall",
+          "spawn.underworks_bore_foot_spoil_cavern"
+        ]
+      }
     },
     {
       "id": "zone.robot_hideout_f1",
@@ -2897,7 +3177,20 @@
       "connections": [
         "conn.sump_hideout",
         "conn.hideout_f1_f2"
-      ]
+      ],
+      "hunting": {
+        "tiers": [
+          2,
+          3
+        ],
+        "factions": [
+          "faction.rustbound"
+        ],
+        "spawn_groups": [
+          "spawn.hideout_f1_drones",
+          "spawn.hideout_f1_miners"
+        ]
+      }
     },
     {
       "id": "zone.robot_hideout_f2",
@@ -2939,7 +3232,21 @@
       "connections": [
         "conn.hideout_f1_f2",
         "conn.hideout_f2_f3"
-      ]
+      ],
+      "hunting": {
+        "tiers": [
+          2,
+          3
+        ],
+        "factions": [
+          "faction.rustbound"
+        ],
+        "spawn_groups": [
+          "spawn.hideout_f2_drones",
+          "spawn.hideout_f2_miner",
+          "spawn.hideout_f2_turrets"
+        ]
+      }
     },
     {
       "id": "zone.robot_hideout_f3",
@@ -2981,7 +3288,22 @@
       "connections": [
         "conn.hideout_f2_f3",
         "conn.hideout_f3_f4"
-      ]
+      ],
+      "hunting": {
+        "tiers": [
+          2,
+          3
+        ],
+        "factions": [
+          "faction.rustbound"
+        ],
+        "spawn_groups": [
+          "spawn.hideout_f3_miner",
+          "spawn.hideout_f3_pelter",
+          "spawn.hideout_f3_skirmishers",
+          "spawn.hideout_f3_turrets"
+        ]
+      }
     },
     {
       "id": "zone.robot_hideout_f4",
@@ -3022,7 +3344,20 @@
       },
       "connections": [
         "conn.hideout_f3_f4"
-      ]
+      ],
+      "hunting": {
+        "tiers": [
+          2,
+          3
+        ],
+        "factions": [
+          "faction.rustbound"
+        ],
+        "spawn_groups": [
+          "spawn.hideout_f4_boss",
+          "spawn.hideout_f4_turrets"
+        ]
+      }
     }
   ],
   "connections": [

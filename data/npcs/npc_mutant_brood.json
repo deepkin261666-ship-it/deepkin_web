@@ -1,11 +1,11 @@
 {
   "id": "npc.mutant_brood",
   "display_name": "Brood",
-  "max_health": 45,
+  "max_health": 70,
   "movement_speed": 3.4,
   "detection_range": 16.5,
   "attack_range": 1.3,
-  "attack_damage": 6,
+  "attack_damage": 7,
   "attack_cooldown": 0.9,
   "faction": "faction.mutants",
   "species": "Brood",
@@ -14,7 +14,7 @@
   "tier": "normal",
   "hunt_tier": 2,
   "threat": 3,
-  "xp": 40,
+  "xp": 55,
   "coins": [
     3,
     8

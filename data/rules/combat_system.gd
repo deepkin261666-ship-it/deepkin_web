@@ -184,7 +184,7 @@ func _shot_candidates(source: WorldEntity, direction: Vector2, weapon: ItemDefin
 	for candidate in _registry.all_entities():
 		if candidate.state.entity_type != EntityState.TYPE_NPC or candidate.state.zone_id != source.state.zone_id:
 			continue
-		if candidate.lifecycle != WorldEntity.Lifecycle.ACTIVE or candidate.health == null or candidate.health.is_dead():
+		if candidate.lifecycle != WorldEntity.Lifecycle.ACTIVE or candidate.health == null or candidate.health.is_dead() or not candidate.engages(source.state.entity_id):
 			continue
 		var body := npc_body_radius(candidate)
 		var offset := Vector2(candidate.state.position.x - source.state.position.x, candidate.state.position.z - source.state.position.z)
@@ -258,7 +258,7 @@ func apply_npc_hit(source_entity_id: int, target: WorldEntity, damage: int, dama
 		return null
 	if target == null or target.lifecycle != WorldEntity.Lifecycle.ACTIVE or target.state.entity_type != EntityState.TYPE_PLAYER or target.health == null or target.health.is_dead():
 		return null
-	if target.state.zone_id != source.state.zone_id or damage <= 0:
+	if target.state.zone_id != source.state.zone_id or damage <= 0 or not WorldEntity.may_engage(source, target):
 		return null
 	var loadout := EquipmentLoadout.new()
 	loadout.slots = target.state.equipment.duplicate(true)
@@ -282,8 +282,8 @@ func apply_drone_hit(drone_entity_id: int, target: WorldEntity, damage: int) -> 
 		return null
 	if target == null or target.lifecycle != WorldEntity.Lifecycle.ACTIVE or target.state.entity_type != EntityState.TYPE_NPC or target.health == null or target.health.is_dead():
 		return null
-	if target.state.zone_id != drone.state.zone_id or damage <= 0:
-		return null
+	if target.state.zone_id != drone.state.zone_id or damage <= 0 or not target.exclusive_to.is_empty():
+		return null  # a personal mob is never hit by a drone (2026-12-26)
 	var applied := target.health.apply_damage(damage)
 	if applied <= 0:
 		return null
@@ -319,7 +319,7 @@ func find_aim_target(source_entity_id: int, aim: Vector2, weapon_definition_id: 
 	for candidate in _registry.all_entities():
 		if candidate.state.entity_type != EntityState.TYPE_NPC or candidate.state.zone_id != source.state.zone_id:
 			continue
-		if candidate.health == null or candidate.health.is_dead() or candidate.lifecycle != WorldEntity.Lifecycle.ACTIVE:
+		if candidate.health == null or candidate.health.is_dead() or candidate.lifecycle != WorldEntity.Lifecycle.ACTIVE or not candidate.engages(source.state.entity_id):
 			continue
 		var offset := Vector2(candidate.state.position.x - source.state.position.x, candidate.state.position.z - source.state.position.z)
 		var distance := offset.length()
@@ -493,11 +493,17 @@ func _cooling_down(source: WorldEntity, cooldown: float, server_time: float) -> 
 func _start_cooldown(source: WorldEntity, cooldown: float, server_time: float) -> void:
 	var source_id := source.state.entity_id
 	if source.state.entity_type == EntityState.TYPE_PLAYER and _last_attack_time.has(source_id):
-		_last_attack_time[source_id] = maxf(server_time, float(_last_attack_time[source_id]) + cooldown)
+		# Arrival jitter both ways (2026-12-27, docs/COMBAT.md "Combat feel"): a request up to the grace early or late
+		# keeps the time it was due, so one delayed packet does not push the next on-time one into the cooldown. Later
+		# than that (a pause), the cooldown runs from now. Accepted requests stay a cooldown apart on this clock.
+		var due := float(_last_attack_time[source_id]) + cooldown
+		_last_attack_time[source_id] = due if server_time <= due + PLAYER_COOLDOWN_GRACE else server_time
 	else:
 		_last_attack_time[source_id] = server_time
 
 func _is_valid_combat_pair(source: WorldEntity, target: WorldEntity) -> bool:
+	if not WorldEntity.may_engage(source, target):
+		return false  # a personal mob and a player not on its list (2026-12-26, WorldEntity.exclusive_to)
 	if source.state.entity_type == EntityState.TYPE_PLAYER:
 		return target.state.entity_type == EntityState.TYPE_NPC
 	if source.state.entity_type == EntityState.TYPE_NPC:

@@ -1,11 +1,11 @@
 {
   "id": "npc.burrowborn_brine_scorpion",
   "display_name": "Brine Scorpion",
-  "max_health": 65,
+  "max_health": 95,
   "movement_speed": 3.1,
   "detection_range": 11.0,
   "attack_range": 1.5,
-  "attack_damage": 6,
+  "attack_damage": 8,
   "attack_cooldown": 1.2,
   "faction": "faction.burrowborn",
   "species": "Brine Scorpion",
@@ -14,7 +14,7 @@
   "tier": "normal",
   "hunt_tier": 2,
   "threat": 4,
-  "xp": 45,
+  "xp": 70,
   "coins": [
     3,
     8

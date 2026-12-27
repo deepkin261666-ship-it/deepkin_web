@@ -1,12 +1,12 @@
 {
   "id": "npc.rustbound_sluice_maw",
   "display_name": "Sluice Maw",
-  "max_health": 360,
+  "max_health": 520,
   "movement_speed": 0.5,
   "detection_range": 14.0,
   "attack_range": 3.0,
-  "attack_damage": 11,
-  "attack_cooldown": 1.8,
+  "attack_damage": 18,
+  "attack_cooldown": 1.6,
   "faction": "faction.rustbound",
   "species": "Sluice Maw",
   "role": "heavy",
@@ -14,7 +14,7 @@
   "tier": "elite",
   "hunt_tier": 3,
   "threat": 13,
-  "xp": 320,
+  "xp": 520,
   "coins": [
     20,
     45
