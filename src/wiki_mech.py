@@ -1245,8 +1245,8 @@ def vehicle_page(v, lang):
     body += seealso(lang, [f'<a href="vehicles.html">{e(t("m_vehicles", lang))}</a>', f'<a href="fuel.html">{e(t("m_fuel", lang))}</a>'] + others)
     trail = [(t("mechanics", lang), "index.html#mechanics"), (t("m_vehicles", lang), "vehicles.html"), (v["display_name"], None)]
     kicker = e(t("m_vehicles", lang)) + " · " + e(t("pw_" + pt, lang))
-    # Sin render de la moto en assets/: el panel de respaldo del sitio con el pictograma de moto del mapa.
-    art = img(vid, "wk-icon") if K.has_icon(vid) else (
+    # Render de la moto (assets/img/vehicles, 2026-12-27); sin render, el panel de respaldo con el pictograma del mapa.
+    art = img(vid, "wk-icon", 320) if K.vehicle_art(vid) else (
         '<span class="wk-icon wk-ph wk-ph-bike" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">'
         '<circle cx="5.5" cy="16" r="3.5"/><circle cx="18.5" cy="16" r="3.5"/><path d="M5.5 16 9 9h6l3.5 7M9 9 7.5 6H5M15 9l-1.5-3h3M12 16l3-7"/></svg></span>')
     return article(lang, trail, kicker, v["display_name"], e(t("vp_lead_" + pt, lang)), box, body, [("details", t("details", lang))] + secs_toc(body),
@@ -1257,7 +1257,7 @@ def page_vehicles(lang):
     shop_npc, shop, vprice, stock, frac = bike_shop()
     # 0.11.0 (Vehicles v2): siete motos a combustible, electricas o hibrida; una fila por moto, de la mas barata a la mas cara.
     order = v_order()
-    rows = [[f'<b id="{e(v["id"].split(".")[-1])}">{v_link(v)}</b>',
+    rows = [[f'<span class="tn-in">{img(v["id"], "wk-ticon", 40)}<b id="{e(v["id"].split(".")[-1])}">{v_link(v)}</b></span>',
              price(vprice.get(v["id"]), lang) + (f' <small>{e(t("ve_stock1", lang))}</small>' if stock.get(v["id"]) == 1 else ""),
              e(t("pw_" + v_ptype(v), lang)), n(v["max_speed"], lang) + " m/s", v_store(v, lang, True), v_use(v, lang), v_reach(v, lang), n(v["max_durability"], lang),
              t("ve_hold_v", lang, c=n(v["cargo_cells"], lang), kg=n(v["cargo_max_kg"], lang)) if v.get("cargo_cells") else "—",

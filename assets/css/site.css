@@ -1444,7 +1444,7 @@ ul.srclist li { margin: 4px 0; }
     position: static !important; box-shadow: none !important; background: none !important; text-align: left; overflow-wrap: anywhere; }
   table.cards tbody tr > .ch { grid-column: 1 / -1; font: 600 18px/1.25 var(--sans); color: var(--text); }
   table.cards tbody tr > .ch .tn-in { display: flex; width: 100%; align-items: center; gap: 12px; }
-  table.cards tbody tr > .ch .ticon { width: 44px; height: 44px; flex: none; }
+  table.cards tbody tr > .ch .ticon, table.cards tbody tr > .ch .wk-ticon { width: 44px; height: 44px; flex: none; }
   table.cards tbody tr > .ch a { font-weight: 600; }
   table.cards tbody tr > .ch .tn-k b { font-size: 22px; }
   table.cards td[data-l] { font: 500 15px/1.35 var(--sans); color: var(--text); }

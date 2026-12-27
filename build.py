@@ -1310,8 +1310,11 @@ def page_items(lang):
     vrows = ""
     for v in _MX.v_order():
         pt = _MX.v_ptype(v)
+        va = WK.vehicle_art(v["id"], True)
+        vicon = (f'<img class="ticon" src="../assets/img/{va}" alt="" loading="lazy" width="160" height="160">' if va
+                 else '<span class="ticon icon-ph" aria-hidden="true"></span>')
         vrows += (f'<tr id="{e(v["id"])}" data-q="{e((v["display_name"] + " " + v["id"] + " bike moto vehicle vehículo " + pt).lower())}">'
-                  f'<td class="tn" data-v="{e(v["display_name"].lower())}"><span class="tn-in"><span class="ticon icon-ph" aria-hidden="true"></span><span class="tn-t">'
+                  f'<td class="tn" data-v="{e(v["display_name"].lower())}"><span class="tn-in">{vicon}<span class="tn-t">'
                   f'<a href="{SL.vehicle(v["id"])}">{e(v["display_name"])}</a></span></span></td>'
                   + td(num(vprice.get(v["id"], 0), lang) + " Metal" + (f' <small>{e(_MX.t("ve_stock1", lang))}</small>' if vstock.get(v["id"]) == 1 else ""), vprice.get(v["id"], 0), True)
                   + td(e(_MX.t("pw_" + pt, lang)), pt) + td(num(v["max_speed"], lang) + " m/s", v["max_speed"], True)

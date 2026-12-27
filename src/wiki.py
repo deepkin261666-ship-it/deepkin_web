@@ -96,6 +96,16 @@ def has_icon(content_id):
     return os.path.exists(os.path.join(ICON_DIR, content_id + ".png"))
 
 
+# Motos renderizadas del juego (2026-12-27): assets/img/vehicles/<vehicle id>.webp (320 px) y <id>_160.webp (tablas).
+VEHICLE_ART_DIR = os.path.join(ROOT, "assets", "img", "vehicles")
+
+
+def vehicle_art(content_id, small=False):
+    """Ruta relativa a assets/img/ del render de una moto (small: la variante de 160 px), o None."""
+    name = content_id + ("_160" if small else "") + ".webp"
+    return f"vehicles/{name}" if os.path.exists(os.path.join(VEHICLE_ART_DIR, name)) else None
+
+
 # Modelos 3D de items (2026-10-13): GLB chicos (<= 1 MB) exportados desde el juego con tools/export_web_models.gd a
 # assets/models/<id>.glb. La ficha los muestra con <model-viewer> (carga diferida; el icono es el poster y el
 # respaldo si el script no carga). Version fijada del componente.
@@ -489,7 +499,7 @@ def lk(cid, lang=None, label=None, here="wiki/"):
 
 
 def img(cid, cls="wk-icon", size=160):
-    art = mob_art(cid)
+    art = mob_art(cid) or vehicle_art(cid, size <= 160)
     if art:
         return f'<img class="{cls}" src="../../assets/img/{art}" alt="" width="{size}" height="{size}" loading="lazy">'
     if has_icon(cid):
@@ -2129,7 +2139,7 @@ def search_index(lang):
             sub = t("m_vehicles", lang) + " · " + t("pw_" + next(v for v in VEHICLES if v["id"] == en.id).get("power_type", "fuel"), lang)
         else:
             sub = t(en.kind, lang)
-        out.append({"n": en.name, "s": sub, "u": en.url, "k": en.kind, "i": ("../assets/img/" + mob_art(en.id)) if mob_art(en.id) else (("../assets/img/icons/" + en.id + ".png") if has_icon(en.id) else "")})
+        out.append({"n": en.name, "s": sub, "u": en.url, "k": en.kind, "i": ("../assets/img/" + (mob_art(en.id) or vehicle_art(en.id, True))) if (mob_art(en.id) or vehicle_art(en.id, True)) else (("../assets/img/icons/" + en.id + ".png") if has_icon(en.id) else "")})
     for k, v in MECH.items():
         out.append({"n": t(v, lang), "s": t("mechanics", lang), "u": f"wiki/{k}.html", "k": "mech", "i": ""})
     for f in FAMILIES:
