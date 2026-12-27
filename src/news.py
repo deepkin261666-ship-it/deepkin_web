@@ -1,6 +1,6 @@
 """What's new / Novedades (2026-12-25): release notes for the players, EN + ES (voseo).
 
-One entry per release, newest first; the first is 0.11.0 (2026-12-26). The 0.10.1 entry and the *Coming next* block
+One entry per release, newest first: 0.12.0 (2026-12-27), then 0.11.0 (2026-12-26). The 0.10.1 entry and the *Coming next* block
 were removed on 2026-12-26 at the owner's request. Adding a release = adding an entry at the top of RELEASES; the home
 page card reads RELEASES[0] (its optional "cover" media, else its first card with a capture). Player-facing only: what
 you can do now, in short sentences; no engineering detail, no protocol or save numbers.
@@ -12,13 +12,71 @@ Card fields:
                       ("icon", "<item id>")                                  item icon, centred
                       ("mob", "<npc id>")                                    creature portrait, centred
                       ("term", ["line", ...])                                a phosphor terminal, first line typed
+                      ("radio", None)                                        the draggable radio demo (assets/js/radio.js,
+                                                                             stations from data/wayfarer/radio.json)
                or None
+  wide         optional True: the card spans the whole row (media left, text right on wide screens)
   link         ("<page path relative to <lang>/>", L(label_en, label_es)) or None
 """
 from i18n import L
 
 
 RELEASES = [
+    {
+        "id": "v0-12-0",
+        "version": "0.12.0",
+        "date": "2026-12-27",
+        "when": L("27 December 2026", "27 de diciembre de 2026"),
+        "headline": L("Tune in: a radio, item cards on phones and combat sounds.", "Sintonizá: una radio, fichas de objetos en el teléfono y sonidos de combate."),
+        "cover": ("img", "news/v0120_gas_station.webp"),
+        "lead": L("A radio for your unit, a clearer shop on phones, a sound for every weapon and power, a new Chopper and veins that grow back.",
+                  "Una radio para tu unidad, una tienda más clara en el teléfono, un sonido para cada arma y poder, un Chopper nuevo y vetas que vuelven a crecer."),
+        "cards": [
+            {
+                "media": ("radio", None),
+                "wide": True,
+                "title": L("The radio", "La radio"),
+                "text": L("Your unit has an empty radio bay. Sela Moro, by the dish in Dustline, fits an RX-1 in her quest DEAD BAY. Open M › RADIO and drag the dial: six stations, from the Dustline Tannoy to a pirate station and a voice that only reads numbers. Each new station levels the Radio skill, which you never lose on death. Try the dial here: hold the needle on a line until it locks.",
+                          "Tu unidad tiene la bahía de radio vacía. Sela Moro, junto a la antena en Dustline, te instala un RX-1 en su misión DEAD BAY. Abrí M › RADIO y arrastrá el dial: seis estaciones, del Tannoy de Dustline a una pirata y una voz que sólo lee números. Cada estación nueva sube la habilidad Radio, que nunca se pierde al morir. Probá el dial acá: mantené la aguja sobre una línea hasta que enganche."),
+                "link": ("wiki/radio.html", L("Stations and the Radio skill", "Estaciones y la habilidad Radio")),
+            },
+            {
+                "media": ("term", ["HOLD · ITEM CARD", "BUY", "REQUIRES LEVEL 8 · BLADES 10", "AFTER: 2 M ON YOU · BANK 12,340 M"]),
+                "title": L("Item cards and a clearer shop", "Fichas de objetos y una tienda más clara"),
+                "text": L("On a phone, press and hold any item to see its card: stats against what you wear, what it needs and what traders pay. The shop lists its goods on the left: tap one to read it and see your Metal after the buy. Bigger buttons and icons, a bigger ammo count and larger names over people.",
+                          "En el teléfono, mantené apretado cualquier objeto para ver su ficha: estadísticas contra lo que tenés puesto, qué pide y cuánto pagan los comerciantes. La tienda lista la mercadería a la izquierda: tocá una para leerla y ver cuánto Metal te queda después de comprar. Botones e íconos más grandes, más grande el contador de munición y los nombres sobre la gente."),
+                "link": ("manual.html#touch", L("Playing on touch", "Jugar en pantalla táctil")),
+            },
+            {
+                "media": ("term", ["SETTINGS › SOUND", "▮▮▮▮▮▯▯", "MASTER VOLUME · EFFECTS VOLUME", "PLAY A TEST SHOT"]),
+                "title": L("Weapons and powers make noise", "Las armas y los poderes suenan"),
+                "text": L("Every weapon family has its own sound: blades, hammers, saws, rifles, rivets, arcs and spores. Powers, hits and the empty click sound too, and creatures sound like what they are. Settings › SOUND sets the master and effects volume.",
+                          "Cada familia de armas tiene su sonido: hojas, martillos, motosierras, rifles, remaches, arcos y esporas. También suenan los poderes, los golpes y el clic en vacío, y las criaturas suenan a lo que son. Settings › SOUND ajusta el volumen general y el de efectos."),
+                "link": ("manual.html#help", L("Sound settings", "Ajustes de sonido")),
+            },
+            {
+                "media": ("term", ["RUSTBOUND · SWITCHYARD", "CHOPPER", "PISTON SWEEP · BARRAGE · CHARGE", "SHIELD LOCK"]),
+                "title": L("A new Chopper", "Un Chopper nuevo"),
+                "text": L("The Pump Works foreman is now a steel golem of pipes and armour plate, driven by a red core. Its close sweep is now the Piston Sweep. Same fight, same numbers.",
+                          "El capataz de The Pump Works ahora es un gólem de acero de caños y blindaje, movido por un núcleo rojo. Su barrido de cerca ahora es el Piston Sweep. Misma pelea, mismos números."),
+                "link": ("wiki/mob-rustbound-chopper.html", L("The Chopper", "El Chopper")),
+            },
+            {
+                "media": ("icon", "item.mineral.lumenita"),
+                "title": L("Veins grow back, parties grow too", "Las vetas vuelven, los grupos crecen"),
+                "text": L("Ore veins grow back a few minutes after you break them: limonite in 4–6 minutes, Lumenita in 20–30. Parties have no size limit: bring the whole crew.",
+                          "Las vetas de mineral vuelven a crecer unos minutos después de romperlas: la limonita en 4–6 minutos, la Lumenita en 20–30. Los grupos no tienen límite: traé a toda la cuadrilla."),
+                "link": ("wiki/geology.html#regrowth", L("Regrowth times", "Tiempos de regeneración")),
+            },
+            {
+                "media": ("img", "news/v0120_gas_station.webp"),
+                "title": L("Quicker terminals, a better gas station", "Terminales más rápidas, una estación de servicio mejor"),
+                "text": L("Depot terminals connect by themselves: press E and the menu opens. The gate gas station got concrete, rust, paint and lit signs. Feet no longer sink into the floor there or on the depot square, and your own bike no longer says NOT YOURS after a trip.",
+                          "Las terminales del depósito se conectan solas: apretá E y se abre el menú. La estación de servicio de la puerta tiene hormigón, óxido, pintura y carteles iluminados. Los pies ya no se hunden en el piso ahí ni en la plaza del depósito, y tu propia moto ya no dice NOT YOURS después de un viaje."),
+                "link": ("wiki/computers.html", L("Terminals", "Terminales")),
+            },
+        ],
+    },
     {
         "id": "v0-11-0",
         "version": "0.11.0",

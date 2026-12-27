@@ -1374,7 +1374,11 @@ def person_page(p, lang):
         dname = d["name"][lang] if d else None
     gives = [q for q in QUESTS if q.get("giver") == pid]
     services = []
-    if sign and sign in SERVICE_STALL:
+    # Radio (0.12.0): who fits the RX-1 (a quest step that grants the radio module) is not the stall keeper beside them.
+    fits_radio = any("device.radio_module" in st.get("grant", {}).get("devices", []) for q in gives for st in q["steps"])
+    if fits_radio:
+        services.append(f'<a href="radio.html">{e(t("svc_radio", lang))}</a> <span class="tag tag-live">{e(t("works", lang))}</span>')
+    elif sign and sign in SERVICE_STALL:
         services.append(e(SERVICE_STALL[sign][lang]) + (f' <small>({e(sub)})</small>' if sub else ""))
     if p.get("zone") and p.get("pos"):
         for comp in FLOORS.get(p["zone"], {}).get("computers", []):
@@ -1685,12 +1689,22 @@ def zones_index(lang):
 # =================================================================================================================
 # Materiales (puntos de perforacion)
 # =================================================================================================================
+def regrow(m, lang):
+    """Mineral respawn (0.12.0): the material's "respawn" range in minutes, else never."""
+    r = m.get("respawn")
+    if not r:
+        return t("regrow_never", lang)
+    a, b = r["min_seconds"] / 60, r["max_seconds"] / 60
+    return f'{n(a, lang, 0)}–{n(b, lang, 0)} min'
+
+
 def material_page(m, lang):
     mid = m["id"]
     url = S.material(mid)
     effort = m["durability"] / m["drill_effectiveness"]
     rows = [(t("hardness", lang), n(m["hardness"], lang)), (t("durability", lang), n(m["durability"], lang)),
             (t("drill_eff", lang), pct(m["drill_effectiveness"], lang)), (t("effort", lang), n(effort, lang, 0)),
+            (t("regrows", lang), e(regrow(m, lang))),
             (t("disc_cat", lang), e(m.get("discovery_category", "").split(".")[-1].replace("_", " "))), ("ID", f"<code>{e(mid)}</code>")]
     if m.get("geode"):
         rows.insert(-1, (t("geode_k", lang), f'{lk(m["geode"]["item"])} {pct(m["geode"].get("chance", 0), lang)}'))
@@ -1722,6 +1736,10 @@ def geology_index(lang):
     placed = {d["content_id"]: d["zone_id"] for d in REGION.get("discoveries", [])}
     for d in DISCS.values():
         drows.append([e(d["display_name"]), e(d.get("category", "").split(".")[-1].replace("_", " ")), lk(placed[d["id"]]) if d["id"] in placed else e(t("not_placed_short", lang))])
+    rg = [[f'<a href="{rel(S.material(m["id"]))}">{e(m["display_name"])}</a>', e(regrow(m, lang))]
+          for m in sorted(MATS.values(), key=lambda m: (m.get("respawn") or {}).get("min_seconds", 10 ** 9))]
+    body += sec("regrowth", t("regrow_t", lang), f'<p>{e(t("regrow_lead", lang))}</p>'
+                + table([(t("material", lang), "text"), (t("regrows", lang), "text")], rg, sortable=False))
     body += sec("discoveries", t("discoveries", lang), f'<p>{e(t("disc_lead", lang))}</p>' + table([(t("name", lang), "text"), (t("category", lang), "text"), (t("zone", lang), "text")], drows))
     return article(lang, [(t("geology", lang), None)], e(t("category_k", lang)), t("geology", lang), e(t("geology_lead", lang)), "", body, secs_toc(body))
 
@@ -1745,6 +1763,9 @@ def goal_html(goal, lang):
         return t("g_call_out", lang, url="excavations.html") + (" " + lk(goal["target"]) if goal.get("target") else "")
     if gt == "kill":
         return t("g_kill", lang, n=n(goal.get("count", 1), lang)) + " " + (" " + t("or", lang) + " ").join(lk(x) for x in goal.get("targets", []))
+    if gt == "tune":
+        st = next((x for x in (jload("wayfarer/radio.json") or {}).get("stations", []) if x["id"] == goal.get("target")), None)
+        return t("g_tune", lang, url="radio.html#stations") + " " + (e(f'{st["name"]} · {n(st["khz"] / 1000, lang, 2)} MHz') if st else e(goal.get("target", "")))
     if gt == "assay":
         return t("g_assay", lang, url="assay.html")
     return e(gt or "—")
@@ -1789,6 +1810,7 @@ def quest_page(q, lang):
     body += sec("rewards", t("rewards", lang), rw)
     first = [lk("item.container.gear_crate"), lk("item.container.chip_case"), lk("zone.threshold")] if q["id"] == "quest.newcomer_kit" else []
     more = [f'<a href="assay.html">{e(t("m_assay", lang))}</a>'] if any(st.get("goal", {}).get("type") == "assay" for st in q["steps"]) else []
+    more += [f'<a href="radio.html">{e(t("m_radio", lang))}</a>'] if any(st.get("goal", {}).get("type") == "tune" for st in q["steps"]) else []
     body += seealso(lang, [lk(q.get("giver"))] + first + more + [f'<a href="quests.html">{e(t("quests", lang))}</a>'])
     return article(lang, [(t("quests", lang), "quests.html"), (q["title"].title(), None)], e(t("quest", lang)), q["title"].title(), "", box, body, secs_toc(body))
 
@@ -1856,7 +1878,7 @@ def page_death(lang):
     all_slots = ["head", "chest", "arms", "legs", "boots", "primary_weapon", "secondary_weapon", "tool_special", "backpack", "battery", "light"]
     protected = [s for s in all_slots if s not in slots and s != "backpack"]
     remains = ITEMS.get(D.get("REMAINS_ITEM_ID"), {})
-    lis = [t("d_xp", lang, p=pct(xl, lang)), t("d_skill", lang, p=pct(sl, lang)),
+    lis = [t("d_xp", lang, p=pct(xl, lang)), t("d_skill", lang, p=pct(sl, lang)) + " " + t("d_noncombat", lang),
            t("d_backpack", lang, bp=lk("item.backpack.provisional_drift_pack")),
            t("d_extra", lang, a=pct(p1, lang), b=pct(p2, lang), both=pct(p1 * p2, lang, 1)),
            t("d_slots", lang, slots=", ".join(SLOTS.get(s, {}).get(lang, s.replace("_", " ").title()) for s in slots)),
@@ -1895,6 +1917,9 @@ def page_skills(lang):
     # Geologia (2026-12-25): la primera habilidad que no es de combate; su pagina es la de los bancos de ensayo.
     body += (f'<article class="wk-skill" id="{S.skill_anchor("geology")}"><h3>{e(t("geo_skill_t", lang))} <small>NON-COMBAT · NEVER LOST ON DEATH</small></h3>'
              f'<p>{e(t("geo_skill", lang))}</p><p class="wk-sub"><a href="assay.html#skill">{e(t("m_assay", lang))}</a></p></article>')
+    # Radio (0.12.0): la segunda habilidad que no es de combate; su pagina es la de la radio.
+    body += (f'<article class="wk-skill" id="{S.skill_anchor("radio")}"><h3>{e(t("rad_skill_t", lang))} <small>NON-COMBAT · NEVER LOST ON DEATH</small></h3>'
+             f'<p>{e(t("rad_skill", lang))}</p><p class="wk-sub"><a href="radio.html#skill">{e(t("m_radio", lang))}</a></p></article>')
     def fight(sec_):
         mins = sec_ / 60
         return f"{n(max(1, round(mins)), lang)} min" if mins < 90 else f"{n(round(mins / 60, 1 if mins < 600 else None), lang)} h"
@@ -1979,7 +2004,7 @@ def page_currency(lang):
     where = ", ".join(lk(zid) for zid, fl in FLOORS.items() if fl.get("computers"))
     cmds = [("balance", "bc_balance"), ("deposit all", "bc_deposit_all"), ("deposit <n>", "bc_deposit_n"), ("withdraw all", "bc_withdraw_all"),
             ("withdraw <n>", "bc_withdraw_n"), ("transfer <n> to <name>", "bc_transfer"), ("help · clear · exit", "bc_other")]
-    term = ("guest@outpost-7:~$ connect\n…\nbank@261.6.66:~$ deposit all\n&gt;&gt; DEPOSITED 237 METAL. BALANCE 1,530 METAL\n"
+    term = ("guest@outpost-7:~$ connect 261.6.66\n…\nbank@261.6.66:~$ deposit all\n&gt;&gt; DEPOSITED 237 METAL. BALANCE 1,530 METAL\n"
             "bank@261.6.66:~$ withdraw all\n&gt;&gt; PAID OUT 10,000 METAL OF 10,230 METAL — YOUR CARGO IS FULL\n"
             "bank@261.6.66:~$ transfer 50 to nobody\nERR NO OPERATOR BY THAT NAME …")
     body += sec("bank", t("bank_t", lang), f'<p>{t("bank_lead", lang, max=n(CONST.get("MAX_BALANCE", 10 ** 12), lang), where=where)}</p>'
@@ -2050,9 +2075,9 @@ def page_computers(lang):
         rows.append([lk(st["zone_id"]), f'<code>{e(st["id"])}</code>', f'<a href="fuel.html">{e(t("pump_computer", lang))}</a> · {e(st["name"])}'])
     body = sec("booths", t("booths", lang), table([(t("zone", lang), "text"), ("ID", "text"), (t("location", lang), "text")], rows))
     lis = [t("c_use", lang, r=n(CONST.get("REACH", 2.5), lang)), t("c_login", lang, addr=e(CONST.get("NETWORK_ADDRESS", "261.6.66"))),
-           t("c_menu", lang), t("c_depot", lang, cells=n(CONST.get("CELLS", 40), lang)), t("c_shared", lang)]
+           t("c_menu", lang), t("c_command", lang), t("c_depot", lang, cells=n(CONST.get("CELLS", 40), lang)), t("c_shared", lang)]
     body += sec("how", t("how_it_works", lang), '<ol class="wk-steps wk-plain">' + "".join(f"<li>{x}</li>" for x in lis) + "</ol>"
-                + '<pre class="wk-term">guest@outpost-7:~$ connect</pre>')
+                + '<pre class="wk-term">guest@outpost-7:~$ connect 261.6.66\nCONNECTING 261.6.66 ...\nSESSION OPEN.</pre>')
     body += seealso(lang, [f'<a href="currency.html#bank">{e(t("bank_t", lang))}</a>', f'<a href="fuel.html">{e(t("m_fuel", lang))}</a>',
                            lk("zone.outpost"), lk("zone.dustline"), lk("npc.dustline_exchange_clerk")])
     return mech_article(lang, "computers", t("computers_lead", lang), body)

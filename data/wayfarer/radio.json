@@ -1,0 +1,130 @@
+{
+  "comment": "RADIO stations (2026-12-26, MVP, docs/design/RADIO.md §2). Shared content: the WAYFARER RADIO app draws and plays them; the server validates every LOCK against the same numbers (RadioRules). khz = carrier in kHz (96400 = 96.40 MHz). sources: {zone, power} = the whole zone; {zone, position [x, z] world metres, range_m, power} = power x (1 - d / range) within range. xp = Radio XP for the first lock (once per character). lines = what the RX log types after a lock (presentation, provisional lore). Validated by RadioRules.validate.",
+  "bands": {
+    "local": {"name": "LOCAL", "min_khz": 87500, "max_khz": 108000}
+  },
+  "stations": [
+    {
+      "id": "radio.caravan_chatter",
+      "name": "CARAVAN CH.4",
+      "call": "YARD-4",
+      "band": "local",
+      "khz": 88600,
+      "kind": "chatter",
+      "xp": 90,
+      "sources": [
+        {"zone": "zone.surface_saltpan", "power": 0.6},
+        {"zone": "zone.frontier_road_east", "power": 0.5},
+        {"zone": "zone.dustline", "position": [16.4, 828.28], "range_m": 30.0, "power": 0.7}
+      ],
+      "lines": [
+        "YARD-4: convoy two, say your position.",
+        "CONVOY 2: wheel down at the salt flats. Again. Same wheel.",
+        "YARD-4: copy. Nobody is coming before the dust settles. Sit on the cargo.",
+        "CONVOY 2: something is clicking under the trailer. Copy that?",
+        "YARD-4: that's the axle. Or a Saltback. Either way, don't get out."
+      ]
+    },
+    {
+      "id": "radio.outpost_pa",
+      "name": "OUTPOST PA",
+      "call": "SHAFT-3 PA",
+      "band": "local",
+      "khz": 91200,
+      "kind": "broadcast",
+      "xp": 60,
+      "sources": [
+        {"zone": "zone.outpost", "power": 0.9},
+        {"zone": "zone.threshold", "power": 0.45}
+      ],
+      "lines": [
+        "SHAFT 3 PA, on the loop. Lift cycling. Keep clear of the gate.",
+        "Drillers: log your metres before you log off. The Exchange counts, so should you.",
+        "The lift goes down for free. Coming back up is your problem.",
+        "Relay notice: the hum under the floor is logged. Do not report it again."
+      ]
+    },
+    {
+      "id": "radio.dustline_tannoy",
+      "name": "DUSTLINE TANNOY",
+      "call": "DST-TANNOY",
+      "band": "local",
+      "khz": 96400,
+      "kind": "broadcast",
+      "xp": 50,
+      "sources": [
+        {"zone": "zone.dustline", "power": 0.9},
+        {"zone": "zone.frontier_road_east", "position": [0.0, 640.0], "range_m": 160.0, "power": 0.8}
+      ],
+      "lines": [
+        "DUSTLINE TANNOY. Everything has a price. Haggling is free. Once.",
+        "The caravan to the frontier leaves when it's full. Pay at the yard, not the driver.",
+        "Coins in your pocket are a gift to whoever finds you. The Exchange holds banked Metal.",
+        "Lost cargo is found cargo after one hour. City rule."
+      ]
+    },
+    {
+      "id": "radio.relay_test_tone",
+      "name": "RELAY TEST TONE",
+      "call": "RL9-ENVOY",
+      "band": "local",
+      "khz": 99900,
+      "kind": "tone",
+      "xp": 40,
+      "sources": [
+        {"zone": "zone.dustline", "position": [37.6, 806.9], "range_m": 45.0, "power": 1.0}
+      ],
+      "lines": [
+        "RL9-ENVOY TEST. One kilohertz, two beeps, repeat.",
+        "If you can read this, the RX-1 works and so do you.",
+        "Relay Nine is still listening. Somebody has to."
+      ]
+    },
+    {
+      "id": "radio.rust_fm",
+      "name": "RUST FM",
+      "call": "RUST-FM",
+      "band": "local",
+      "khz": 103700,
+      "kind": "pirate",
+      "xp": 120,
+      "sources": [
+        {"zone": "zone.castoff_hideout_f1", "power": 0.8},
+        {"zone": "zone.castoff_hideout_f2", "power": 0.7},
+        {"zone": "zone.castoff_hideout_f3", "power": 0.6},
+        {"zone": "zone.castoff_hideout_f4", "power": 0.6},
+        {"zone": "zone.frontier_road_east", "position": [38.61, 539.21], "range_m": 60.0, "power": 0.9}
+      ],
+      "lines": [
+        "RUST FM, the only station that robs you back. Next song: the sound of your boots leaving.",
+        "Shout-out to the Exchange guards. We counted you. All of you.",
+        "Bounty board says there's a price on the Warlord. Warlord says the board is firewood.",
+        "Today's weather: dust. Tomorrow's weather: also dust. Stay inside, scrapper."
+      ]
+    },
+    {
+      "id": "radio.thirteen",
+      "name": "THIRTEEN",
+      "call": "----",
+      "band": "local",
+      "khz": 105300,
+      "kind": "numbers",
+      "xp": 150,
+      "sources": [
+        {"zone": "zone.dustline", "power": 0.3},
+        {"zone": "zone.frontier_road_east", "power": 0.3},
+        {"zone": "zone.surface_saltpan", "power": 0.3},
+        {"zone": "zone.surface_scarp", "power": 0.35},
+        {"zone": "zone.c3_site", "power": 0.3},
+        {"zone": "zone.the_sump", "power": 0.3},
+        {"zone": "zone.floodlands", "power": 0.3},
+        {"zone": "zone.salt_pit", "power": 0.3}
+      ],
+      "lines": [
+        "...thirteen. Three four zero. Zero four one seven. Thirteen.",
+        "...thirteen. One four eight. Correction. One four nine.",
+        "...thirteen. Cage empty. Cage empty. Thirteen."
+      ]
+    }
+  ]
+}

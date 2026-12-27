@@ -9,5 +9,9 @@
   "geode": {
     "item": "item.geode.rough",
     "chance": 0.12
+  },
+  "respawn": {
+    "min_seconds": 300,
+    "max_seconds": 480
   }
 }

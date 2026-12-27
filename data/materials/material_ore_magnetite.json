@@ -9,5 +9,9 @@
   "geode": {
     "item": "item.geode.deep",
     "chance": 0.12
+  },
+  "respawn": {
+    "min_seconds": 480,
+    "max_seconds": 720
   }
 }

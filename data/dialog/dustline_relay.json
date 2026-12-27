@@ -1,0 +1,15 @@
+{
+  "comment": "The Relay Nine envoy on the Dustline container lane (2026-12-26, RADIO MVP, docs/design/RADIO.md). She gives DEAD BAY (quest.relay_envoy) and fits the RX-1. Lore provisional: Relay Nine is planned (world_map.json zone.relay_nine); she is its first face.",
+  "speakers": {
+    "npc.dustline_relay_envoy": {
+      "name": "SELA MORO  ·  RELAY ENVOY",
+      "lines": [
+        "Relay Nine keeps a list of everyone still on the air. It's a short list. I'm trying to make it longer.",
+        "The Tannoy is on 96.40. The yard talks to its convoys on 88.60. Pirates move around, but they like the 100s.",
+        "Underground the local band drowns. Rock eats it. Stand near a shaft and you'll catch a little.",
+        "There's a station that only says numbers. Thirteen, it calls itself. Nobody owns up to it.",
+        "The RX-1 only listens. Talking back takes a licence, and the licence takes Relay Nine."
+      ]
+    }
+  }
+}

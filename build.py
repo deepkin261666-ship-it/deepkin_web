@@ -501,10 +501,44 @@ def page_index(lang):
 
 
 # --- Novedades (2026-12-25): notas de version para los jugadores, datos en src/news.py ------------------------
-def news_media(m, alt=""):
+RADIO_UI = {
+    "en": {"hint": "› DRAG THE DIAL · OR TAP A LINE", "search": "› SEARCHING…", "lock": "LOCK", "noise": "› ░▒░ static ░▒░░▒",
+           "on": "SOUND ON", "off": "SOUND OFF", "dial": "Tuning dial, 87.5 to 108 MHz", "fall": "Waterfall: bright lines are stations. Tap one to jump to it."},
+    "es": {"hint": "› ARRASTRÁ EL DIAL · O TOCÁ UNA LÍNEA", "search": "› BUSCANDO…", "lock": "LOCK", "noise": "› ░▒░ estática ░▒░░▒",
+           "on": "SONIDO SÍ", "off": "SONIDO NO", "dial": "Dial de sintonía, de 87,5 a 108 MHz", "fall": "Cascada: las líneas brillantes son estaciones. Tocá una para saltar a ella."},
+}
+
+
+def radio_demo(lang):
+    """The news page's draggable radio (0.12.0): the LOCAL stations from data/wayfarer/radio.json, drawn by assets/js/radio.js."""
+    try:
+        rd = json.load(open(os.path.join(ROOT, "data", "wayfarer", "radio.json")))
+    except (OSError, ValueError):
+        return ""
+    band = rd.get("bands", {}).get("local", {"min_khz": 87500, "max_khz": 108000})
+    st = [{"f": x["khz"] / 1000, "name": x["name"], "call": x.get("call", ""), "kind": x.get("kind", ""),
+           "s": round(min(1.0, max(s_["power"] for s_ in x.get("sources", [{"power": .5}]))), 2), "lines": x.get("lines", [])}
+          for x in rd.get("stations", []) if x.get("band") == "local"]
+    data = {"lo": band["min_khz"] / 1000, "hi": band["max_khz"] / 1000, "start": 94.0, "stations": st, "ui": RADIO_UI[lang]}
+    ui = RADIO_UI[lang]
+    return f"""<div class="ncard-media ncard-radio" data-radio>
+  <div class="rx-top"><span class="rx-band">RX-1 · LOCAL</span><b class="rx-freq">94.00</b><span class="rx-unit">MHZ · FM</span>
+    <span class="rx-meter" aria-hidden="true">{"<i></i>" * 10}</span>
+    <button type="button" class="rx-snd" aria-pressed="false">{e(ui["off"])}</button></div>
+  <canvas class="rx-fall" width="256" height="64" role="img" aria-label="{e(ui["fall"])}"></canvas>
+  <canvas class="rx-scope" width="256" height="24" aria-hidden="true"></canvas>
+  <div class="rx-dial" role="slider" tabindex="0" aria-label="{e(ui["dial"])}" aria-valuemin="{data["lo"]}" aria-valuemax="{data["hi"]}" aria-valuenow="94" aria-valuetext="94.00 MHz"><canvas width="600" height="52"></canvas></div>
+  <p class="rx-log" aria-live="polite">{e(ui["hint"])}</p>
+  <script type="application/json" class="rx-data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>
+</div>"""
+
+
+def news_media(m, alt="", lang="en"):
     if not m:
         return ""
     kind, val = m
+    if kind == "radio":
+        return radio_demo(lang)
     if kind == "shot":
         inner = f'<img src="../assets/img/{val}_800.webp" alt="{e(alt)}" width="800" height="450" loading="lazy" decoding="async">'
     elif kind == "img":
@@ -538,7 +572,8 @@ def page_news(lang):
             if card.get("link"):
                 href, label = card["link"]
                 link = f'<a class="textlink" href="{href}">{e(label[lang])} {svg("arrow")}</a>'
-            cards += (f'<article class="ncard{"" if card.get("media") else " ncard-plain"}">{news_media(card.get("media"), title)}'
+            cls = ("" if card.get("media") else " ncard-plain") + (" ncard-wide" if card.get("wide") else "")
+            cards += (f'<article class="ncard{cls}">{news_media(card.get("media"), title, lang)}'
                       f'<div class="ncard-body"><h3>{e(title)}</h3><p>{e(card["text"][lang])}</p>{link}</div></article>')
         latest = f'<span class="tag rel-latest">{"Latest" if en else "Última"}</span>' if i == 0 else ""
         rels += f"""<section class="rel" id="{r['id']}">
@@ -556,7 +591,9 @@ def page_news(lang):
   {rels}
 </div>
 """
+    radio = any(cd.get("media") and cd["media"][0] == "radio" for r in NEWS.RELEASES for cd in r["cards"])
     return page(lang, "news", "What's new" if en else "Novedades", body,
+                extra_head='<script defer src="../assets/js/radio.js"></script>' if radio else "",
                 desc=("DEEPKIN release notes: what changed in each update." if en else
                       "Notas de versión de DEEPKIN: qué cambió en cada actualización."))
 
@@ -1786,7 +1823,10 @@ def page_manual(lang):
 {section_title('drilling', 'Excavation' if en else 'Excavación', 'Drilling' if en else 'Perforación')}
 <div class="cls-grid">
   <div class="panel"><p>{'Equip the Big Daddy Drill in the tool slot and hold F at a drill site. Ore seams give up resources; sealed walls of basalt open new routes. Some routes only exist once you drill them.' if en
-      else 'Equipá el Big Daddy Drill en la ranura de herramienta y mantené F en un punto de perforación. Las vetas sueltan recursos; los muros sellados de basalto abren rutas nuevas. Algunas rutas sólo existen cuando las perforás.'}</p></div>
+      else 'Equipá el Big Daddy Drill en la ranura de herramienta y mantené F en un punto de perforación. Las vetas sueltan recursos; los muros sellados de basalto abren rutas nuevas. Algunas rutas sólo existen cuando las perforás.'}</p>
+      <p>{'Ore and Lumenita faces grow back a few minutes after they break (Lumenita and relic faces take longer). Gates and sealed walls stay open.' if en
+      else 'Las vetas de mineral y de Lumenita vuelven a crecer unos minutos después de romperse (las de Lumenita y reliquia tardan más). Los portones y muros sellados quedan abiertos.'}</p>
+      <a class="textlink" href="wiki/geology.html#regrowth">{'Regrowth times' if en else 'Tiempos de regeneración'} {svg('arrow')}</a></div>
   <div class="panel"><p>{'Every material has hardness, durability and a drill effectiveness. Soft rock gives way at once; reinforced relic material fights back.' if en
       else 'Cada material tiene dureza, durabilidad y eficacia de perforación. La roca blanda cede enseguida; el material reliquia reforzado se resiste.'}</p>
       <a class="textlink" href="resources.html#rock">{'See the rock table' if en else 'Ver la tabla de rocas'} {svg('arrow')}</a></div>
@@ -1805,9 +1845,20 @@ def page_manual(lang):
       else 'Caminá con el joystick de la izquierda: aparece donde apoyás el pulgar, lejos de los bordes. Abajo a la derecha: ATTACK (muestra tu munición), DASH, POWER (con un chip) y USE (cerca de algo que se pueda usar). Debajo del radar: BAG, MAP, QUESTS y MORE. Con un arma a distancia, mantené ATTACK, arrastrá para apuntar y soltá para disparar; con un arma cuerpo a cuerpo, ATTACK golpea al enemigo más cercano. Seguís caminando mientras apuntás. Tocá tu placa de vida para ver el estado y el radar para el mapa.'}</p></div>
 </div>
 
+<div class="cls-grid">
+  <div class="panel"><p class="kicker">{'Item info' if en else 'Info de objetos'}</p>
+    <p>{'Press and hold any item (bag, depot, shop, quickbar) to open its card: stats compared with what you wear, what it needs and what traders pay back. A quick tap still selects; a drag still moves it.' if en
+      else 'Mantené apretado cualquier objeto (bolsa, depósito, tienda, barra rápida) para abrir su ficha: estadísticas comparadas con lo que tenés puesto, qué pide y cuánto pagan los comerciantes. Un toque corto sigue seleccionando; arrastrar lo sigue moviendo.'}</p></div>
+  <div class="panel"><p class="kicker">{'Shops' if en else 'Tiendas'}</p>
+    <p>{'The trade window lists the goods on the left. Tap one to read it, pick how many, and see your Metal after the buy before you press BUY. Your Metal on hand shows large at the top.' if en
+      else 'La ventana de comercio lista la mercadería a la izquierda. Tocá una para leerla, elegí cuántas y mirá cuánto Metal te queda antes de apretar BUY. Tu Metal encima se ve grande arriba.'}</p></div>
+</div>
+
 {section_title('help', 'Troubleshooting' if en else 'Problemas', 'If the game will not start' if en else 'Si el juego no arranca')}
 <div class="panel"><p>{'Windows: if the game closes right after it starts, start it again: it switches itself to DirectX 12 and relaunches once. You can also pick it in Settings › Graphics › GRAPHICS API (AUTO, VULKAN or DIRECTX 12). A change applies the next time you start the game.' if en
-     else 'Windows: si el juego se cierra apenas arranca, abrilo de nuevo: se pasa solo a DirectX 12 y se vuelve a abrir una vez. También podés elegirlo en Settings › Graphics › GRAPHICS API (AUTO, VULKAN o DIRECTX 12). Un cambio se aplica la próxima vez que abras el juego.'}</p></div>
+     else 'Windows: si el juego se cierra apenas arranca, abrilo de nuevo: se pasa solo a DirectX 12 y se vuelve a abrir una vez. También podés elegirlo en Settings › Graphics › GRAPHICS API (AUTO, VULKAN o DIRECTX 12). Un cambio se aplica la próxima vez que abras el juego.'}</p>
+  <p>{'No sound, or too loud? Settings › SOUND has master and effects volume, and PLAY A TEST SHOT.' if en
+     else '¿Sin sonido, o muy fuerte? Settings › SOUND tiene el volumen general y el de efectos, y PLAY A TEST SHOT.'}</p></div>
 """
     entries = [("first", "First descent" if en else "Primer descenso"), ("controls", "Controls" if en else "Controles"),
                ("operator", "The operator" if en else "El operador"), ("combat", "Combat" if en else "Combate"), ("aiming", "Aiming" if en else "Puntería"),
@@ -1880,6 +1931,8 @@ SYNC_FILES = {
     # Operators (0.10.0, 2026-12-26): power chips, gear speed (operators page, wiki_mech).
     "shared/gameplay/power_chips.gd": "rules/power_chips.gd",
     "shared/gameplay/movement_rules.gd": "rules/movement_rules.gd",
+    # Radio (0.12.0): the LOCAL stations (wiki_mech.page_radio, the news page's radio demo).
+    "data/wayfarer/radio.json": "wayfarer/radio.json",
 }
 # Tiendas, casas y plantillas de excavacion (Fases 3-7, 2026-10-23): los lee el wiki (comercio, casas, excavaciones).
 SYNC_DIRS = {"data/world/sets": "world/sets", "data/dialog": "dialog", "data/quests": "quests",

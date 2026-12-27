@@ -5,5 +5,9 @@
   "durability": 42,
   "drill_effectiveness": 0.45,
   "visual_id": "relic_alloy",
-  "discovery_category": "discovery.category.ancient_technology"
+  "discovery_category": "discovery.category.ancient_technology",
+  "respawn": {
+    "min_seconds": 3000,
+    "max_seconds": 4200
+  }
 }

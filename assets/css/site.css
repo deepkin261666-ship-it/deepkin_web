@@ -1121,6 +1121,39 @@ html.dk-intro-on .dk-intro {
 .ncard-body p { font-size: 15px; color: var(--muted); margin: 0; }
 .ncard-body .textlink { margin-top: auto; padding-top: 6px; font-size: 13px; line-height: 1.3; }
 .ncard-plain .ncard-body { border-top: 3px solid var(--amber2); }
+/* A card across the whole row (0.12.0, the radio): media left, text right on wide screens. */
+.ncard-wide { grid-column: 1 / -1; }
+@media (min-width: 901px) {
+  .ncard-wide { flex-direction: row; }
+  .ncard-wide > .ncard-media { flex: 0 0 60%; border-bottom: 0; border-right: 1px solid var(--line); }
+  .ncard-wide .ncard-body { justify-content: center; }
+  .ncard-wide .rx-fall { height: 120px; }
+}
+
+/* The RX-1 radio demo (assets/js/radio.js). Fixed heights everywhere: nothing moves when it locks. */
+.ncard-radio { aspect-ratio: auto; display: flex; flex-direction: column; gap: 8px; padding: 14px; font-family: var(--mono); color: #ffb347;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 176, 64, .08), transparent 70%), #0a0703; }
+.rx-top { display: flex; align-items: center; gap: 10px; min-height: 44px; white-space: nowrap; }
+.rx-band { font-size: 11px; letter-spacing: .08em; color: #9a7338; }
+.rx-freq { font: 600 22px/1 var(--mono); min-width: 6ch; text-align: right; color: #ffb347; text-shadow: 0 0 10px rgba(255, 176, 64, .55); font-variant-numeric: tabular-nums; }
+.rx-unit { font-size: 11px; color: #9a7338; }
+.rx-meter { display: flex; align-items: flex-end; gap: 2px; height: 16px; flex: 0 1 64px; min-width: 40px; margin-left: auto; }
+.rx-meter i { flex: 1; height: 100%; background: #2a1e0c; }
+.rx-meter i.on { background: #ffb347; }
+.rx-meter i.hot { background: var(--danger); }
+.rx-snd { font: 500 11px/1 var(--mono); letter-spacing: .06em; color: #ffb347; background: #140d04; border: 1px solid #6b4a1c; border-radius: 3px;
+  padding: 0 10px; min-height: 44px; cursor: pointer; }
+.rx-snd[aria-pressed="true"] { color: #0a0703; background: #ffb347; border-color: #ffb347; }
+.rx-snd:focus-visible, .rx-dial:focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; }
+.ncard-radio canvas { display: block; width: 100%; }
+.rx-fall { height: 88px; image-rendering: pixelated; border: 1px solid #2a1e0c; background: #000; cursor: pointer; }
+.rx-scope { height: 24px; border: 1px solid #2a1e0c; }
+.rx-dial { height: 52px; cursor: ew-resize; touch-action: pan-y; border-radius: 2px; }
+.rx-dial canvas { height: 52px; }
+.rx-log { margin: 0; height: 8em; overflow: hidden; font-size: 12px; line-height: 1.6; white-space: pre-wrap; color: #ffb347; border-top: 1px solid #2a1e0c; padding-top: 6px; }
+@media (max-width: 480px) { .rx-band { display: none; } .rx-fall { height: 72px; } }
+@media (max-width: 360px) { .rx-unit { display: none; } }
+
 @media (max-width: 1100px) { .ncards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) {
   .news { padding-top: 24px; padding-bottom: 80px; }

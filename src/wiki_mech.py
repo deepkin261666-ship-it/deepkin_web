@@ -282,14 +282,14 @@ TX = {
         "Right-click another operator in your zone: FOLLOW or INVITE TO PARTY (greyed out, with the reason, when you can't).",
         "Follow walks you to them and stops {stop} m short. Any movement key ends it.",
         "An invite shows ACCEPT / DECLINE for {s} s. A newer invite replaces the old one.",
-        "The party panel (left, under your plate) shows each member's level, callsign, zone, health and battery. The leader switches SHARED XP and can PROMOTE or KICK; anyone can LEAVE.",
+        "The party panel (left, under your plate) shows each member's level, callsign, zone, health and battery. The leader switches SHARED XP and can PROMOTE or KICK; anyone can LEAVE. In a big party, scroll the panel (mouse wheel) or open CREW for the full list.",
     ], [
         "Clic derecho sobre otro operador de tu zona: FOLLOW o INVITE TO PARTY (en gris, con el motivo, cuando no se puede).",
         "Seguir te lleva hasta él y frena a {stop} m. Cualquier tecla de movimiento lo corta.",
         "Una invitación muestra ACCEPT / DECLINE durante {s} s. Una nueva reemplaza a la anterior.",
-        "El panel del grupo (a la izquierda, bajo tu placa) muestra nivel, indicativo, zona, vida y batería de cada miembro. El líder prende o apaga SHARED XP y puede PROMOTE o KICK; cualquiera puede LEAVE.",
+        "El panel del grupo (a la izquierda, bajo tu placa) muestra nivel, indicativo, zona, vida y batería de cada miembro. El líder prende o apaga SHARED XP y puede PROMOTE o KICK; cualquiera puede LEAVE. En un grupo grande, desplazá el panel (rueda del mouse) o abrí CREW para ver la lista completa.",
     ]),
-    # Sin tope de miembros (2026-12-26: el juego saca el limite de grupo).
+    # Sin tope de miembros (0.12.0: el juego saco el limite de grupo; MAX_MEMBERS = 64 es solo un tope tecnico, no se muestra).
     "party_rules": L([
         "Parties have no size limit.",
         "Invite an online operator in your zone, within {r} m, who is not in a party. If you are in a party, only the leader invites.",
@@ -592,12 +592,66 @@ TX = {
                   "¿Recién empezás? {q}, de Vesko, te guía en tu primer corte y te paga con una Rough Geode."),
     # faccion: planeados
     "planned_members": L("Planned", "Planeados"),
+    # Radio (0.12.0): el RX-1, las estaciones LOCAL y la habilidad Radio (data/wayfarer/radio.json, RADIO.md)
+    "m_radio": L("Radio", "Radio"),
+    "m_radio_d": L("The RX-1, the LOCAL stations and the Radio skill", "El RX-1, las estaciones LOCAL y la habilidad Radio"),
+    "rd_lead": L("Your unit has an empty radio bay. Sela Moro in Dustline fits a listen-only RX-1. Tune in, find who is still on the air, and level the Radio skill.",
+                 "Tu unidad tiene la bahía de radio vacía. Sela Moro, en Dustline, te instala un RX-1 que sólo escucha. Sintonizá, encontrá quién sigue al aire y subí la habilidad Radio."),
+    "rd_get_t": L("Getting the radio", "Conseguir la radio"),
+    "rd_get": L("After {fb}, talk to {sela} by the dish in Dustline. Her quest {q} fits the RX-1 and asks you to tune her test tone on 99.90 MHz. Reward: {xp} XP.",
+                "Después de {fb}, hablá con {sela} junto a la antena en Dustline. Su misión {q} te instala el RX-1 y te pide sintonizar su tono de prueba en 99,90 MHz. Recompensa: {xp} XP."),
+    "rd_tune_t": L("How to tune", "Cómo sintonizar"),
+    "rd_tune": L([
+        "Open your unit (M) and pick RADIO. The dial covers 87.50–108.00 MHz.",
+        "Bright lines on the waterfall are stations in range. Drag the dial, use ← → (Shift for fine steps) or tap a line to jump to it.",
+        "Near a station the meter climbs and the hiss drops. Hold the needle on it (within 0.05 MHz) for about a second: LOCK.",
+        "On a lock, the station's name and broadcast type out in the RX log.",
+        "Rock eats the signal: underground the band goes quiet fast. The radio only plays while the app is open.",
+    ], [
+        "Abrí tu unidad (M) y elegí RADIO. El dial va de 87,50 a 108,00 MHz.",
+        "Las líneas brillantes en la cascada son estaciones al alcance. Arrastrá el dial, usá ← → (Shift para pasos finos) o tocá una línea para saltar a ella.",
+        "Cerca de una estación el medidor sube y el ruido baja. Mantené la aguja encima (a menos de 0,05 MHz) más o menos un segundo: LOCK.",
+        "Al enganchar, el nombre de la estación y lo que transmite se escriben en el registro RX.",
+        "La roca se come la señal: bajo tierra la banda se apaga rápido. La radio sólo suena con la app abierta.",
+    ]),
+    "rd_st_t": L("Stations", "Estaciones"),
+    "rd_st_lead": L("Six stations on the LOCAL band. Each one is heard only in some places, and fades with distance.",
+                    "Seis estaciones en la banda LOCAL. Cada una se escucha sólo en algunos lugares y se apaga con la distancia."),
+    "rd_freq": L("MHz", "MHz"), "rd_station": L("Station", "Estación"), "rd_kind": L("Type", "Tipo"), "rd_where": L("Heard in", "Se escucha en"),
+    "rd_xp": L("Radio XP", "XP de Radio"), "rd_near": L("near one spot", "cerca de un punto"),
+    "rd_kinds": {"broadcast": L("broadcast", "difusión"), "pirate": L("pirate", "pirata"), "chatter": L("chatter", "charla"),
+                 "numbers": L("numbers", "números"), "tone": L("test tone", "tono de prueba")},
+    "rd_skill_t": L("The Radio skill", "La habilidad Radio"),
+    "rd_skill": L([
+        "A non-combat skill, like Geology. It levels only by listening.",
+        "The first lock of each station gives its Radio XP, once per character. The six stations give {total} XP in all: enough for level {lv}.",
+        "Radio is never lost on death. It shows as its own column in the skill tree (K), with the stations you logged.",
+        "For now the level has no effect. What it unlocks comes in later updates.",
+    ], [
+        "Una habilidad que no es de combate, como Geología. Sólo sube escuchando.",
+        "El primer enganche de cada estación da su XP de Radio, una vez por personaje. Las seis estaciones dan {total} XP en total: alcanza para el nivel {lv}.",
+        "Radio nunca se pierde al morir. Aparece como su propia columna en el árbol de habilidades (K), con las estaciones que registraste.",
+        "Por ahora el nivel no tiene efecto. Lo que desbloquea llega en próximas actualizaciones.",
+    ]),
+    "rd_curve": L("Radio level", "Nivel de Radio"),
+    "rd_plan_t": L("Planned", "Planeado"),
+    "rd_plan_lead": L("Not in the game yet. Levels are expected to unlock:", "Todavía no está en el juego. Se espera que los niveles desbloqueen:"),
+    "rd_level": L("Level", "Nivel"), "rd_unlock": L("Unlock", "Desbloquea"),
+    "rd_plans": [(5, L("the lock window drawn on the dial, numbers on the meter", "la ventana de enganche dibujada en el dial, números en el medidor")),
+                 (10, L("SCAN: jump to the next station", "SCAN: saltar a la próxima estación")),
+                 (15, L("the RELAY band (with an RX-2 from Relay Nine)", "la banda RELAY (con un RX-2 de Relay Nine)")),
+                 (20, L("a decoder for tone bursts and number groups", "un decodificador de pulsos y grupos de números")),
+                 (30, L("a direction finder for fox hunts", "un radiogoniómetro para cacerías de señal")),
+                 (40, L("the DEEP band", "la banda DEEP")),
+                 (50, L("a transmitting licence", "una licencia para transmitir"))],
+    "rd_plan_more": L("More Radio XP is planned too: clean locks, hidden beacons, decoded messages and contacts with other operators.",
+                      "También hay más XP de Radio planeada: enganches limpios, balizas escondidas, mensajes decodificados y contactos con otros operadores."),
 }
 W.update(TX)
 
 MECH_NEW = {"party": "m_party", "drones": "m_drones", "houses": "m_houses", "excavations": "m_excavations", "contracts": "m_contracts",
             "trading": "m_trading", "food": "m_food", "reading-logs": "m_logs", "ammunition": "m_ammo", "batteries": "m_batteries",
-            "assay": "m_assay"}
+            "assay": "m_assay", "radio": "m_radio"}
 K.MECH.update(MECH_NEW)
 
 
@@ -1366,6 +1420,50 @@ def page_assay(lang):
     return mech(lang, "assay", "as_lead", body, box)
 
 
+RADIO = K.jload("wayfarer/radio.json") or {"bands": {}, "stations": []}
+
+
+def page_radio(lang):
+    import gdconst as G
+    st = RADIO.get("stations", [])
+    q = next((x for x in QUESTS if x["id"] == "quest.relay_envoy"), None)
+    body = ""
+    if q:
+        body += sec("start", t("rd_get_t", lang), f'<p>{t("rd_get", lang, fb=lk("quest.newcomer_kit"), sela=lk("npc.dustline_relay_envoy"), q=lk(q["id"]), xp=n(q.get("reward", {}).get("xp", 0), lang))}</p>')
+    body += sec("tune", t("rd_tune_t", lang), '<ol class="wk-steps wk-plain">' + "".join(f"<li>{e(x)}</li>" for x in TX["rd_tune"][lang]) + "</ol>")
+    rows = []
+    for x in sorted(st, key=lambda x: x["khz"]):
+        zs = []
+        for src in x.get("sources", []):
+            z = lk(src["zone"]) + (f' <small>({e(t("rd_near", lang))})</small>' if src.get("position") else "")
+            if z not in zs:
+                zs.append(z)
+        kind = TX["rd_kinds"].get(x.get("kind"))
+        rows.append([f'<b>{e(x["name"])}</b>' + (f' <small>{e(x["call"])}</small>' if x.get("call", "").strip("-") else ""), f'<b>{n(x["khz"] / 1000, lang, 2)}</b>',
+                     e(kind[lang] if kind else x.get("kind", "")), ", ".join(zs), n(x.get("xp", 0), lang)])
+    body += sec("stations", t("rd_st_t", lang), f'<p>{e(t("rd_st_lead", lang))}</p>'
+                + table([(t("rd_station", lang), "text"), (t("rd_freq", lang), "num"), (t("rd_kind", lang), "text"), (t("rd_where", lang), "text"), (t("rd_xp", lang), "num")],
+                        rows, sortable=False, cls="wrap-cells", keys=(1, 2, 4)))
+    total = sum(x.get("xp", 0) for x in st)
+    lv = 1
+    while G.geology_xp_for(lv + 1) <= total and lv < 100:
+        lv += 1
+    crows = [[n(l_, lang), n(G.geology_xp_to_next(l_), lang), n(G.geology_xp_for(l_), lang)] for l_ in (2, 3, 4, 5, 6, 10)]
+    body += sec("skill", t("rd_skill_t", lang), ul([e(x) for x in lst("rd_skill", lang, total=n(total, lang), lv=n(lv, lang))])
+                + table([(t("rd_curve", lang), "num"), (t("xp_next", lang), "num"), (t("total_xp", lang), "num")], crows, sortable=False))
+    prow = [[n(l_, lang), e(u_[lang])] for l_, u_ in TX["rd_plans"]]
+    body += sec("planned", t("rd_plan_t", lang), f'<p>{e(t("rd_plan_lead", lang))}</p>'
+                + table([(t("rd_level", lang), "num"), (t("rd_unlock", lang), "text")], prow, sortable=False)
+                + f'<p class="wk-note">{e(t("rd_plan_more", lang))}</p>')
+    band = RADIO.get("bands", {}).get("local", {"min_khz": 87500, "max_khz": 108000})
+    box = infobox(t("m_radio", lang), f'<span class="wk-icon wk-ph">RX</span>',
+                  [(t("rd_st_t", lang), n(len(st), lang)), ("LOCAL", f'{n(band["min_khz"] / 1000, lang, 2)}–{n(band["max_khz"] / 1000, lang, 2)} MHz'),
+                   (t("rd_skill_t", lang), f'1–{n(100, lang)}'), (t("rd_xp", lang), n(total, lang))])
+    body += seealso(lang, [lk("npc.dustline_relay_envoy"), lk("quest.relay_envoy") if q else "", f'<a href="skills.html#skill-radio">{e(t("m_skills", lang))}</a>',
+                           lk("zone.dustline"), mlink("assay", lang)])
+    return mech(lang, "radio", "rd_lead", body, box)
+
+
 BUILDERS = {"party": page_party, "drones": page_drones, "houses": page_houses, "excavations": page_excavations, "contracts": page_contracts,
             "trading": page_trading, "food": page_food, "reading-logs": page_logs, "ammunition": page_ammo, "batteries": page_batteries,
-            "vehicles": page_vehicles, "assay": page_assay}
+            "vehicles": page_vehicles, "assay": page_assay, "radio": page_radio}

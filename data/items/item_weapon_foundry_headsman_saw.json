@@ -6,6 +6,7 @@
   "visual_id": "visual.weapon.foundry_headsman_saw",
   "weapon_type": "melee",
   "weapon_family": "skill.edge",
+  "sound": "saw",
   "hands": 2,
   "weight": 9.0,
   "gear_tier": 1,

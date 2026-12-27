@@ -6,6 +6,7 @@
   "visual_id": "visual.weapon.foundry_rattler_saw",
   "weapon_type": "melee",
   "weapon_family": "skill.edge",
+  "sound": "saw",
   "hands": 1,
   "weight": 4.5,
   "gear_tier": 1,

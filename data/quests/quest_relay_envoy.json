@@ -1,0 +1,45 @@
+{
+  "id": "quest.relay_envoy",
+  "version": 1,
+  "title": "DEAD BAY",
+  "giver": "npc.dustline_relay_envoy",
+  "requires": [
+    "quest.newcomer_kit"
+  ],
+  "offer": {
+    "text": "An FS-4 with an empty bay? Who pulled the RX? Never mind, I can guess: somebody sold it for the copper. I'm Sela, Relay Nine. The city sends me out to find out who's still on the air. I've got a loaner on the bench, an RX-1: listen only, local band, nothing fancy. I'll fit it if you prove it works. My test tone is on the dish behind me.",
+    "accept": "Fit it.",
+    "decline": "My bay stays empty."
+  },
+  "reward": {
+    "xp": 150
+  },
+  "steps": [
+    {
+      "id": "fit",
+      "objective": "Let Sela fit the RX-1 into your unit",
+      "goal": {
+        "type": "enter_zone",
+        "target": "zone.dustline"
+      },
+      "grant": {
+        "devices": [
+          "device.radio_module"
+        ]
+      },
+      "lines": "Hold still. Bay cover, two screws, the ribbon goes in upside down on these. There. It is yours until Relay Nine wants it back."
+    },
+    {
+      "id": "tune",
+      "objective": "Tune Sela's test tone on 99.90 MHz (M, RADIO)",
+      "goal": {
+        "type": "tune",
+        "target": "radio.relay_test_tone"
+      },
+      "highlight": {
+        "npc": "npc.dustline_relay_envoy"
+      },
+      "lines": "Hold still: bay cover, two screws, the ribbon goes in upside down on these. There. Now open your unit, M, the RADIO. Lines on the waterfall are carriers. Mine sits at 99.90, two beeps, repeat. Bring the needle onto it and hold it until the set locks. Then go and find who else is talking."
+    }
+  ]
+}

@@ -6,6 +6,7 @@
   "visual_id": "visual.weapon.drift_pathfinder",
   "weapon_type": "ranged",
   "weapon_family": "skill.firearms",
+  "sound": "shotgun",
   "hands": 1,
   "ammo_item_id": "item.ammunition.field_round",
   "gear_tier": 1,

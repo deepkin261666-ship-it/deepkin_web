@@ -6407,6 +6407,19 @@
       "accent": "accent.sky",
       "headgear": "headgear.goggles"
      }
+    },
+    {
+     "id": "npc.dustline_relay_envoy",
+     "position": [
+      37.6,
+      6.9
+     ],
+     "rotation": 160.0,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.violet",
+      "headgear": "headgear.visor"
+     }
     }
    ],
    "computers": [

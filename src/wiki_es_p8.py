@@ -186,12 +186,12 @@ MOB_ES_P8 = {
                   "El pico cae en un círculo rojo: no te quedes adentro."],
     },
     "npc.rustbound_chopper": {
-        "lore": "El capataz de The Pump Works: un guerrero mecánico con aspas de rotor por brazos que todavía recibe instrucciones de algún lugar de abajo. Nadie sabe quién las manda. Lore provisorio.",
+        "lore": "El capataz de The Pump Works: un gólem de acero hecho de caños y blindaje, con puños de pistón movidos por un núcleo rojo, que todavía recibe instrucciones de algún lugar de abajo. Nadie sabe quién las manda. Lore provisorio.",
         "habitat": "The Pump Works, el escondite robot bajo The Sump: el Switchyard, piso 4.",
         "rules": ["Herido, se encierra detrás de un escudo: los golpes apenas lo rayan, y cuando el escudo termina suelta una onda de choque. Salí del círculo rojo antes de que se llene.",
                   "Pide una andanada: los círculos rojos avanzan siguiendo su mira y los proyectiles caen donde brillan.",
                   "A distancia embiste por un carril rojo: salí de él.",
-                  "De cerca, las aspas barren un arco amplio.",
+                  "De cerca, sus puños de pistón barren un arco amplio.",
                   "Los apagones no lo frenan: caza por sensor."],
     },
     "npc.rustbound_drone": {
@@ -372,6 +372,10 @@ QUEST_ES_P8 = {
     "quest.bounty_saltbacks": {
         "cull": "Matá Saltback Beetles o Brine Grubs en The Underworks, debajo del Salt Pit",
         "redeem": "Cobrá la recompensa con Lister en el tablero de contratos",
+    },
+    "quest.relay_envoy": {
+        "fit": "Dejá que Sela te instale el RX-1 en la unidad",
+        "tune": "Sintonizá el tono de prueba de Sela en 99,90 MHz (M, RADIO)",
     },
     "quest.geology_first_cut": {
         "split": "Partí una roca en el banco de ensayo de Vesko, en el Central Market",

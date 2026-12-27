@@ -6,6 +6,7 @@
   "visual_id": "visual.weapon.arc_emitter",
   "weapon_type": "ranged",
   "weapon_family": "skill.tech",
+  "sound": "arc",
   "hands": 2,
   "damage_type": "energy",
   "gear_tier": 2,

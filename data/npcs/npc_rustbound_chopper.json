@@ -19,7 +19,7 @@
     400
   ],
   "habitat": "The Pump Works, the Robot hideout under the Sump - the Switchyard, floor 4",
-  "lore": "The Pump Works' foreman: a mecha warrior with rotor blades for arms that still receives instructions from somewhere below. Nobody knows who sends them. Provisional lore.",
+  "lore": "The Pump Works' foreman: a steel golem of pipes and armour plate, its piston fists driven by a red core, that still receives instructions from somewhere below. Nobody knows who sends them. Provisional lore.",
   "verbs": [
     "GUARD",
     "CHARGE",
@@ -31,7 +31,7 @@
     "Wounded, it locks down behind a shield: blows barely scratch it, and when the shield ends it releases a shockwave. Back out of the red ring before it fills.",
     "It calls a barrage: red circles walk out along its aim and the shells land where they glow.",
     "At range it charges along a red lane: step off.",
-    "Up close the rotor blades sweep a wide arc.",
+    "Up close its piston fists sweep a wide arc.",
     "The blackouts do not stop it: it hunts by sensor."
   ],
   "perception": {
@@ -101,7 +101,7 @@
     },
     {
       "id": "rotor",
-      "name": "Rotor Sweep",
+      "name": "Piston Sweep",
       "shape": "cone",
       "damage": 20,
       "windup": 0.6,
@@ -125,7 +125,14 @@
     "yaw": 180,
     "tint": "ffffff",
     "metallic": 0.35,
-    "roughness": 0.55
+    "roughness": 0.55,
+    "gait_legs": {
+      "height": 0.3,
+      "stride": 0.3,
+      "lift": 0.12,
+      "pattern": "biped",
+      "cycle": 2.2
+    }
   },
   "body_radius": 1.2,
   "loot": [
