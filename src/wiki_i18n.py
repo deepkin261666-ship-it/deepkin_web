@@ -16,6 +16,8 @@ CATS = {  # orden de las categorias de objetos
     "concentrate": L("Concentrates", "Concentrados"), "geode": L("Geodes", "Geodas"), "specimen": L("Specimens", "Especímenes"),
     # 0.13.0: Brannock's Lantern Tag, the Fresh Boots keepsake
     "keepsake": L("Keepsakes", "Recuerdos"),
+    # Fungal Depths (0.14): Mycel Thread, the tier-4 crafting material
+    "material": L("Crafting materials", "Materiales de fabricación"),
 }
 
 ROLES = {  # role / archetype de los mobs

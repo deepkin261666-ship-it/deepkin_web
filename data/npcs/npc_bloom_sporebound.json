@@ -1,0 +1,159 @@
+{
+  "id": "npc.bloom_sporebound",
+  "display_name": "Sporebound",
+  "max_health": 420,
+  "movement_speed": 2.3,
+  "detection_range": 17.0,
+  "attack_range": 1.6,
+  "attack_damage": 16,
+  "attack_cooldown": 1.1,
+  "faction": "faction.bloom",
+  "species": "Sporebound",
+  "role": "ranged",
+  "archetype": "ranged",
+  "tier": "normal",
+  "hunt_tier": 4,
+  "threat": 7,
+  "xp": 450,
+  "coins": [
+    10,
+    22
+  ],
+  "habitat": "The Fungal Depths: the Rot Gallery's ledges",
+  "lore": "PROVISIONAL. Somebody went down the sinkhole for the glowcaps. The Bloom kept the body and filled the mouth with spore paste. It still keeps its distance like a man who knows what it carries.",
+  "verbs": [
+    "KEEP AWAY",
+    "SPIT",
+    "SPRAY",
+    "BACK OFF"
+  ],
+  "rules": [
+    "It keeps its distance and spits spore paste along a green line: the line glows before the spit. Sidestep it or put a cap between you.",
+    "Get close and it sprays a fan of spores that slows you, then backs off to spit again.",
+    "Spores are biological damage: Resistance protects, Armour does not."
+  ],
+  "perception": {
+    "aggro_radius": 14.0,
+    "memory_seconds": 8.0,
+    "call_radius": 10.0
+  },
+  "movement": {
+    "preferred_range": [
+      5.0,
+      9.0
+    ],
+    "leash_radius": 24.0,
+    "lure": "intelligent",
+    "retreat_health": 0.0,
+    "retreat_seconds": 0.0
+  },
+  "abilities": [
+    {
+      "id": "spray",
+      "name": "Spore Spray",
+      "shape": "cone",
+      "damage": 24,
+      "damage_type": "acid",
+      "windup": 0.9,
+      "radius": 4.0,
+      "half_angle": 35.0,
+      "cooldown": 8.0,
+      "trigger_range": 3.5,
+      "recovery": 0.5,
+      "retreat": 1.5,
+      "slow": 0.65,
+      "slow_seconds": 2.0
+    },
+    {
+      "id": "spit",
+      "name": "Spore Spit",
+      "shape": "line",
+      "damage": 28,
+      "damage_type": "acid",
+      "windup": 0.8,
+      "range": 11.0,
+      "width": 0.9,
+      "cooldown": 3.6,
+      "min_range": 3.0,
+      "trigger_range": 10.0,
+      "los": true,
+      "recovery": 0.3
+    }
+  ],
+  "loot": [
+    {
+      "item": "item.material.mycel_thread",
+      "quantity": [
+        1,
+        2
+      ],
+      "chance": 0.25
+    },
+    {
+      "item": "item.ammunition.spore_cartridge",
+      "quantity": [
+        4,
+        10
+      ],
+      "chance": 0.3
+    },
+    {
+      "item": "item.consumable.health_capsule",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.15
+    },
+    {
+      "item": "item.mineral.lumenita",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.08
+    }
+  ],
+  "visual": {
+    "model": "res://assets/game/mobs/mutants/mutant_soldier.glb",
+    "size": 1.95,
+    "fit": "height",
+    "yaw": 180,
+    "rig": "humanoid",
+    "attack": "unarmed",
+    "tint": "a8b07a",
+    "roughness": 0.8,
+    "glow": {
+      "color": "b6ff7a",
+      "energy": 0.8,
+      "range": 2.6,
+      "height": 1.6
+    },
+    "posture": {
+      "mixamorig_Hips": -2.0,
+      "mixamorig_Spine": 4.0,
+      "mixamorig_Spine1": 10.0,
+      "mixamorig_Spine2": 16.0,
+      "mixamorig_Neck": 22.0
+    },
+    "ability_poses": {
+      "spit": [
+        "gather",
+        "spit"
+      ],
+      "spray": [
+        "gather",
+        "spray"
+      ]
+    },
+    "mouth_bone": "mixamorig_Head",
+    "mouth": [
+      0.0,
+      0.08,
+      -0.13
+    ],
+    "hit_clip": "Hit_Chest",
+    "death_clip": "Death01",
+    "lunge": 0.15
+  }
+}

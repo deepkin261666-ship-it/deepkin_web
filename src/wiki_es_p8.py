@@ -104,9 +104,50 @@ ITEM_ES_P8 = {
     "item.log.vdi_still_receiving": "Una tablet de mantenimiento cableada al mainframe del Switchyard. El registro todavía se está escribiendo. Lore provisorio.",
     # Armas
     "item.weapon.relay_twin_blades": "Un par de hojas cortas gemelas, una en cada mano. Cortes rápidos que abren al blanco y un golpe final para cualquiera que ya esté de rodillas.",
+    # The Fungal Depths
+    "item.material.mycel_thread": "Una madeja del micelio de The Bloom, arrancada de un cuerpo de hongo en The Fungal Depths: dura como alambre, apenas luminosa, todavía tibia. Material de forja de nivel 4; las forjas del norte la van a querer.",
 }
 
 MOB_ES_P8 = {
+    # The Fungal Depths (The Bloom): the cave under the Sump's sinkhole and its boss.
+    "npc.bloom_cap_crawler": {
+        "lore": "Un crawler al que The Bloom le hizo crecer un sombrero. Siente los hilos bajo el piso: cuando uno sale lastimado, todos saben dónde. Lore provisorio.",
+        "habitat": "The Fungal Depths: el Glowcap Hollow, en grupos bajo los hongos gigantes.",
+        "rules": ["Nunca anda solo: pegale a uno y todos los Cap Crawlers a 12 m vienen por vos. Tirá desde el borde del grupo.",
+                  "Desde unos metros se agacha y salta por un carril rojo corto: correte a un costado.",
+                  "Los muy lastimados se esconden bajo los sombreros y después vuelven."],
+    },
+    "npc.bloom_spore_drifter": {
+        "lore": "Un sombrero que se soltó del tallo. Flota con el aliento tibio de la cueva y azota con los hilos que arrastra; cuando se hincha, está por largar el aire. Lore provisorio.",
+        "habitat": "The Fungal Depths: flotando sobre el Glowcap Hollow y la Rot Gallery.",
+        "rules": ["Cuando se hincha, un anillo verde se llena a su alrededor: salí antes de que reviente. Las esporas queman (daño biológico) y te frenan.",
+                  "Después de reventar se aleja un momento: es tu oportunidad, o su escape.",
+                  "La Resistencia te protege de las esporas; la Armadura no."],
+    },
+    "npc.bloom_sporebound": {
+        "lore": "Alguien bajó por el sumidero a buscar glowcaps. The Bloom se quedó con el cuerpo y le llenó la boca de pasta de esporas. Todavía guarda la distancia, como quien sabe lo que lleva adentro. Lore provisorio.",
+        "habitat": "The Fungal Depths: las cornisas de la Rot Gallery.",
+        "rules": ["Se queda lejos y escupe pasta de esporas por una línea verde que brilla antes del escupitajo. Correte o poné un hongo en el medio.",
+                  "Si te acercás, rocía un abanico de esporas que te frena y retrocede para volver a escupir.",
+                  "Las esporas son daño biológico: protege la Resistencia, no la Armadura."],
+    },
+    "npc.bloom_rootwarden": {
+        "lore": "Corteza, piedra y micelio crecidos con forma de guardia. Se planta donde se cruzan las raíces y no deja pasar nada hacia el Corazón. Lore provisorio.",
+        "habitat": "The Fungal Depths: el Warden's Root, el cruce frente al Heart of the Bloom.",
+        "rules": ["Cuida el cruce y no te sigue lejos.",
+                  "A distancia baja la cabeza y embiste por un carril rojo: salí del carril. Si choca contra una pared o un hongo, no lastima a nadie.",
+                  "De cerca pisotea: un anillo rojo se llena alrededor de sus pies y las raíces agarran al que se quede adentro (lo frenan). Salí y volvé."],
+    },
+    "npc.bloom_fungal_golem": {
+        "lore": "El cuerpo más viejo de The Bloom: una loma de sombreros, raíces y piedra que se puso de pie. Los hilos de toda la cueva terminan en él. Cuando lo lastimás, la cueva contesta. Lore provisorio.",
+        "habitat": "The Fungal Depths: el Heart of the Bloom, la cámara redonda al fondo de la cueva.",
+        "rules": ["Duerme como una loma de hongos en el medio del Corazón: acercate y se levanta. Nada lo lastima hasta que está de pie.",
+                  "Las raíces revientan por tres carriles de círculos rojos que salen de él, uno derecho hacia vos: salí de los carriles o quedate pegado (arrancan a 4 m).",
+                  "Cuando se le hinchan los sombreros, un anillo ancho se llena a su alrededor: salí corriendo. Las esporas queman y frenan.",
+                  "De cerca levanta los dos puños y golpea el piso delante suyo: correte. Si el golpe no le pega a nadie, se le clavan los puños en el piso: queda trabado dos segundos y recibe la mitad más de daño.",
+                  "Por debajo del 70 % The Bloom le manda un Cap Crawler de ayuda (más si van en grupo).",
+                  "Por debajo del 40 % The Bloom contesta: las raíces revientan por cinco carriles a la vez y más seguido; el esfuerzo lo deja agotado un momento después de cada vez. Traé cápsulas y un amigo."],
+    },
     # 0.13.0: the Fresh Boots crawler (one per newcomer, spawned by the server for that operator alone).
     "npc.burrowborn_shaft_crawler": {
         "lore": "Un Crawler viejo que engordó con el calor de las lámparas del pozo del elevador. Va primero por la luz y después por el minero. Brannock jura que siempre es el mismo.",
@@ -335,6 +376,17 @@ MOB_ES_P8 = {
 }
 
 FACTION_ES_P8 = {
+    "faction.bloom": {
+        "identity": "Hongo + huésped + red de micelio",
+        "traits": ["una sola red, muchos cuerpos",
+                   "crece sobre lo que mata",
+                   "tarda en enojarse y tarda en olvidar",
+                   "envenena y frena en vez de morder"],
+        "communication": "Esporas y el micelio bajo el piso: un sombrero lastimado llama al enjambre por los hilos.",
+        "hierarchy": "Sombreros y drifters → los tomados (Sporebound) → Rootwardens → el Fungal Golem → la Rot Queen (abajo, planeada)",
+        "territory": "The Fungal Depths, bajo el sumidero noreste de The Sump, a 220 m de profundidad; crece hacia The Floodlands y Verdant Reach.",
+        "visual": "Sombreros pálidos, carne marrón oliva, bioluminiscencia amarillo verdosa enfermiza; esporas que se desprenden de cada cuerpo.",
+    },
     "faction.mutants": {
         "identity": "Humano + animal + lo que sea que subió por los pozos (PROVISORIO)",
         "traits": ["gente y animales cambiados por lo que dejaron salir los pozos más hondos de VDI",

@@ -19,6 +19,7 @@
     "zone.castoff_hideout_f3": {"title": "CASTOFF HIDEOUT", "subtitle": "FLOOR 3 · THE BARRACKS", "objective": "TROOPERS LOB CHARGES · MIND THE RED RINGS"},
     "zone.castoff_hideout_f4": {"title": "THE WARLORD'S HALL", "subtitle": "CASTOFF HIDEOUT · FLOOR 4", "objective": "CUT THE HEAD OFF THE HIDEOUT · HIS STRONGBOX OPENS ONCE FOR YOU"},
     "zone.the_sump": {"title": "THE SUMP", "subtitle": "SURFACE · WETLAND", "objective": "DRONES OVER THE PUMP STATION · ITS HATCH GOES DOWN"},
+    "zone.fungal_depths": {"title": "THE FUNGAL DEPTHS", "subtitle": "220 M DOWN · FLOOR 1 · THE BLOOM", "objective": "HUNT T4 · THE FUNGAL GOLEM WAITS IN THE HEART · STAIRS UP TO THE SUMP"},
     "zone.robot_hideout_f1": {"title": "THE PUMP WORKS", "subtitle": "INTAKE HALL · FLOOR 1", "objective": "MINERS PATROL THE HALL · STAIRS DOWN EAST"},
     "zone.robot_hideout_f2": {"title": "THE PUMP WORKS", "subtitle": "RELAY GALLERY · FLOOR 2", "objective": "TURRETS HOLD THE GALLERY · WATCH THE FLOOR PLATES"},
     "zone.robot_hideout_f3": {"title": "THE PUMP WORKS", "subtitle": "ASSEMBLY LINE · FLOOR 3", "objective": "MIND THE PELTER'S CIRCLES · STAIRS DOWN EAST"},

@@ -1,0 +1,234 @@
+{
+  "id": "npc.bloom_fungal_golem",
+  "display_name": "The Fungal Golem",
+  "max_health": 3400,
+  "movement_speed": 1.7,
+  "detection_range": 14.0,
+  "attack_range": 3.0,
+  "attack_damage": 22,
+  "attack_cooldown": 2.2,
+  "faction": "faction.bloom",
+  "species": "Fungal Golem",
+  "role": "boss",
+  "archetype": "brute",
+  "tier": "boss",
+  "hunt_tier": 4,
+  "threat": 40,
+  "xp": 4200,
+  "coins": [
+    250,
+    480
+  ],
+  "body_radius": 1.4,
+  "habitat": "The Fungal Depths: the Heart of the Bloom, the round chamber at the cave's far end",
+  "lore": "PROVISIONAL. The Bloom's oldest body: a hill of caps, roots and stone that stood up. The threads of the whole cave run into it. When it is hurt the cave answers.",
+  "verbs": [
+    "GUARD",
+    "ROOT",
+    "BURST",
+    "SLAM",
+    "BLOOM"
+  ],
+  "rules": [
+    "It sleeps as a hill of caps in the middle of the Heart: come close and it stands up. Nothing hurts it until it is on its feet.",
+    "Roots erupt along three lanes of red circles walking out from it, one straight at you: step off the lanes, or stay close (they start 4 m out).",
+    "When its caps swell a wide ring fills all round it: run out of it. The spores burn and slow.",
+    "Up close it raises both fists and slams the ground in front of it: step aside. A slam that hits nobody sticks its fists in the floor: it is stuck for two seconds and takes half again as much damage.",
+    "Below 70 % the Bloom sends a Cap Crawler to help it (more for a group).",
+    "Below 40 % the Bloom answers: roots erupt along five lanes at once, and more often; the effort leaves it spent for a moment after each one. Bring capsules and a friend."
+  ],
+  "perception": {
+    "aggro_radius": 12.0,
+    "memory_seconds": 10.0,
+    "call_radius": 0.0
+  },
+  "movement": {
+    "preferred_range": [
+      0.0,
+      2.8
+    ],
+    "leash_radius": 18.0,
+    "lure": "territorial",
+    "retreat_health": 0.0,
+    "retreat_seconds": 0.0
+  },
+  "abilities": [
+    {
+      "id": "rot_bloom",
+      "name": "Rot Bloom",
+      "shape": "barrage",
+      "damage": 40,
+      "windup": 1.6,
+      "radius": 1.7,
+      "ring": [
+        4.0,
+        7.5,
+        11.0
+      ],
+      "angles": [
+        -60.0,
+        -30.0,
+        0.0,
+        30.0,
+        60.0
+      ],
+      "cooldown": 10.0,
+      "trigger_range": 14.0,
+      "below_health": 0.4,
+      "recovery": 1.0
+    },
+    {
+      "id": "root_lanes",
+      "name": "Root Lanes",
+      "shape": "barrage",
+      "damage": 36,
+      "windup": 1.5,
+      "radius": 1.6,
+      "ring": [
+        4.0,
+        7.0,
+        10.0,
+        13.0
+      ],
+      "angles": [
+        -25.0,
+        0.0,
+        25.0
+      ],
+      "cooldown": 9.0,
+      "min_range": 3.0,
+      "trigger_range": 14.0,
+      "recovery": 1.0
+    },
+    {
+      "id": "spore_burst",
+      "name": "Spore Burst",
+      "damage": 42,
+      "damage_type": "acid",
+      "windup": 1.4,
+      "radius": 6.5,
+      "reach": 0.0,
+      "cooldown": 12.0,
+      "trigger_range": 5.5,
+      "target": "position",
+      "recovery": 1.6,
+      "slow": 0.6,
+      "slow_seconds": 2.5
+    },
+    {
+      "id": "slam",
+      "name": "Slam",
+      "damage": 48,
+      "windup": 1.0,
+      "radius": 2.8,
+      "reach": 2.4,
+      "cooldown": 6.0,
+      "trigger_range": 3.5,
+      "target": "position",
+      "recovery": 1.4
+    }
+  ],
+  "visual": {
+    "model": "res://assets/game/mobs/bloom/fungal_golem.glb",
+    "size": 4.2,
+    "fit": "height",
+    "gait": "stomp",
+    "yaw": 180,
+    "roughness": 0.8,
+    "glow": {
+      "color": "b6ff6a",
+      "energy": 2.0,
+      "range": 7.0,
+      "height": 2.6
+    },
+    "gait_legs": {
+      "height": 0.28,
+      "stride": 0.3,
+      "lift": 0.12,
+      "pattern": "biped",
+      "cycle": 2.4
+    },
+    "parts": {
+      "model": "res://assets/game/mobs/bloom/fungal_golem_parts.glb",
+      "rig": "fungal_golem"
+    }
+  },
+  "loot": [
+    {
+      "item": "item.material.mycel_thread",
+      "quantity": [
+        4,
+        6
+      ],
+      "chance": 1.0
+    },
+    {
+      "item": "item.mineral.lumenita",
+      "quantity": [
+        2,
+        3
+      ],
+      "chance": 0.8
+    },
+    {
+      "item": "item.relic_fragment",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.4
+    },
+    {
+      "item": "item.consumable.health_capsule",
+      "quantity": [
+        1,
+        2
+      ],
+      "chance": 0.5
+    }
+  ],
+  "boss": {
+    "title": "HEART OF THE BLOOM",
+    "dormant": true,
+    "intro_seconds": 2.0,
+    "death_seconds": 3.0,
+    "phases": [
+      {
+        "below_health": 0.7,
+        "transition_seconds": 1.2,
+        "summon": {
+          "content_id": "npc.bloom_cap_crawler",
+          "count": 1,
+          "per_extra_player": 1.0,
+          "max_alive": 2,
+          "distance": 8.0
+        }
+      },
+      {
+        "below_health": 0.4,
+        "transition_seconds": 1.4,
+        "speed_scale": 1.2,
+        "cooldown_scale": 0.8
+      }
+    ],
+    "scaling": {
+      "health_per_extra_player": 0.45,
+      "max_players": 4,
+      "radius": 30.0
+    },
+    "staggers": [
+      {
+        "ability": "slam",
+        "when": "miss",
+        "seconds": 2.4,
+        "damage_scale": 1.5
+      },
+      {
+        "ability": "rot_bloom",
+        "when": "always",
+        "seconds": 2.0,
+        "damage_scale": 1.25
+      }
+    ]
+  }
+}

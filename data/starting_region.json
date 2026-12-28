@@ -6190,7 +6190,7 @@
       "accent": "accent.sky",
       "headgear": "headgear.goggles"
      },
-     "model": "characters/dustline/street_medic",
+     "model": "characters/dustline/nell",
      "height": 1.7
     },
     {
@@ -6280,7 +6280,7 @@
       "accent": "accent.moss",
       "headgear": "headgear.filter_mask"
      },
-     "model": "characters/dustline/old_man",
+     "model": "characters/dustline/vesko",
      "height": 1.66
     },
     {
@@ -10745,7 +10745,11 @@
     "ambient_energy": 0.42,
     "sky_top": "6f8aa0",
     "sky_horizon": "e2d6c2",
-    "exposure": 0.82
+    "exposure": 0.82,
+    "ambient_color": "98a8b8",
+    "saturation": 1.1,
+    "contrast": 1.06,
+    "pool_strength": 1.0
    },
    "set": "res://data/world/sets/salt_pit.json",
    "cavern": {
@@ -11409,7 +11413,8 @@
    ],
    "extra_sets": [
     "res://data/world/sets/c3_site_salt_pit_gate.json",
-    "res://data/world/sets/map_match_salt_pit.json"
+    "res://data/world/sets/map_match_salt_pit.json",
+    "res://data/world/sets/pits_salt_pit.json"
    ]
   },
   {
@@ -11442,7 +11447,11 @@
     "ambient_energy": 0.38,
     "sky_top": "6f8aa0",
     "sky_horizon": "dccbb2",
-    "exposure": 0.82
+    "exposure": 0.82,
+    "ambient_color": "98a8b8",
+    "saturation": 1.1,
+    "contrast": 1.06,
+    "pool_strength": 1.0
    },
    "set": "res://data/world/sets/salt_pit_terraces.json",
    "cavern": {
@@ -11685,6 +11694,9 @@
       ]
      }
     }
+   ],
+   "extra_sets": [
+    "res://data/world/sets/pits_salt_pit_terraces.json"
    ]
   },
   {
@@ -11717,7 +11729,11 @@
     "ambient_energy": 0.34,
     "sky_top": "6f8aa0",
     "sky_horizon": "d2bc9e",
-    "exposure": 0.85
+    "exposure": 0.85,
+    "ambient_color": "98a8b8",
+    "saturation": 1.1,
+    "contrast": 1.06,
+    "pool_strength": 1.0
    },
    "set": "res://data/world/sets/salt_pit_floor.json",
    "cavern": {
@@ -11807,6 +11823,9 @@
       ]
      }
     }
+   ],
+   "extra_sets": [
+    "res://data/world/sets/pits_salt_pit_floor.json"
    ]
   },
   {
@@ -11845,7 +11864,10 @@
     "glow_intensity": 0.8,
     "glow_bloom": 0.04,
     "glow_threshold": 1.0,
-    "time_of_day": false
+    "time_of_day": false,
+    "saturation": 1.08,
+    "contrast": 1.06,
+    "pool_strength": 1.6
    },
    "set": "res://data/world/sets/c3_site.json",
    "cavern": {
@@ -12361,7 +12383,8 @@
     }
    ],
    "extra_sets": [
-    "res://data/world/sets/visual_pass_c3_site.json"
+    "res://data/world/sets/visual_pass_c3_site.json",
+    "res://data/world/sets/pits_c3_site.json"
    ]
   },
   {
@@ -12400,7 +12423,10 @@
     "glow_intensity": 0.8,
     "glow_bloom": 0.04,
     "glow_threshold": 1.0,
-    "time_of_day": false
+    "time_of_day": false,
+    "saturation": 1.08,
+    "contrast": 1.06,
+    "pool_strength": 1.6
    },
    "set": "res://data/world/sets/c3_site_upper.json",
    "cavern": {
@@ -13100,6 +13126,9 @@
       ]
      }
     }
+   ],
+   "extra_sets": [
+    "res://data/world/sets/pits_c3_site_upper.json"
    ]
   },
   {
@@ -13138,7 +13167,10 @@
     "glow_intensity": 0.8,
     "glow_bloom": 0.04,
     "glow_threshold": 1.0,
-    "time_of_day": false
+    "time_of_day": false,
+    "saturation": 1.08,
+    "contrast": 1.06,
+    "pool_strength": 1.6
    },
    "set": "res://data/world/sets/c3_site_lower.json",
    "cavern": {
@@ -13864,6 +13896,9 @@
      ],
      "rotation": 1.902
     }
+   ],
+   "extra_sets": [
+    "res://data/world/sets/pits_c3_site_lower.json"
    ]
   },
   {
@@ -13902,7 +13937,10 @@
     "glow_intensity": 0.8,
     "glow_bloom": 0.04,
     "glow_threshold": 1.0,
-    "time_of_day": false
+    "time_of_day": false,
+    "saturation": 1.08,
+    "contrast": 1.06,
+    "pool_strength": 1.6
    },
    "set": "res://data/world/sets/c3_site_rig.json",
    "cavern": {
@@ -14189,6 +14227,9 @@
       ]
      }
     }
+   ],
+   "extra_sets": [
+    "res://data/world/sets/pits_c3_site_rig.json"
    ]
   },
   {

@@ -1533,6 +1533,7 @@ def page_bestiary(lang):
     mutants = of("faction.mutants")
     rust = of("faction.rustbound")
     wyrms = of("faction.wyrms")
+    bloom = of("faction.bloom")
     # Capturas de los dragones en The Cinder Deep (2026-10-10): reposo y aviso de la ola de fuego.
     wyrm_shots = '<div class="wyrm-shots">' + "".join(
         f'<figure><a href="../assets/img/{b}.webp"><img src="../assets/img/{b}_800.webp" srcset="../assets/img/{b}_800.webp 800w, ../assets/img/{b}.webp 1600w" '
@@ -1553,6 +1554,9 @@ def page_bestiary(lang):
                + section_title("rustbound", "Faction" if lang == "en" else "Facción", fac["faction.rustbound"]["name"],
                                "Under the Sump, VDI's machines still receive instructions." if lang == "en" else "Bajo el Sump, las máquinas de VDI todavía reciben instrucciones.")
                + f'<div class="mobs">{rust}</div>'
+               + (section_title("bloom", "Faction" if lang == "en" else "Facción", fac["faction.bloom"]["name"],
+                                "Under the Sump's sinkhole, one fungus wears many bodies." if lang == "en" else "Bajo el sumidero del Sump, un solo hongo usa muchos cuerpos.")
+                  + f'<div class="mobs">{bloom}</div>' if bloom else "")
                + section_title("wyrms", "Faction" if lang == "en" else "Facción", "The Wyrms",
                                "Below Frontier Road east, something keeps a nest." if lang == "en" else "Bajo Frontier Road este, algo cuida un nido.")
                + wyrm_shots
@@ -1561,7 +1565,7 @@ def page_bestiary(lang):
                                "Operators come back with stories. Some of them are true." if lang == "en" else "Los operadores vuelven con historias. Algunas son ciertas.")
                + f'<div class="rumours">{rumours}</div>')
     entries = [("burrowborn", "Burrowborn"), ("humans", "People" if lang == "en" else "Gente"), ("mutants", "Mutants" if lang == "en" else "Mutantes"),
-               ("rustbound", "Rustbound"), ("wyrms", "Wyrms"),
+               ("rustbound", "Rustbound")] + ([("bloom", "The Bloom")] if bloom else []) + [("wyrms", "Wyrms"),
                ("rumours", "Rumours" if lang == "en" else "Rumores")]
     body = wiki_header(lang, "Bestiary" if lang == "en" else "Bestiario", "What hunts below" if lang == "en" else "Lo que caza abajo",
                        "Know what you are fighting before it knows you are there." if lang == "en" else "Conocé contra qué peleás antes de que sepa que estás ahí.",

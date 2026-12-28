@@ -1,0 +1,112 @@
+{
+  "id": "npc.bloom_cap_crawler",
+  "display_name": "Cap Crawler",
+  "max_health": 260,
+  "movement_speed": 3.9,
+  "detection_range": 12.0,
+  "attack_range": 1.4,
+  "attack_damage": 9,
+  "attack_cooldown": 0.85,
+  "faction": "faction.bloom",
+  "species": "Cap Crawler",
+  "role": "swarm",
+  "archetype": "skirmisher",
+  "tier": "normal",
+  "hunt_tier": 4,
+  "threat": 4,
+  "xp": 260,
+  "coins": [
+    6,
+    14
+  ],
+  "body_radius": 0.5,
+  "habitat": "The Fungal Depths: the Glowcap Hollow, in clusters under the giant caps",
+  "lore": "PROVISIONAL. A crawler the Bloom grew a cap on. It feels the threads under the floor: when one is hurt, all of them know where.",
+  "verbs": [
+    "SWARM",
+    "CALL",
+    "LEAP",
+    "FLEE"
+  ],
+  "rules": [
+    "Never alone: hit one and every Cap Crawler within 12 m comes for you. Pull from the edge of a cluster.",
+    "From a few metres it crouches and leaps along a short red lane: step aside.",
+    "Badly hurt ones scuttle back under the caps, then return."
+  ],
+  "perception": {
+    "aggro_radius": 8.0,
+    "memory_seconds": 6.0,
+    "call_radius": 12.0
+  },
+  "movement": {
+    "preferred_range": [
+      0.0,
+      1.3
+    ],
+    "leash_radius": 20.0,
+    "lure": "pack",
+    "retreat_health": 0.25,
+    "retreat_seconds": 3.0
+  },
+  "abilities": [
+    {
+      "id": "leap",
+      "name": "Spore Leap",
+      "shape": "charge",
+      "damage": 18,
+      "windup": 0.6,
+      "range": 5.5,
+      "width": 1.2,
+      "cooldown": 8.0,
+      "min_range": 2.5,
+      "trigger_range": 5.5,
+      "los": true,
+      "recovery": 0.6
+    }
+  ],
+  "visual": {
+    "model": "res://assets/game/mobs/burrowborn/crawler.glb",
+    "size": 1.9,
+    "gait": "skitter",
+    "yaw": 90,
+    "tint": "b8a27a",
+    "glow": {
+      "color": "c8ff6a",
+      "energy": 1.0,
+      "range": 3.2,
+      "height": 0.6
+    },
+    "gait_legs": {
+      "height": 0.5,
+      "stride": 0.1,
+      "lift": 0.06,
+      "pattern": "tripod"
+    }
+  },
+  "loot": [
+    {
+      "item": "item.material.mycel_thread",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.18
+    },
+    {
+      "item": "item.mineral.lumenita",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.08
+    },
+    {
+      "item": "item.consumable.health_capsule",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.08
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "item.material.mycel_thread",
+  "display_name": "Mycel Thread",
+  "description": "A hank of the Bloom's mycelium, pulled from a fungal body in the Fungal Depths: tough as wire, faintly luminous, still warm. A tier-4 forge material; the forges of the north will want it.",
+  "visual_id": "visual.material.mycel_thread",
+  "properties": {
+    "stack_size": 25
+  },
+  "weight": 0.3
+}

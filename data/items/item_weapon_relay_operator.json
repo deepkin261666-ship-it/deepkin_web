@@ -2,7 +2,7 @@
   "id": "item.weapon.relay_operator",
   "display_name": "Relay Carbine",
   "equipment_slot": "primary_weapon",
-  "description": "A two-handed relay carbine for steady fire from mid range. It loads no rounds: every shot draws 1.5 energy from the worn battery cell, and hits 15% harder while the cell is above half (Overcharge).",
+  "description": "A two-handed relay carbine for steady fire from mid range. It loads no rounds: every shot draws 1.2 energy from the worn battery cell, and hits 15% harder while the cell is above half (Overcharge).",
   "visual_id": "visual.weapon.relay_operator",
   "weapon_type": "ranged",
   "weapon_family": "skill.tech",
@@ -18,7 +18,7 @@
     "illumination_radius": 0.0,
     "attack_interval": 0.8,
     "aim_width": 1.2,
-    "energy_per_shot": 1.5
+    "energy_per_shot": 1.2
   },
   "weight": 3.0
 }

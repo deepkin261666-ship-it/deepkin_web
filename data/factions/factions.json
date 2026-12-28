@@ -117,6 +117,23 @@
    "territory": "The Saltpan's edges: the north-west hoodoo hollow, the north rim and the south-west flats. They keep off the convoy road.",
    "visual": "Torn work clothes over wrong anatomy, sickly skin, extra heads and mouths, bone blades, scrap and feathers; acid green.",
    "status": "active"
+  },
+  {
+   "id": "faction.bloom",
+   "name": "The Bloom",
+   "category": "biological",
+   "identity": "Fungus + host + mycelium network",
+   "traits": [
+    "one network, many bodies",
+    "grows over whatever it kills",
+    "slow to anger, slow to forget",
+    "poisons and slows rather than bites"
+   ],
+   "communication": "Spores and the mycelium under the floor: a hurt cap calls the swarm through the threads.",
+   "hierarchy": "Caps and drifters \u2192 the taken (Sporebound) \u2192 Rootwardens \u2192 the Fungal Golem \u2192 the Rot Queen (below, planned)",
+   "territory": "The Fungal Depths under the Sump's north-east sinkhole, 220 m down; it grows toward the Floodlands and Verdant Reach.",
+   "visual": "Pale caps, brown-olive flesh, sickly yellow-green bioluminescence; spores drifting off every body.",
+   "status": "active"
   }
  ]
 }

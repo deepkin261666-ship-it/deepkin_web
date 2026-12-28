@@ -1,0 +1,136 @@
+{
+  "id": "npc.bloom_rootwarden",
+  "display_name": "Rootwarden",
+  "max_health": 1400,
+  "movement_speed": 1.5,
+  "detection_range": 14.0,
+  "attack_range": 2.6,
+  "attack_damage": 22,
+  "attack_cooldown": 1.3,
+  "faction": "faction.bloom",
+  "species": "Rootwarden",
+  "role": "brute",
+  "archetype": "brute",
+  "tier": "elite",
+  "hunt_tier": 4,
+  "threat": 16,
+  "xp": 1400,
+  "coins": [
+    40,
+    90
+  ],
+  "body_radius": 1.1,
+  "habitat": "The Fungal Depths: the Warden's Root, the crossing in front of the Heart of the Bloom",
+  "lore": "PROVISIONAL. Bark, stone and mycelium grown into the shape of a guard. It stands where the roots cross and lets nothing through to the Heart.",
+  "verbs": [
+    "GUARD",
+    "RUSH",
+    "STOMP",
+    "ROOT"
+  ],
+  "rules": [
+    "It holds the crossing and will not follow you far.",
+    "From range it lowers its head and rushes along a red lane: step off the lane. A rush into a wall or a cap hurts nobody.",
+    "Up close it stomps: a red ring fills round its feet and roots grab whoever stays in it (slowed). Step out, then come back."
+  ],
+  "perception": {
+    "aggro_radius": 10.0,
+    "memory_seconds": 8.0,
+    "call_radius": 0.0
+  },
+  "movement": {
+    "preferred_range": [
+      0.0,
+      2.4
+    ],
+    "leash_radius": 14.0,
+    "lure": "territorial",
+    "retreat_health": 0.0,
+    "retreat_seconds": 0.0
+  },
+  "abilities": [
+    {
+      "id": "root_rush",
+      "name": "Root Rush",
+      "shape": "charge",
+      "damage": 44,
+      "windup": 1.1,
+      "range": 9.0,
+      "width": 2.2,
+      "cooldown": 11.0,
+      "min_range": 4.0,
+      "trigger_range": 9.0,
+      "los": true,
+      "recovery": 1.2
+    },
+    {
+      "id": "stomp",
+      "name": "Root Stomp",
+      "damage": 34,
+      "windup": 1.0,
+      "radius": 3.6,
+      "reach": 0.0,
+      "cooldown": 7.0,
+      "trigger_range": 3.2,
+      "target": "position",
+      "recovery": 0.8,
+      "slow": 0.6,
+      "slow_seconds": 2.0
+    }
+  ],
+  "visual": {
+    "model": "res://assets/game/mobs/bloom/forest_guardian.glb",
+    "size": 3.3,
+    "fit": "height",
+    "gait": "stomp",
+    "yaw": -90,
+    "roughness": 0.8,
+    "glow": {
+      "color": "9dff6a",
+      "energy": 1.4,
+      "range": 5.0,
+      "height": 2.0
+    },
+    "gait_legs": {
+      "height": 0.3,
+      "stride": 0.28,
+      "lift": 0.1,
+      "pattern": "biped",
+      "cycle": 2.0
+    }
+  },
+  "loot": [
+    {
+      "item": "item.material.mycel_thread",
+      "quantity": [
+        2,
+        3
+      ],
+      "chance": 0.7
+    },
+    {
+      "item": "item.mineral.lumenita",
+      "quantity": [
+        1,
+        2
+      ],
+      "chance": 0.4
+    },
+    {
+      "item": "item.consumable.health_capsule",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.3
+    },
+    {
+      "item": "item.relic_fragment",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.06
+    }
+  ]
+}

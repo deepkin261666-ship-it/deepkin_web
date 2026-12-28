@@ -15,7 +15,7 @@
   "steps": [
     {
       "id": "split",
-      "objective": "Split a rock at Vesko's assay bench in the Central Market",
+      "objective": "Split a rock at Vesko's assay bench at the mouth of Scrapper's Row",
       "goal": {"type": "assay", "step": "split", "benches": ["bench.dustline.assay_a", "bench.dustline.assay_b"]},
       "highlight": {"npc": "npc.dustline_alchemist"},
       "lines": "The bench beside my cart: the lamp is already lit. Any ore will do, or a Ferrous Sample. Turn it slowly. Where two grain lines cross they shimmer when the lamp catches them: strike there. Two good strikes open it. Eight bad ones open it too, it just costs you concentrate."
