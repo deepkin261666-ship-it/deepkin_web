@@ -378,6 +378,12 @@ TX = {
     "ho_terminal_t": L("The terminal upgrade", "La mejora de terminal"),
     "ho_terminal": L("The {name} upgrade installs a 261.6.66 computer on the desk under the window: the same BANK and DEPOT apps as the Exchange, from home. Before the upgrade the desk holds a crate marked NOT INSTALLED.",
                      "La mejora {name} instala una computadora 261.6.66 en el escritorio bajo la ventana: las mismas apps BANK y DEPOT del Exchange, desde tu casa. Antes de la mejora, en el escritorio hay un cajón que dice NOT INSTALLED."),
+    # 0.13.1: the room radio and the old terminal (houses.json "fixtures"); they come with the house.
+    "ho_fix_t": L("The radio and the old terminal", "La radio y la terminal vieja"),
+    "ho_radio": L("E · RADIO on the old set on the bench opens a tuner: drag the dial or tap a station. It hears what reaches Dustline (the Tannoy, THIRTEEN, the relay test tone) and, through its aerial, Rust FM and the Outpost PA. It keeps playing with the tuner closed and stops when you leave. It is for the room: no Radio XP and no RX-1 needed.",
+                  "E · RADIO en el aparato viejo del banco abre un sintonizador: arrastrá el dial o tocá una estación. Escucha lo que llega a Dustline (el Tannoy, THIRTEEN, el tono de prueba del relé) y, por su antena, Rust FM y el PA del Outpost. Sigue sonando con el sintonizador cerrado y se apaga cuando salís. Es para el cuarto: no da XP de Radio ni hace falta el RX-1."),
+    "ho_records": L("E · OLD TERMINAL on the CRT in the corner opens your records. RECORDS: every creature you have killed with its tier badge and count, the bosses you have beaten, the deepest point you reached, the level doors you have passed, your specimen collection with its empty slots, and the quests you finished. ARCHIVE: every log you have read; tap one to read it again.",
+                    "E · OLD TERMINAL en el monitor del rincón abre tus registros. RECORDS: cada criatura que mataste con su insignia de rango y la cuenta, los jefes que venciste, el punto más profundo al que llegaste, las puertas de nivel que pasaste, tu colección de especímenes con sus huecos vacíos y las misiones que terminaste. ARCHIVE: cada registro que leíste; tocá uno para releerlo."),
     "ho_mounts_t": L("Wall mounts", "Soportes de pared"),
     "ho_mounts": L("The room has {n} wall slots. E on an empty slot opens a picker with your cargo cells: the whole cell (a stack, a charged battery, a bag with its contents) goes on the wall and shows its own model. TAKE puts it back. Mounted items are not in your cargo, so death never reaches them.",
                    "El cuarto tiene {n} soportes de pared. E sobre uno vacío abre un selector con las celdas de tu inventario: la celda entera (una pila, una batería cargada, una bolsa con lo que tiene) va a la pared y se ve su modelo. TAKE la devuelve. Lo colgado no está en tu inventario, así que la muerte nunca lo alcanza."),
@@ -1045,6 +1051,9 @@ def page_houses(lang):
     body = sec("play", t("mx_play", lang), ul([x for x in lst("ho_play", lang, agent=lk(agent))]))
     up = next(iter(h.get("upgrades", {}).values()), {"name": "261.6.66 Terminal"})
     body += sec("terminal", t("ho_terminal_t", lang), f'<p>{e(t("ho_terminal", lang, name=up["name"]))}</p><p class="wk-sub"><a href="computers.html">{e(t("m_computers", lang))}</a></p>')
+    if h.get("fixtures"):
+        body += sec("radio-records", t("ho_fix_t", lang), f'<p>{e(t("ho_radio", lang))}</p><p>{e(t("ho_records", lang))}</p>'
+                    f'<p class="wk-sub"><a href="radio.html">{e(t("m_radio", lang))}</a> · <a href="reading-logs.html">{e(t("m_logs", lang))}</a></p>')
     mounts = h.get("mounts", [])
     body += sec("mounts", t("ho_mounts_t", lang), f'<p>{e(t("ho_mounts", lang, n=n(len(mounts), lang)))}</p>'
                 + ul([f'<span class="wk-sign">{e(m["label"])}</span>' for m in mounts]))

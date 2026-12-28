@@ -1,0 +1,17 @@
+{
+  "comment": "Improved weapon drops (2026-12-27, docs/ITEMS.md \"Improved weapons\"). Who may drop a weapon with improvements (WeaponMods), decided by the server only (server/improved_drops.gd). improved_chance: the chance that a weapon this source drops is improved; then 75 % one improvement, 25 % two (weapon_mods.json two_mod_share). Sources: a mob of hunt tier min_hunt_tier or higher by its rank (normal / elite / boss), a rare spawn (\"rare\", whatever its rank), and the deep VDI cache (cache_containers, rolled each time the cache is seeded for an operator). Mobs of tiers 1-2 never roll. salvage_chance: on top of the mob's own loot table, one extra roll per kill that drops a weapon which is always improved, picked from the weapons of the mob's tier (the highest tier that has weapons when its own has none), one tier lower at salvage_lower_tier_chance, and weighted x faction_weight towards the families of the mob's faction. Eligibility: at least one credited operator (credit_share of the mob's health or more) for whom the mob's tier is not grey (HuntTiers.shade); one roll per kill, not per operator; personal mobs never drop anything. PROVISIONAL numbers: tune from the [LOOT] lines in the server log.",
+  "min_hunt_tier": 3,
+  "improved_chance": {"normal": 0.10, "elite": 0.30, "boss": 0.50, "rare": 0.75, "cache": 0.25},
+  "salvage_chance": {"normal": 0.0025, "elite": 0.02, "boss": 0.12, "rare": 0.40},
+  "salvage_lower_tier_chance": 0.3,
+  "credit_share": 0.10,
+  "faction_weight": 2.0,
+  "faction_families": {
+    "faction.castoffs": ["skill.edge", "skill.blades", "skill.firearms", "skill.precision"],
+    "faction.rustbound": ["skill.tech", "skill.blunt"],
+    "faction.mutants": ["skill.spores", "skill.blunt"],
+    "faction.burrowborn": [],
+    "faction.wyrms": []
+  },
+  "cache_containers": ["item.container.vdi_cache"]
+}

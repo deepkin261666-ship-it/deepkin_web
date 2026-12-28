@@ -3,5 +3,8 @@
   "display_name": "Bog Limonite",
   "description": "Soft ochre iron ore that seeps from wet strata. Crumbles under the drill; the bread-and-butter of every Deepkin forge.",
   "visual_id": "visual.resource.ore_limonite",
-  "properties": {}
+  "properties": {
+    "stack_size": 25
+  },
+  "weight": 1.5
 }

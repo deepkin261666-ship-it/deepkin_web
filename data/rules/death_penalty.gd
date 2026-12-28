@@ -49,7 +49,7 @@ static func apply(inventory: PlayerInventory, equipment: EquipmentLoadout, total
 	var backpack := next_equipment.get_item(EquipmentLoadout.SLOT_BACKPACK)
 	if not backpack.is_empty():
 		var contents := next_inventory.take_cells_from(PlayerInventory.POUCH_CELLS)
-		next_equipment.slots.erase(EquipmentLoadout.SLOT_BACKPACK)
+		next_equipment.take(EquipmentLoadout.SLOT_BACKPACK)
 		corpse_cells.append({"item_id": backpack, "quantity": 1, "contents": contents})
 		items.append({"item_id": backpack, "quantity": 1, "contents": contents.filter(func(cell): return not cell.is_empty()).size(), "worn": true})
 	next_inventory.capacity = PlayerInventory.capacity_for(next_equipment)
@@ -72,8 +72,8 @@ static func apply(inventory: PlayerInventory, equipment: EquipmentLoadout, total
 		var picked: Dictionary = candidates.pop_at(rng.randi_range(0, candidates.size() - 1))
 		var cell: Dictionary
 		if picked.has("slot"):
-			cell = {"item_id": next_equipment.get_item(picked.slot), "quantity": 1}
-			next_equipment.slots.erase(picked.slot)
+			# The worn cell with its improvements (2026-12-27): an improved weapon drops as it was.
+			cell = next_equipment.take(picked.slot)
 		else:
 			cell = next_inventory.slots[picked.cell].duplicate(true)
 			next_inventory.slots[picked.cell] = {}
@@ -88,8 +88,7 @@ static func apply(inventory: PlayerInventory, equipment: EquipmentLoadout, total
 		var worn_id := next_equipment.get_item(slot)
 		if worn_id.is_empty() or RpgRules.meets_requirements(ItemDefinition.load_by_id(worn_id), next_level, next_skills):
 			continue
-		next_equipment.slots.erase(slot)
-		var cell := {"item_id": worn_id, "quantity": 1}
+		var cell := next_equipment.take(slot)
 		if next_inventory.put_cell(cell) < 0:
 			corpse_cells.append(cell)
 			items.append({"item_id": worn_id, "quantity": 1, "contents": 0, "worn": true})

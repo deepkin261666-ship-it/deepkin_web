@@ -40,6 +40,9 @@ var _suppression: Dictionary[int, Dictionary] = {}
 var _energy_fraction: Dictionary[int, float] = {}
 # Blunt Stagger: mob -> server time until which it cannot be staggered again (2026-10-24).
 var _stagger_immune_until: Dictionary[int, float] = {}
+# Improved weapons (2026-12-27, WeaponMods): the worn weapon's improvements per player, {"weapon": id, "mods": [...]},
+# set by the server when the loadout changes (like _energy_fraction). They apply only to that weapon id.
+var _weapon_mods: Dictionary[int, Dictionary] = {}
 
 func _init(p_registry: EntityRegistry, p_zones: Dictionary[String, GameZone]) -> void:
 	_registry = p_registry
@@ -82,13 +85,17 @@ func resolve_attack(
 		if not ammo_commit.is_valid() or not bool(ammo_commit.call()):
 			return _rejected("ammunition_commit_failed")
 	var requested_damage := _attack_damage(source, weapon_definition_id)
+	var mods := mods_for(source, weapon_definition_id)
 	if source.state.entity_type == EntityState.TYPE_PLAYER:
 		# Percent traits and passives (2026-10-24) add up and scale the hit once, with the class and skill factors.
+		# An improved weapon (2026-12-27): Breaching adds to them against elites and bosses, Damage scales the hit.
 		var bonus := _passive_damage_percent(source, target, server_time) + _weapon_trait_percent(source, target, weapon, server_time)
+		if WeaponMods.breaching(mods) > 0.0 and target.npc_definition != null and target.npc_definition.tier in ["elite", "boss"]:
+			bonus += WeaponMods.breaching(mods)
 		requested_damage = RpgRules.outgoing_damage(
 			weapon.weapon_type if weapon != null and not weapon.weapon_type.is_empty() else "melee",
 			requested_damage,
-			damage_scale * (1.0 + bonus)
+			damage_scale * (1.0 + bonus) * WeaponMods.damage_multiplier(mods)
 		)
 	var damage_type := RpgRules.DamageType.PHYSICAL if weapon == null else _damage_type(weapon.damage_type)
 	if target.state.entity_type == EntityState.TYPE_PLAYER:
@@ -110,7 +117,7 @@ func resolve_attack(
 		_pathfinder_marks[source.state.entity_id] = {"target": target.state.entity_id, "expires": server_time + TRAILBLAZER_WINDOW}
 	var staggered := 0.0
 	if source.state.entity_type == EntityState.TYPE_PLAYER and not target.health.is_dead():
-		staggered = _stagger(target, weapon, server_time)
+		staggered = _stagger(target, weapon, server_time, WeaponMods.stagger_bonus(mods) * WeaponSkills.STAGGER_SECONDS_PER_POINT)
 	target.sync_combat_state()
 	if target.health.is_dead() and target.state.entity_type == EntityState.TYPE_NPC:
 		target.state.npc_state = EntityState.NPC_STATE_DEAD
@@ -124,7 +131,11 @@ func resolve_attack(
 		target.health.is_dead()
 	)
 	event.execution = execution and target.health.is_dead()
-	return {"accepted": true, "event": event, "reason": "", "damage": requested_damage, "staggered": staggered}
+	# Bleed (2026-12-27, a Serrated improved weapon): per second for WeaponMods.bleed_seconds(); machines never bleed.
+	var bleed := 0
+	if source.state.entity_type == EntityState.TYPE_PLAYER and not target.health.is_dead() and target.state.entity_type == EntityState.TYPE_NPC and not WeaponMods.bleed_immune(target.npc_definition):
+		bleed = WeaponMods.bleed_per_second(weapon, mods)
+	return {"accepted": true, "event": event, "reason": "", "damage": requested_damage, "staggered": staggered, "bleed": bleed}
 
 ## Shotgun spread (2026-10-24, docs/COMBAT.md): after an accepted hit with a weapon whose spread_targets > 0, up to
 ## that many other live mobs inside the cone (spread_half_angle either side of the axis) and within the weapon's reach
@@ -223,6 +234,26 @@ static func is_aimed_weapon(weapon: ItemDefinition) -> bool:
 static func npc_body_radius(entity: WorldEntity) -> float:
 	var radius := entity.npc_definition.body_radius if entity != null and entity.npc_definition != null else 0.0
 	return radius if radius > 0.0 else DEFAULT_NPC_BODY_RADIUS
+
+## The improvements of a player's worn weapon (2026-12-27, WeaponMods): the server sets them whenever the loadout
+## changes; [] clears them. They apply to attacks made with `weapon_id` only.
+func set_weapon_mods(entity_id: int, weapon_id: String, mods: Array) -> void:
+	if mods.is_empty() or weapon_id.is_empty():
+		_weapon_mods.erase(entity_id)
+	else:
+		_weapon_mods[entity_id] = {"weapon": weapon_id, "mods": mods.duplicate(true)}
+
+## The improvements in play for an attack by `source` with `weapon_definition_id` ([] for mobs and plain weapons).
+func mods_for(source: WorldEntity, weapon_definition_id: String) -> Array:
+	if source == null or source.state.entity_type != EntityState.TYPE_PLAYER:
+		return []
+	var record: Dictionary = _weapon_mods.get(source.state.entity_id, {})
+	return record.get("mods", []) if str(record.get("weapon", "")) == weapon_definition_id and not weapon_definition_id.is_empty() else []
+
+## The reach of a player's attack with `weapon_definition_id`, improvements included (the server's wall check uses it).
+func attack_reach(source_entity_id: int, weapon_definition_id: String) -> float:
+	var source := _registry.get_entity(source_entity_id)
+	return _attack_range(source, weapon_definition_id) if source != null else CombatSystem.PLAYER_ATTACK_RANGE
 
 ## Worn-cell charge of a player, 0..1, for Tech Overcharge (the server sets it before each attack).
 func set_energy_fraction(entity_id: int, fraction: float) -> void:
@@ -470,8 +501,8 @@ func _weapon_trait_percent(source: WorldEntity, target: WorldEntity, weapon: Ite
 # Blunt Stagger (2026-10-24): a weapon with stagger_bonus pushes the struck mob's next basic attack back by
 # stagger_bonus × WeaponSkills.STAGGER_SECONDS_PER_POINT s (from now if it was ready, else from when it would have been
 # ready). The mob is then immune for STAGGER_IMMUNITY s, so several hammers cannot hold it forever. Returns the delay.
-func _stagger(target: WorldEntity, weapon: ItemDefinition, server_time: float) -> float:
-	var delay := weapon.stagger_seconds() if weapon != null else 0.0
+func _stagger(target: WorldEntity, weapon: ItemDefinition, server_time: float, extra_seconds: float = 0.0) -> float:
+	var delay := (weapon.stagger_seconds() if weapon != null else 0.0) + (extra_seconds if weapon != null and weapon.stagger_seconds() > 0.0 else 0.0)
 	var target_id := target.state.entity_id
 	if delay <= 0.0 or target.state.entity_type != EntityState.TYPE_NPC or target.npc_definition == null:
 		return 0.0
@@ -514,8 +545,9 @@ func _attack_range(source: WorldEntity, weapon_definition_id: String = "") -> fl
 	if source.state.entity_type == EntityState.TYPE_NPC:
 		return source.npc_definition.attack_range
 	var weapon := _weapon_definition(source, weapon_definition_id)
-	var weapon_range := float(weapon.properties.get("attack_range", 0.0)) if weapon != null else 0.0
-	return weapon_range if weapon_range > 0.0 else PLAYER_ATTACK_RANGE
+	if weapon == null:
+		return PLAYER_ATTACK_RANGE
+	return WeaponMods.attack_range(weapon, mods_for(source, weapon_definition_id))
 
 func _attack_damage(source: WorldEntity, weapon_definition_id: String = "") -> int:
 	if source.state.entity_type == EntityState.TYPE_NPC:
@@ -556,7 +588,8 @@ func _damage_type(damage_type_name: String) -> int:
 func _attack_cooldown(source: WorldEntity, weapon_definition_id: String = "") -> float:
 	if source.state.entity_type == EntityState.TYPE_NPC:
 		return source.npc_definition.attack_cooldown
-	return attack_interval_for(ItemDefinition.load_by_id(weapon_definition_id) if not weapon_definition_id.is_empty() else null)
+	var weapon := ItemDefinition.load_by_id(weapon_definition_id) if not weapon_definition_id.is_empty() else null
+	return WeaponMods.attack_interval(weapon, mods_for(source, weapon_definition_id)) if weapon != null else attack_interval_for(null)
 
 ## Seconds between a player's attacks with this weapon (its attack_interval, else the 0.75 s default).
 static func attack_interval_for(weapon: ItemDefinition) -> float:

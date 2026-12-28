@@ -3,5 +3,8 @@
   "display_name": "Redvein Hematite",
   "description": "Blood-red banded iron ore. Dense, reliable, and the reason the first expeditions went down at all.",
   "visual_id": "visual.resource.ore_hematite",
-  "properties": {}
+  "properties": {
+    "stack_size": 25
+  },
+  "weight": 1.5
 }

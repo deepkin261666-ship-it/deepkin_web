@@ -1722,6 +1722,27 @@ def regrow(m, lang):
     return f'{n(a, lang, 0)}–{n(b, lang, 0)} min'
 
 
+DRILL_RULES = G.parse("drill_system.gd") if os.path.exists(os.path.join(ROOT, "data", "rules", "drill_system.gd")) else {}
+
+
+def drills():
+    """Every drill (an item with drill_power), weakest first."""
+    return sorted((i for i in ITEMS.values() if i.get("properties", {}).get("drill_power") and not i.get("planned")),
+                  key=lambda i: i["properties"]["drill_power"])
+
+
+def drill_need(m):
+    """DrillSystem.required_power: max(1, floor(hardness / HARDNESS_PER_POWER))."""
+    return max(1, math.floor(m["hardness"] / DRILL_RULES.get("HARDNESS_PER_POWER", 1.5)))
+
+
+def drill_seconds(m, d):
+    """DrillSystem.seconds_to_break: durability / (power per second x effectiveness / hardness x speed factor)."""
+    p = d["properties"]["drill_power"]
+    f = DRILL_RULES.get("UNDERPOWERED_FACTOR", 0.35) if p + 0.001 < drill_need(m) else 1 + DRILL_RULES.get("POWER_BONUS_PER_STEP", 0.25) * max(0, p - 1)
+    return m["durability"] / (DRILL_RULES.get("DRILL_POWER_PER_SECOND", 20.0) * m["drill_effectiveness"] / m["hardness"] * f)
+
+
 def material_page(m, lang):
     mid = m["id"]
     url = S.material(mid)
@@ -1732,8 +1753,19 @@ def material_page(m, lang):
             (t("disc_cat", lang), e(m.get("discovery_category", "").split(".")[-1].replace("_", " "))), ("ID", f"<code>{e(mid)}</code>")]
     if m.get("geode"):
         rows.insert(-1, (t("geode_k", lang), f'{lk(m["geode"]["item"])} {pct(m["geode"].get("chance", 0), lang)}'))
+    # Drill power (0.13.1, DrillSystem): the power a face needs for full speed, and each drill's time on a fresh face.
+    need = drill_need(m)
+    rows.insert(4, (t("power_need", lang), n(need, lang)))
+    for k, d in enumerate(drills()):
+        rows.insert(5 + k, (t("break_with", lang, d=d["display_name"]), f'{n(drill_seconds(m, d), lang, 0)} s'))
     box = infobox(m["display_name"], f'<span class="wk-icon wk-ph">{e(m["display_name"][:1])}</span>', rows)
-    body = sec("about", t("about", lang), f'<p>{e(t("mat_lead", lang, eff=n(effort, lang, 0)))}</p>')
+    slow = ""
+    if need > 1:
+        weak = [d for d in drills() if d.get("properties", {}).get("drill_power", 0) + 0.001 < need]
+        strong = [d for d in drills() if d.get("properties", {}).get("drill_power", 0) + 0.001 >= need]
+        slow = " " + t("power_slow", lang, p=n(need, lang), f=pct(DRILL_RULES.get("UNDERPOWERED_FACTOR", 0.35), lang),
+                       weak=", ".join(d["display_name"] for d in weak) or "—", strong=", ".join(d["display_name"] for d in strong) or "—")
+    body = sec("about", t("about", lang), f'<p>{e(t("mat_lead", lang, eff=n(effort, lang, 0)) + slow)}</p>')
     rows_s = []
     for zid, sites in DRILL.items():
         for s in sites:
@@ -1753,9 +1785,10 @@ def geology_index(lang):
         cnt = sum(1 for s in sum(DRILL.values(), []) if s["content_id"] == m["id"])
         ys = sorted({s["yield"]["item_id"] for s in sum(DRILL.values(), []) if s["content_id"] == m["id"] and s.get("yield")})
         rows.append([f'<a href="{rel(S.material(m["id"]))}">{e(m["display_name"])}</a>', n(m["hardness"], lang), n(m["durability"], lang),
-                     pct(m["drill_effectiveness"], lang), n(m["durability"] / m["drill_effectiveness"], lang, 0), n(cnt, lang), ", ".join(lk(y) for y in ys) or "—"])
+                     pct(m["drill_effectiveness"], lang), n(m["durability"] / m["drill_effectiveness"], lang, 0), n(drill_need(m), lang), n(cnt, lang), ", ".join(lk(y) for y in ys) or "—"])
     body = sec("materials", t("materials", lang), table([(t("material", lang), "text"), (t("hardness", lang), "num"), (t("durability", lang), "num"),
-                                                         (t("drill_eff", lang), "num"), (t("effort", lang), "num"), (t("sites", lang), "num"), (t("yield", lang), "text")], rows))
+                                                         (t("drill_eff", lang), "num"), (t("effort", lang), "num"), (t("power_need", lang), "num"), (t("sites", lang), "num"), (t("yield", lang), "text")], rows)
+                + f'<p class="note">{e(t("power_note", lang, h=n(DRILL_RULES.get("HARDNESS_PER_POWER", 1.5), lang), f=pct(DRILL_RULES.get("UNDERPOWERED_FACTOR", 0.35), lang), b=pct(DRILL_RULES.get("POWER_BONUS_PER_STEP", 0.25), lang)))}</p>')
     drows = []
     placed = {d["content_id"]: d["zone_id"] for d in REGION.get("discoveries", [])}
     for d in DISCS.values():
@@ -1964,7 +1997,8 @@ def page_skills(lang):
         return f"{n(max(1, round(mins)), lang)} min" if mins < 90 else f"{n(round(mins / 60, 1 if mins < 600 else None), lang)} h"
     srows = [[n(lv, lang), n(G.skill_xp_to_next(lv), lang), n(G.skill_xp_for(lv), lang), fight(G.skill_xp_for(lv) / CM.XP_PER_ATTACK_SECOND), "+" + pct(K.get("DAMAGE_PER_SKILL_LEVEL", 0.01) * (lv - 1), lang)]
              for lv in (2, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 70, 100)]
-    body += extra
+    import improved as IMP  # 0.13.1: armas mejoradas (resumen; la pagina completa es improved-weapons.html)
+    body += extra + IMP.skills_section(lang)
     body += sec("curve", t("skill_curve", lang), f'<p class="eq">xp(L → L+1) = {n(G.SKILLS.get("XP_BASE", 800), lang)} × {n(G.SKILLS.get("XP_RATIO", 1.125), lang)}^(L − 1)</p><p>{e(t("skill_curve_lead", lang))}</p>' + table([(t("skill_level", lang), "num"), (t("xp_next", lang), "num"), (t("total_xp", lang), "num"), (t("hits", lang), "num"), (t("damage", lang), "text")], srows, sortable=False)
                 + f'<p class="note">{e(t("shield_note", lang, base=pct(K.get("SHIELD_REDUCTION_BASE", 0.08), lang), per=pct(K.get("SHIELD_REDUCTION_PER_LEVEL", 0.002), lang, 1), top=pct(SP.shield_red(K.get("MAX_LEVEL", 100)), lang, 1), max=K.get("MAX_LEVEL", 100)))}</p>')
     C = G.COMBAT
@@ -2192,6 +2226,7 @@ def search_index(lang):
 def build(page):
     """page = build.page; escribe en/wiki y es/wiki. Devuelve la cantidad de paginas por idioma."""
     import wiki_mech as MX  # Fase 8 (2026-10-23): registra las mecanicas nuevas en MECH y W antes de la portada
+    import improved  # noqa: F401  0.13.1: registra la pagina de armas mejoradas (MECH, W, MX.BUILDERS)
     count = 0
     for lang in ("en", "es"):
         os.makedirs(os.path.join(ROOT, lang, "wiki"), exist_ok=True)

@@ -3,5 +3,8 @@
   "display_name": "Relic Fragment",
   "description": "A legible fragment from the ancient machine's outer shell.",
   "visual_id": "visual.resource.relic_fragment",
-  "properties": {}
+  "properties": {
+    "stack_size": 25
+  },
+  "weight": 1.0
 }

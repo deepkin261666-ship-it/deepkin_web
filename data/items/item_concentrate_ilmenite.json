@@ -1,0 +1,10 @@
+{
+  "id": "item.concentrate.ilmenite",
+  "display_name": "Cinder Concentrate",
+  "description": "Ilmenite split clean of its host rock: dense black grains with a hot copper glint. The richest concentrate on the bench. Vesko, Mama Zuri and Fuse buy it.",
+  "visual_id": "visual.resource.concentrate_ilmenite",
+  "properties": {
+    "stack_size": 50
+  },
+  "weight": 0.3
+}

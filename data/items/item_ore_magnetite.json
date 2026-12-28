@@ -3,5 +3,8 @@
   "display_name": "Lodestone Magnetite",
   "description": "Black, glinting magnetite that pulls at loose tools. Hard to cut, rich in iron, prized by the Foundry.",
   "visual_id": "visual.resource.ore_magnetite",
-  "properties": {}
+  "properties": {
+    "stack_size": 25
+  },
+  "weight": 2.0
 }

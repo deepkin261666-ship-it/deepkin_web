@@ -1,0 +1,39 @@
+{
+ "comment": "Geology finishes (2026-12-27, docs/design/GEOLOGY.md \"Finishes\"; GeologyFinish, world/geology_finish.gd). Presentation only: how a geology product's surface reads in the inspector, on the ground, on the bench and in its icon. \"presets\": metallic / roughness (0..1), opacity (0.2..1; below 1 the part is drawn see-through, for crystal and glass), rim (fresnel edge light 0..3, in rim_color), reflect (the procedural studio reflection 0..2), refraction (the studio seen through a crystal 0..2), sparkle (glinting facets 0..1), clearcoat (lacquer 0..1), faceted (flat faces 0..1, for grit). \"items\": per product the \"finish\" of the stone itself, the \"host\" finish of the rock or matrix it sits in, and \"crystals\" (0..12) points of crystal showing through a chipped geode rind. Colours and shapes stay in GeologySpecimenModel.",
+ "presets": {
+  "metal_grit": {"metallic": 0.6, "roughness": 0.34, "reflect": 0.5, "sparkle": 0.8, "rim": 0.0, "faceted": 1.0},
+  "ochre_grit": {"metallic": 0.5, "roughness": 0.36, "reflect": 0.8, "sparkle": 0.7, "rim": 0.15, "faceted": 1.0},
+  "black_glitter": {"metallic": 0.95, "roughness": 0.2, "reflect": 1.2, "sparkle": 1.0, "rim": 0.25, "rim_color": "b8c8ff", "faceted": 1.0},
+  "polished_metal": {"metallic": 0.9, "roughness": 0.12, "reflect": 1.2, "sparkle": 0.35, "rim": 0.2},
+  "mirror_black": {"metallic": 1.0, "roughness": 0.08, "reflect": 1.5, "sparkle": 0.5, "rim": 0.35, "rim_color": "a8b8ff"},
+  "polished_stone": {"metallic": 0.0, "roughness": 0.18, "reflect": 0.9, "clearcoat": 1.0, "rim": 0.2, "sparkle": 0.15},
+  "pearl": {"metallic": 0.1, "roughness": 0.2, "reflect": 0.8, "clearcoat": 1.0, "rim": 0.7, "rim_color": "ffe6c8"},
+  "fossil": {"metallic": 0.0, "roughness": 0.35, "reflect": 0.55, "clearcoat": 0.6, "rim": 0.15},
+  "matrix": {"metallic": 0.0, "roughness": 0.85, "reflect": 0.2, "sparkle": 0.2},
+  "crystal": {"metallic": 0.0, "roughness": 0.05, "opacity": 0.72, "reflect": 1.0, "refraction": 0.9, "rim": 0.9, "sparkle": 0.6},
+  "glow_crystal": {"metallic": 0.0, "roughness": 0.05, "opacity": 0.7, "reflect": 0.9, "refraction": 1.1, "rim": 1.3, "rim_color": "d8fff8", "sparkle": 0.7},
+  "glass": {"metallic": 0.0, "roughness": 0.03, "opacity": 0.5, "reflect": 1.3, "refraction": 1.2, "rim": 0.8, "rim_color": "b8ffe0", "sparkle": 0.2},
+  "banded_hematite": {"metallic": 0.55, "roughness": 0.15, "reflect": 1.0, "clearcoat": 1.0, "sparkle": 0.4, "rim": 0.2},
+  "grid_crystal": {"metallic": 0.0, "roughness": 0.04, "opacity": 0.78, "reflect": 0.9, "refraction": 0.7, "rim": 0.5, "rim_color": "e8dcff", "sparkle": 0.5, "faceted": 1.0},
+  "geode_crystal": {"metallic": 0.0, "roughness": 0.05, "opacity": 0.75, "reflect": 1.0, "refraction": 0.8, "rim": 1.0, "sparkle": 0.8}
+ },
+ "items": {
+  "item.concentrate.limonite": {"finish": "ochre_grit"},
+  "item.concentrate.hematite": {"finish": "metal_grit"},
+  "item.concentrate.magnetite": {"finish": "black_glitter"},
+  "item.concentrate.ilmenite": {"finish": "metal_grit"},
+  "item.geode.rough": {"finish": "geode_crystal", "host": "matrix", "crystals": 7},
+  "item.geode.deep": {"finish": "geode_crystal", "host": "matrix", "crystals": 9},
+  "item.specimen.bog_pearl": {"finish": "pearl"},
+  "item.specimen.redvein_ribbon": {"finish": "banded_hematite", "host": "polished_stone"},
+  "item.specimen.salt_rose": {"finish": "crystal"},
+  "item.specimen.kidney_ore": {"finish": "polished_metal", "host": "polished_stone"},
+  "item.specimen.compass_stone": {"finish": "mirror_black"},
+  "item.specimen.breach_glass": {"finish": "glass"},
+  "item.specimen.bore_trilobite": {"finish": "fossil"},
+  "item.specimen.lumen_heart": {"finish": "glow_crystal", "host": "matrix"},
+  "item.specimen.cold_choir": {"finish": "glow_crystal"},
+  "item.specimen.black_order_core": {"finish": "mirror_black", "host": "fossil"},
+  "item.specimen.lattice_261": {"finish": "grid_crystal"}
+ }
+}

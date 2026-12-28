@@ -56,10 +56,11 @@ static func carry_capacity_for(level: int = 1, equipment: EquipmentLoadout = nul
 static func carried_weight(inventory: PlayerInventory, equipment: EquipmentLoadout) -> float:
 	var total := inventory.weight() if inventory != null else 0.0
 	if equipment != null:
-		for item_id in equipment.slots.values():
-			var definition := ItemDefinition.load_by_id(str(item_id))
+		for slot in equipment.slots:
+			var definition := ItemDefinition.load_by_id(str(equipment.slots[slot]))
 			if definition != null:
-				total += definition.weight
+				# A Light-frame improvement (2026-12-27, WeaponMods) lightens the worn weapon too.
+				total += definition.weight * (WeaponMods.weight_multiplier(equipment.slot_mods[slot]) if equipment.slot_mods.has(slot) else 1.0)
 	return total
 
 static func stat_multiplier(value: int) -> float:

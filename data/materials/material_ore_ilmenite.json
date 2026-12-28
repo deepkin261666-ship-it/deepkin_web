@@ -1,0 +1,17 @@
+{
+  "id": "material.ore_ilmenite",
+  "display_name": "Ilmenite Lode",
+  "hardness": 3.4,
+  "durability": 70,
+  "drill_effectiveness": 0.65,
+  "visual_id": "ore_ilmenite",
+  "discovery_category": "discovery.category.geology",
+  "geode": {
+    "item": "item.geode.deep",
+    "chance": 0.15
+  },
+  "respawn": {
+    "min_seconds": 720,
+    "max_seconds": 1080
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "item.ore.ilmenite",
+  "display_name": "Cinder Ilmenite",
+  "description": "Heavy black iron-titanium ore with a dull ember sheen, cut from the hot rock deep under the Salt Pit and the Cinder Deep. Too hard for a starter drill to cut quickly; Fuse and Mama Zuri pay well for it.",
+  "visual_id": "visual.resource.ore_ilmenite",
+  "properties": {
+    "stack_size": 25
+  },
+  "weight": 2.0
+}

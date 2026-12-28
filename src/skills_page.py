@@ -3,7 +3,7 @@
 # Every number comes from the synced data (data/items, data/npcs, data/rules/*.gd through combat_math and gdconst):
 # nothing here is hand-typed. The calculator (assets/js/skills.js) runs the same formulas on the JSON this module
 # embeds; check_js() runs it in node at build time and asserts it agrees with the Python below.
-# Improved weapons (WeaponMods) are not released: nothing here mentions them.
+# Improved weapons (0.13.1): a short section from src/improved.py (page_skills adds it); the tables here use plain weapons.
 import json
 import math
 import os

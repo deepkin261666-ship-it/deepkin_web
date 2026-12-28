@@ -12,6 +12,7 @@
     "zone.salt_pit": {"title": "THE SALT PIT", "subtitle": "SURFACE · OPEN-CAST MINE", "objective": "THE HAUL ROAD GOES DOWN FROM THE WEST RIM · CRUSHER EAST · BRINE PANS WEST"},
     "zone.frontier_road_east": {"title": "FRONTIER ROAD", "subtitle": "EAST", "objective": "FOLLOW THE ROAD NORTH TO DUSTLINE · MIND THE WRECKS"},
     "zone.dustline": {"title": "DUSTLINE", "subtitle": "CITY · SAFE", "objective": "MARKET · EXCHANGE · SCRAPPER'S ROW"},
+    "zone.dustline_warrens": {"title": "THE LOWER WARRENS", "subtitle": "DUSTLINE −1 · UNDERCITY MARKET", "objective": "TRADE ON THE PLATFORM · THE DRAIN HUNTS T2 · STAIRS UP TO DUSTLINE"},
     "zone.dragon_lair": {"title": "THE CINDER DEEP", "subtitle": "DRAGON LAIR", "objective": "HUNT PAST THE GATE · CLIMB OUT BY THE LADDER"},
     "zone.castoff_hideout_f1": {"title": "CASTOFF HIDEOUT", "subtitle": "FLOOR 1 · THE YARD", "objective": "LOOKOUTS ON THE BARRICADE · STAIRS DOWN AT THE FAR END"},
     "zone.castoff_hideout_f2": {"title": "CASTOFF HIDEOUT", "subtitle": "FLOOR 2 · THE WORKS", "objective": "GUNNERS HOLD THE SCRAP HALL · STAIRS DOWN PAST IT"},

@@ -16,10 +16,12 @@
         {"item": "item.scrap_component", "sell": 2},
         {"item": "item.ore.hematite", "sell": 3},
         {"item": "item.ore.limonite", "sell": 3},
-        {"item": "item.ore.magnetite", "sell": 5},
+        {"item": "item.ore.magnetite", "sell": 6},
+        {"item": "item.ore.ilmenite", "sell": 11},
         {"item": "item.concentrate.limonite", "sell": 8},
         {"item": "item.concentrate.hematite", "sell": 8},
-        {"item": "item.concentrate.magnetite", "sell": 13}
+        {"item": "item.concentrate.magnetite", "sell": 13},
+        {"item": "item.concentrate.ilmenite", "sell": 27}
       ]
     },
     "npc.underworks_tamsin": {

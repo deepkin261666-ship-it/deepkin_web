@@ -1,0 +1,12 @@
+{
+  "id": "item.tool.vein_cutter_drill",
+  "display_name": "Vein Cutter Drill",
+  "equipment_slot": "tool_special",
+  "sound": "drill",
+  "description": "A re-geared Big Daddy with a hardened crown. Worn in the tool slot. Cuts hard rock (Lumenita, relic alloy, Cinder Ilmenite) at full speed and everything else a little faster. Odo at the outskirts camp builds them.",
+  "visual_id": "visual.tool.vein_cutter_drill",
+  "weight": 7.0,
+  "properties": {
+    "drill_power": 2.0
+  }
+}

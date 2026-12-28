@@ -1,0 +1,129 @@
+{
+  "comment": "Ambient talk for Dustline floor -1, the Lower Warrens (2026-12-27, docs/WORLD.md \"The Lower Warrens\"): the market on the Old Concourse, the platform of the buried station Dustline grew over. Keys are the worker ids placed by tools/author_warrens.py. Trade is live for the three traders in data/shops/dustline_warrens.json; the rooms are not a mechanic (no lodging, no respawn here) and the lines never promise one. The broker gives the Drain bounty (data/quests/quest_warrens_drain.json). \"lines_es\" is the Spanish (rioplatense voseo) copy for the wiki; the game shows \"lines\" only. Lore provisional: docs/design/DUSTLINE.md.",
+  "speakers": {
+    "npc.warrens_rooms_keeper": {
+      "name": "MOTHER OSSA  ·  ROOMS",
+      "lines": [
+        "Full. Always full. The ones who sleep down here don't give the bed back.",
+        "Every curtain's a room. Every room's somebody's whole life. Don't look behind them.",
+        "Used to be the ticket hall's lost property office. Lost property's me now.",
+        "When something opens up I'll put a lamp out. Don't hold your breath; the air's thin enough."
+      ],
+      "lines_es": [
+        "Lleno. Siempre lleno. Los que duermen acá abajo no devuelven la cama.",
+        "Cada cortina es un cuarto. Cada cuarto es la vida entera de alguien. No mires detrás.",
+        "Esto era la oficina de objetos perdidos. Ahora el objeto perdido soy yo.",
+        "Cuando se libere algo pongo una lámpara afuera. No contengas la respiración; el aire ya es bastante finito."
+      ]
+    },
+    "npc.warrens_fence": {
+      "name": "KOBI  ·  THE FENCE",
+      "lines": [
+        "Scrap, servos, rust from the Drain. I buy what the Exchange won't touch, at prices the Exchange would.",
+        "Hard rounds, a little dearer than upstairs. You're paying for the stairs.",
+        "Relics? Lumen stone? Not here, friend. Those have owners upstairs, and owners have guns.",
+        "The seep at the back of the Drain sweats ferrous rock. Bring me a sample, I'll pay what the tinker pays.",
+        "Everything has a price. Mine's just closer to the floor."
+      ],
+      "lines_es": [
+        "Chatarra, servos, óxido del Drain. Compro lo que el Exchange no toca, a los precios que pagaría el Exchange.",
+        "Balas endurecidas, un poco más caras que arriba. Estás pagando la escalera.",
+        "¿Reliquias? ¿Lumenita? Acá no, amigo. Esas tienen dueños arriba, y los dueños tienen armas.",
+        "La filtración del fondo del Drain suda roca ferrosa. Traeme una muestra y te pago lo que paga el tinker.",
+        "Todo tiene precio. El mío nomás está más cerca del piso."
+      ]
+    },
+    "npc.warrens_cook": {
+      "name": "OLD TAM  ·  BROTH",
+      "lines": [
+        "Broth's free if you don't ask what's in it. The pies cost seven.",
+        "I served the last train out of here. Tea, two sugars. Nobody's come back for the change.",
+        "Pies are a Metal dearer than Rhea's. Rhea doesn't carry them down forty steps.",
+        "Sit. Eat. The Drain will still be there, and so will the things in it."
+      ],
+      "lines_es": [
+        "El caldo es gratis si no preguntás qué tiene. Las empanadas, siete.",
+        "Le serví al último tren que salió de acá. Té, dos de azúcar. Nadie volvió por el vuelto.",
+        "Las empanadas salen un Metal más que las de Rhea. Rhea no las baja cuarenta escalones.",
+        "Sentate. Comé. El Drain va a seguir ahí, y lo que vive adentro también."
+      ]
+    },
+    "npc.warrens_medic": {
+      "name": "DOC VELL  ·  MEDIC",
+      "lines": [
+        "Capsules. Twenty-eight. I don't ask how you got hurt and you don't ask where I got them.",
+        "Brood bites go bad fast. Patch them before you climb, not after.",
+        "Used to stitch train crews. Now it's whatever crawls out of the Drain. The crews complained more.",
+        "No beds, no promises. Capsules and a clean needle; that's the whole clinic."
+      ],
+      "lines_es": [
+        "Cápsulas. Veintiocho. Yo no pregunto cómo te lastimaste y vos no preguntás de dónde las saqué.",
+        "Las mordidas de Brood se infectan rápido. Curate antes de subir, no después.",
+        "Antes cosía a las tripulaciones de los trenes. Ahora, lo que sale arrastrándose del Drain. Las tripulaciones se quejaban más.",
+        "Sin camas, sin promesas. Cápsulas y una aguja limpia; esa es toda la clínica."
+      ]
+    },
+    "npc.warrens_broker": {
+      "name": "WHISPER  ·  RUMOURS",
+      "lines": [
+        "The North Line ran to Relay Nine. Welded shut before you were born. Something on the other side still knocks.",
+        "West Line goes under the Sump, all the way to Ironhaven, they say. They say a lot.",
+        "There's a hatch past the Drain marked UNDERGRID. Nobody's opened it. Nobody who talks, anyway.",
+        "The Exchange hall upstairs? That was the booking hall. The whole city's a station that forgot to leave.",
+        "Rumours are cheap. True ones cost extra. Today they're all cheap."
+      ],
+      "lines_es": [
+        "La North Line iba a Relay Nine. La soldaron antes de que nacieras. Algo del otro lado todavía golpea.",
+        "La West Line pasa por debajo del Sump, hasta Ironhaven, dicen. Dicen muchas cosas.",
+        "Pasando el Drain hay una escotilla que dice UNDERGRID. Nadie la abrió. Nadie que hable, por lo menos.",
+        "¿El hall del Exchange, arriba? Era la boletería. La ciudad entera es una estación que se olvidó de irse.",
+        "Los rumores son baratos. Los ciertos salen más. Hoy son todos baratos."
+      ]
+    },
+    "npc.warrens_drain_warden": {
+      "name": "GATE-KEEPER BRAND  ·  THE DRAIN",
+      "lines": [
+        "Brood nests in the culvert, Red Mandibles past the bend. Shut the gate behind you.",
+        "Market pays me to keep them on that side. Whisper pays for every one you put down.",
+        "Water's knee-deep at the back and the lamps are older than me. Keep your eyes low.",
+        "The hatch at the far end stays shut. That's not a rumour, that's an order."
+      ],
+      "lines_es": [
+        "Los Brood anidan en la alcantarilla; los Red Mandibles, pasando la curva. Cerrá el portón al pasar.",
+        "El mercado me paga para que se queden de ese lado. Whisper paga por cada uno que bajes.",
+        "Al fondo el agua llega a la rodilla y las lámparas son más viejas que yo. Mirá para abajo.",
+        "La escotilla del fondo se queda cerrada. Eso no es un rumor, es una orden."
+      ]
+    },
+    "npc.warrens_dweller_a": {
+      "name": "TRACK DWELLER",
+      "lines": [
+        "I live on the north track. Rent's free until a train comes.",
+        "Keep off the bedrolls. Keep off the fire unless you brought something to burn.",
+        "The robot sweeps the same rails every night. Nobody told it the trains stopped.",
+      "Down the Drain the Brood breed faster than the bounty pays. Whisper knows. Whisper always knows."
+      ],
+      "lines_es": [
+        "Vivo en la vía norte. El alquiler es gratis hasta que pase un tren.",
+        "No pises los colchones. No te acerques al fuego si no trajiste algo para quemar.",
+        "El robot barre los mismos rieles todas las noches. Nadie le avisó que los trenes pararon.",
+      "Allá en el Drain los Brood se reproducen más rápido de lo que paga la recompensa. Whisper sabe. Whisper siempre sabe."
+      ]
+    },
+    "npc.warrens_dweller_b": {
+      "name": "PLATFORM DRIFTER",
+      "lines": [
+        "Departure board says CANCELLED. Been saying it for forty years. I still check.",
+        "Upstairs they've got the sun and the Exchange. Down here we've got neither. Even trade.",
+        "Ask Whisper about the North Line. Then don't sleep near it.",
+      "Kobi buys anything with metal in it. Including, once, my boot. I was still wearing it."
+      ],
+      "lines_es": [
+        "El tablero de salidas dice CANCELADO. Lo dice hace cuarenta años. Igual lo miro.",
+        "Arriba tienen el sol y el Exchange. Acá abajo no tenemos ninguno de los dos. Trato justo.",
+        "Preguntale a Whisper por la North Line. Después no duermas cerca.",
+      "Kobi te compra cualquier cosa que tenga metal. Una vez me compró la bota. Yo la tenía puesta."
+      ]
+    }
+  }
+}

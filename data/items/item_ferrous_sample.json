@@ -3,5 +3,8 @@
   "display_name": "Ferrous Sample",
   "description": "A dense ore sample recovered from the breach strata.",
   "visual_id": "visual.resource.ferrous_sample",
-  "properties": {}
+  "properties": {
+    "stack_size": 25
+  },
+  "weight": 1.0
 }

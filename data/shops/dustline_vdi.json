@@ -1,10 +1,11 @@
 {
-  "comment": "The VDI agent (2026-10-15, Phase 7, docs/EXCAVATIONS.md): Vantage Deep Industries sells the Expedition Service in every city (Dustline first). Price per decision 7 (provisional). The first one is free through the tutorial contract (data/quests/quest_vdi_expedition.json).",
+  "comment": "The VDI agent (2026-10-15, Phase 7, docs/EXCAVATIONS.md): Vantage Deep Industries sells the Expedition Service in every city (Dustline first). Price per decision 7 (provisional). The first one is free through the tutorial contract (data/quests/quest_vdi_expedition.json). 2026-12-27 (mineral balance, docs/ECONOMY.md): the agent buys Relic Fragments at 55 for the company's archive.",
   "shops": {
     "npc.dustline_vdi_agent": {
       "bank": true,
       "goods": [
-        {"item": "item.service.expedition_service", "buy": 10000}
+        {"item": "item.service.expedition_service", "buy": 10000},
+        {"item": "item.relic_fragment", "sell": 55}
       ]
     }
   }

@@ -1,6 +1,7 @@
 """What's new / Novedades (2026-12-25): release notes for the players, EN + ES (voseo).
 
-One entry per release, newest first. Today there is one: 0.13.0 (2026-12-27), which also holds what 0.11.0 and 0.12.0
+One entry per release, newest first: 0.13.1 (2026-12-28, the Lower Warrens, improved weapons, mineral balance, the
+house radio and records) and 0.13.0 (2026-12-27), which also holds what 0.11.0 and 0.12.0
 brought (merged at the owner's request on 2026-12-27; headline and the first six cards in the owner's order). The 0.10.1 entry and the *Coming next* block were removed on 2026-12-26. Adding a release = adding an entry at the top of RELEASES; the home
 page card reads RELEASES[0] (its optional "cover" media, else its first card with a capture). Player-facing only: what
 you can do now, in short sentences; no engineering detail, no protocol or save numbers.
@@ -22,6 +23,69 @@ from i18n import L
 
 
 RELEASES = [
+    {
+        "id": "v0-13-1",
+        "version": "0.13.1",
+        "date": "2026-12-28",
+        "when": L("28 December 2026", "28 de diciembre de 2026"),
+        "headline": L("Go down: the Lower Warrens, rare drops are in, ore with weight, a radio at home and the Scarp–Sump road.",
+                      "Bajá, papacho: los Lower Warrens, llegaron los drops raros, mineral que pesa, radio en casa y el camino Scarp–Sump."),
+        "cover": ("shot", "shots/world_scarp"),
+        "lead": L("A market under the city, better weapons from tough creatures, mining that rewards going deeper and two new things to use in your house. Update your game: the old version cannot join.",
+                  "Un mercado bajo la ciudad, armas mejores de criaturas duras, minería que premia bajar más hondo y dos cosas nuevas para usar en tu casa. Actualizá el juego: la versión vieja no entra."),
+        "cards": [
+            {
+                "media": ("term", ["STAIRS DOWN · THE LOWER WARRENS", "OLD CONCOURSE · PLATFORM 1", "ROOMS · THE FENCE · BROTH", "MEDIC · RUMOURS · THE DRAIN"]),
+                "wide": True,
+                "title": L("The Lower Warrens", "Los Lower Warrens"),
+                "text": L("Stairs off Dustline's Gate Road go down to the old station platform under the city. Kobi the fence buys scrap, servos and ore and sells rounds, Old Tam sells empanadas, Doc Vell sells capsules, Mother Ossa's rooms are full and Whisper sells rumours. Behind Brand's gate is the Drain: Brood and Red Mandibles, and Whisper's bounty THE DRAIN pays a drive every 20 hours. The West Line, the North Line and the Undergrid hatch are sealed.",
+                          "Una escalera desde la Gate Road de Dustline baja al andén de la vieja estación bajo la ciudad. Kobi, el reducidor, compra chatarra, servos y mineral y vende balas; el viejo Tam vende empanadas, Doc Vell vende cápsulas, los cuartos de Mother Ossa están llenos y Whisper vende rumores. Detrás del portón de Brand está el Drain: Brood y Red Mandibles, y la recompensa de Whisper, THE DRAIN, paga un drive cada 20 horas. La West Line, la North Line y la escotilla del Undergrid están selladas."),
+                "link": ("wiki/zone-dustline-warrens.html", L("The Lower Warrens", "Los Lower Warrens")),
+            },
+            {
+                "media": ("term", ["> LOOT · ELITE KILL", "IMPROVED ×2", "SERRATED STRATA KATANA OF REACH", "SELL? · KEEP / SELL"]),
+                "title": L("Rare drops are in", "Llegaron los drops raros"),
+                "text": L("Creatures of hunting tier T3 and up can drop a better weapon: 10% of a normal creature's weapon drops, 30% of an elite's, 50% of a boss's, 75% of a rare spawn's, plus a small extra roll on every kill. One improvement, or two (one time in four), from ten: Honed, Tuned, Long, Serrated and more. At most halfway to the next tier. The item card shows the real numbers, traders pay ×1.5 or ×2 and ask before you sell, and machines don't bleed.",
+                          "Las criaturas de rango de caza T3 para arriba pueden soltar un arma mejor: el 10% de las armas que suelta una común, el 30% de las de un élite, el 50% de las de un jefe, el 75% de las de una aparición rara, más una tirada chica extra en cada muerte. Una mejora, o dos (una vez de cada cuatro), entre diez: Honed, Tuned, Long, Serrated y más. Como mucho, a mitad de camino del rango siguiente. La tarjeta del objeto muestra los números reales, los comerciantes pagan ×1,5 o ×2 y preguntan antes de vender, y las máquinas no sangran."),
+                "link": ("wiki/improved-weapons.html", L("Improved weapons", "Armas mejoradas")),
+            },
+            {
+                "media": ("icon", "item.ore.ilmenite"),
+                "title": L("Mining that goes deeper", "Minería que baja más hondo"),
+                "text": L("Ore weighs now (1.5–2 kg a lump, 25 to a stack): bring a bike. Cinder Ilmenite, a new tier-4 ore, waits in the Cinder Deep, Haul East, the Old Workings and the Bore Foot: $11 raw, $27 as concentrate. Lumenita moved deeper. Hard rock wants Odo's Vein Cutter ($950); the starter drill still cuts it, slowly. Vesko buys Lumenita, the VDI agent buys Relic Fragments, and what a face drops is yours for 15 s.",
+                          "Ahora el mineral pesa (1,5 a 2 kg por terrón, 25 por pila): traé una moto. Cinder Ilmenite, un mineral nuevo de rango 4, espera en The Cinder Deep, Haul East, las Old Workings y el Bore Foot: $11 en bruto, $27 como concentrado. La Lumenita se fue más abajo. La roca dura pide el Vein Cutter de Odo ($950); el taladro inicial igual la corta, despacio. Vesko compra Lumenita, el agente de VDI compra Relic Fragments, y lo que suelta una veta es tuyo por 15 s."),
+                "link": ("wiki/geology.html", L("Rocks and drill power", "Rocas y potencia de taladro")),
+            },
+            {
+                "media": ("term", ["VDI-80 · OPERATOR RECORDS", "RECORDS · ARCHIVE", "★ BOSSES DEFEATED", "OLD SET · ROOM RADIO"]),
+                "title": L("A radio and your records at home", "Radio y registros en casa"),
+                "text": L("The old set on your bench is a radio now: Dustline's stations plus Rust FM and the Outpost PA, playing while you stay. The old terminal in the corner keeps your records: every creature you have killed, bosses, your deepest point, the level doors you passed, your specimens and quests, and every log you have read, ready to read again.",
+                          "El aparato viejo de tu banco ahora es una radio: las estaciones de Dustline más Rust FM y el PA del Outpost, sonando mientras te quedes. La terminal vieja del rincón guarda tus registros: cada criatura que mataste, los jefes, tu punto más profundo, las puertas de nivel que pasaste, tus especímenes y misiones, y cada registro que leíste, listo para releer."),
+                "link": ("wiki/houses.html#radio-records", L("Your house", "Tu casa")),
+            },
+            {
+                "media": ("term", ["SKILLS · K", "PERK · IN HAND", "YOUR BEST DPS", "SKILL 20 → TIER III"]),
+                "title": L("Skills in numbers", "Habilidades en números"),
+                "text": L("Tap a skill on the K screen for its card: the damage your level adds, the perk in numbers, what the weapon in your hand hits and how many hits each hunting tier takes, your best DPS, and the time to your next level and next tier of weapons.",
+                          "Tocá una habilidad en la pantalla K para ver su tarjeta: el daño que suma tu nivel, la ventaja en números, cuánto pega el arma que tenés en la mano y cuántos golpes pide cada rango de caza, tu mejor DPS y el tiempo hasta tu próximo nivel y tu próximo rango de armas."),
+                "link": ("wiki/skills.html", L("Skills & powers", "Habilidades y poderes")),
+            },
+            {
+                "media": ("shot", "shots/world_floodlands"),
+                "title": L("A road and real water", "Un camino y agua de verdad"),
+                "text": L("A trail now joins the Scarp and the Sump, under a rope bridge. The Floodlands' lagoons are open water, with lit stilt camps and an island hamlet across them. The Outpost, the Threshold, the Shallows, the Castoff Hideout and the Pump Works got lamps, belts and pipes, and stair pits got kerbs and railings.",
+                          "Un sendero ahora une el Scarp con el Sump, bajo un puente colgante. Las lagunas de los Floodlands son agua abierta, con campamentos sobre pilotes iluminados y un caserío en una isla del otro lado. El Outpost, The Threshold, The Shallows, el escondite Castoff y The Pump Works tienen lámparas, cintas y caños, y los pozos de escalera tienen cordón y baranda."),
+                "link": ("world.html#map", L("World map", "Mapa del mundo")),
+            },
+            {
+                "media": ("icon", "item.weapon.arc_emitter"),
+                "title": L("Sound and fixes", "Sonido y arreglos"),
+                "text": L("The Relay Carbine zaps like a railgun and the Arc Emitter has a heavier arc. Geology finds got new finishes. The two chalked faces by the Threshold lift grow back fast for newcomers on Fresh Boots and at the usual pace for everyone else. Your house desk plate can be picked again.",
+                          "La Relay Carbine suena como un cañón de riel y el Arc Emitter tiene un arco más pesado. Los hallazgos de geología tienen terminaciones nuevas. Las dos vetas marcadas con tiza junto al elevador de The Threshold vuelven rápido para los recién llegados en Fresh Boots y al ritmo de siempre para los demás. La placa sobre el escritorio de tu casa se puede volver a elegir."),
+                "link": None,
+            },
+        ],
+    },
     {
         "id": "v0-13-0",
         "version": "0.13.0",
@@ -74,7 +138,7 @@ RELEASES = [
                 "title": L("Rare drops", "Drops raros"),
                 "text": L("Coming in the next update. Tough monsters, elites and bosses will sometimes drop a better weapon: one or two improvements, like more damage, speed, range or bleed. Gold marks on the icon show it. A lucky drop can beat anything in the shops.",
                           "Llega en la próxima actualización. Los monstruos duros, los élites y los jefes a veces van a soltar un arma mejor: una o dos mejoras, como más daño, velocidad, alcance o sangrado. Lo marcan unos puntos dorados en el ícono. Un drop con suerte le gana a cualquier arma de tienda."),
-                "link": None,
+                "link": ("wiki/improved-weapons.html", L("Out in 0.13.1", "Ya en 0.13.1")),
             },
             {
                 "media": ("shot", "shots/combat_aim_desktop"),

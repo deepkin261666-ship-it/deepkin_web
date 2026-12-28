@@ -1,5 +1,5 @@
 {
-  "comment": "Dustline outskirts camp traders (2026-10-13, NEXT_SESSION 3f; docs/design/DUSTLINE.md \"Outskirts camp\"). Same format as dustline.json (ShopCatalog). Camp prices are a little above the city's: travellers pay for not walking in. 2026-10-24: the tinker sells the junk Rattler Saw beside the gas cans that run it. Provisional balance.",
+  "comment": "Dustline outskirts camp traders (2026-10-13, NEXT_SESSION 3f; docs/design/DUSTLINE.md \"Outskirts camp\"). Same format as dustline.json (ShopCatalog). Camp prices are a little above the city's: travellers pay for not walking in. 2026-10-24: the tinker sells the junk Rattler Saw beside the gas cans that run it. 2026-12-27 (mineral balance, docs/ECONOMY.md \"Ore prices by tier\"): raw ore pays by the tier it is mined in (data/geology/geology.json ore_value_by_tier); the tinker builds the Vein Cutter, the drill for hard rock. Provisional balance.",
   "shops": {
     "npc.dustline_camp_tinker": {
       "bank": true,
@@ -7,7 +7,8 @@
         {"item": "item.fuel.gas_can", "buy": 32, "sell": 10, "stock": 6},
         {"item": "item.weapon.foundry_rattler_saw", "buy": 110, "sell": 27, "stock": 3},
         {"item": "item.component.servo_core", "buy": 45, "sell": 15, "stock": 4},
-        {"item": "item.ferrous_sample", "sell": 4}
+        {"item": "item.ferrous_sample", "sell": 4},
+        {"item": "item.tool.vein_cutter_drill", "buy": 950, "sell": 237}
       ]
     },
     "npc.dustline_camp_matriarch": {
@@ -15,10 +16,12 @@
       "goods": [
         {"item": "item.ore.hematite", "sell": 3},
         {"item": "item.ore.limonite", "sell": 3},
-        {"item": "item.ore.magnetite", "sell": 5},
+        {"item": "item.ore.magnetite", "sell": 6},
+        {"item": "item.ore.ilmenite", "sell": 11},
         {"item": "item.concentrate.limonite", "sell": 8},
         {"item": "item.concentrate.hematite", "sell": 8},
         {"item": "item.concentrate.magnetite", "sell": 13},
+        {"item": "item.concentrate.ilmenite", "sell": 27},
         {"item": "item.ammunition.field_round", "buy": 4, "sell": 1, "stock": 60}
       ]
     }

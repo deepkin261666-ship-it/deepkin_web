@@ -1,5 +1,5 @@
 {
-  "comment": "Player houses (2026-10-15, Phase 6, docs/INTERIORS.md \"The Dustline house\"). A house is a private first-person interior: \"zone\" is the instanced interior zone (floor key \"interior\" with \"instance\": \"owner\"), \"door\" the passage in the city that only its owner may take. \"upgrades\": what the house agent installs (prices in data/shops, \"property\"). \"mounts\": wall slots where the owner hangs items from the cargo (position = the slot centre in metres local to the zone's anchor, yaw = degrees the slot faces into the room, 0 = toward +Z); mounted items stay the owner's and come back with TAKE.",
+  "comment": "Player houses (2026-10-15, Phase 6, docs/INTERIORS.md \"The Dustline house\"). A house is a private first-person interior: \"zone\" is the instanced interior zone (floor key \"interior\" with \"instance\": \"owner\"), \"door\" the passage in the city that only its owner may take. \"upgrades\": what the house agent installs (prices in data/shops, \"property\"). \"mounts\": wall slots where the owner hangs items from the cargo (position = the slot centre in metres local to the zone's anchor, yaw = degrees the slot faces into the room, 0 = toward +Z); mounted items stay the owner's and come back with TAKE. \"fixtures\" (2026-12-27, docs/INTERIORS.md \"The house radio\" / \"The old terminal\"): things used in place, one per kind: \"radio\" (the old set on the workbench; a client-side tuner that grants nothing; \"aerial\" = stations its roof aerial pulls in on top of what Dustline hears) and \"records\" (the old CRT in the office corner: the owner's records and log archive, served by the server to the owner within reach). position = the point the crosshair uses, metres local to the zone's anchor.",
   "houses": {
     "house.dustline": {
       "name": "Dustline Container Apartment",
@@ -15,6 +15,10 @@
         {"id": "mount.dustline.end_b", "label": "Hook · end wall right", "position": [1.55, 1.55, -3.93], "yaw": 0.0},
         {"id": "mount.dustline.back_a", "label": "Shelf · by the bed", "position": [1.0, 1.55, 3.28], "yaw": 180.0},
         {"id": "mount.dustline.back_b", "label": "Shelf · by the light", "position": [2.1, 1.55, 3.28], "yaw": 180.0}
+      ],
+      "fixtures": [
+        {"id": "fixture.dustline.radio", "kind": "radio", "label": "Radio", "position": [0.52, 1.07, 2.95], "aerial": ["radio.rust_fm", "radio.outpost_pa"]},
+        {"id": "fixture.dustline.old_terminal", "kind": "records", "label": "Old terminal", "position": [2.25, 1.05, -1.84]}
       ]
     }
   }

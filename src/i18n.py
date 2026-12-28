@@ -246,8 +246,9 @@ ITEM_EN_FALLBACK = {
 FOUND_IN = {
     "item.ore.limonite": L("Limonite seams in The Shallows and The Scarp", "Vetas de limonita en The Shallows y The Scarp"),
     "item.ore.hematite": L("Hematite veins in The Shallows and The Deep Survey", "Vetas de hematita en The Shallows y The Deep Survey"),
-    "item.ore.magnetite": L("Magnetite lodes in The Deep Survey and the Saltpan dig C-7", "Filones de magnetita en The Deep Survey y la excavación C-7 del Saltpan"),
-    "item.mineral.lumenita": L("Lumenita clusters near The Keystone and in The Deep Survey", "Cúmulos de lumenita cerca de The Keystone y en The Deep Survey"),
+    "item.ore.magnetite": L("Magnetite lodes in The Deep Survey, the Saltpan dig C-7, the Salt Pit and its Old Workings, and C-3", "Filones de magnetita en The Deep Survey, la excavación C-7 del Saltpan, el Salt Pit y sus Old Workings, y C-3"),
+    "item.ore.ilmenite": L("Ilmenite lodes in The Cinder Deep, the Salt Pit's Old Workings and Haul East, and the C-3 Bore Foot", "Filones de ilmenita en The Cinder Deep, las Old Workings y Haul East del Salt Pit, y el Bore Foot de C-3"),
+    "item.mineral.lumenita": L("Lumenita clusters in The Deep Survey, The Cinder Deep, the Old Workings and C-3; one is left near The Keystone", "Cúmulos de lumenita en The Deep Survey, The Cinder Deep, las Old Workings y C-3; queda uno cerca de The Keystone"),
     "item.ferrous_sample": L("Loose on the floor of The Shallows", "Sueltas en el suelo de The Shallows"),
     "item.relic_fragment": L("Convoy salvage in The Saltpan", "Restos del convoy en The Saltpan"),
     "item.scrap_component": L("Dropped by every creature · convoy wrecks in The Saltpan and on Frontier Road", "Lo suelta toda criatura · restos de convoyes en The Saltpan y en Frontier Road"),
@@ -257,6 +258,7 @@ MATERIAL_NAMES_ES = {
     "material.soft_rock": "Roca blanda", "material.basalt": "Basalto", "material.ore_limonite": "Veta de limonita",
     "material.ore_hematite": "Veta de hematita", "material.ore_magnetite": "Filón de magnetita",
     "material.lumenita": "Cúmulo de lumenita", "material.reinforced_relic": "Material reliquia reforzado",
+    "material.ore_ilmenite": "Filón de ilmenita",
 }
 
 FACTION = {

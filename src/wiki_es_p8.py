@@ -1,6 +1,10 @@
 # Textos en español (voseo rioplatense) para el contenido de las Fases 1-7 del juego (2026-10-23, Fase 8 del sitio).
 # Se fusionan sobre ITEM_ES / MOB_ES / FACTION_ES / QUEST_ES en wiki.py. Mismo formato que esos diccionarios.
 ITEM_ES_P8 = {
+    # 0.13.1: the tier-4 ore, its concentrate and the Vein Cutter (mineral balance).
+    "item.ore.ilmenite": "Mineral pesado de hierro y titanio, negro, con un brillo apagado de brasa, cortado de la roca caliente bien abajo del Salt Pit y de The Cinder Deep. Demasiado duro para que un taladro de arranque lo corte rápido; Fuse y Mama Zuri lo pagan bien.",
+    "item.concentrate.ilmenite": "Ilmenita limpia de su roca madre: granos negros y densos con un destello cobrizo caliente. El concentrado más rico del banco. Lo compran Vesko, Mama Zuri y Fuse.",
+    "item.tool.vein_cutter_drill": "Un Big Daddy con otros engranajes y una corona endurecida. Va en la ranura de herramienta. Corta roca dura (Lumenita, aleación reliquia, Cinder Ilmenite) a velocidad completa y todo lo demás un poco más rápido. Los arma Odo, en el campamento de las afueras.",
     # 0.13.0: the Fresh Boots keepsake.
     "item.keepsake.brannock_lantern_tag": "Una chapita de bronce gastada, con el sello SHAFT 3 · B. El viejo Brannock la tuvo colgada de su lámpara treinta años y le da una a cada recién llegado que vuelve de su primer turno. No hace nada. Nadie vende la suya.",
     # 0.10.0 (2026-12-26): operadores sin clase; chips de poder, equipo nuevo y el revólver inicial.
@@ -398,6 +402,10 @@ QUEST_ES_P8 = {
     "quest.contract_brine": {
         "kill": "Matá al Pit Wyrm en las Old Workings, detrás del ADIT 1",
         "redeem": "Cobrá tu pago con Lister en el tablero de contratos",
+    },
+    "quest.bounty_warrens_drain": {
+        "cull": "Matá Brood o Red Mandibles en el Drain, detrás del mercado de los Lower Warrens",
+        "redeem": "Cobrá la colecta con Whisper en el puesto RUMOURS",
     },
     "quest.contract_warlord": {
         "kill": "Matá al Warlord, en el piso 4 del escondite Castoff",

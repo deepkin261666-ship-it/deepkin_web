@@ -1,0 +1,29 @@
+{
+  "comment": "The Lower Warrens' traders (2026-12-27, Dustline floor -1, docs/ECONOMY.md \"Trading\" and docs/WORLD.md \"The Lower Warrens\"). Same format as dustline.json (ShopCatalog). The fence buys scrap, servos and raw ore at the city's prices (raw ore by tier, data/geology/geology.json) and sells rounds a little above Dustline's; it buys no Relic Fragments and no Lumenita (one buyer each, upstairs). Medic and cook charge the stairs: a few Metal over the city. Provisional balance.",
+  "shops": {
+    "npc.warrens_fence": {
+      "bank": true,
+      "goods": [
+        {"item": "item.scrap_component", "sell": 2},
+        {"item": "item.component.servo_core", "sell": 15},
+        {"item": "item.ferrous_sample", "sell": 4},
+        {"item": "item.ore.limonite", "sell": 3},
+        {"item": "item.ore.hematite", "sell": 3},
+        {"item": "item.ammunition.field_round", "buy": 4, "sell": 1, "stock": 80},
+        {"item": "item.ammunition.hardened_round", "buy": 7, "sell": 2, "stock": 60}
+      ]
+    },
+    "npc.warrens_medic": {
+      "bank": true,
+      "goods": [
+        {"item": "item.consumable.health_capsule", "buy": 28, "stock": 12}
+      ]
+    },
+    "npc.warrens_cook": {
+      "bank": true,
+      "goods": [
+        {"item": "item.food.empanada", "buy": 7, "sell": 2, "stock": 30}
+      ]
+    }
+  }
+}

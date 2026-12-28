@@ -1830,14 +1830,14 @@ def page_manual(lang):
       <p>{'Ore and Lumenita faces grow back a few minutes after they break (Lumenita and relic faces take longer). Gates and sealed walls stay open.' if en
       else 'Las vetas de mineral y de Lumenita vuelven a crecer unos minutos después de romperse (las de Lumenita y reliquia tardan más). Los portones y muros sellados quedan abiertos.'}</p>
       <a class="textlink" href="wiki/geology.html#regrowth">{'Regrowth times' if en else 'Tiempos de regeneración'} {svg('arrow')}</a></div>
-  <div class="panel"><p>{'Every material has hardness, durability and a drill effectiveness. Soft rock gives way at once; reinforced relic material fights back.' if en
-      else 'Cada material tiene dureza, durabilidad y eficacia de perforación. La roca blanda cede enseguida; el material reliquia reforzado se resiste.'}</p>
+  <div class="panel"><p>{'Every material has hardness, durability and a drill effectiveness. Soft rock gives way at once; reinforced relic material fights back. Hard rock (Lumenita, relic material, Cinder Ilmenite) wants a stronger drill, the Vein Cutter: the Big Daddy still cuts it, at about a third of the speed. For 15 s only you and your party can pick up what a face drops.' if en
+      else 'Cada material tiene dureza, durabilidad y eficacia de perforación. La roca blanda cede enseguida; el material reliquia reforzado se resiste. La roca dura (Lumenita, material reliquia, Cinder Ilmenite) pide un taladro más fuerte, el Vein Cutter: el Big Daddy igual la corta, a un tercio de la velocidad más o menos. Lo que suelta una veta es tuyo y de tu grupo por 15 s.'}</p>
       <a class="textlink" href="resources.html#rock">{'See the rock table' if en else 'Ver la tabla de rocas'} {svg('arrow')}</a></div>
 </div>
 
 {section_title('carry', 'Logistics' if en else 'Logística', 'Carry weight' if en else 'Peso de carga')}
-<div class="panel"><p>{f'Everything has weight: what you wear and what you haul. Every operator starts with {num(int(ob["carry"]), lang)} kg of carry and gains {num(ob["carry_lvl"], lang)} per level. A backpack adds 20 cells that travel with it and +15 kg; the Hauler Frame carries more and slows you down. Drop the pack, and everything in it stays with the pack.' if en
-     else f'Todo pesa: lo que vestís y lo que acarreás. Todo operador arranca con {num(int(ob["carry"]), lang)} kg de carga y suma {num(ob["carry_lvl"], lang)} por nivel. Una mochila suma 20 celdas que viajan con ella y +15 kg; el Hauler Frame carga más y te frena. Si soltás la mochila, todo lo que tiene se queda con ella.'}</p></div>
+<div class="panel"><p>{f'Everything has weight: what you wear and what you haul. Every operator starts with {num(int(ob["carry"]), lang)} kg of carry and gains {num(ob["carry_lvl"], lang)} per level. A backpack adds 20 cells that travel with it and +15 kg; the Hauler Frame carries more and slows you down. Drop the pack, and everything in it stays with the pack. Ore is heavy (1.5–2 kg a lump, 25 to a cell): haul it in bulk on a bike.' if en
+     else f'Todo pesa: lo que vestís y lo que acarreás. Todo operador arranca con {num(int(ob["carry"]), lang)} kg de carga y suma {num(ob["carry_lvl"], lang)} por nivel. Una mochila suma 20 celdas que viajan con ella y +15 kg; el Hauler Frame carga más y te frena. Si soltás la mochila, todo lo que tiene se queda con ella. El mineral pesa (1,5 a 2 kg por terrón, 25 por celda): para mover mucho, usá una moto.'}</p></div>
 
 
 {section_title('touch', 'Phones & tablets' if en else 'Teléfonos y tablets', 'Playing on touch' if en else 'Jugar en pantalla táctil')}
@@ -1943,6 +1943,11 @@ SYNC_FILES = {
     # Hunting tiers and level doors (0.13.0): the T badge on creatures and zones, "Requires level N" on gated passages.
     "data/progression/hunt_tiers.json": "progression/hunt_tiers.json",
     "data/world/level_gates.json": "world/level_gates.json",
+    # Improved weapons and drill power (0.13.1): the improvements, who drops them (wiki improved-weapons page), and the
+    # drill-power rule (material pages: power needed, seconds to break with each drill).
+    "data/loot/weapon_mods.json": "loot/weapon_mods.json",
+    "data/loot/improved_weapons.json": "loot/improved_weapons.json",
+    "shared/gameplay/drill_system.gd": "rules/drill_system.gd",
 }
 # Tiendas, casas y plantillas de excavacion (Fases 3-7, 2026-10-23): los lee el wiki (comercio, casas, excavaciones).
 SYNC_DIRS = {"data/world/sets": "world/sets", "data/dialog": "dialog", "data/quests": "quests",

@@ -1944,7 +1944,7 @@
        1.5
       ]
      },
-     "respawn": {
+     "newcomer_respawn": {
       "min_seconds": 60,
       "max_seconds": 120
      }
@@ -1971,7 +1971,7 @@
        1.4
       ]
      },
-     "respawn": {
+     "newcomer_respawn": {
       "min_seconds": 60,
       "max_seconds": 120
      }
@@ -2508,7 +2508,7 @@
      "rotation": 0.0,
      "yield": {
       "item_id": "item.ferrous_sample",
-      "quantity": 3,
+      "quantity": 2,
       "offset": [
        0.0,
        -1.4
@@ -2605,33 +2605,17 @@
        0.0,
        1.4
       ]
-     }
-    },
-    {
-     "entity_id": 99,
-     "content_id": "material.lumenita",
-     "position": [
-      53.01,
-      0.7,
-      109.42
-     ],
-     "size": [
-      1.6,
-      1.4,
-      1.0
-     ],
-     "rotation": -1.964,
-     "yield": {
-      "item_id": "item.mineral.lumenita",
-      "quantity": 1,
-      "offset": [
-       1.29,
-       0.54
-      ]
+     },
+     "respawn": {
+      "min_seconds": 1800,
+      "max_seconds": 2700
      }
     }
    ],
-   "set": "res://data/world/sets/shallows.json"
+   "set": "res://data/world/sets/shallows.json",
+   "extra_sets": [
+    "res://data/world/sets/visual_pass_shallows.json"
+   ]
   },
   {
    "zone_id": "zone.excavation_c3",
@@ -2989,8 +2973,8 @@
      {
       "name": "deep_c3_survey_shaft",
       "center": [
-       32.0,
-       -4.5
+       33.41,
+       -3.09
       ],
       "size": [
        2.8000000000000003,
@@ -3556,6 +3540,28 @@
        ]
       ],
       "width": 9.0
+     },
+     {
+      "name": "scarp_sump",
+      "points": [
+       [
+        -3.54,
+        -16.26
+       ],
+       [
+        -2.83,
+        -28.28
+       ],
+       [
+        0.0,
+        -29.01
+       ],
+       [
+        0.0,
+        -43.52
+       ]
+      ],
+      "width": 9.0
      }
     ],
     "wet": [],
@@ -3649,6 +3655,28 @@
        [
         -39.99,
         -4.0
+       ]
+      ],
+      "width": 3.6
+     },
+     {
+      "name": "scarp_sump",
+      "points": [
+       [
+        -3.54,
+        -16.26
+       ],
+       [
+        -2.83,
+        -28.28
+       ],
+       [
+        0.0,
+        -33.01
+       ],
+       [
+        0.0,
+        -40.01
        ]
       ],
       "width": 3.6
@@ -4221,7 +4249,8 @@
    },
    "links": "res://data/world/sets/links_surface_scarp.json",
    "extra_sets": [
-    "res://data/world/sets/c3_site_scarp_trail.json"
+    "res://data/world/sets/c3_site_scarp_trail.json",
+    "res://data/world/sets/map_match_scarp.json"
    ]
   },
   {
@@ -5572,7 +5601,8 @@
    "extra_sets": [
     "res://data/world/sets/sump_floodgate.json",
     "res://data/world/sets/salt_pit_frontier_track.json",
-    "res://data/world/sets/visual_pass_frontier_road.json"
+    "res://data/world/sets/visual_pass_frontier_road.json",
+    "res://data/world/sets/map_match_frontier_road.json"
    ]
   },
   {
@@ -6568,6 +6598,10 @@
      "keeper": "npc.dustline_alchemist",
      "top": "wood"
     }
+   ],
+   "extra_sets": [
+    "res://data/world/sets/map_match_dustline.json",
+    "res://data/world/sets/ambient_dustline.json"
    ]
   },
   {
@@ -6870,7 +6904,77 @@
    "pieces": [],
    "lights": [],
    "signs": [],
-   "drill_sites": []
+   "drill_sites": [
+    {
+     "entity_id": 477,
+     "content_id": "material.ore_ilmenite",
+     "position": [
+      314.87,
+      0.85,
+      569.63
+     ],
+     "size": [
+      2.2,
+      1.7,
+      1.1
+     ],
+     "rotation": 1.023,
+     "yield": {
+      "item_id": "item.ore.ilmenite",
+      "quantity": 2,
+      "offset": [
+       -1.28,
+       -0.78
+      ]
+     }
+    },
+    {
+     "entity_id": 478,
+     "content_id": "material.ore_ilmenite",
+     "position": [
+      309.39,
+      0.85,
+      530.36
+     ],
+     "size": [
+      2.2,
+      1.7,
+      1.1
+     ],
+     "rotation": 4.315,
+     "yield": {
+      "item_id": "item.ore.ilmenite",
+      "quantity": 2,
+      "offset": [
+       1.38,
+       0.58
+      ]
+     }
+    },
+    {
+     "entity_id": 479,
+     "content_id": "material.lumenita",
+     "position": [
+      287.56,
+      0.75,
+      556.09
+     ],
+     "size": [
+      1.6,
+      1.5,
+      1.0
+     ],
+     "rotation": 4.346,
+     "yield": {
+      "item_id": "item.mineral.lumenita",
+      "quantity": 1,
+      "offset": [
+       1.4,
+       0.54
+      ]
+     }
+    }
+   ]
   },
   {
    "zone_id": "zone.excavation_c3_f2",
@@ -7747,8 +7851,8 @@
      {
       "name": "deep_c3_f2_down",
       "center": [
-       12.45,
-       -20.08
+       13.86,
+       -18.67
       ],
       "size": [
        2.8000000000000003,
@@ -7776,6 +7880,29 @@
       0.65
      ],
      "rotation": 0.7854
+    },
+    {
+     "entity_id": 99,
+     "content_id": "material.lumenita",
+     "position": [
+      125.77,
+      0.75,
+      6.94
+     ],
+     "size": [
+      1.6,
+      1.5,
+      1.0
+     ],
+     "rotation": 5.736,
+     "yield": {
+      "item_id": "item.mineral.lumenita",
+      "quantity": 1,
+      "offset": [
+       0.78,
+       -1.28
+      ]
+     }
     }
    ],
    "links": "res://data/world/sets/links_excavation_c3_f2.json"
@@ -8359,11 +8486,14 @@
    ],
    "set": "res://data/world/sets/castoff_hideout_f1.json",
    "atmosphere": {
-    "ambient_color": "a8988a",
-    "ambient_energy": 0.62,
+    "ambient_color": "a08c7a",
+    "ambient_energy": 0.56,
     "fog_color": "17120e",
     "fog_density": 0.003,
-    "exposure": 1.1
+    "exposure": 1.1,
+    "pool_strength": 1.3,
+    "contrast": 1.05,
+    "saturation": 1.05
    },
    "cavern": {
     "seed": 3000,
@@ -8499,7 +8629,10 @@
    "pieces": [],
    "lights": [],
    "signs": [],
-   "drill_sites": []
+   "drill_sites": [],
+   "extra_sets": [
+    "res://data/world/sets/visual_pass_castoff_hideout_f1.json"
+   ]
   },
   {
    "zone_id": "zone.castoff_hideout_f2",
@@ -8522,11 +8655,14 @@
    ],
    "set": "res://data/world/sets/castoff_hideout_f2.json",
    "atmosphere": {
-    "ambient_color": "a8988a",
-    "ambient_energy": 0.62,
+    "ambient_color": "9c8a7c",
+    "ambient_energy": 0.55,
     "fog_color": "17120e",
     "fog_density": 0.003,
-    "exposure": 1.1
+    "exposure": 1.1,
+    "pool_strength": 1.3,
+    "contrast": 1.05,
+    "saturation": 1.04
    },
    "cavern": {
     "seed": 3001,
@@ -8662,7 +8798,10 @@
    "pieces": [],
    "lights": [],
    "signs": [],
-   "drill_sites": []
+   "drill_sites": [],
+   "extra_sets": [
+    "res://data/world/sets/visual_pass_castoff_hideout_f2.json"
+   ]
   },
   {
    "zone_id": "zone.castoff_hideout_f3",
@@ -8685,11 +8824,14 @@
    ],
    "set": "res://data/world/sets/castoff_hideout_f3.json",
    "atmosphere": {
-    "ambient_color": "a8988a",
-    "ambient_energy": 0.62,
+    "ambient_color": "9a8a80",
+    "ambient_energy": 0.54,
     "fog_color": "17120e",
     "fog_density": 0.003,
-    "exposure": 1.1
+    "exposure": 1.1,
+    "pool_strength": 1.3,
+    "contrast": 1.06,
+    "saturation": 1.04
    },
    "cavern": {
     "seed": 3002,
@@ -8849,7 +8991,10 @@
    "pieces": [],
    "lights": [],
    "signs": [],
-   "drill_sites": []
+   "drill_sites": [],
+   "extra_sets": [
+    "res://data/world/sets/visual_pass_castoff_hideout_f3.json"
+   ]
   },
   {
    "zone_id": "zone.castoff_hideout_f4",
@@ -8872,11 +9017,14 @@
    ],
    "set": "res://data/world/sets/castoff_hideout_f4.json",
    "atmosphere": {
-    "ambient_color": "a8988a",
-    "ambient_energy": 0.62,
+    "ambient_color": "9a8478",
+    "ambient_energy": 0.5,
     "fog_color": "17120e",
     "fog_density": 0.003,
-    "exposure": 1.1
+    "exposure": 1.1,
+    "pool_strength": 1.3,
+    "contrast": 1.08,
+    "saturation": 1.06
    },
    "cavern": {
     "seed": 3003,
@@ -8974,7 +9122,10 @@
    "pieces": [],
    "lights": [],
    "signs": [],
-   "drill_sites": []
+   "drill_sites": [],
+   "extra_sets": [
+    "res://data/world/sets/visual_pass_castoff_hideout_f4.json"
+   ]
   },
   {
    "zone_id": "zone.the_sump",
@@ -9107,6 +9258,28 @@
        ]
       ],
       "width": 14.0
+     },
+     {
+      "name": "scarp_sump",
+      "points": [
+       [
+        -48.08,
+        5.66
+       ],
+       [
+        -61.52,
+        12.02
+       ],
+       [
+        -61.99,
+        20.0
+       ],
+       [
+        -76.5,
+        20.0
+       ]
+      ],
+      "width": 9.0
      }
     ],
     "wet": [
@@ -9186,6 +9359,28 @@
        ]
       ],
       "width": 8.0
+     },
+     {
+      "name": "scarp_sump",
+      "points": [
+       [
+        -48.08,
+        5.66
+       ],
+       [
+        -61.52,
+        12.02
+       ],
+       [
+        -65.99,
+        20.0
+       ],
+       [
+        -72.99,
+        20.0
+       ]
+      ],
+      "width": 3.6
      }
     ],
     "props": [
@@ -9247,7 +9442,10 @@
    "pieces": [],
    "lights": [],
    "signs": [],
-   "drill_sites": []
+   "drill_sites": [],
+   "extra_sets": [
+    "res://data/world/sets/map_match_sump.json"
+   ]
   },
   {
    "zone_id": "zone.robot_hideout_f1",
@@ -9437,8 +9635,13 @@
    "atmosphere": {
     "ambient_color": "8e9aa4",
     "ambient_energy": 0.46,
-    "exposure": 1.0
-   }
+    "exposure": 1.0,
+    "pool_strength": 1.3,
+    "contrast": 1.05
+   },
+   "extra_sets": [
+    "res://data/world/sets/visual_pass_robot_hideout_f1.json"
+   ]
   },
   {
    "zone_id": "zone.robot_hideout_f2",
@@ -9608,10 +9811,15 @@
    "signs": [],
    "drill_sites": [],
    "atmosphere": {
-    "ambient_color": "8e9aa4",
-    "ambient_energy": 0.46,
-    "exposure": 1.0
-   }
+    "ambient_color": "8a98a6",
+    "ambient_energy": 0.45,
+    "exposure": 1.0,
+    "pool_strength": 1.3,
+    "contrast": 1.06
+   },
+   "extra_sets": [
+    "res://data/world/sets/visual_pass_robot_hideout_f2.json"
+   ]
   },
   {
    "zone_id": "zone.robot_hideout_f3",
@@ -9775,10 +9983,15 @@
    "signs": [],
    "drill_sites": [],
    "atmosphere": {
-    "ambient_color": "8e9aa4",
-    "ambient_energy": 0.46,
-    "exposure": 1.0
-   }
+    "ambient_color": "929a9e",
+    "ambient_energy": 0.47,
+    "exposure": 1.0,
+    "pool_strength": 1.3,
+    "contrast": 1.05
+   },
+   "extra_sets": [
+    "res://data/world/sets/visual_pass_robot_hideout_f3.json"
+   ]
   },
   {
    "zone_id": "zone.robot_hideout_f4",
@@ -9901,10 +10114,15 @@
    "signs": [],
    "drill_sites": [],
    "atmosphere": {
-    "ambient_color": "8e9aa4",
-    "ambient_energy": 0.46,
-    "exposure": 1.0
-   }
+    "ambient_color": "8496aa",
+    "ambient_energy": 0.44,
+    "exposure": 1.0,
+    "pool_strength": 1.3,
+    "contrast": 1.08
+   },
+   "extra_sets": [
+    "res://data/world/sets/visual_pass_robot_hideout_f4.json"
+   ]
   },
   {
    "zone_id": "zone.dustline_house",
@@ -9934,11 +10152,11 @@
     "instance": "owner"
    },
    "atmosphere": {
-    "ambient_color": "8c9aa8",
-    "ambient_energy": 0.45,
+    "ambient_color": "8f887c",
+    "ambient_energy": 0.42,
     "fog_color": "0c1014",
     "fog_density": 0.0,
-    "exposure": 0.85
+    "exposure": 0.88
    },
    "set": "res://data/world/sets/dustline_house.json",
    "pieces": [],
@@ -10279,7 +10497,10 @@
    "pieces": [],
    "lights": [],
    "signs": [],
-   "drill_sites": []
+   "drill_sites": [],
+   "extra_sets": [
+    "res://data/world/sets/map_match_floodlands.json"
+   ]
   },
   {
    "zone_id": "zone.floodlands_cellar",
@@ -11101,7 +11322,8 @@
     }
    ],
    "extra_sets": [
-    "res://data/world/sets/c3_site_salt_pit_gate.json"
+    "res://data/world/sets/c3_site_salt_pit_gate.json",
+    "res://data/world/sets/map_match_salt_pit.json"
    ]
   },
   {
@@ -11536,7 +11758,8 @@
     "exposure": 1.0,
     "glow_intensity": 0.8,
     "glow_bloom": 0.04,
-    "glow_threshold": 1.0
+    "glow_threshold": 1.0,
+    "time_of_day": false
    },
    "set": "res://data/world/sets/c3_site.json",
    "cavern": {
@@ -12090,7 +12313,8 @@
     "exposure": 1.0,
     "glow_intensity": 0.8,
     "glow_bloom": 0.04,
-    "glow_threshold": 1.0
+    "glow_threshold": 1.0,
+    "time_of_day": false
    },
    "set": "res://data/world/sets/c3_site_upper.json",
    "cavern": {
@@ -12827,7 +13051,8 @@
     "exposure": 1.0,
     "glow_intensity": 0.8,
     "glow_bloom": 0.04,
-    "glow_threshold": 1.0
+    "glow_threshold": 1.0,
+    "time_of_day": false
    },
    "set": "res://data/world/sets/c3_site_lower.json",
    "cavern": {
@@ -13590,7 +13815,8 @@
     "exposure": 1.0,
     "glow_intensity": 0.8,
     "glow_bloom": 0.04,
-    "glow_threshold": 1.0
+    "glow_threshold": 1.0,
+    "time_of_day": false
    },
    "set": "res://data/world/sets/c3_site_rig.json",
    "cavern": {
@@ -14510,7 +14736,54 @@
    "pieces": [],
    "lights": [],
    "signs": [],
-   "drill_sites": []
+   "drill_sites": [
+    {
+     "entity_id": 475,
+     "content_id": "material.ore_ilmenite",
+     "position": [
+      1748.01,
+      0.85,
+      1595.54
+     ],
+     "size": [
+      2.2,
+      1.7,
+      1.1
+     ],
+     "rotation": 0.467,
+     "yield": {
+      "item_id": "item.ore.ilmenite",
+      "quantity": 2,
+      "offset": [
+       -0.68,
+       -1.34
+      ]
+     }
+    },
+    {
+     "entity_id": 476,
+     "content_id": "material.ore_ilmenite",
+     "position": [
+      1749.82,
+      0.85,
+      1577.95
+     ],
+     "size": [
+      2.2,
+      1.7,
+      1.1
+     ],
+     "rotation": 2.571,
+     "yield": {
+      "item_id": "item.ore.ilmenite",
+      "quantity": 2,
+      "offset": [
+       -0.81,
+       1.26
+      ]
+     }
+    }
+   ]
   },
   {
    "zone_id": "zone.haul_level_140",
@@ -15620,7 +15893,54 @@
    "pieces": [],
    "lights": [],
    "signs": [],
-   "drill_sites": []
+   "drill_sites": [
+    {
+     "entity_id": 473,
+     "content_id": "material.ore_ilmenite",
+     "position": [
+      2331.4,
+      0.85,
+      1601.2
+     ],
+     "size": [
+      2.2,
+      1.7,
+      1.1
+     ],
+     "rotation": 0.785,
+     "yield": {
+      "item_id": "item.ore.ilmenite",
+      "quantity": 2,
+      "offset": [
+       -1.06,
+       -1.06
+      ]
+     }
+    },
+    {
+     "entity_id": 474,
+     "content_id": "material.ore_ilmenite",
+     "position": [
+      2318.48,
+      0.85,
+      1645.86
+     ],
+     "size": [
+      2.2,
+      1.7,
+      1.1
+     ],
+     "rotation": 0.524,
+     "yield": {
+      "item_id": "item.ore.ilmenite",
+      "quantity": 2,
+      "offset": [
+       -0.75,
+       -1.3
+      ]
+     }
+    }
+   ]
   },
   {
    "zone_id": "zone.salt_pit_old_workings",
@@ -15967,7 +16287,77 @@
    "pieces": [],
    "lights": [],
    "signs": [],
-   "drill_sites": [],
+   "drill_sites": [
+    {
+     "entity_id": 470,
+     "content_id": "material.ore_magnetite",
+     "position": [
+      2349.19,
+      0.85,
+      1335.8
+     ],
+     "size": [
+      2.2,
+      1.7,
+      1.1
+     ],
+     "rotation": 4.91,
+     "yield": {
+      "item_id": "item.ore.magnetite",
+      "quantity": 2,
+      "offset": [
+       1.47,
+       -0.29
+      ]
+     }
+    },
+    {
+     "entity_id": 471,
+     "content_id": "material.lumenita",
+     "position": [
+      2368.99,
+      0.75,
+      1331.84
+     ],
+     "size": [
+      1.6,
+      1.5,
+      1.0
+     ],
+     "rotation": 1.768,
+     "yield": {
+      "item_id": "item.mineral.lumenita",
+      "quantity": 1,
+      "offset": [
+       -1.47,
+       0.29
+      ]
+     }
+    },
+    {
+     "entity_id": 472,
+     "content_id": "material.ore_ilmenite",
+     "position": [
+      2351.42,
+      0.85,
+      1344.08
+     ],
+     "size": [
+      2.2,
+      1.7,
+      1.1
+     ],
+     "rotation": 5.675,
+     "yield": {
+      "item_id": "item.ore.ilmenite",
+      "quantity": 2,
+      "offset": [
+       0.86,
+       -1.23
+      ]
+     }
+    }
+   ],
    "npcs": [
     {
      "id": "npc.underworks_hermit",
@@ -16038,6 +16428,422 @@
        }
       }
      }
+    }
+   ]
+  },
+  {
+   "zone_id": "zone.dustline_warrens",
+   "name": "The Lower Warrens",
+   "anchor": [
+    0.0,
+    0.0,
+    1100.0
+   ],
+   "bounds": [
+    -43,
+    58,
+    -43,
+    58
+   ],
+   "arrival": [
+    -23.12,
+    0.0,
+    1110.82
+   ],
+   "set": "res://data/world/sets/dustline_warrens.json",
+   "atmosphere": {
+    "ambient_color": "a0948a",
+    "ambient_energy": 0.7,
+    "fog_color": "18141a",
+    "fog_density": 0.003,
+    "exposure": 1.12,
+    "pool_strength": 1.3,
+    "contrast": 1.06,
+    "saturation": 1.06
+   },
+   "cavern": {
+    "seed": 1100,
+    "cell": 0.5,
+    "material": "res://assets/game/materials/hideout/geology_hideout.tres",
+    "wall_height": 6.0,
+    "near_wall_height": 1.4,
+    "smooth": 1.6,
+    "warp": 0.5,
+    "chambers": [
+     {
+      "center": [
+       -15.56,
+       9.9
+      ],
+      "radius": [
+       8.5,
+       8.5
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -2.83,
+       -2.83
+      ],
+      "radius": [
+       8.5,
+       8.5
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       9.9,
+       -15.56
+      ],
+      "radius": [
+       8.5,
+       8.5
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       30.41,
+       10.61
+      ],
+      "radius": [
+       6.0,
+       6.0
+      ],
+      "rotation": 0.0
+     }
+    ],
+    "passages": [
+     {
+      "points": [
+       [
+        -21.92,
+        16.26
+       ],
+       [
+        16.26,
+        -21.92
+       ]
+      ],
+      "width": 18.0,
+      "name": "concourse"
+     },
+     {
+      "points": [
+       [
+        7.07,
+        -1.41
+       ],
+       [
+        20.51,
+        12.02
+       ]
+      ],
+      "width": 4.6,
+      "name": "drain_culvert"
+     },
+     {
+      "points": [
+       [
+        14.85,
+        20.51
+       ],
+       [
+        22.63,
+        8.49
+       ],
+       [
+        33.94,
+        0.0
+       ],
+       [
+        43.13,
+        0.71
+       ],
+       [
+        38.18,
+        12.73
+       ],
+       [
+        26.16,
+        23.33
+       ],
+       [
+        16.97,
+        25.46
+       ],
+       [
+        14.85,
+        20.51
+       ]
+      ],
+      "width": 7.0,
+      "name": "drain_loop"
+     },
+     {
+      "name": "portal_0",
+      "points": [
+       [
+        -25.7,
+        20.15
+       ],
+       [
+        -27.7,
+        20.15
+       ]
+      ],
+      "width": 4.78
+     },
+     {
+      "name": "portal_1",
+      "points": [
+       [
+        20.15,
+        -25.7
+       ],
+       [
+        20.15,
+        -27.7
+       ]
+      ],
+      "width": 4.78
+     },
+     {
+      "name": "deep_warrens_up",
+      "points": [
+       [
+        -24.75,
+        9.19
+       ],
+       [
+        -28.78,
+        5.16
+       ]
+      ],
+      "width": 4.0
+     }
+    ],
+    "wet": [
+     {
+      "center": [
+       28.99,
+       12.02
+      ],
+      "radius": [
+       20.0,
+       9.0
+      ],
+      "rotation": 45.0
+     }
+    ],
+    "worn": [
+     {
+      "points": [
+       [
+        -23.33,
+        10.61
+       ],
+       [
+        -13.15,
+        0.99
+       ],
+       [
+        -1.98,
+        -10.47
+       ],
+       [
+        8.06,
+        -20.22
+       ]
+      ],
+      "width": 3.0
+     },
+     {
+      "points": [
+       [
+        -19.09,
+        17.68
+       ],
+       [
+        17.96,
+        -18.81
+       ]
+      ],
+      "width": 3.4
+     },
+     {
+      "points": [
+       [
+        5.66,
+        -2.83
+       ],
+       [
+        19.8,
+        11.31
+       ],
+       [
+        27.58,
+        4.95
+       ],
+       [
+        37.48,
+        0.71
+       ]
+      ],
+      "width": 2.6
+     }
+    ],
+    "props": []
+   },
+   "links": "res://data/world/sets/links_dustline_warrens.json",
+   "pieces": [],
+   "lights": [],
+   "signs": [],
+   "drill_sites": [
+    {
+     "entity_id": 280,
+     "content_id": "material.ore_limonite",
+     "position": [
+      13.15,
+      0.85,
+      1125.31
+     ],
+     "size": [
+      2.2,
+      1.7,
+      1.1
+     ],
+     "rotation": 5.186,
+     "yield": {
+      "item_id": "item.ferrous_sample",
+      "quantity": 2,
+      "offset": [
+       1.33,
+       -0.68
+      ]
+     }
+    }
+   ],
+   "workers": [
+    {
+     "id": "npc.warrens_rooms_keeper",
+     "position": [
+      -18.74,
+      2.47
+     ],
+     "rotation": -89.9,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.violet",
+      "headgear": "headgear.visor"
+     }
+    },
+    {
+     "id": "npc.warrens_fence",
+     "position": [
+      -12.73,
+      -3.54
+     ],
+     "rotation": -90.1,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     },
+     "model": "characters/dustline/street_medic",
+     "height": 1.7
+    },
+    {
+     "id": "npc.warrens_cook",
+     "position": [
+      -7.07,
+      -9.19
+     ],
+     "rotation": -90.4,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.moss",
+      "headgear": "headgear.filter_mask"
+     },
+     "model": "characters/dustline/old_man",
+     "height": 1.68
+    },
+    {
+     "id": "npc.warrens_medic",
+     "position": [
+      -1.41,
+      -14.85
+     ],
+     "rotation": -90.6,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.violet",
+      "headgear": "headgear.visor"
+     }
+    },
+    {
+     "id": "npc.warrens_broker",
+     "position": [
+      4.24,
+      -20.51
+     ],
+     "rotation": -90.8,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     },
+     "model": "characters/dustline/ps2_drifter",
+     "height": 1.74
+    },
+    {
+     "id": "npc.warrens_drain_warden",
+     "position": [
+      4.81,
+      0.0
+     ],
+     "rotation": 45.0,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.amber",
+      "headgear": "headgear.welder"
+     }
+    },
+    {
+     "id": "npc.warrens_dweller_a",
+     "position": [
+      -7.21,
+      5.52
+     ],
+     "rotation": -64.7,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.moss",
+      "headgear": "headgear.filter_mask"
+     },
+     "wander": {
+      "radius": 3.5
+     }
+    },
+    {
+     "id": "npc.warrens_dweller_b",
+     "position": [
+      3.54,
+      -14.85
+     ],
+     "rotation": 45.1,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     },
+     "wander": {
+      "radius": 4.0
+     },
+     "model": "characters/dustline/ps2_drifter",
+     "height": 1.72
     }
    ]
   }
@@ -16285,9 +17091,9 @@
    "entity_id": 24,
    "from_zone": "zone.excavation_c3_f2",
    "position": [
-    144.5,
+    141.81,
     0.0,
-    -18.03
+    -20.72
    ],
    "to_zone": "zone.excavation_c3_f3",
    "arrival": [
@@ -16313,9 +17119,9 @@
    ],
    "to_zone": "zone.excavation_c3_f2",
    "arrival": [
-    145.98,
+    147.39,
     0.0,
-    -18.81
+    -17.4
    ],
    "label": "STAIRS UP · FLOOR 2",
    "presentation": "stairs",
@@ -16329,9 +17135,9 @@
    "entity_id": 244,
    "from_zone": "zone.excavation_c3",
    "position": [
-    154.05,
+    151.36,
     0.0,
-    97.55
+    94.86
    ],
    "to_zone": "zone.excavation_c3_f2",
    "arrival": [
@@ -16359,9 +17165,9 @@
    ],
    "to_zone": "zone.excavation_c3",
    "arrival": [
-    155.53,
+    156.94,
     0.0,
-    96.77
+    98.18
    ],
    "arrival_rotation": -2.356,
    "label": "TUBE · DEEP SURVEY FLOOR 1",
@@ -17750,6 +18556,98 @@
    "label_offset": [
     0.0,
     2.8,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 180,
+   "from_zone": "zone.surface_scarp",
+   "position": [
+    0.0,
+    0.0,
+    177.79
+   ],
+   "to_zone": "zone.the_sump",
+   "arrival": [
+    -590.0,
+    0.0,
+    580.0
+   ],
+   "arrival_rotation": -1.571,
+   "label": "NORTH-EAST TRAIL · THE SUMP",
+   "presentation": "gate",
+   "label_offset": [
+    0.0,
+    3.2,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 181,
+   "from_zone": "zone.the_sump",
+   "position": [
+    -595.2,
+    0.0,
+    580.0
+   ],
+   "to_zone": "zone.surface_scarp",
+   "arrival": [
+    0.0,
+    0.0,
+    182.99
+   ],
+   "arrival_rotation": -3.142,
+   "label": "WEST TRAIL · THE SCARP",
+   "presentation": "gate",
+   "label_offset": [
+    0.0,
+    3.2,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 270,
+   "from_zone": "zone.dustline",
+   "position": [
+    17.89,
+    0.0,
+    803.74
+   ],
+   "to_zone": "zone.dustline_warrens",
+   "arrival": [
+    -23.12,
+    0.0,
+    1110.82
+   ],
+   "arrival_rotation": -1.21,
+   "label": "STAIRS DOWN · THE LOWER WARRENS",
+   "presentation": "stairs",
+   "label_offset": [
+    0.0,
+    2.4,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 271,
+   "from_zone": "zone.dustline_warrens",
+   "position": [
+    -24.11,
+    0.0,
+    1109.83
+   ],
+   "to_zone": "zone.dustline",
+   "arrival": [
+    24.61,
+    0.0,
+    808.2
+   ],
+   "arrival_rotation": -2.356,
+   "label": "STAIRS UP · DUSTLINE",
+   "presentation": "stairs",
+   "label_offset": [
+    0.0,
+    2.6,
     0.0
    ]
   }
@@ -21468,6 +22366,96 @@
     ],
     "announce": "The brine heaves across the Old Workings. Something huge is coming up in the north-east lair."
    }
+  },
+  {
+   "id": "spawn.warrens_drain_brood",
+   "zone_id": "zone.dustline_warrens",
+   "center": [
+    28.64,
+    1106.01
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     28.64,
+     1106.01
+    ],
+    [
+     37.48,
+     1100.71
+    ],
+    [
+     40.31,
+     1107.78
+    ],
+    [
+     32.53,
+     1116.97
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.mutant_brood",
+     "count": 4
+    }
+   ],
+   "threat_budget": 12,
+   "respawn_seconds": [
+    45.0,
+    75.0
+   ],
+   "safe_radius": 10.0,
+   "max_alive": 4,
+   "patrol": [
+    [
+     26.52,
+     1106.72
+    ],
+    [
+     37.83,
+     1099.65
+    ],
+    [
+     41.37,
+     1106.01
+    ],
+    [
+     33.23,
+     1116.26
+    ]
+   ]
+  },
+  {
+   "id": "spawn.warrens_drain_mandibles",
+   "zone_id": "zone.dustline_warrens",
+   "center": [
+    18.74,
+    1123.69
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     18.74,
+     1123.69
+    ],
+    [
+     26.16,
+     1121.92
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.burrowborn_red_mandible",
+     "count": 2
+    }
+   ],
+   "threat_budget": 8,
+   "respawn_seconds": [
+    60.0,
+    90.0
+   ],
+   "safe_radius": 10.0,
+   "max_alive": 2
   }
  ],
  "elevators": [

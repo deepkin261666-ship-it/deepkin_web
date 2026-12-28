@@ -1,0 +1,30 @@
+{
+  "comment": "Weapon improvements (2026-12-27, docs/ITEMS.md \"Improved weapons\", docs/design/ITEM_PROGRESSION.md §4.1). A dropped weapon may carry up to two of these, each stored on its cell as [mod id, roll 0-100]; the roll is a position inside the improvement's [min, max] range, so re-tuning a range here moves every existing copy with it (no save rewrite). Read by shared/gameplay/weapon_mods.gd (WeaponMods). Words: the first improvement names the weapon with its prefix, the second adds its suffix (\"Serrated Haul Cleaver of Reach\"). applies_to: families (weapon_family list; empty = any) and needs (\"\" any, \"energy\" Tech weapons that spend energy, \"poison\" weapons whose ammunition poisons, \"fuel_or_rounds\" chainsaws and round-firing guns). group: at most one improvement of a group per weapon (damage and speed never pair). weight: how often it is picked from the weapon's allowed pool. Power cap (tested, tests/weapon_mods_tests.gd): one improvement at its best roll adds at most +7.5 % effective DPS, two at most +15.6 % (1.075 squared), so an improved weapon never reaches the next tier (+30 %). PROVISIONAL numbers: tune by playing.",
+  "two_mod_share": 0.25,
+  "power_cap_one": 0.075,
+  "max_ranged_reach": 17.0,
+  "bleed_seconds": 4.0,
+  "bleed_immune_factions": ["faction.rustbound"],
+  "mods": [
+    {"id": "mod.damage", "prefix": "Honed", "suffix": "of Force", "min": 0.03, "max": 0.07, "weight": 8, "group": "dps",
+     "label": "Damage", "families": [], "needs": ""},
+    {"id": "mod.speed", "prefix": "Tuned", "suffix": "of Haste", "min": 0.03, "max": 0.069, "weight": 8, "group": "dps",
+     "label": "Speed", "families": [], "needs": ""},
+    {"id": "mod.reach", "prefix": "Long", "suffix": "of Reach", "min": 0.8, "max": 1.6, "melee_min": 0.1, "melee_max": 0.2, "weight": 10,
+     "label": "Reach", "families": [], "needs": ""},
+    {"id": "mod.bleed", "prefix": "Serrated", "suffix": "of Bleeding", "min": 0.05, "max": 0.10, "weight": 8,
+     "label": "Bleed", "families": ["skill.edge", "skill.blades", "skill.firearms"], "needs": ""},
+    {"id": "mod.breaching", "prefix": "Breaching", "suffix": "of Breaching", "min": 0.06, "max": 0.12, "weight": 10,
+     "label": "Breaching", "families": [], "needs": ""},
+    {"id": "mod.efficient", "prefix": "Efficient", "suffix": "of Thrift", "min": 0.10, "max": 0.20, "weight": 10,
+     "label": "Efficient", "families": [], "needs": "energy"},
+    {"id": "mod.virulent", "prefix": "Virulent", "suffix": "of Blight", "min": 0.20, "max": 0.40, "weight": 10,
+     "label": "Virulent", "families": [], "needs": "poison"},
+    {"id": "mod.staggering", "prefix": "Heavy", "suffix": "of Stagger", "min": 0.03, "max": 0.06, "weight": 10,
+     "label": "Stagger", "families": ["skill.blunt"], "needs": ""},
+    {"id": "mod.frugal", "prefix": "Frugal", "suffix": "of Plenty", "min": 0.06, "max": 0.12, "fuel_min": 0.15, "fuel_max": 0.30, "weight": 10,
+     "label": "Frugal", "families": [], "needs": "fuel_or_rounds"},
+    {"id": "mod.light", "prefix": "Light-frame", "suffix": "of Lightness", "min": 0.25, "max": 0.40, "weight": 14,
+     "label": "Light", "families": [], "needs": ""}
+  ]
+}

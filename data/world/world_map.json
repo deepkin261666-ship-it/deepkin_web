@@ -869,8 +869,8 @@
         0.47
       ],
       "summary": {
-        "en": "Open sky over the Outpost: a basin of cracked mud and hoodoos with a scavenger camp. The shaft in its crater drops to The Threshold.",
-        "es": "Cielo abierto sobre el Outpost: una cuenca de barro agrietado y columnas de roca con un campamento de carroñeros. El pozo de su cráter baja a The Threshold."
+        "en": "Open sky over the Outpost: a basin of cracked mud and hoodoos with a scavenger camp. The shaft in its crater drops to The Threshold; a trail north-east leads to the Sump's wetland.",
+        "es": "Cielo abierto sobre el Outpost: una cuenca de barro agrietado y columnas de roca con un campamento de carroñeros. El pozo de su cráter baja a The Threshold; un sendero al noreste lleva al humedal de The Sump."
       },
       "size_m": [
         96,
@@ -1382,7 +1382,8 @@
       "art_icon": true,
       "connections": [
         "conn.frontier_east_dustline",
-        "conn.dustline_floodlands"
+        "conn.dustline_floodlands",
+        "conn.dustline_warrens"
       ],
       "label": [
         0.77,
@@ -1391,6 +1392,60 @@
       "game": {
         "file": "data/starting_region.json",
         "zone_id": "zone.dustline"
+      }
+    },
+    {
+      "id": "zone.dustline_warrens",
+      "name": "The Lower Warrens",
+      "kind": "settlement",
+      "biome": "caves",
+      "layer": "underground",
+      "depth_m": 20,
+      "level": -1,
+      "tier": 2,
+      "danger": "low",
+      "status": "playable",
+      "region": "region.frontier",
+      "stack": {
+        "parent": "zone.dustline",
+        "depth": 1,
+        "marker": [
+          0.745,
+          0.445
+        ]
+      },
+      "summary": {
+        "en": "PROVISIONAL. Dustline's floor −1, down the Warrens stair: the undercity market on the platform of the old station the city was built over (the Old Concourse). Rooms, a fence who buys what the Exchange won't, a broth bar, a back-alley medic and a rumour broker; behind a gate the Drain, a short tier-2 hunt of Brood and Red Mandibles. The North Line and the West Line tunnels are sealed, and so is the Undergrid hatch.",
+        "es": "PROVISIONAL. El piso −1 de Dustline, bajando la escalera de los Warrens: el mercado de abajo, en el andén de la vieja estación sobre la que se construyó la ciudad (el Old Concourse). Cuartos, un reducidor que compra lo que el Exchange no quiere, un puesto de caldo, un médico de callejón y un vendedor de rumores; detrás de un portón, el Drain, una cacería corta de tier 2 con Brood y Red Mandibles. Los túneles de la North Line y la West Line están sellados, igual que la escotilla del Undergrid."
+      },
+      "subtitle": {
+        "en": "Undercity market · Dustline −1",
+        "es": "Mercado de abajo · Dustline −1"
+      },
+      "size_m": [
+        76,
+        56
+      ],
+      "game": {
+        "file": "data/starting_region.json",
+        "zone_id": "zone.dustline_warrens"
+      },
+      "connections": [
+        "conn.dustline_warrens"
+      ],
+      "hunting": {
+        "tiers": [
+          2,
+          2
+        ],
+        "factions": [
+          "faction.burrowborn",
+          "faction.mutants"
+        ],
+        "spawn_groups": [
+          "spawn.warrens_drain_brood",
+          "spawn.warrens_drain_mandibles"
+        ]
       }
     },
     {
@@ -1443,8 +1498,8 @@
         0.43
       ],
       "summary": {
-        "en": "PROVISIONAL. A drained reservoir gone back to marsh north of Frontier Road: dry cracked banks to the west, peat and reeds in the middle, standing water and half-sunk wrecks to the east. War drones circle a drowned VDI pump station whose open hatch leads down into the Pump Works.",
-        "es": "PROVISIONAL. Un embalse drenado que volvió a ser pantano al norte de Frontier Road: orillas secas y agrietadas al oeste, turba y juncos en el medio, agua estancada y restos semihundidos al este. Drones de guerra rondan una estación de bombeo de VDI inundada cuya escotilla abierta baja a la Pump Works."
+        "en": "PROVISIONAL. A drained reservoir gone back to marsh north of Frontier Road: dry cracked banks to the west, peat and reeds in the middle, standing water and half-sunk wrecks to the east. War drones circle a drowned VDI pump station whose open hatch leads down into the Pump Works. A trail off the dry west bank climbs to the Scarp.",
+        "es": "PROVISIONAL. Un embalse drenado que volvió a ser pantano al norte de Frontier Road: orillas secas y agrietadas al oeste, turba y juncos en el medio, agua estancada y restos semihundidos al este. Drones de guerra rondan una estación de bombeo de VDI inundada cuya escotilla abierta baja a la Pump Works. Un sendero desde la orilla seca del oeste sube a The Scarp."
       },
       "subtitle": {
         "en": "Wetland · robot hideout below",
@@ -3505,17 +3560,19 @@
     {
       "id": "conn.scarp_sump",
       "kind": "road",
-      "status": "planned",
+      "status": "playable",
       "ends": [
         {
           "zone": "zone.surface_scarp",
-          "exit": "EAST TRAIL · THE SUMP",
-          "edge": "NE"
+          "exit": "NORTH-EAST TRAIL · THE SUMP",
+          "edge": "NE",
+          "transition": 180
         },
         {
           "zone": "zone.the_sump",
           "exit": "WEST TRAIL · THE SCARP",
-          "edge": "W"
+          "edge": "W",
+          "transition": 181
         }
       ],
       "exit_at": [
@@ -3613,6 +3670,27 @@
       "exit_at": [
         0.8026,
         0.4319
+      ]
+    },
+    {
+      "id": "conn.dustline_warrens",
+      "kind": "shaft",
+      "status": "playable",
+      "ends": [
+        {
+          "zone": "zone.dustline",
+          "exit": "STAIRS DOWN · THE LOWER WARRENS",
+          "edge": "STAIR",
+          "edge_fixed": true,
+          "transition": 270
+        },
+        {
+          "zone": "zone.dustline_warrens",
+          "exit": "STAIRS UP · DUSTLINE",
+          "edge": "CLIMB",
+          "edge_fixed": true,
+          "transition": 271
+        }
       ]
     },
     {
@@ -5259,8 +5337,8 @@
           "es": "Escalera de los Warrens"
         },
         "note": {
-          "en": "Concrete steps down from the market into the Warrens.",
-          "es": "Escalones de hormigón que bajan del mercado a los Warrens."
+          "en": "Concrete steps down from Gate Road into the Lower Warrens, the market on the old station platform below the city (floor −1).",
+          "es": "Escalones de hormigón que bajan desde la Calle de la Puerta a los Lower Warrens, el mercado en el andén de la vieja estación bajo la ciudad (piso −1)."
         }
       }
     ]

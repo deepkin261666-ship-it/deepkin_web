@@ -86,6 +86,29 @@ const OVERCHARGE_MIN_FRACTION := 0.5
 const STAGGER_SECONDS_PER_POINT := 3.0
 const STAGGER_IMMUNITY := 1.5
 
+## A family's trait percentage on one hit (CombatSystem._weapon_trait_percent's numbers, without its per-fight state):
+## "opening" (the first hit of a fight: one Heat / Suppression stack, a Revved chainsaw at full Heat, Ambush from the
+## approach), "sustained" (the steady state: Heat / Suppression at the cap, Ambush 0 between moves) or "expected" (the
+## average over a fight: Ambush on AMBUSH_EXPECTED_UPTIME of the hits). Precision assumes range, Overcharge a cell above
+## half; Crush (elites and bosses only) is left out. tools/weapon_balance.gd prices weapons with it and the Skills
+## screen's card (client/skill_card_data.gd) shows the same numbers.
+static func trait_percent(family: String, uses_fuel: bool, mode: String) -> float:
+	match family:
+		"skill.edge":
+			var stacks := HEAT_MAX_STACKS if mode != "opening" or uses_fuel else 1
+			return HEAT_PERCENT_PER_STACK * float(stacks)
+		"skill.firearms":
+			return SUPPRESSION_PERCENT_PER_STACK * float(SUPPRESSION_MAX_STACKS if mode != "opening" else 1)
+		"skill.precision":
+			return PRECISION_PERCENT
+		"skill.tech":
+			return OVERCHARGE_PERCENT
+		"skill.blades":
+			if mode == "expected":
+				return AMBUSH_PERCENT * AMBUSH_EXPECTED_UPTIME
+			return AMBUSH_PERCENT if mode == "opening" else 0.0
+	return 0.0
+
 static func is_family(family: String) -> bool:
 	return FAMILIES.has(family)
 

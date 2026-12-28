@@ -144,10 +144,10 @@
     "npc.dustline_warren_watch": {
       "name": "WARREN WATCH",
       "lines": [
-        "Warrens are closed. Exchange orders. Don't ask me which order, there are a lot of them.",
-        "Cheap rooms, cheaper questions, people who left the light behind. Not today.",
-        "You hear the music down there? Neither do I. Move along.",
-        "When the stair opens you'll find beds, a fence or two, and rumours worth more than they cost.",
+        "Stair's open. Exchange says it was always open. Don't ask me which order, there are a lot of them.",
+        "Down there's the old station. Platform one. The trains stopped; the people didn't.",
+        "Cheap rooms, a fence or two, broth, a medic who doesn't ask. And rumours worth more than they cost.",
+        "Gate at the back says THE DRAIN. It means it. Go armed or don't go.",
         "Everything has a price. Down there, sometimes it's you."
       ]
     },

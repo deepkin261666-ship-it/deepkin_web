@@ -1,0 +1,32 @@
+{
+  "id": "quest.bounty_warrens_drain",
+  "version": 1,
+  "title": "THE DRAIN",
+  "giver": "npc.warrens_broker",
+  "offer": {
+    "text": "The market pays Brand to keep the Drain's gate shut, and pays me to hear when it isn't. The Brood breed in the culvert and the Red Mandibles come up the bend after them. Put six of them down, any mix, and I'll pass you a small drive from the stalls' kitty. Bring friends; anyone with you when one drops counts it. The kitty fills again every day.",
+    "accept": "I'll clear the Drain.",
+    "decline": "Not today."
+  },
+  "reward": {
+    "xp": 150
+  },
+  "reward_items": [{"item": "item.contract.drive_150", "quantity": 1}],
+  "repeatable": {"cooldown_seconds": 72000},
+  "steps": [
+    {
+      "id": "cull",
+      "objective": "Kill Brood or Red Mandibles in the Drain, behind the Lower Warrens market",
+      "goal": {"type": "kill", "targets": ["npc.mutant_brood", "npc.burrowborn_red_mandible"], "count": 6},
+      "lines": "Through Brand's gate at the trackbed, down the culvert. The Brood run in packs along the loop; the Mandibles hold the west bend by the rust seep. Six of them. Party up if you like: anyone standing with you when one drops gets it on their tally."
+    },
+    {
+      "id": "redeem",
+      "objective": "Collect the kitty from Whisper at the RUMOURS stall",
+      "goal": {"type": "talk_to", "target": "npc.warrens_broker"},
+      "highlight": {"npc": "npc.warrens_broker"},
+      "lines": "Quieter already. Small kitty, small drive: BANK app, INSERT DRIVE. Come back tomorrow; the Drain never stays empty.",
+      "reply": "Pay up."
+    }
+  ]
+}
