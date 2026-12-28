@@ -2364,64 +2364,18 @@
       "layer": "underground",
       "depth_m": 220,
       "level": -2,
-      "tier": 3,
-      "danger": "medium",
-      "status": "planned",
+      "tier": 4,
+      "danger": "high",
+      "status": "playable",
       "region": "region.verdant",
-      "cell": {
-        "seed": [
-          0.73,
-          0.29
-        ],
-        "weight": 0.0006,
-        "polygon": [
-          [
-            0.8269,
-            0.2722
-          ],
-          [
-            0.7957,
-            0.2752
-          ],
-          [
-            0.8018,
-            0.3503
-          ],
-          [
-            0.8028,
-            0.3505
-          ],
-          [
-            0.7981,
-            0.3566
-          ],
-          [
-            0.6755,
-            0.3566
-          ],
-          [
-            0.6152,
-            0.305
-          ],
-          [
-            0.6215,
-            0.2773
-          ],
-          [
-            0.7758,
-            0.2157
-          ]
-        ]
-      },
       "marker": [
         0.73,
         0.295
       ],
       "summary": {
-        "en": "A cave entrance into a fungal forest east of Verdant Reach. Spores, glowcaps and things that farm them.",
-        "es": "Una entrada a un bosque de hongos al este de Verdant Reach. Esporas, hongos luminosos y cosas que los cultivan."
+        "en": "PROVISIONAL. The first tier-4 hunting ground, 220 m under the Sump: a sinkhole in the Sump's north-east corner drops into a dark mycelium cave lit by its own glowing caps. The Bloom lives here: Cap Crawler swarms and Spore Drifters in the Glowcap Hollow, the Sporebound spitting from the Rot Gallery, the Rootwarden at the crossing and the Fungal Golem in the Heart of the Bloom. Floor 2 (the Rot Queen) is grown shut. The roads toward Verdant Reach and the Floodlands are planned.",
+        "es": "PROVISIONAL. El primer coto de caza de tier 4, a 220 m bajo el Sump: una dolina en la esquina noreste del Sump baja a una cueva oscura de micelio iluminada por sus propios hongos. Aquí vive el Bloom: enjambres de Cap Crawlers y Spore Drifters en el Glowcap Hollow, los Sporebound escupiendo desde la Rot Gallery, el Rootwarden en el cruce y el Fungal Golem en el Corazón del Bloom. El piso 2 (la Rot Queen) está cerrado por raíces. Los caminos a Verdant Reach y las Floodlands están planeados."
       },
-      "art_icon": true,
       "connections": [
         "conn.sump_fungal",
         "conn.fungal_floodlands",
@@ -2430,7 +2384,45 @@
       "label": [
         0.73,
         0.32
-      ]
+      ],
+      "level_label": "FLOOR 1",
+      "stack": {
+        "parent": "zone.the_sump",
+        "depth": 1,
+        "marker": [
+          0.66,
+          0.36
+        ]
+      },
+      "subtitle": {
+        "en": "Mycelium cave · hunting T4",
+        "es": "Cueva de micelio · caza T4"
+      },
+      "size_m": [
+        150,
+        92
+      ],
+      "game": {
+        "file": "data/starting_region.json",
+        "zone_id": "zone.fungal_depths"
+      },
+      "hunting": {
+        "tiers": [
+          4,
+          4
+        ],
+        "factions": [
+          "faction.bloom"
+        ],
+        "spawn_groups": [
+          "spawn.fungal_crawlers_west",
+          "spawn.fungal_crawlers_east",
+          "spawn.fungal_drifters",
+          "spawn.fungal_sporebound",
+          "spawn.fungal_rootwarden",
+          "spawn.fungal_fungal_golem"
+        ]
+      }
     },
     {
       "id": "zone.floodlands",
@@ -2517,7 +2509,8 @@
       },
       "hunting": {
         "factions": [
-          "faction.rustbound"
+          "faction.rustbound",
+          "faction.mutants"
         ],
         "tiers": [
           3,
@@ -2525,11 +2518,13 @@
         ],
         "spawn_groups": [
           "spawn.floodlands_quay_maw",
-          "spawn.floodlands_marsh_maw"
+          "spawn.floodlands_marsh_maw",
+          "spawn.floodlands_church_mutants",
+          "spawn.floodlands_lagoon_rippers"
         ],
         "note": {
-          "en": "Two Sluice Maws, anchored VDI flood intakes (tier 3, heavy), guard the drowned quay and the south marsh. They never move: the causeway road stays out of their reach.",
-          "es": "Dos Fauces de Esclusa, tomas de agua de VDI ancladas (tier 3, pesadas), guardan el muelle ahogado y el pantano del sur. Nunca se mueven: la calzada queda fuera de su alcance."
+          "en": "Two Sluice Maws, anchored VDI flood intakes (tier 3, heavy), guard the drowned quay and the south marsh; Zombine Miners with an Acid Spitter haunt the church boardwalk and two Rippers the lagoon behind it. The causeway road stays out of their reach.",
+          "es": "Dos Fauces de Esclusa, tomas de agua de VDI ancladas (tier 3, pesadas), guardan el muelle ahogado y el pantano del sur; Zombine Miners con un Acid Spitter rondan la pasarela de la iglesia y dos Rippers la laguna detrás de ella. La calzada queda fuera de su alcance."
         }
       }
     },
@@ -3410,7 +3405,8 @@
         ],
         "spawn_groups": [
           "spawn.hideout_f4_boss",
-          "spawn.hideout_f4_turrets"
+          "spawn.hideout_f4_turrets",
+          "spawn.hideout_f4_side_works"
         ]
       }
     }
@@ -3716,23 +3712,23 @@
     },
     {
       "id": "conn.sump_fungal",
-      "kind": "road",
-      "status": "planned",
+      "kind": "shaft",
+      "status": "playable",
       "ends": [
         {
           "zone": "zone.the_sump",
-          "exit": "NE · FUNGAL DEPTHS",
-          "edge": "N"
+          "exit": "STAIRS DOWN · THE FUNGAL DEPTHS",
+          "edge": "STAIR",
+          "edge_fixed": true,
+          "transition": 330
         },
         {
           "zone": "zone.fungal_depths",
-          "exit": "SW · THE SUMP",
-          "edge": "W"
+          "exit": "STAIRS UP · THE SUMP",
+          "edge": "CLIMB",
+          "edge_fixed": true,
+          "transition": 331
         }
-      ],
-      "exit_at": [
-        0.6454,
-        0.3308
       ]
     },
     {

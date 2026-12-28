@@ -54,8 +54,10 @@ def load(root, layout="web"):
     tiers = _json(os.path.join(root, "data", "progression", "hunt_tiers.json"))
     gates = _json(os.path.join(root, "data", "world", "level_gates.json"))
     banners = _json(os.path.join(root, "data", "world", "zone_banners.json")).get("zones", {})
+    mods_path = os.path.join(root, "data", "loot", "weapon_mods.json")
+    mods = _json(mods_path) if os.path.exists(mods_path) else {}
     return {"items": items, "mobs": mobs, "vehicles": vehicles, "shops": shops, "region": region, "world": world,
-            "tiers": tiers, "gates": gates, "banners": banners}
+            "tiers": tiers, "gates": gates, "banners": banners, "mods": mods}
 
 
 # --- Zones ----------------------------------------------------------------------------------------------------------
@@ -193,7 +195,8 @@ def energy_price(D, level):
     cell = best_cell(D, gear_tier_for_level(level))
     if not rc or not cell:
         return 0.0
-    metal = rc.get("price", 0) + rc.get("reagent_quantity", 1) * (sell_price(D, rc.get("reagent", "")) or 0)
+    # A full recharge's worth; partial recharges (2026-12-28) cost the same per point of energy (TradeRules.recharge_cost).
+    metal = rc.get("price", 0) + rc.get("reagent_quantity", 1) * (rc.get("reagent_value") or sell_price(D, rc.get("reagent", "")) or 0)
     return metal / energy_pool(cell["properties"]["battery_capacity"], level)
 
 
@@ -233,8 +236,21 @@ def ammo_cost_per_shot(D, w, level):
         return p["energy_per_shot"] * energy_price(D, level), "energy"
     a = w.get("ammo_item_id")
     if a:
-        return float(buy_price(D, a) or 0), a
+        return float(buy_price(D, a) or 0) * (1.0 - free_round_share(D, w)), a
     return 0.0, None
+
+
+def free_round_share(D, w):
+    """Share of shots that spend no round, built in (2026-12-28, weapon_mods.json "fast_firearm"; the game's
+    WeaponMods.fast_firearm_saving): a gun of the listed families faster than max_interval. Improvements left out."""
+    rule = (D.get("mods") or {}).get("fast_firearm") or {}
+    p = w.get("properties") or {}
+    if not rule or CM.uses_fuel(w) or p.get("energy_per_shot") or not w.get("ammo_item_id"):
+        return 0.0
+    if w.get("weapon_family") not in rule.get("families", []):
+        return 0.0
+    iv = p.get("attack_interval", 0.0)
+    return min(float(rule.get("chance", 0.0)), float(rule.get("max_chance", 1.0))) if 0 < iv < rule.get("max_interval", 0.0) else 0.0
 
 
 # --- One creature, one loadout --------------------------------------------------------------------------------------
@@ -273,7 +289,8 @@ def fight(D, m, loadout, level):
     taken = mob_dps(m) * secs * EXPOSURE["ranged" if ranged else "melee"] * (1 - reduction(armour(D, gt)))
     heal = taken * heal_price_per_hp(D)
     loot = loot_value(D, m, what if what and what.startswith("item.") else None)
-    return {"weapon": w["id"], "skill": skill, "attacks": attacks, "seconds": secs, "ammo": attacks * shot, "ammo_kind": what,
+    rounds = attacks * (1.0 - free_round_share(D, w)) if what and what.startswith("item.") else 0.0
+    return {"weapon": w["id"], "skill": skill, "attacks": attacks, "rounds": rounds, "seconds": secs, "ammo": attacks * shot, "ammo_kind": what,
             "heal": heal, "taken": taken, "supplies": attacks * shot + heal, "loot": loot, "xp": m.get("xp", 0),
             "profit": loot - attacks * shot - heal}
 

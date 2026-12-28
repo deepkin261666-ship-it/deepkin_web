@@ -8,7 +8,7 @@
         {"item": "item.battery.cell_ii", "buy": 760, "sell": 190, "stock": 2},
         {"item": "item.weapon.strata_katana", "buy": 900, "sell": 225, "stock": 1},
         {"item": "item.weapon.press_hammer", "buy": 1000, "sell": 250, "stock": 1},
-        {"item": "item.ammunition.field_round", "buy": 4, "sell": 1, "stock": 120},
+        {"item": "item.ammunition.field_round", "buy": 3, "sell": 1, "stock": 120},
         {"item": "item.ammunition.hardened_round", "buy": 8, "sell": 2, "stock": 60},
         {"item": "item.food.empanada", "buy": 9, "stock": 20},
         {"item": "item.fuel.gas_can", "buy": 38, "sell": 10, "stock": 6},

@@ -5,6 +5,7 @@
   "max_ranged_reach": 17.0,
   "bleed_seconds": 4.0,
   "bleed_immune_factions": ["faction.rustbound"],
+  "fast_firearm": {"comment": "2026-12-28 (docs/ECONOMY.md \"Hunting economics\"): a round-firing gun of these families whose base attack_interval is under max_interval spends no round on chance of its shots (WeaponMods.fast_firearm_saving). Frugal combines as 1 - (1 - chance)(1 - frugal), capped at max_chance. Spent by the server's saving meter: exact, never a streak. 0.4, not the proposed 0.5: with Field Rounds at 2 Metal, 0.5 made a fast gun out-earn a precision rifle in 2 of 29 spots; at 0.4 a fast gun loses money in none and never out-earns a precision rifle or melee (hunt_econ model).", "families": ["skill.firearms"], "max_interval": 0.8, "chance": 0.4, "max_chance": 0.75},
   "mods": [
     {"id": "mod.damage", "prefix": "Honed", "suffix": "of Force", "min": 0.03, "max": 0.07, "weight": 8, "group": "dps",
      "label": "Damage", "families": [], "needs": ""},

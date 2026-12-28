@@ -22,7 +22,7 @@
         {"item": "item.concentrate.hematite", "sell": 8},
         {"item": "item.concentrate.magnetite", "sell": 13},
         {"item": "item.concentrate.ilmenite", "sell": 27},
-        {"item": "item.ammunition.field_round", "buy": 4, "sell": 1, "stock": 60}
+        {"item": "item.ammunition.field_round", "buy": 3, "sell": 1, "stock": 60}
       ]
     }
   }

@@ -37,8 +37,8 @@ T = {
     "rounds": L("Ranged: about {r} rounds an hour", "A distancia: unas {r} balas por hora"),
     "harder": L("Tougher than the level: {m}", "Más duras que el nivel: {m}"),
     "kinds_t": L("Profit by weapon", "Ganancia por arma"),
-    "kinds_lead": L("The same hour with each kind of weapon. Melee spends nothing but food. Rounds cost the same for every gun, so fast guns spend much more per kill than precision rifles. Red means you lose money.",
-                    "La misma hora con cada tipo de arma. El cuerpo a cuerpo sólo gasta comida. Las balas cuestan lo mismo para cualquier arma, así que las armas rápidas gastan mucho más por muerte que los rifles de precisión. En rojo, perdés plata."),
+    "kinds_lead": L("The same hour with each kind of weapon. Melee spends nothing but food. Rounds cost the same for every gun, but fast firearms (faster than 0.8 s a shot) spend a round on only some of their shots, so they stay close to precision rifles. Red means you lose money.",
+                    "La misma hora con cada tipo de arma. El cuerpo a cuerpo sólo gasta comida. Las balas cuestan lo mismo para cualquier arma, pero las armas de fuego rápidas (menos de 0,8 s por tiro) gastan bala sólo en parte de sus tiros, así que quedan cerca de los rifles de precisión. En rojo, perdés plata."),
     "c_rounds": L("Fast firearm", "Arma de fuego rápida"), "c_precision": L("Precision rifle", "Rifle de precisión"),
     "c_energy": L("Energy weapon", "Arma de energía"), "c_gas": L("Chainsaw", "Motosierra"),
     "weapons_used": L("Weapons used", "Armas usadas"), "level_n": L("level {l}", "nivel {l}"),
@@ -52,16 +52,16 @@ T = {
         "Places: every zone or floor with creatures that respawn. Creatures placed once that never come back are left out.",
         "Recommended level: the level band of the hunting tier most of the place's kills belong to (bosses aside). The numbers use the middle of that band.",
         "Kills per hour: the fight (hits × the weapon's speed) plus {o} seconds per kill to find, walk to and loot the next one, never faster than the creatures come back.",
-        "Gear: the strongest weapon of each kind that level can use, a weapon skill a little past the tier's minimum, the best armour of the tier. Ranged shots hit {a} of the time and a miss still spends its round.",
-        "Supplies: rounds at the cheapest trader price, gas at the pump, energy at the price of a cell recharge, and food for the blows you take ({m} of the fight up close, {r} at range; big telegraphed attacks dodged).",
+        "Gear: the strongest weapon of each kind that level can use, a weapon skill a little past the tier's minimum, the best armour of the tier. Ranged shots hit {a} of the time and a miss still spends its round; fast firearms spend no round on their built-in share of shots (the game's own rule), Frugal improvements left out.",
+        "Supplies: rounds at the cheapest trader price, gas at the pump, energy at the price of a cell recharge (Metal and Lumenita), and food for the blows you take ({m} of the fight up close, {r} at range; big telegraphed attacks dodged).",
         "Loot: average coins, the scrap every kill drops and each loot entry's chance × amount × the best price a trader pays. Improved weapons, leather pieces and one-time crates are left out.",
         "Good for: the place's XP per hour and profit per hour (with the best kind of weapon) against the middle of the places within one hunting tier. Above in both: XP + money. Average does not mean bad, only not the best.",
     ], [
         "Lugares: cada zona o piso con criaturas que reaparecen. Las criaturas que están una sola vez y no vuelven no cuentan.",
         "Nivel recomendado: la franja de nivel del rango de caza al que pertenecen la mayoría de las muertes del lugar (sin contar jefes). Los números usan el medio de esa franja.",
         "Muertes por hora: la pelea (golpes × la velocidad del arma) más {o} segundos por muerte para encontrar, ir y levantar el botín de la siguiente, nunca más rápido de lo que vuelven las criaturas.",
-        "Equipo: el arma más fuerte de cada tipo que puede usar ese nivel, una habilidad de arma un poco por encima del mínimo del rango y la mejor armadura del rango. Los disparos a distancia pegan el {a} de las veces y un tiro errado igual gasta su bala.",
-        "Gastos: balas al precio más barato de los comerciantes, nafta al precio del surtidor, energía al precio de recargar una celda y comida por los golpes que recibís ({m} de la pelea de cerca, {r} a distancia; los ataques grandes anunciados, esquivados).",
+        "Equipo: el arma más fuerte de cada tipo que puede usar ese nivel, una habilidad de arma un poco por encima del mínimo del rango y la mejor armadura del rango. Los disparos a distancia pegan el {a} de las veces y un tiro errado igual gasta su bala; las armas de fuego rápidas no gastan bala en su parte de tiros gratis (la regla del juego), sin contar las mejoras Frugal.",
+        "Gastos: balas al precio más barato de los comerciantes, nafta al precio del surtidor, energía al precio de recargar una celda (Metal y Lumenita) y comida por los golpes que recibís ({m} de la pelea de cerca, {r} a distancia; los ataques grandes anunciados, esquivados).",
         "Botín: monedas promedio, la chatarra que deja cada muerte y la chance × cantidad × el mejor precio que paga un comerciante de cada cosa del botín. Las armas mejoradas, las piezas de cuero y los cofres de una sola vez no cuentan.",
         "Rinde en: la XP por hora y la ganancia por hora (con el mejor tipo de arma) del lugar contra el medio de los lugares de rango de caza parecido (uno arriba o abajo). Por encima en las dos: XP + plata. Promedio no quiere decir malo, sólo que no es lo mejor.",
     ]),
@@ -139,7 +139,7 @@ def notes(zid, r, lang):
         out.append(tt("thin", lang))
     hr = r["hours"]["rounds"]
     if hr:
-        shots = sum(hr["mobs"][m]["attacks"] * share for m, share in _shares(r).items()) * hr["kills_h"]
+        shots = sum(hr["mobs"][m]["rounds"] * share for m, share in _shares(r).items()) * hr["kills_h"]
         out.append(tt("rounds", lang, r=n(int(round(shots, -1)), lang)))
     return "<br>".join(out)
 
@@ -207,7 +207,7 @@ def sec_bosses(lang):
                 continue
             rows.append([lk(b["mob"]), place(zid, lang), n(fm["xp"], lang), money(fm["loot"], lang),
                          f'{n(int(round(fm["seconds"])), lang)}\u00a0s · {money(fm["profit"], lang)}',
-                         f'{n(int(round(fr["attacks"])), lang)} · {money(fr["profit"], lang)}' if fr else "—"])
+                         f'{n(int(round(fr["rounds"])), lang)} · {money(fr["profit"], lang)}' if fr else "—"])
     head = [(tt("c_boss", lang), "text"), (tt("c_where", lang), "text"), ("XP", "num"), (tt("c_loot", lang), "num"),
             (tt("c_b_melee", lang), "text"), (tt("c_b_rounds", lang), "text")]
     return sec("bosses", tt("bosses_t", lang), f'<p>{e(tt("bosses_lead", lang))}</p>' + table(head, rows, sortable=False, keys=(2, 3, 4))) if rows else ""

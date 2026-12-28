@@ -6181,10 +6181,10 @@
     {
      "id": "npc.dustline_scrap_buyer",
      "position": [
-      17.82,
-      -8.49
+      17.47,
+      -3.18
      ],
-     "rotation": -90.7,
+     "rotation": 169.4,
      "pose": "idle",
      "look": {
       "accent": "accent.sky",
@@ -6271,10 +6271,10 @@
     {
      "id": "npc.dustline_alchemist",
      "position": [
-      16.69,
-      -0.57
+      15.49,
+      -13.65
      ],
-     "rotation": -90.4,
+     "rotation": -91.0,
      "pose": "idle",
      "look": {
       "accent": "accent.moss",
@@ -6577,8 +6577,8 @@
     {
      "id": "bench.dustline.assay_a",
      "position": [
-      14.71,
-      3.11
+      11.1,
+      -11.38
      ],
      "rotation": 45,
      "tier": "public",
@@ -6589,8 +6589,8 @@
     {
      "id": "bench.dustline.assay_b",
      "position": [
-      16.4,
-      1.41
+      12.3,
+      -12.59
      ],
      "rotation": 45,
      "tier": "public",
@@ -9280,6 +9280,24 @@
        ]
       ],
       "width": 9.0
+     },
+     {
+      "name": "sump_fungal",
+      "points": [
+       [
+        50.0,
+        -28.0
+       ],
+       [
+        60.0,
+        -38.0
+       ],
+       [
+        70.0,
+        -48.0
+       ]
+      ],
+      "width": 10.0
      }
     ],
     "wet": [
@@ -9381,6 +9399,24 @@
        ]
       ],
       "width": 3.6
+     },
+     {
+      "name": "sump_fungal",
+      "points": [
+       [
+        50.0,
+        -28.0
+       ],
+       [
+        60.0,
+        -38.0
+       ],
+       [
+        65.0,
+        -43.0
+       ]
+      ],
+      "width": 3.0
      }
     ],
     "props": [
@@ -9436,6 +9472,18 @@
        4.6
       ],
       "rotation": 45
+     },
+     {
+      "name": "deep_sump_fungal",
+      "center": [
+       68.0,
+       -46.0
+      ],
+      "size": [
+       2.8000000000000003,
+       4.6000000000000005
+      ],
+      "rotation": 45
      }
     ]
    },
@@ -9444,7 +9492,8 @@
    "signs": [],
    "drill_sites": [],
    "extra_sets": [
-    "res://data/world/sets/map_match_sump.json"
+    "res://data/world/sets/map_match_sump.json",
+    "res://data/world/sets/sump_sinkhole.json"
    ]
   },
   {
@@ -10043,6 +10092,17 @@
        16.0
       ],
       "rotation": 0
+     },
+     {
+      "center": [
+       -13.0,
+       29.0
+      ],
+      "radius": [
+       7.0,
+       5.0
+      ],
+      "rotation": 0
      }
     ],
     "passages": [
@@ -10069,6 +10129,19 @@
        [
         -33.35,
         7.65
+       ]
+      ],
+      "width": 4.0
+     },
+     {
+      "points": [
+       [
+        -22.0,
+        20.0
+       ],
+       [
+        -16.0,
+        25.0
        ]
       ],
       "width": 4.0
@@ -10110,7 +10183,20 @@
     "holes": []
    },
    "pieces": [],
-   "lights": [],
+   "lights": [
+    {
+     "position": [
+      -13.0,
+      3.6,
+      29.0
+     ],
+     "color": "9fc4ff",
+     "energy": 2.2,
+     "range": 11.0,
+     "shadow": false,
+     "fixture": false
+    }
+   ],
    "signs": [],
    "drill_sites": [],
    "atmosphere": {
@@ -16846,6 +16932,360 @@
      "height": 1.72
     }
    ]
+  },
+  {
+   "zone_id": "zone.fungal_depths",
+   "name": "The Fungal Depths",
+   "anchor": [
+    -300.0,
+    0.0,
+    1500.0
+   ],
+   "bounds": [
+    -85,
+    87,
+    -87,
+    85
+   ],
+   "arrival": [
+    -318.17,
+    0.0,
+    1563.86
+   ],
+   "set": "res://data/world/sets/fungal_depths.json",
+   "atmosphere": {
+    "ambient_color": "8a9a86",
+    "ambient_energy": 0.62,
+    "fog_color": "0e140c",
+    "fog_density": 0.004,
+    "exposure": 1.2,
+    "pool_strength": 0.8,
+    "contrast": 1.06,
+    "saturation": 1.08,
+    "time_of_day": false
+   },
+   "cavern": {
+    "seed": 2200,
+    "cell": 0.5,
+    "material": "res://assets/game/materials/fungal/geology_fungal_depths.tres",
+    "wall_height": 7.5,
+    "near_wall_height": 1.6,
+    "smooth": 3.0,
+    "warp": 1.6,
+    "chambers": [
+     {
+      "center": [
+       -18.38,
+       55.15
+      ],
+      "radius": [
+       11.0,
+       9.35
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -5.66,
+       11.31
+      ],
+      "radius": [
+       20.0,
+       17.0
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       17.68,
+       26.16
+      ],
+      "radius": [
+       8.5,
+       7.225
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -9.9,
+       -26.87
+      ],
+      "radius": [
+       13.0,
+       11.049999999999999
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       22.63,
+       -14.14
+      ],
+      "radius": [
+       9.0,
+       7.6499999999999995
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       33.23,
+       -41.72
+      ],
+      "radius": [
+       15.0,
+       12.75
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -12.73,
+       21.21
+      ],
+      "radius": [
+       12.0,
+       10.2
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       2.83,
+       0.0
+      ],
+      "radius": [
+       12.0,
+       10.2
+      ],
+      "rotation": 0.0
+     }
+    ],
+    "passages": [
+     {
+      "points": [
+       [
+        -16.97,
+        46.67
+       ],
+       [
+        -15.56,
+        35.36
+       ],
+       [
+        -13.44,
+        26.16
+       ]
+      ],
+      "width": 6.5,
+      "name": "root_neck"
+     },
+     {
+      "points": [
+       [
+        5.66,
+        19.8
+       ],
+       [
+        12.73,
+        22.63
+       ]
+      ],
+      "width": 6.0,
+      "name": "hollow_grotto"
+     },
+     {
+      "points": [
+       [
+        -8.49,
+        -5.66
+       ],
+       [
+        -9.9,
+        -15.56
+       ]
+      ],
+      "width": 7.0,
+      "name": "hollow_gallery"
+     },
+     {
+      "points": [
+       [
+        8.49,
+        0.0
+       ],
+       [
+        16.97,
+        -8.49
+       ]
+      ],
+      "width": 7.0,
+      "name": "hollow_warden"
+     },
+     {
+      "points": [
+       [
+        26.16,
+        -20.51
+       ],
+       [
+        28.28,
+        -28.28
+       ]
+      ],
+      "width": 7.5,
+      "name": "warden_heart"
+     },
+     {
+      "points": [
+       [
+        -1.41,
+        -32.53
+       ],
+       [
+        16.97,
+        -36.77
+       ]
+      ],
+      "width": 4.5,
+      "name": "gallery_heart"
+     },
+     {
+      "name": "deep_fungal_up",
+      "points": [
+       [
+        -19.8,
+        62.23
+       ],
+       [
+        -24.47,
+        57.56
+       ]
+      ],
+      "width": 4.0
+     }
+    ],
+    "wet": [
+     {
+      "center": [
+       17.68,
+       26.16
+      ],
+      "radius": [
+       9.0,
+       7.0
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -4.24,
+       12.73
+      ],
+      "radius": [
+       14.0,
+       10.0
+      ],
+      "rotation": 0.0
+     }
+    ],
+    "worn": [
+     {
+      "points": [
+       [
+        -18.38,
+        52.33
+       ],
+       [
+        -15.56,
+        35.36
+       ],
+       [
+        -9.9,
+        18.38
+       ],
+       [
+        8.49,
+        0.0
+       ],
+       [
+        22.63,
+        -14.14
+       ],
+       [
+        28.28,
+        -28.28
+       ],
+       [
+        32.53,
+        -38.18
+       ]
+      ],
+      "width": 3.0,
+      "name": "trail"
+     }
+    ],
+    "props": [
+     {
+      "type": "boulder",
+      "position": [
+       -25.46,
+       22.63
+      ],
+      "size": [
+       2.4,
+       1.3,
+       2.0
+      ],
+      "seed": 2201
+     },
+     {
+      "type": "boulder",
+      "position": [
+       19.8,
+       8.49
+      ],
+      "size": [
+       2.0,
+       1.1,
+       1.8
+      ],
+      "seed": 2202
+     },
+     {
+      "type": "boulder",
+      "position": [
+       18.38,
+       -21.21
+      ],
+      "size": [
+       1.8,
+       1.0,
+       1.6
+      ],
+      "seed": 2203
+     },
+     {
+      "type": "boulder",
+      "position": [
+       -9.9,
+       55.15
+      ],
+      "size": [
+       2.2,
+       1.2,
+       1.9
+      ],
+      "seed": 2204
+     }
+    ]
+   },
+   "links": "res://data/world/sets/links_fungal_depths.json",
+   "pieces": [],
+   "lights": [],
+   "signs": [],
+   "drill_sites": []
   }
  ],
  "transitions": [
@@ -18644,6 +19084,52 @@
    ],
    "arrival_rotation": -2.356,
    "label": "STAIRS UP · DUSTLINE",
+   "presentation": "stairs",
+   "label_offset": [
+    0.0,
+    2.6,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 330,
+   "from_zone": "zone.the_sump",
+   "position": [
+    -454.05,
+    0.0,
+    511.95
+   ],
+   "to_zone": "zone.fungal_depths",
+   "arrival": [
+    -318.17,
+    0.0,
+    1563.86
+   ],
+   "arrival_rotation": 0.024,
+   "label": "STAIRS DOWN · THE FUNGAL DEPTHS",
+   "presentation": "stairs",
+   "label_offset": [
+    0.0,
+    2.4,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 331,
+   "from_zone": "zone.fungal_depths",
+   "position": [
+    -319.16,
+    0.0,
+    1562.87
+   ],
+   "to_zone": "zone.the_sump",
+   "arrival": [
+    -448.47,
+    0.0,
+    515.27
+   ],
+   "arrival_rotation": 2.356,
+   "label": "STAIRS UP · THE SUMP",
    "presentation": "stairs",
    "label_offset": [
     0.0,
@@ -20492,6 +20978,46 @@
    "safe_radius": 10.0
   },
   {
+   "id": "spawn.hideout_f4_side_works",
+   "zone_id": "zone.robot_hideout_f4",
+   "center": [
+    -533.0,
+    1150.0
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -533.0,
+     1150.0
+    ],
+    [
+     -535.0,
+     1151.0
+    ],
+    [
+     -538.0,
+     1150.0
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.rustbound_miner",
+     "count": 2
+    },
+    {
+     "content_id": "npc.rustbound_skirmisher",
+     "count": 1
+    }
+   ],
+   "threat_budget": 28,
+   "respawn_seconds": [
+    80.0,
+    120.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 3
+  },
+  {
    "id": "spawn.floodlands_cellar_crawlers",
    "zone_id": "zone.floodlands_cellar",
    "center": [
@@ -20612,6 +21138,78 @@
    ],
    "safe_radius": 18.0,
    "max_alive": 1
+  },
+  {
+   "id": "spawn.floodlands_church_mutants",
+   "zone_id": "zone.floodlands",
+   "center": [
+    634.02,
+    796.04
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     634.02,
+     796.04
+    ],
+    [
+     632.04,
+     798.02
+    ],
+    [
+     630.06,
+     800.0
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.mutant_zombine",
+     "count": 2
+    },
+    {
+     "content_id": "npc.mutant_spitter",
+     "count": 1
+    }
+   ],
+   "threat_budget": 18,
+   "respawn_seconds": [
+    70.0,
+    110.0
+   ],
+   "safe_radius": 16.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.floodlands_lagoon_rippers",
+   "zone_id": "zone.floodlands",
+   "center": [
+    625.96,
+    783.03
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     625.96,
+     783.03
+    ],
+    [
+     628.01,
+     781.97
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.mutant_ripper",
+     "count": 2
+    }
+   ],
+   "threat_budget": 14,
+   "respawn_seconds": [
+    80.0,
+    120.0
+   ],
+   "safe_radius": 16.0,
+   "max_alive": 2
   },
   {
    "id": "spawn.c3_f2_millennium_bugs",
@@ -22456,6 +23054,224 @@
    ],
    "safe_radius": 10.0,
    "max_alive": 2
+  },
+  {
+   "id": "spawn.fungal_crawlers_west",
+   "zone_id": "zone.fungal_depths",
+   "center": [
+    -307.07,
+    1521.21
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -307.07,
+     1521.21
+    ],
+    [
+     -302.12,
+     1521.92
+    ],
+    [
+     -305.66,
+     1526.87
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.bloom_cap_crawler",
+     "count": 3
+    }
+   ],
+   "threat_budget": 12,
+   "respawn_seconds": [
+    55.0,
+    85.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.fungal_crawlers_east",
+   "zone_id": "zone.fungal_depths",
+   "center": [
+    -308.49,
+    1500.0
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -308.49,
+     1500.0
+    ],
+    [
+     -302.83,
+     1500.0
+    ],
+    [
+     -307.07,
+     1505.66
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.bloom_cap_crawler",
+     "count": 3
+    }
+   ],
+   "threat_budget": 12,
+   "respawn_seconds": [
+    55.0,
+    85.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.fungal_drifters",
+   "zone_id": "zone.fungal_depths",
+   "center": [
+    -315.56,
+    1504.24
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -315.56,
+     1504.24
+    ],
+    [
+     -291.51,
+     1505.66
+    ],
+    [
+     -281.62,
+     1524.04
+    ],
+    [
+     -315.56,
+     1473.13
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.bloom_spore_drifter",
+     "count": 3
+    }
+   ],
+   "threat_budget": 18,
+   "respawn_seconds": [
+    60.0,
+    95.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 3,
+   "patrol": [
+    [
+     -315.56,
+     1504.24
+    ],
+    [
+     -297.17,
+     1508.49
+    ],
+    [
+     -307.07,
+     1518.38
+    ]
+   ]
+  },
+  {
+   "id": "spawn.fungal_sporebound",
+   "zone_id": "zone.fungal_depths",
+   "center": [
+    -311.31,
+    1477.37
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -311.31,
+     1477.37
+    ],
+    [
+     -309.9,
+     1467.47
+    ],
+    [
+     -302.12,
+     1472.42
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.bloom_sporebound",
+     "count": 3
+    }
+   ],
+   "threat_budget": 21,
+   "respawn_seconds": [
+    70.0,
+    100.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.fungal_rootwarden",
+   "zone_id": "zone.fungal_depths",
+   "center": [
+    -276.67,
+    1485.15
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -276.67,
+     1485.15
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.bloom_rootwarden",
+     "count": 1
+    }
+   ],
+   "threat_budget": 16,
+   "respawn_seconds": [
+    180.0,
+    240.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 1
+  },
+  {
+   "id": "spawn.fungal_fungal_golem",
+   "zone_id": "zone.fungal_depths",
+   "center": [
+    -266.06,
+    1457.57
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -266.06,
+     1457.57
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.bloom_fungal_golem",
+     "count": 1
+    }
+   ],
+   "threat_budget": 40,
+   "respawn_seconds": [
+    600.0,
+    900.0
+   ],
+   "safe_radius": 16.0,
+   "max_alive": 1
   }
  ],
  "elevators": [
