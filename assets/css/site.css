@@ -1521,3 +1521,15 @@ a.htier:hover { background: var(--amber); color: #15110b; }
 .sk-calc input { min-height: 44px; }
 .sk-out { grid-column: 1 / -1; flex-wrap: wrap; }
 .sk-note { grid-column: 1 / -1; margin: 0; }
+
+/* Hunting places (2026-12-28, wiki/hunting-places.html): money lost in red, the "good for" badge. */
+.hp-neg { color: var(--danger); font-weight: 600; }
+.hp-v { display: inline-block; padding: 2px 8px; border-radius: 999px; font: 600 12px/1.3 var(--mono); letter-spacing: .03em; border: 1px solid var(--line2); color: var(--soft); white-space: nowrap; }
+.hp-v.hp-both { color: var(--lichen); border-color: var(--lichen); }
+.hp-v.hp-exp { color: var(--relay); border-color: var(--relay); }
+.hp-v.hp-money { color: var(--amber); border-color: var(--amber); }
+.hp-table td small { color: var(--muted); }
+.hp-table td:nth-child(1) { min-width: 9em; } .hp-table td:nth-child(2) { min-width: 13em; } .hp-table td:nth-child(8) { min-width: 17em; font-size: .92em; }
+.hp-table td:nth-child(3) { white-space: nowrap; }
+/* The phone cards' "+ N more" cell belongs to the card layout only (site.js adds it to every table; above 768 px it was an extra column). */
+@media (min-width: 769px) { table.cards td.rtog { display: none; } }

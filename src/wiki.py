@@ -2227,6 +2227,7 @@ def build(page):
     """page = build.page; escribe en/wiki y es/wiki. Devuelve la cantidad de paginas por idioma."""
     import wiki_mech as MX  # Fase 8 (2026-10-23): registra las mecanicas nuevas en MECH y W antes de la portada
     import improved  # noqa: F401  0.13.1: registra la pagina de armas mejoradas (MECH, W, MX.BUILDERS)
+    import hunting  # noqa: F401  2026-12-28: registra la pagina de lugares de caza (MECH, W, MX.BUILDERS)
     count = 0
     for lang in ("en", "es"):
         os.makedirs(os.path.join(ROOT, lang, "wiki"), exist_ok=True)
