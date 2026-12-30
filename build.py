@@ -2245,6 +2245,8 @@ def main():
         for g in WK.GAPS:
             print("  -", g)
     check_drift()
+    import writing
+    writing.report()
     print(f"built {len(builders) * len(LANGS)} pages · {len(WEAPONS)} weapons · {len(ITEMS)} items · {len(NPCS)} creatures")
 
 

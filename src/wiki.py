@@ -1625,7 +1625,15 @@ def zone_page(z, lang):
         gap(f"{zid} has no banner in data/world/zone_banners.json.")
     box = infobox(z["name"], banner or f'<span class="wk-icon wk-ph">{e(z["name"].replace("The ", "")[:1])}</span>', rows,
                   f'<p class="ib-map">{map_link(lang, zone_id=zid)}</p>')
-    body = sec("overview", t("overview", lang), f'<p class="wk-lead2">{L_(z["summary"][lang])}</p>'
+    import routes as RT
+    how = ""
+    if z["status"] == "playable" and zid not in (RT.START,):
+        path = RT.route(RT.START, zid)
+        if path and len(path) > 1:
+            # Companion (2026-12-30): the way in, zone by zone, and the route drawn on the map.
+            how = (f'<p class="q-route"><b>{e(t("q_route", lang))}</b> {e(RT.route_text(path, lang))}</p>'
+                   f'<a class="wk-pin" href="../world.html?to={e(zid)}&amp;from={RT.START}#map">📍 {e(RT.tt("route_map", lang))}</a>')
+    body = sec("overview", t("overview", lang), f'<p class="wk-lead2">{L_(z["summary"][lang])}</p>' + how
                + (f'<p class="wk-note">{e(t("zone_planned", lang))}</p>' if z["status"] == "planned" else ""))
     # Capturas actuales de la zona (2026-10-10): las mismas de la pagina Mundo, con su epigrafe.
     zshots = [(x["img"], x["cap"]) for x in TX.REGIONS + TX.SURFACE + TX.EAST if x.get("zone", ZONE_OF_REGION.get(x["id"])) == zid]
