@@ -2213,6 +2213,9 @@ def main():
         global ITEMS, NPCS, MATS, FACTIONS, WEAPONS
         ITEMS, NPCS, MATS, FACTIONS = load()
         WEAPONS = [i for i in ITEMS.values() if i.get("equipment_slot") == "primary_weapon"]
+        import importlib
+        importlib.reload(OV)  # the overlays and the place list were read at import, before the sync copied the new ones
+        importlib.reload(PL)
     ATLAS_SIZES.update(AT.write_all())
     builders = {"index": page_index, "story": page_story, "operators": page_operators, "items": page_items,
                 "resources": page_resources, "bestiary": page_bestiary, "world": page_world, "manual": page_manual, "news": page_news}
