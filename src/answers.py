@@ -7,13 +7,14 @@ from i18n import L
 from wiki import CONST, DROPPED, FOUND, ITEMS, MOBS, PEOPLE, QUESTS, ZONE_MOBS, e, lk, n, pct
 
 T = {
+    "map": L("Show on the map", "Ver en el mapa"),
     "get": L("Get it", "Conseguilo"), "use": L("Use it", "Usalo"), "sell": L("Sell it", "Vendelo"),
     "where": L("Where", "Dónde"), "drops": L("Drops", "Suelta"), "reward": L("Reward", "Premio"), "from": L("Given by", "La da"),
-    "buy": L("{who} sells it: {price}", "Lo vende {who}: {price}"),
-    "forge": L("{who} forges it: {price} + materials", "Lo forja {who}: {price} + materiales"),
-    "drop": L("Dropped by {mob}", "Lo sueltan {mob}"),
+    "buy": L("{who} sells it: {price}", "Vende {who}: {price}"),
+    "forge": L("{who} forges it: {price} + materials", "Forja {who}: {price} + materiales"),
+    "drop": L("Dropped by {mob}", "Sueltan: {mob}"),
     "ground": L("On the ground in {zone}", "En el suelo de {zone}"),
-    "drill": L("Drill it in {zone}", "Perforalo en {zone}"),
+    "drill": L("Drill it in {zone}", "Se perfora en {zone}"),
     "cache": L("VDI excavation caches ({p})", "Cofres de excavación VDI ({p})"),
     "quest": L("Quest reward: {quest}", "Premio de misión: {quest}"),
     "crate": L("Inside {crate}", "Dentro de {crate}"),
@@ -30,6 +31,21 @@ T = {
     "q_xp": L("{xp} XP", "{xp} XP"), "q_repeat": L("repeats every {h} h", "se repite cada {h} h"), "q_once": L("once", "una vez"),
     "q_steps": L("{n} steps", "{n} pasos"),
 }
+
+
+_PINS = {}
+
+
+def pin_link(cid, lang, label_key="map"):
+    """'📍 Show on the map' to world.html?pin=<id> when the map knows where it is."""
+    if "p" not in _PINS:
+        import routes as RT
+        import wiki_mech as MX
+        _PINS["p"] = RT.pins(K, MX)
+    zs = _PINS["p"].get(cid)
+    if not zs:
+        return ""
+    return f'<a class="wk-pin" href="../world.html?pin={e(cid)}#map">📍 {e(tt(label_key, lang))}</a>'
 
 
 def tt(key, lang, **kw):
@@ -126,7 +142,7 @@ def item_answer(it, lang):
         return ""
     return _block([_row(tt("get", lang), _join(item_get(it, lang), lang)),
                    _row(tt("use", lang), _join(item_use(it, lang), lang)),
-                   _row(tt("sell", lang), item_sell(it, lang))])
+                   _row(tt("sell", lang), item_sell(it, lang))]) + pin_link(it["id"], lang)
 
 
 def mob_answer(m, lang):
@@ -144,7 +160,7 @@ def mob_answer(m, lang):
         rows.append(_row(tt("hunt", lang), f'<a class="htier" href="experience.html#hunting-tiers">T{m["hunt_tier"]}</a> · {e(tt("rank_" + rank, lang))}'))
     rows.append(_row(tt("where", lang), _join([lk(z) for z in zones], lang, 3)))
     rows.append(_row(tt("drops", lang), _join([f'{lk(x["item"])} {e(pct(float(x.get("chance", 1)), lang))}' for x in loot], lang, 3)))
-    return _block(rows)
+    return _block(rows) + pin_link(m["id"], lang)
 
 
 def quest_answer(q, lang):
@@ -158,3 +174,45 @@ def quest_answer(q, lang):
         g += " · " + lk(PEOPLE[giver]["zone"])
     return _block([_row(tt("reward", lang), " + ".join(reward) + " · " + e(when)),
                    _row(tt("from", lang), g)])
+
+
+# --- Search snippets (phase 2): the answer in the result row, plain text ---------------------------------------------
+def _plain(html_):
+    import re
+    import html as H
+    return H.unescape(re.sub(r"<[^>]+>", "", html_))
+
+
+def snippet(en, lang):
+    """One short plain line for a search result: the best source, price or place."""
+    import wiki_mech as MX
+    cid = en.id
+    if en.kind == "item":
+        it = ITEMS[cid]
+        parts = []
+        get = item_get(it, lang)
+        if get:
+            parts.append(_plain(get[0]))
+        sell = item_sell(it, lang)
+        if sell and len(parts) < 2:
+            parts.append(_plain(sell))
+        if not parts:
+            parts = [_plain(x) for x in item_use(it, lang)[:1]]
+        return " · ".join(parts)
+    if en.kind == "mob":
+        m = MOBS[cid]
+        zones = [K.ZONES[z]["name"] for z, lst in ZONE_MOBS.items() if any(x["mob"] == cid for x in lst) and z in K.ZONES]
+        bits = [f'T{m["hunt_tier"]}'] if m.get("hunt_tier") else []
+        if m.get("tier") in ("elite", "boss"):
+            bits.append(tt("rank_" + m["tier"], lang))
+        if zones:
+            bits.append(zones[0] + (f" +{len(zones) - 1}" if len(zones) > 1 else ""))
+        return " · ".join(bits)
+    if en.kind == "quest":
+        q = next(x for x in QUESTS if x["id"] == cid)
+        giver = K.REG[q["giver"]].name if q.get("giver") in K.REG else ""
+        return " · ".join(x for x in (giver, f'{n(q.get("reward", {}).get("xp", 0), lang)} XP') if x)
+    if en.kind == "material":
+        drops = sorted(DROPPED.get(cid, []), key=lambda x: -x[1])
+        return ""
+    return ""

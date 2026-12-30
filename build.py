@@ -351,6 +351,7 @@ def page(lang, slug, title, body, desc=None, extra_head="", body_class="", alt=N
   <div class="search-box">
     <div class="search-in">{svg('search')}<input type="search" id="search-q" placeholder="{e(u('search_ph', lang))}" autocomplete="off" spellcheck="false" aria-controls="search-res">
     <button type="button" class="search-x" data-search-close aria-label="{'Close' if lang == 'en' else 'Cerrar'}">Esc</button></div>
+    <div class="search-chips" id="search-chips" role="group" aria-label="{'Filter' if lang == 'en' else 'Filtrar'}">{search_chips(lang)}</div>
     <ul class="search-res" id="search-res" role="listbox"></ul>
     <p class="search-hint">{e(u('search_hint', lang))}</p>
   </div>
@@ -360,6 +361,26 @@ def page(lang, slug, title, body, desc=None, extra_head="", body_class="", alt=N
 </body>
 </html>
 """
+
+
+SEARCH_CHIPS = [("all", L("All", "Todo")), ("item", L("Items", "Objetos")), ("mob", L("Creatures", "Criaturas")), ("zone", L("Places", "Lugares")),
+                ("quest", L("Quests", "Misiones")), ("npc", L("People", "Gente")), ("mech", L("Mechanics", "Mecánicas"))]
+
+
+def search_chips(lang):
+    """Filter chips of the search dialog (search v2, 2026-12-30)."""
+    return "".join(f'<button type="button" class="chip" data-f="{k}" aria-pressed="{"true" if k == "all" else "false"}">{e(lab[lang])}</button>'
+                   for k, lab in SEARCH_CHIPS)
+
+
+def home_search(lang):
+    """Search first on the home page (companion plan): a big box that opens the site search."""
+    ph = "Search an item, creature, place, quest…" if lang == "en" else "Buscá un objeto, criatura, lugar, misión…"
+    quick = [("wiki/hunting-places.html", L("Hunting", "Caza")), ("wiki/quests.html", L("Quests", "Misiones")),
+             ("wiki/trading.html", L("Shops", "Tiendas")), ("world.html#map", L("Map", "Mapa"))]
+    links = "".join(f'<a class="chip" href="{h}">{e(lab[lang])}</a>' for h, lab in quick)
+    return (f'<div class="home-search" role="search"><button type="button" class="hs-box" data-search-open>'
+            f'{svg("search")}<span>{e(ph)}</span><kbd>/</kbd></button><nav class="hs-quick">{links}</nav></div>')
 
 
 def wiki_header(lang, kicker, title, lead, img=None):
@@ -443,6 +464,7 @@ def page_index(lang):
     <h1 class="hero-logo"><img src="../assets/img/deepkin_logo.png" alt="DEEPKIN — What lies below" width="1356" height="559"></h1>
     <p class="hero-tag">{e(u('tagline', lang))}</p>
     <p class="hero-sub">{'A cooperative underground action RPG. Explore, drill, equip — and decide when to come back.' if lang == 'en' else 'Un RPG de acción cooperativo bajo tierra. Explorá, perforá, equipate… y decidí cuándo volver.'}</p>
+    {home_search(lang)}
     <div class="cta">
       <a class="btn btn-solid" href="story.html">{u('read_story', lang)} {svg('arrow')}</a>
       <a class="btn" href="operators.html">{u('meet_operators', lang)}</a>

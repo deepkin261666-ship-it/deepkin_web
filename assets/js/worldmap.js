@@ -432,15 +432,143 @@
   D.journeyName = ($(".wm-journey-list .kicker") || {}).textContent || "";
 
   // Enlaces desde el wiki (2026-10-10): world.html?zone=<id>#map o ?district=<id>#map abren esa zona (en su nivel) o distrito.
+  // Companion (2026-12-30): ?pin=<id> marks every zone of a creature, person or item; ?to=<zone>&from=<zone> draws the
+  // shortest way in passages (zone hops); ?quest=<id>&step=<n> marks that step's zones and the route to the first one.
+  // Pins and step zones come from <lang>/map-pins.json (written by the build); routes walk D.zones' playable exits.
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function clearPins() {
+    $$(".is-pin", frames.map).forEach(function (el) { el.classList.remove("is-pin"); });
+    $$(".wm-route", frames.map).forEach(function (el) { el.parentNode.removeChild(el); });
+  }
+  function pinZones(zones) {
+    zones.forEach(function (id) { $$('[data-id="' + id + '"]', frames.map).forEach(function (el) { el.classList.add("is-pin"); }); });
+  }
+  function bfs(a, b) {
+    if (!D.zones[a] || !D.zones[b]) return null;
+    var prev = {}; prev[a] = null;
+    var q = [a];
+    while (q.length) {
+      var cur = q.shift();
+      if (cur === b) break;
+      (D.zones[cur].conns || []).forEach(function (c) {
+        if (c.status !== "playable" || !D.zones[c.to] || D.zones[c.to].s !== "playable" || (c.to in prev)) return;
+        prev[c.to] = { from: cur, c: c };
+        q.push(c.to);
+      });
+    }
+    if (!(b in prev)) return null;
+    var path = [], cur2 = b;
+    while (cur2 !== a) { path.unshift({ id: cur2, c: prev[cur2].c }); cur2 = prev[cur2].from; }
+    path.unshift({ id: a, c: null });
+    return path;
+  }
+  function markXY(id) {
+    var el = $('.wm-mark[data-id="' + id + '"]', frames.map);
+    if (!el) return null;
+    return { x: parseFloat(el.getAttribute("data-x")), y: parseFloat(el.getAttribute("data-y")), layer: el.closest(".wm-layer") };
+  }
+  function drawRoute(path) {
+    for (var i = 1; i < path.length; i++) {
+      var a = markXY(path[i - 1].id), b = markXY(path[i].id);
+      if (!a || !b || a.layer !== b.layer || isNaN(a.x) || isNaN(b.x)) continue; // a lift: the level switches, no line
+      var ln = document.createElementNS(SVGNS, "line");
+      ln.setAttribute("class", "wm-route");
+      ln.setAttribute("x1", a.x); ln.setAttribute("y1", a.y); ln.setAttribute("x2", b.x); ln.setAttribute("y2", b.y);
+      var marks = $(".wm-marks", a.layer);
+      a.layer.insertBefore(ln, marks || null);
+    }
+    path.forEach(function (p) { $$('[data-id="' + p.id + '"]', frames.map).forEach(function (el) { el.classList.add("is-pin"); }); });
+  }
+  function routeHtml(path, P) {
+    var h = '<p class="kicker wm-k2">' + esc(P.t.route_t) + '</p><ol class="wm-route-list">';
+    path.forEach(function (p) {
+      var z = D.zones[p.id];
+      var via = p.c && p.c.dir !== "same" ? '<span class="ex-l">' + esc(p.c.kind) + "</span>" : "";
+      h += '<li><button type="button" data-goto="' + p.id + '"><span class="hop">' + via + "<b>" + esc(z.name) + "</b></span>" +
+        '<span class="ex-l">' + (z.lv === 0 ? esc(T.surface) : "−" + z.dm + " m") + "</span></button></li>";
+    });
+    return h + '</ol><p class="wm-sub">' + esc(P.t.hops_note) + "</p>";
+  }
+  function fromPicker(P, cur, onPick) {
+    var opts = [P.start, P.home].filter(function (z, i, a) { return D.zones[z] && a.indexOf(z) === i; });
+    var h = '<p class="wm-from">' + esc(P.t.from) + ": ";
+    opts.forEach(function (z) {
+      h += '<button type="button" class="chip' + (z === cur ? " is-on" : "") + '" data-from="' + z + '" aria-pressed="' + (z === cur) + '">' + esc(D.zones[z].name) + "</button> ";
+    });
+    return h + "</p>";
+  }
+  function pinPanel(title, zones, P, from) {
+    var h = '<p class="kicker">📍 ' + esc(zones.length) + "</p><h3>" + esc(title) + '</h3><ul class="wm-exits">';
+    zones.forEach(function (id) {
+      var z = D.zones[id];
+      h += '<li><button type="button" data-goto="' + id + '"><span class="ex-k">' + (z.lv === 0 ? esc(T.surface) : "−" + z.dm + " m") + "</span><b>" + esc(z.name) + '</b><span class="ex-l">' + esc(z.kind) + "</span></button></li>";
+    });
+    h += "</ul>";
+    var path = null;
+    if (from) zones.forEach(function (z) { var p = bfs(from, z); if (p && (!path || p.length < path.length)) path = p; });
+    if (path && path.length > 1) { drawRoute(path); h += fromPicker(P, from) + routeHtml(path, P); }
+    return h;
+  }
+  function nearestOf(from, zones) {
+    var best = zones[0], len = Infinity;
+    zones.forEach(function (z) { var p = bfs(from, z); if (p && p.length < len) { len = p.length; best = z; } });
+    return best;
+  }
+  function getFrom(P, want) {
+    var f = want;
+    try { f = f || localStorage.getItem("dk-map-from"); } catch (e) {}
+    return D.zones[f] ? f : P.start;
+  }
+  function showDeep(P, kind, a, b) {
+    clearPins();
+    var html = "", first = null, from = getFrom(P, params.get("from"));
+    if (kind === "pin") {
+      var zs = (P.pins[a] || []).filter(function (z) { return D.zones[z]; });
+      if (!zs.length) return;
+      html = pinPanel(P.names[a] || a, zs, P, from);
+      first = nearestOf(from, zs); pinZones(zs);
+    } else if (kind === "step") {
+      var key = a + "#" + b, sz = (P.steps[key] || []).filter(function (z) { return D.zones[z]; });
+      if (!sz.length) return;
+      html = pinPanel((P.names[a] || a) + " · " + (T.step || "") + " " + b, sz, P, from);
+      first = nearestOf(from, sz); pinZones(sz);
+    } else if (kind === "route") {
+      var path = bfs(from, a);
+      if (!path) { go(a, false); return; }
+      first = a; drawRoute(path);
+      html = "<h3>" + esc(D.zones[a].name) + "</h3>" + fromPicker(P, from) + routeHtml(path, P);
+    }
+    setView("map");
+    var z = D.zones[first];
+    if (z.lv !== level) setLevel(z.lv, z.dm);
+    openPanel(html);
+    focusZone(first);
+    panelIn.onclick = function (ev) {
+      var fb = ev.target.closest("[data-from]");
+      if (!fb) return;
+      try { localStorage.setItem("dk-map-from", fb.getAttribute("data-from")); } catch (e) {}
+      params.set("from", fb.getAttribute("data-from"));
+      showDeep(P, kind, a, b);
+    };
+  }
   var params = null;
   try { params = new URLSearchParams(location.search); } catch (e) {}
   if (params) {
     var wantZone = params.get("zone"), wantDistrict = params.get("district");
+    var wantPin = params.get("pin"), wantQuest = params.get("quest"), wantTo = params.get("to");
     var openDeep = function () {
+      if (wantPin || wantQuest || wantTo) {
+        fetch("map-pins.json").then(function (r) { return r.json(); }).then(function (P) {
+          if (wantPin) showDeep(P, "pin", wantPin);
+          else if (wantQuest) showDeep(P, "step", wantQuest, params.get("step") || "1");
+          else showDeep(P, "route", wantTo);
+        }).catch(function () { if (wantTo && D.zones[wantTo]) go(wantTo, false); });
+        return;
+      }
       if (wantZone && D.zones[wantZone]) go(wantZone, false);
       else if (wantDistrict && D.districts[wantDistrict]) { setView("city"); pickDistrict(wantDistrict); }
     };
-    if (wantZone || wantDistrict) {
+    if (wantZone || wantDistrict || wantPin || wantQuest || wantTo) {
       if (document.readyState === "complete") openDeep(); else window.addEventListener("load", openDeep);
     }
   }

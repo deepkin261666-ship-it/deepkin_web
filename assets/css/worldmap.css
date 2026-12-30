@@ -458,3 +458,27 @@
 @media (max-width: 720px) {
   .wm-panel { bottom: calc(var(--tabbar-h, 60px) + env(safe-area-inset-bottom)); max-height: calc(64dvh - var(--tabbar-h, 60px)); padding-bottom: 18px; }
 }
+
+/* Companion deep links (2026-12-30): pins (?pin=, ?quest=) and routes (?to=&from=). */
+.wm-route { stroke: var(--amber); stroke-width: 3; stroke-dasharray: 9 7; stroke-linecap: round; fill: none; pointer-events: none; opacity: .95; }
+.wm-mark.is-pin .wm-badge { fill: var(--amber); stroke: #fff3dc; stroke-width: 2; }
+.wm-mark.is-pin .wm-glyph { stroke: #15110b; }
+.wm-mark.is-pin .wm-hit { fill: rgba(211, 154, 75, .2); stroke: var(--amber); stroke-width: 2; }
+.wm-mark.is-pin .wm-label { fill: var(--warm); }
+.wm-cell.is-pin { fill-opacity: .34; stroke: var(--amber); stroke-width: 2.4; stroke-dasharray: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .wm-mark.is-pin .wm-hit { animation: wm-pin 1.8s ease-in-out infinite; }
+  @keyframes wm-pin { 50% { fill: rgba(211, 154, 75, .45); } }
+}
+.wm-route-list { list-style: none; margin: 6px 0 8px; padding: 0; counter-reset: hop; }
+.wm-route-list li { counter-increment: hop; }
+.wm-route-list button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; text-align: left;
+  background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--text); font: inherit; padding: 6px 0; cursor: pointer; }
+.wm-route-list button::before { content: counter(hop); flex: none; font: 600 12.5px/1 var(--mono); color: #15110b; background: var(--amber); border-radius: 999px;
+  width: 22px; height: 22px; display: grid; place-items: center; }
+.wm-route-list .hop { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.wm-route-list b { font: 600 16px/1.1 var(--display); letter-spacing: .05em; text-transform: uppercase; }
+.wm-route-list .ex-l { font: 500 12.5px/1.3 var(--mono); color: var(--muted); }
+.wm-from { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 0; font: 500 12.5px/1 var(--mono); text-transform: uppercase; color: var(--muted); }
+.wm-from .chip.is-on { color: #15110b; background: var(--amber); border-color: var(--amber); }
+.wm-from .chip { color: var(--soft); background: rgba(255, 255, 255, .04); border: 1px solid var(--line2); }

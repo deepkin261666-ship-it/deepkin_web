@@ -4,6 +4,7 @@
 # Salida: en/wiki/*.html y es/wiki/*.html, mas wiki/search.js por idioma.
 import glob
 import html
+import sys
 import json
 import math
 import os
@@ -606,7 +607,7 @@ def article(lang, trail, kicker, title, lead, box, body, toc=None, head=None):
     toc_html = ""
     if toc:
         toc_html = '<nav class="wk-toc" aria-label="' + e(t("contents", lang)) + '">' + "".join(f'<a href="#{a}">{e(l)}</a>' for a, l in toc) + "</nav>"
-    lead_html = (lead if lead.startswith("<ul") else f'<p class="lead">{lead}</p>') if lead else ""
+    lead_html = (lead if lead.startswith(("<ul", "<a")) else f'<p class="lead">{lead}</p>') if lead else ""
     if head:
         # Pagina con cabecera de datos (2026-12-26): arte, chips y cifras arriba; el indice es una fila de pestañas pegajosa.
         figs = f'<dl class="wh-figs">{head["figs"]}</dl>' if head["figs"] else ""
@@ -1916,6 +1917,11 @@ def goal_html(goal, lang):
 
 
 def quest_page(q, lang):
+    """A quest as a checklist (companion plan, 2026-12-30): answer first (reward, giver, repeat), then the steps with a
+    checkbox each (progress kept in the browser, site.js), the objective and the map link always shown, and the "how"
+    (route, the giver's lines, replies) in a DATOS CLASIFICADOS spoiler panel, closed unless "show spoilers always"."""
+    import answers as AN
+    import routes as RT
     url = S.quest(q["id"])
     L_ = Linker(url)
     giver = PEOPLE.get(q.get("giver"))
@@ -1929,23 +1935,38 @@ def quest_page(q, lang):
         rows.insert(-1, (t("repeats", lang), t("every_h", lang, h=n(round(q["repeatable"].get("cooldown_seconds", 0) / 3600, 1), lang))))
     if giver is None:
         gap(f"{q['id']} giver {q.get('giver')} is not placed anywhere.")
-    box = infobox(quest_title(q), f'<span class="wk-icon wk-ph">!</span>', rows)
-    off = q.get("offer", {})
-    body = sec("offer", t("offer", lang), (f'<p class="wk-sub">{e(t("lines_note", lang))}</p>' if lang == "es" else "")
-               + f'<blockquote class="wk-quote">{L_(off.get("text", ""))}</blockquote>'
-               + f'<p class="wk-opts-inline"><span>“{e(off.get("accept", ""))}”</span> / <span>“{e(off.get("decline", ""))}”</span></p>')
+    box = infobox(quest_title(q), "", rows, lang=lang)
     steps = ""
-    es = QUEST_ES.get(q["id"], {})
+    es_old = QUEST_ES.get(q["id"], {})
+    start = (giver or {}).get("zone") or RT.START
     for i, st in enumerate(q["steps"]):
-        obj = es.get(st["id"], st["objective"]) if lang == "es" else st["objective"]
+        obj = st["objective"] if (lang == "en" or st.get("_tr_objective")) else es_old.get(st["id"], st["objective"])
         hl = st.get("highlight", {})
         hl_txt = (t("hl_sign", lang, s=hl["sign"]) if hl.get("sign") else (t("hl_npc", lang, p=REG[hl["npc"]].name) if hl.get("npc") in REG else ""))
-        steps += (f'<li><p class="wk-step-t"><b>{e(obj)}</b></p><p class="wk-sub">{goal_html(st.get("goal", {}), lang)}'
-                  f'{" · " + e(hl_txt) if hl_txt else ""}</p><blockquote class="wk-quote">{L_(st.get("lines", ""))}</blockquote>'
-                  + (f'<p class="wk-opts-inline"><span>“{e(st["reply"])}”</span></p>' if st.get("reply") else "")
-                  + (f'<p class="wk-sub">{e(t("g_grant", lang))}: ' + ", ".join(f'{lk(gi["item"])} ×{n(gi.get("quantity", 1), lang)}' for gi in st["grant"]["items"]) + "</p>"
-                     if (st.get("grant") or {}).get("items") else "") + "</li>")
-    body += sec("steps", t("steps", lang), f'<ol class="wk-steps">{steps}</ol>')
+        zs = RT.step_zones(st, sys.modules[__name__])
+        pin = (f'<a class="wk-pin" href="../world.html?quest={e(q["id"])}&amp;step={i + 1}#map">📍 {e(t("q_map", lang))}</a>' if zs else "")
+        secret = ""
+        if zs:
+            path = RT.nearest(start, zs)
+            if path and len(path) > 1:
+                secret += f'<p class="q-route"><b>{e(t("q_route", lang))}</b> {e(RT.route_text(path, lang))}</p>'
+        if st.get("lines"):
+            secret += f'<blockquote class="wk-quote">{L_(st["lines"])}</blockquote>'
+        if st.get("reply"):
+            secret += f'<p class="wk-opts-inline"><span>“{e(st["reply"])}”</span></p>'
+        if (st.get("grant") or {}).get("items"):
+            secret += (f'<p class="wk-sub">{e(t("g_grant", lang))}: '
+                       + ", ".join(f'{lk(gi["item"])} ×{n(gi.get("quantity", 1), lang)}' for gi in st["grant"]["items"]) + "</p>")
+        spoiler = (f'<details class="spoiler"><summary><span>{e(t("q_secret", lang))}</span><small>{e(t("q_tap", lang))}</small></summary>'
+                   f'<div class="spoiler-in">{secret}</div></details>') if secret else ""
+        steps += (f'<li class="qstep" data-step="{e(st["id"])}"><label class="qcheck"><input type="checkbox" aria-label="{e(t("q_done", lang))}">'
+                  f'<span class="qnum">{i + 1}</span><b>{e(obj)}</b></label>'
+                  f'<div class="qbody"><p class="wk-sub">{goal_html(st.get("goal", {}), lang)}{" · " + e(hl_txt) if hl_txt else ""}</p>{pin}{spoiler}</div></li>')
+    bar = (f'<div class="qbar"><span class="qcount" data-of="{len(q["steps"])}">{e(t("steps", lang))} <b>0</b> / {n(len(q["steps"]), lang)}</span>'
+           f'<label class="qalways"><input type="checkbox" data-spoilers-always> {e(t("q_always", lang))}</label>'
+           f'<button type="button" class="qreset" hidden>{e(t("q_reset", lang))}</button></div>')
+    body = sec("steps", t("steps", lang), bar + f'<ol class="qsteps" data-quest="{e(q["id"])}">{steps}</ol>'
+               + f'<p class="wk-sub">{e(t("q_saved", lang))}</p>')
     rw = f'<p>{t("reward_line", lang, xp=n(xp, lang), pct=pct(xp / max(1, G.xp_to_next(1)), lang))}</p>'
     grants = [gi for st in q["steps"] for gi in (st.get("grant") or {}).get("items", [])]
     if q.get("reward_items") or grants:
@@ -1955,11 +1976,19 @@ def quest_page(q, lang):
     if any(st.get("goal", {}).get("type") == "kill" for st in q["steps"]):
         rw += f'<p class="wk-note">{t("party_kill_note", lang, m=n(CONST.get("SHARE_RANGE", 30), lang), url="party.html")}</p>'
     body += sec("rewards", t("rewards", lang), rw)
+    off = q.get("offer", {})
+    who = REG[q["giver"]].name if q.get("giver") in REG else ""
+    body += sec("offer", t("offer", lang),
+                f'<details class="wk-lore"><summary>{e(t("q_says", lang, who=who))} <small>{e(t("q_archive", lang))}</small></summary>'
+                f'<blockquote class="wk-quote">{L_(off.get("text", ""))}</blockquote>'
+                f'<p class="wk-opts-inline"><span>“{e(off.get("accept", ""))}”</span> / <span>“{e(off.get("decline", ""))}”</span></p></details>')
     first = [lk("item.container.gear_crate"), lk("item.container.chip_case"), lk("zone.threshold")] if q["id"] == "quest.newcomer_kit" else []
     more = [f'<a href="assay.html">{e(t("m_assay", lang))}</a>'] if any(st.get("goal", {}).get("type") == "assay" for st in q["steps"]) else []
     more += [f'<a href="radio.html">{e(t("m_radio", lang))}</a>'] if any(st.get("goal", {}).get("type") == "tune" for st in q["steps"]) else []
     body += seealso(lang, [lk(q.get("giver"))] + first + more + [f'<a href="quests.html">{e(t("quests", lang))}</a>'])
-    return article(lang, [(t("quests", lang), "quests.html"), (quest_title(q), None)], e(t("quest", lang)), quest_title(q), "", box, body, secs_toc(body))
+    kicker = e(t("quest", lang)) + (" · " + e(t("every_h", lang, h=n(round(q["repeatable"].get("cooldown_seconds", 0) / 3600, 1), lang))) if q.get("repeatable") else "")
+    return article(lang, [(t("quests", lang), "quests.html"), (quest_title(q), None)], kicker, quest_title(q), AN.quest_answer(q, lang), box, body,
+                   [("details", t("details", lang))] + secs_toc(body))
 
 
 def quests_index(lang):
@@ -2265,11 +2294,18 @@ def wiki_index(lang):
 # Indice de busqueda
 # =================================================================================================================
 def search_index(lang):
+    """Search v2 (companion plan phase 2, 2026-12-30): one index per language with both names (the other language's
+    name is an alias, so "relic" and "reliquia" find the same page), a few tags and the answer in each row."""
+    import answers as AN
+    import overlay as OV
     out = []
     for en in REG.values():
+        tags = []
         if en.kind == "item":
             it = ITEMS[en.id]
             sub = CATS[item_cat(en.id)][lang] + (" · " + t("soon", lang) if it.get("planned") else "")
+            if it.get("gear_tier"):
+                tags.append(f'T{it["gear_tier"]}')
         elif en.kind == "mob":
             mm = MOBS[en.id]
             sub = " · ".join(x for x in (FACTIONS[mm["faction"]]["name"] if mm.get("faction") in FACTIONS else "", role_name(mm.get("role"), lang) if mm.get("role") else "") if x)
@@ -2277,16 +2313,30 @@ def search_index(lang):
             p = PEOPLE[en.id]
             sub = (p["role"] + " · " if p["role"] else "") + (ZONES[p["zone"]]["name"] if p.get("zone") in ZONES else "")
         elif en.kind == "zone":
-            sub = t("zone", lang) + " · " + WM.STATUS[ZONES[en.id]["status"]][lang]
+            z = ZONES[en.id]
+            sub = WM.STATUS[z["status"]][lang] + ((" · " + WM.hunt_tiers(z)) if WM.hunt_tiers(z) else "")
         elif en.kind == "vehicle":
             sub = t("m_vehicles", lang) + " · " + t("pw_" + next(v for v in VEHICLES if v["id"] == en.id).get("power_type", "fuel"), lang)
         else:
-            sub = t(en.kind, lang)
-        out.append({"n": en.name, "s": sub, "u": en.url, "k": en.kind, "i": ("../assets/img/" + (mob_art(en.id) or vehicle_art(en.id, True))) if (mob_art(en.id) or vehicle_art(en.id, True)) else (("../assets/img/icons/" + en.id + ".png") if has_icon(en.id) else "")})
+            sub = ""  # the kind label already says it (material, faction, quest)
+        other = en.name_en if lang == "es" else (OV.es(en.name_en) or "")
+        row = {"n": en.name, "s": sub, "u": en.url, "k": en.kind,
+               "i": ("../assets/img/" + (mob_art(en.id) or vehicle_art(en.id, True))) if (mob_art(en.id) or vehicle_art(en.id, True)) else (("../assets/img/icons/" + en.id + ".png") if has_icon(en.id) else "")}
+        if other and other != en.name:
+            row["a"] = other
+        try:
+            ans = AN.snippet(en, lang)
+        except (KeyError, StopIteration):
+            ans = ""
+        if ans:
+            row["x"] = ans
+        if tags:
+            row["t"] = " ".join(tags)
+        out.append(row)
     for k, v in MECH.items():
-        out.append({"n": t(v, lang), "s": t("mechanics", lang), "u": f"wiki/{k}.html", "k": "mech", "i": ""})
+        out.append({"n": t(v, lang), "s": t("mechanics", lang), "u": f"wiki/{k}.html", "k": "mech", "i": "", "a": t(v, "en" if lang == "es" else "es")})
     for f in FAMILIES:
-        out.append({"n": FAMILIES[f][lang], "s": t("skill", lang), "u": f"wiki/skills.html#{S.skill_anchor(f)}", "k": "mech", "i": ""})
+        out.append({"n": FAMILIES[f][lang], "s": t("skill", lang), "u": f"wiki/skills.html#{S.skill_anchor(f)}", "k": "mech", "i": "", "a": FAMILIES[f]["en" if lang == "es" else "es"]})
     for cid in OP.CHIP_IDS:  # 0.10.0: the four powers lead to their chip on the Operators page
         pw = OP.CHIPS[cid]["power"]
         out.append({"n": OP.POWER_NAMES.get(pw, pw), "s": t("power", lang) + " · " + t("chip_sec", lang), "u": f"operators.html#{OP.CHIPS[cid]['key']}", "k": "mech", "i": ""})
@@ -2294,10 +2344,15 @@ def search_index(lang):
     city = WORLD.get("dustline")
     if city:
         for d in city["districts"]:
-            out.append({"n": d["name"][lang], "s": t("district", lang) + " · Dustline", "u": S.zone(city["zone"]) + "#" + S.district_anchor(d["id"]), "k": "zone", "i": ""})
-    for slug, label in (("story", t("story", lang)), ("manual", t("manual", lang)), ("items", t("gear", lang)),
-                        ("bestiary", t("bestiary", lang)), ("world", t("world_map", lang)), ("resources", t("resources", lang))):
-        out.append({"n": label, "s": t("page", lang), "u": f"{slug}.html", "k": "page", "i": ""})
+            out.append({"n": d["name"][lang], "s": t("district", lang) + " · Dustline", "u": S.zone(city["zone"]) + "#" + S.district_anchor(d["id"]), "k": "zone", "i": "",
+                        "a": d["name"]["en" if lang == "es" else "es"]})
+    for slug, label in (("story", "story"), ("manual", "manual"), ("items", "gear"), ("bestiary", "bestiary"), ("world", "world_map"), ("resources", "resources")):
+        out.append({"n": t(label, lang), "s": t("page", lang), "u": f"{slug}.html", "k": "page", "i": "", "a": t(label, "en" if lang == "es" else "es")})
+    out.append({"n": t("m_trading", lang), "s": t("mechanics", lang), "u": "wiki/trading.html", "k": "mech", "i": "",
+                "a": "sell buy vender comprar quien compra who buys"})
+    for r in out:
+        if r.get("a") == r["n"]:
+            del r["a"]
     return "window.DKS=" + json.dumps(out, ensure_ascii=False, separators=(",", ":")) + ";\n"
 
 
@@ -2412,5 +2467,7 @@ def _build_lang(page, lang, MX):
             fh.write(page(lang, "wiki/" + slug, title, body, desc=desc, extra_head=extra, body_class="wiki-page"))
     with open(os.path.join(ROOT, lang, "wiki", "search.js"), "w") as fh:
         fh.write(search_index(lang))
+    import routes as RT
+    RT.write(lang, sys.modules[__name__], MX)
     return len(out)
 

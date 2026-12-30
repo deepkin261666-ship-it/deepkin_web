@@ -47,6 +47,7 @@
     <h1 class="hero-logo"><img src="../assets/img/deepkin_logo.png" alt="DEEPKIN — What lies below" width="1356" height="559"></h1>
     <p class="hero-tag">Every layer hides a history.</p>
     <p class="hero-sub">A cooperative underground action RPG. Explore, drill, equip — and decide when to come back.</p>
+    <div class="home-search" role="search"><button type="button" class="hs-box" data-search-open><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Search an item, creature, place, quest…</span><kbd>/</kbd></button><nav class="hs-quick"><a class="chip" href="wiki/hunting-places.html">Hunting</a><a class="chip" href="wiki/quests.html">Quests</a><a class="chip" href="wiki/trading.html">Shops</a><a class="chip" href="world.html#map">Map</a></nav></div>
     <div class="cta">
       <a class="btn btn-solid" href="story.html">Read the story <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn" href="operators.html">Meet the operators</a>
@@ -169,6 +170,7 @@
   <div class="search-box">
     <div class="search-in"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" id="search-q" placeholder="Search items, creatures, people, zones…" autocomplete="off" spellcheck="false" aria-controls="search-res">
     <button type="button" class="search-x" data-search-close aria-label="Close">Esc</button></div>
+    <div class="search-chips" id="search-chips" role="group" aria-label="Filter"><button type="button" class="chip" data-f="all" aria-pressed="true">All</button><button type="button" class="chip" data-f="item" aria-pressed="false">Items</button><button type="button" class="chip" data-f="mob" aria-pressed="false">Creatures</button><button type="button" class="chip" data-f="zone" aria-pressed="false">Places</button><button type="button" class="chip" data-f="quest" aria-pressed="false">Quests</button><button type="button" class="chip" data-f="npc" aria-pressed="false">People</button><button type="button" class="chip" data-f="mech" aria-pressed="false">Mechanics</button></div>
     <ul class="search-res" id="search-res" role="listbox"></ul>
     <p class="search-hint">↑ ↓ to move · Enter to open · / anywhere to search</p>
   </div>

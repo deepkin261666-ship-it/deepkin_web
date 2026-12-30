@@ -54,33 +54,80 @@
       sc.onload = cb;
       document.head.appendChild(sc);
     }
-    function score(e, q) {
-      var n = norm(e.n), s = norm(e.s || "");
+    // Search v2 (2026-12-30): both names (e.a is the other language's), typo tolerant (trigrams), the answer in the row
+    // (e.x), filter chips by kind and recent picks kept in this browser.
+    var filter = "all", chipsEl = $("#search-chips");
+    var GROUP = { item: "item", material: "item", vehicle: "item", mob: "mob", faction: "mob", zone: "zone", quest: "quest", npc: "npc", mech: "mech", page: "mech" };
+    function grams(x) { var g = {}, p = "  " + x + " "; for (var i = 0; i < p.length - 2; i++) g[p.substr(i, 3)] = 1; return g; }
+    function sim(a, b) {
+      var ga = grams(a), gb = grams(b), n = 0, ta = 0, tb = 0, k;
+      for (k in ga) { ta++; if (gb[k]) n++; }
+      for (k in gb) tb++;
+      return ta + tb ? 2 * n / (ta + tb) : 0;
+    }
+    function score1(text, q) {
+      if (!text) return 0;
+      var n = norm(text);
       if (n === q) return 100;
       if (n.indexOf(q) === 0) return 80;
-      if (n.split(/[\s\-·]+/).some(function (w) { return w.indexOf(q) === 0; })) return 60;
+      var words = n.split(/[\s\-·]+/);
+      if (words.some(function (w) { return w.indexOf(q) === 0; })) return 60;
       if (n.indexOf(q) > -1) return 40;
-      if (s.indexOf(q) > -1) return 15;
+      if (q.length >= 4) {
+        var best = sim(n, q);
+        words.forEach(function (w) { if (w.length >= 3) best = Math.max(best, sim(w, q)); });
+        if (best >= 0.45) return Math.round(best * 35);
+      }
       return 0;
+    }
+    function score(e, q) {
+      var s = Math.max(score1(e.n, q), score1(e.a, q) - 2);
+      if (!s) s = Math.max(score1(e.t, q) ? 12 : 0, norm(e.s || "").indexOf(q) > -1 ? 15 : 0, norm(e.x || "").indexOf(q) > -1 ? 10 : 0);
+      return s;
     }
     function mark(name, q) {
       var i = norm(name).indexOf(q);
       if (i < 0 || !q) return escH(name);
       return escH(name.slice(0, i)) + "<mark>" + escH(name.slice(i, i + q.length)) + "</mark>" + escH(name.slice(i + q.length));
     }
+    function recents() { try { return JSON.parse(localStorage.getItem("dk-recent") || "[]") || []; } catch (e) { return []; } }
+    function remember(u) {
+      var r = recents().filter(function (x) { return x !== u; });
+      r.unshift(u);
+      try { localStorage.setItem("dk-recent", JSON.stringify(r.slice(0, 6))); } catch (e) {}
+    }
+    function row(e, i, q) {
+      var ico = e.i ? '<img src="' + root + e.i + '" alt="" loading="lazy">' : '<span class="s-ph s-' + escH(GROUP[e.k] || "mech") + '">' + escH(e.n.charAt(0)) + "</span>";
+      var alias = e.a && q && norm(e.a).indexOf(q) > -1 && norm(e.n).indexOf(q) < 0 ? ' <i class="s-alias">= ' + mark(e.a, q) + "</i>" : "";
+      return '<li><a role="option" href="' + root + e.u + '" data-u="' + escH(e.u) + '" aria-selected="' + (i === 0) + '">' + ico + "<span><b>" + mark(e.n, q) + alias + "</b>" +
+        (e.x ? '<em class="s-ans">' + escH(e.x) + "</em>" : "") + "<small>" + escH(kinds[e.k] || "") + (e.s ? " · " + escH(e.s) : "") + "</small></span></a></li>";
+    }
     function render() {
       var q = norm(sq.value.trim());
-      var list = window.DKS || [];
-      if (!q) hits = list.filter(function (e) { return e.k === "mech"; }).slice(0, 8);
-      else hits = list.map(function (e) { return [score(e, q), e]; }).filter(function (x) { return x[0] > 0; })
-        .sort(function (a, b) { return b[0] - a[0] || a[1].n.localeCompare(b[1].n); }).slice(0, 14).map(function (x) { return x[1]; });
+      var list = (window.DKS || []).filter(function (e) { return filter === "all" || GROUP[e.k] === filter; });
+      var head = "";
+      if (!q) {
+        var r = recents(), byU = {};
+        (window.DKS || []).forEach(function (e) { byU[e.u] = e; });
+        hits = r.map(function (u) { return byU[u]; }).filter(function (e) { return e && (filter === "all" || GROUP[e.k] === filter); });
+        if (hits.length) head = '<li class="s-head">' + (es ? "Recientes" : "Recent") + "</li>";
+        var more = list.filter(function (e) { return filter === "all" ? e.k === "mech" : true; }).slice(0, 8 - Math.min(hits.length, 4));
+        hits = hits.slice(0, 4).concat(more);
+      } else hits = list.map(function (e) { return [score(e, q), e]; }).filter(function (x) { return x[0] > 0; })
+        .sort(function (a, b) { return b[0] - a[0] || a[1].n.localeCompare(b[1].n); }).slice(0, 16).map(function (x) { return x[1]; });
       sel = 0;
-      if (!hits.length) { sres.innerHTML = '<li class="s-empty">' + (es ? "Sin resultados." : "No results.") + "</li>"; return; }
-      sres.innerHTML = hits.map(function (e, i) {
-        var ico = e.i ? '<img src="' + root + e.i + '" alt="" loading="lazy">' : '<span class="s-ph">' + escH(e.n.charAt(0)) + "</span>";
-        return '<li><a role="option" href="' + root + e.u + '" aria-selected="' + (i === 0) + '">' + ico + "<span><b>" + mark(e.n, q) + "</b><small>" + escH(kinds[e.k] || "") + (e.s ? " · " + escH(e.s) : "") + "</small></span></a></li>";
-      }).join("");
+      if (!hits.length) { sres.innerHTML = '<li class="s-empty">' + (es ? "Sin resultados. Probá con otra palabra o en inglés." : "No results. Try another word, or the Spanish name.") + "</li>"; return; }
+      sres.innerHTML = head + hits.map(function (e, i) { return row(e, i, q); }).join("");
     }
+    if (chipsEl) chipsEl.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-f]");
+      if (!b) return;
+      filter = b.getAttribute("data-f");
+      $$("[data-f]", chipsEl).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      if (window.DKS) render();
+      sq.focus();
+    });
+    sres.addEventListener("click", function (ev) { var a = ev.target.closest("a[data-u]"); if (a) remember(a.getAttribute("data-u")); });
     function setSel(i) {
       var as = $$("a", sres);
       if (!as.length) return;
@@ -106,10 +153,13 @@
     $$("[data-search-close]").forEach(function (b) { b.addEventListener("click", close); });
     sbox.addEventListener("click", function (ev) { if (ev.target === sbox) close(); });
     sq.addEventListener("input", function () { if (window.DKS) render(); });
+    // ?q=<words> opens the search with them (links from guides, "dónde vendo…" shortcuts).
+    var qs = /[?&]q=([^&#]*)/.exec(location.search);
+    if (qs) { open(); sq.value = decodeURIComponent(qs[1].replace(/\+/g, " ")); load(render); }
     sq.addEventListener("keydown", function (ev) {
       if (ev.key === "ArrowDown") { ev.preventDefault(); setSel(sel + 1); }
       else if (ev.key === "ArrowUp") { ev.preventDefault(); setSel(sel - 1); }
-      else if (ev.key === "Enter") { var a = $$("a", sres)[sel]; if (a) { ev.preventDefault(); location.href = a.href; } }
+      else if (ev.key === "Enter") { var a = $$("a", sres)[sel]; if (a) { ev.preventDefault(); remember(a.getAttribute("data-u")); location.href = a.href; } }
     });
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape" && !sbox.hidden) { close(); return; }
@@ -608,4 +658,52 @@
       });
     });
   });
+})();
+
+/* Quests as checklists (companion plan, 2026-12-30): a tick per step saved in this browser (localStorage
+   "dk-quest:<id>"), done steps fold away, and the DATOS CLASIFICADOS panels stay closed unless the reader picked
+   "show spoilers always" (localStorage "dk-spoilers", shared by every quest page; ?spoilers=1 opens them once).
+   Without JS the checkboxes do nothing and the <details> still open on tap. */
+(function () {
+  "use strict";
+  var list = document.querySelector(".qsteps[data-quest]");
+  if (!list) return;
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var key = "dk-quest:" + list.getAttribute("data-quest");
+  var done = [];
+  try { done = JSON.parse(store.get(key) || "[]") || []; } catch (e) { done = []; }
+  var steps = Array.prototype.slice.call(list.querySelectorAll(".qstep"));
+  var count = document.querySelector(".qcount b"), reset = document.querySelector(".qreset");
+  function paint() {
+    steps.forEach(function (li) {
+      var on = done.indexOf(li.getAttribute("data-step")) > -1;
+      li.classList.toggle("done", on);
+      li.querySelector("input").checked = on;
+    });
+    if (count) count.textContent = String(done.length);
+    if (reset) reset.hidden = !done.length;
+  }
+  steps.forEach(function (li) {
+    li.querySelector("input").addEventListener("change", function (ev) {
+      var id = li.getAttribute("data-step"), i = done.indexOf(id);
+      if (ev.target.checked && i < 0) done.push(id);
+      if (!ev.target.checked && i > -1) done.splice(i, 1);
+      store.set(key, done.length ? JSON.stringify(done) : null);
+      paint();
+    });
+  });
+  if (reset) reset.addEventListener("click", function () { done = []; store.set(key, null); paint(); });
+  var always = document.querySelector("[data-spoilers-always]");
+  var spoilers = Array.prototype.slice.call(document.querySelectorAll("details.spoiler"));
+  var once = /[?&]spoilers=1/.test(location.search);
+  function openAll(on) { spoilers.forEach(function (d) { d.open = on; }); }
+  if (always) {
+    always.checked = store.get("dk-spoilers") === "1";
+    always.addEventListener("change", function () { store.set("dk-spoilers", always.checked ? "1" : null); openAll(always.checked); });
+  }
+  if ((always && always.checked) || once) openAll(true);
+  paint();
 })();
