@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_ferrous_sample.json",
+  "strings": {
+    "description": {
+      "en": "A dense ore sample recovered from the breach strata.",
+      "es": "Una muestra densa de mineral, recuperada de los estratos de la brecha."
+    },
+    "display_name": {
+      "en": "Ferrous Sample",
+      "es": "Muestra ferrosa"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_power_frame_boots.json",
+  "strings": {
+    "description": {
+      "en": "Heavy steel-capped work boots with actuator straps over the ankle. They hold you on your feet under a hit and slow you a little.",
+      "es": "Botas de trabajo pesadas, con puntera de acero y correas con actuadores sobre el tobillo. Te sostienen en pie cuando te pegan y te frenan un poco."
+    },
+    "display_name": {
+      "en": "Power Frame Boots",
+      "es": "Botas de exoarmazón"
+    }
+  }
+}

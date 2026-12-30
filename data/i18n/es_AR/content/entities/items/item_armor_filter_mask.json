@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_filter_mask.json",
+  "strings": {
+    "description": {
+      "en": "A rubber full-face mask with a screw-in filter. Little against a blow, a lot against spores, charge and bad air.",
+      "es": "Una máscara de goma de cara completa con filtro a rosca. Poco contra un golpe, mucho contra esporas, descargas y aire viciado."
+    },
+    "display_name": {
+      "en": "Filter Mask",
+      "es": "Máscara de filtro"
+    }
+  }
+}

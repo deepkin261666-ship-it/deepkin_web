@@ -1,0 +1,57 @@
+{
+  "source": "data/entities/npcs/npc_mutant_spitter.json",
+  "strings": {
+    "abilities/spit/name": {
+      "en": "Acid Spit",
+      "es": "Escupitajo ácido"
+    },
+    "abilities/spray/name": {
+      "en": "Acid Spray",
+      "es": "Rociada ácida"
+    },
+    "display_name": {
+      "en": "Acid Spitter",
+      "es": "Escupidor ácido"
+    },
+    "habitat": {
+      "en": "The Saltpan — the north rim above the flats",
+      "es": "El Saltpan: el borde norte sobre los salares"
+    },
+    "lore": {
+      "en": "PROVISIONAL. Its head split open around a second mouth that spits what its stomach makes of the salt. Whatever it hits smokes.",
+      "es": "PROVISIONAL. La cabeza se le abrió alrededor de una segunda boca que escupe lo que el estómago hace con la sal. Lo que toca, humea."
+    },
+    "rules/0": {
+      "en": "It keeps its distance and spits acid along a green line: the line glows before the spit — sidestep it or put rock between you.",
+      "es": "Mantiene la distancia y escupe ácido por una línea verde: la línea brilla antes del escupitajo. Esquivala de costado o poné roca en el medio."
+    },
+    "rules/1": {
+      "en": "Get close and it sprays a green fan of acid, then backs off to spit again.",
+      "es": "Acercate y te rocía un abanico verde de ácido, y después retrocede para volver a escupir."
+    },
+    "rules/2": {
+      "en": "Acid is biological damage: Resistance protects, Armour does not.",
+      "es": "El ácido es daño biológico: la Resistencia protege, la Armadura no."
+    },
+    "species": {
+      "en": "Acid Spitter",
+      "es": "Escupidor ácido"
+    },
+    "verbs/0": {
+      "en": "KEEP AWAY",
+      "es": "A RAYA"
+    },
+    "verbs/1": {
+      "en": "SPIT",
+      "es": "ESCUPITAJO"
+    },
+    "verbs/2": {
+      "en": "SPRAY",
+      "es": "ROCIADA"
+    },
+    "verbs/3": {
+      "en": "BACK OFF",
+      "es": "RETROCESO"
+    }
+  }
+}

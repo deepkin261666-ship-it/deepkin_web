@@ -1,0 +1,23 @@
+{
+  "strings": {
+    "PENALTY": "PENALIDAD",
+    "None: the server could not record it. Nothing was lost.": "Ninguna: el servidor no pudo registrarla. No perdiste nada.",
+    "  (level %d → %d)": "  (nivel %d → %d)",
+    "EXPERIENCE": "EXPERIENCIA",
+    "−%s XP%s": "−%s XP%s",
+    "SKILL": "HABILIDAD",
+    "%s −%d XP%s": "%s −%d XP%s",
+    "DROPPED": "PERDIDO",
+    "Nothing: you carried no backpack and kept everything else.": "Nada: no llevabas mochila y te quedaste con todo lo demás.",
+    " with %d stack inside": " con %d pila adentro",
+    " with %d stacks inside": " con %d pilas adentro",
+    "  (worn)": "  (puesto)",
+    "YOU DIED": "MORISTE",
+    "Killed by %s": "Te mató %s",
+    "Your vitals gave out": "Tus signos vitales se apagaron",
+    "Your remains lie where you fell for %d min. Anyone can loot them.": "Tus restos quedan donde caíste por %d min. Cualquiera los puede saquear.",
+    "BACK ON YOUR FEET AT %s  ·  ENTER TO CLOSE": "DE PIE OTRA VEZ EN %s  ·  ENTER PARA CERRAR",
+    "RESPAWNING AT %s IN %d": "REAPARECÉS EN %s EN %d",
+    "RESPAWNING AT %s…": "REAPARECIENDO EN %s…"
+  }
+}

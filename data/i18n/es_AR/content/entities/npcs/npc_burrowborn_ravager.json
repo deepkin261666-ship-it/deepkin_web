@@ -1,0 +1,73 @@
+{
+  "source": "data/entities/npcs/npc_burrowborn_ravager.json",
+  "strings": {
+    "abilities/charge/name": {
+      "en": "Charge",
+      "es": "Arremetida"
+    },
+    "abilities/slam/name": {
+      "en": "Slam",
+      "es": "Golpazo"
+    },
+    "abilities/sweep/name": {
+      "en": "Claw Sweep",
+      "es": "Barrido de garras"
+    },
+    "display_name": {
+      "en": "Ravager",
+      "es": "Devastador"
+    },
+    "habitat": {
+      "en": "The Shallows — the east chamber at the end of the cave, guarding the way down to the Deep Survey",
+      "es": "Las Shallows: la cámara este al final de la cueva, custodiando la bajada a la Prospección Profunda"
+    },
+    "lore": {
+      "en": "A Crawler that never stopped growing. Its hide has mineralised into plates; the green glands still glow under them.",
+      "es": "Un Reptador que nunca dejó de crecer. El cuero se le mineralizó en placas; las glándulas verdes todavía brillan debajo."
+    },
+    "rules/0": {
+      "en": "The end of the Shallows belongs to it: it waits in the east chamber in front of the way down to the Deep Survey.",
+      "es": "El final de las Shallows es suyo: espera en la cámara este, frente a la bajada a la Prospección Profunda."
+    },
+    "rules/1": {
+      "en": "Keep your distance and it charges: a red lane lights up in front of it — step off the lane.",
+      "es": "Si mantenés la distancia, arremete: se ilumina un carril rojo adelante. Salite del carril."
+    },
+    "rules/2": {
+      "en": "Close in, it sweeps its claws across a wide arc, and before it slams it rears up while the ground glows red: step out of the ring.",
+      "es": "De cerca barre con las garras un arco ancho, y antes del golpazo se levanta mientras el piso brilla en rojo: salite del anillo."
+    },
+    "rules/3": {
+      "en": "It will not leave its territory: pull it to the edge and it turns back.",
+      "es": "No deja su territorio: llevalo hasta el borde y se vuelve."
+    },
+    "species": {
+      "en": "Ravager",
+      "es": "Devastador"
+    },
+    "verbs/0": {
+      "en": "LUMBER",
+      "es": "PASO PESADO"
+    },
+    "verbs/1": {
+      "en": "CHARGE",
+      "es": "ARREMETIDA"
+    },
+    "verbs/2": {
+      "en": "MAUL",
+      "es": "ZARPAZO"
+    },
+    "verbs/3": {
+      "en": "SWEEP",
+      "es": "BARRIDO"
+    },
+    "verbs/4": {
+      "en": "SLAM",
+      "es": "GOLPAZO"
+    },
+    "verbs/5": {
+      "en": "GUARD",
+      "es": "GUARDIA"
+    }
+  }
+}

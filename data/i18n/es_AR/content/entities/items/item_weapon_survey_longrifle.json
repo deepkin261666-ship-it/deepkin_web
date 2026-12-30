@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_survey_longrifle.json",
+  "strings": {
+    "description": {
+      "en": "A long-barrelled survey rifle with a hand-cut stock, older than the Company. One heavy shot, out to 15 m. Tier II (Field): level 8, Precision 10.",
+      "es": "Un rifle de relevamiento de caño largo con culata tallada a mano, más viejo que la Compañía. Un tiro pesado, hasta 15 m. Tier II (Campo): nivel 8, Precisión 10."
+    },
+    "display_name": {
+      "en": "Survey Longrifle",
+      "es": "Rifle largo de relevamiento"
+    }
+  }
+}

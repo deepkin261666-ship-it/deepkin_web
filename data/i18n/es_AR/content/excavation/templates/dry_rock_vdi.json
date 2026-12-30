@@ -1,0 +1,33 @@
+{
+  "source": "data/excavation/templates/dry_rock_vdi.json",
+  "strings": {
+    "floor_names/0": {
+      "en": "Upper Workings",
+      "es": "Galerías superiores"
+    },
+    "floor_names/1": {
+      "en": "Haulage Level",
+      "es": "Nivel de acarreo"
+    },
+    "floor_names/2": {
+      "en": "Deep Cut",
+      "es": "Corte profundo"
+    },
+    "floor_names/3": {
+      "en": "Old Face",
+      "es": "Frente viejo"
+    },
+    "floor_names/4": {
+      "en": "Blind Drift",
+      "es": "Galería ciega"
+    },
+    "floor_names/5": {
+      "en": "Sump Level",
+      "es": "Nivel del sumidero"
+    },
+    "reward_rooms/vdi_strongroom/dressing/3/text": {
+      "en": "VDI · STRATA CACHE\nproperty of vantage deep industries",
+      "es": "VDI · DEPÓSITO DE ESTRATOS\npropiedad de vantage deep industries"
+    }
+  }
+}

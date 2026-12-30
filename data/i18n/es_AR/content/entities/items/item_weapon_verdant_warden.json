@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_verdant_warden.json",
+  "strings": {
+    "description": {
+      "en": "A bio-mechanical carbine grown around living tissue; fires synapse darts that wound enemies and mend allies, keeping the team standing.",
+      "es": "Una carabina biomecánica crecida alrededor de tejido vivo; dispara dardos sinápticos que hieren a los enemigos y curan a los aliados, y mantiene al equipo en pie."
+    },
+    "display_name": {
+      "en": "Synapse Carbine",
+      "es": "Carabina sináptica"
+    }
+  }
+}

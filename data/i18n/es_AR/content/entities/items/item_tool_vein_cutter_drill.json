@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_tool_vein_cutter_drill.json",
+  "strings": {
+    "description": {
+      "en": "A re-geared Big Daddy with a hardened crown. Worn in the tool slot. Cuts hard rock (Lumenita, relic alloy, Cinder Ilmenite) at full speed and everything else a little faster. Odo at the outskirts camp builds them.",
+      "es": "Un Big Daddy con los engranajes rehechos y la corona endurecida. Va en la ranura de herramienta. Corta roca dura (Lumenita, aleación de reliquia, Ilmenita de brasa) a toda velocidad y todo lo demás un poco más rápido. Los arma Odo, en el campamento de las afueras."
+    },
+    "display_name": {
+      "en": "Vein Cutter Drill",
+      "es": "Taladro Cortavetas"
+    }
+  }
+}

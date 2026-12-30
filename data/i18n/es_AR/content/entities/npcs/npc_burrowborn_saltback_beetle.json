@@ -1,0 +1,61 @@
+{
+  "source": "data/entities/npcs/npc_burrowborn_saltback_beetle.json",
+  "strings": {
+    "abilities/salt_spray/name": {
+      "en": "Salt Spray",
+      "es": "Rociada de sal"
+    },
+    "abilities/shell_rush/name": {
+      "en": "Shell Rush",
+      "es": "Embestida de caparazón"
+    },
+    "display_name": {
+      "en": "Saltback Beetle",
+      "es": "Escarabajo de sal"
+    },
+    "habitat": {
+      "en": "The Underworks, Old Workings (-1): the dry salt galleries behind ADIT 1, in packs of three",
+      "es": "Las Underworks, Old Workings (-1): las galerías de sal secas detrás del ADIT 1, en grupos de tres"
+    },
+    "lore": {
+      "en": "PROVISIONAL. A long-legged Burrowborn beetle that grazes the salt crust of the old workings. The brine dries on its shell in thick white plates until it is more salt than beetle; it rams anything that shakes the gallery and spits a crust of brine to pin it down for the others.",
+      "es": "PROVISIONAL. Un escarabajo Burrowborn de patas largas que pasta la costra de sal de las viejas galerías. La salmuera se le seca en el caparazón en placas blancas y gruesas hasta que es más sal que escarabajo; embiste a cualquier cosa que haga temblar la galería y escupe una costra de salmuera para dejarla clavada para los demás."
+    },
+    "rules/0": {
+      "en": "Keep your distance and it lowers its shell and rushes along a red lane: step off it.",
+      "es": "Si mantenés la distancia, baja el caparazón y embiste por un carril rojo: salite."
+    },
+    "rules/1": {
+      "en": "Close in, a blue fan lights up in front of it: step out, or the salt crust slows you for two seconds.",
+      "es": "De cerca se ilumina un abanico azul adelante: salite, o la costra de sal te frena dos segundos."
+    },
+    "rules/2": {
+      "en": "They hunt in threes: hit one and the other two come.",
+      "es": "Cazan de a tres: le pegás a uno y vienen los otros dos."
+    },
+    "species": {
+      "en": "Saltback Beetle",
+      "es": "Escarabajo de sal"
+    },
+    "verbs/0": {
+      "en": "SKITTER",
+      "es": "CORRETEO"
+    },
+    "verbs/1": {
+      "en": "RUSH",
+      "es": "EMBESTIDA"
+    },
+    "verbs/2": {
+      "en": "SPRAY",
+      "es": "ROCIADA"
+    },
+    "verbs/3": {
+      "en": "NIP",
+      "es": "PELLIZCO"
+    },
+    "verbs/4": {
+      "en": "CALL",
+      "es": "LLAMADO"
+    }
+  }
+}

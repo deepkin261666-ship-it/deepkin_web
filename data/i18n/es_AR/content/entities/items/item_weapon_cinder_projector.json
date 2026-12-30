@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_cinder_projector.json",
+  "strings": {
+    "description": {
+      "en": "A VDI vent-clearing torch with a ceramic tank, rebuilt to throw a burning arc from the worn cell. It loads no rounds: every shot draws 1.8 energy, and hits 15% harder while the cell is above half (Overcharge). Tier III (Company): level 15, Tech 20.",
+      "es": "Un soplete de VDI para destapar respiraderos, con tanque cerámico, rehecho para lanzar un arco ardiente desde la celda que llevás puesta. No carga balas: cada disparo consume 1.8 de energía, y pega 15% más fuerte mientras la celda está por encima de la mitad (Sobretensión). Tier III (Compañía): nivel 15, Tecnología 20."
+    },
+    "display_name": {
+      "en": "Cinder Projector",
+      "es": "Proyector de brasas"
+    }
+  }
+}

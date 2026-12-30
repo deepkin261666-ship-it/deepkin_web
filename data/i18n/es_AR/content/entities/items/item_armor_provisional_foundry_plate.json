@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_provisional_foundry_plate.json",
+  "strings": {
+    "description": {
+      "en": "A plain industrial shell used to test armor attachment and defense data.",
+      "es": "Un armazón industrial simple que se usa para probar el equipamiento de armadura y los datos de defensa."
+    },
+    "display_name": {
+      "en": "Provisional Foundry Plate",
+      "es": "Placa de La Forja provisional"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "source": "data/entities/npcs/npc_rustbound_miner.json",
+  "strings": {
+    "abilities/drill_slam/name": {
+      "en": "Drill Slam",
+      "es": "Taladrazo"
+    },
+    "display_name": {
+      "en": "Miner Unit",
+      "es": "Unidad minera"
+    },
+    "habitat": {
+      "en": "The Pump Works, the Robot hideout under the Sump (floors 1 and 3)",
+      "es": "Las Pump Works, el escondite de los robots bajo el Sump (pisos 1 y 3)"
+    },
+    "lore": {
+      "en": "A VDI rock-cutter that never stopped cutting. Its work order still says DIG; anything warm in the way is rock. Provisional lore.",
+      "es": "Una cortadora de roca de VDI que nunca dejó de cortar. Su orden de trabajo todavía dice CAVAR; cualquier cosa tibia en el camino es roca. Lore provisional."
+    },
+    "rules/0": {
+      "en": "Slow and heavy: it never runs, so you can always step back.",
+      "es": "Lenta y pesada: nunca corre, así que siempre podés retroceder."
+    },
+    "rules/1": {
+      "en": "Before the drill slam its arm rises and a red ring fills on the floor: step out of the ring.",
+      "es": "Antes del taladrazo levanta el brazo y se llena un anillo rojo en el piso: salite del anillo."
+    },
+    "rules/2": {
+      "en": "It walks a patrol route and turns back to it when you break off.",
+      "es": "Recorre una ruta de patrulla y vuelve a ella cuando cortás la pelea."
+    },
+    "species": {
+      "en": "Miner Unit",
+      "es": "Unidad minera"
+    },
+    "verbs/0": {
+      "en": "TRUDGE",
+      "es": "ARRASTRE"
+    },
+    "verbs/1": {
+      "en": "CUT",
+      "es": "CORTE"
+    },
+    "verbs/2": {
+      "en": "DRILL SLAM",
+      "es": "TALADRAZO"
+    },
+    "verbs/3": {
+      "en": "PATROL",
+      "es": "PATRULLA"
+    }
+  }
+}

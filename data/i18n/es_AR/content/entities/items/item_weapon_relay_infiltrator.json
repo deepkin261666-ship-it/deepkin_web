@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_relay_infiltrator.json",
+  "strings": {
+    "description": {
+      "en": "A one-handed blade for fast strikes on isolated targets.",
+      "es": "Una hoja de una mano para golpes rápidos contra objetivos aislados."
+    },
+    "display_name": {
+      "en": "Relay Knife",
+      "es": "Cuchillo de La Red"
+    }
+  }
+}

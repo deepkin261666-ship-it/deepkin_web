@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/vehicles/vehicle_scrapper.json",
+  "strings": {
+    "display_name": {
+      "en": "Scrapper",
+      "es": "Chatarrera"
+    }
+  }
+}

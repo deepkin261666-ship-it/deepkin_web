@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_furnace_axe.json",
+  "strings": {
+    "description": {
+      "en": "A black axe head with ember seams that never quite cool, forged in a slag furnace. One-handed. Never sold: found deep or forged by Brack. Tier IV (Deep): level 22, Blades 35.",
+      "es": "Una cabeza de hacha negra con vetas de brasa que nunca terminan de enfriarse, forjada en un horno de escoria. De una mano. Nunca se vende: se encuentra en lo hondo o la forja Brack. Tier IV (Profundo): nivel 22, Hojas 35."
+    },
+    "display_name": {
+      "en": "Furnace Axe",
+      "es": "Hacha de horno"
+    }
+  }
+}

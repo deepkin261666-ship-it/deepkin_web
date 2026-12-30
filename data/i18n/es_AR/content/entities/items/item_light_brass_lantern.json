@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_light_brass_lantern.json",
+  "strings": {
+    "description": {
+      "en": "A heavy brass miner's lamp with a wide, warm throw. Sold by Sam, Dustline's trader.",
+      "es": "Una pesada lámpara minera de bronce, de haz ancho y cálido. La vende Sam, el comerciante de Dustline."
+    },
+    "display_name": {
+      "en": "Brass Lantern",
+      "es": "Farol de bronce"
+    }
+  }
+}

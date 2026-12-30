@@ -1,0 +1,49 @@
+{
+  "source": "data/geology/geology.json",
+  "strings": {
+    "specimens/0/lore": {
+      "en": "A limonite concretion, round as a fist. The Shallows grow them in still water, one skin a year.",
+      "es": "Una concreción de limonita, redonda como un puño. Los Shallows las crían en agua quieta, una capa por año."
+    },
+    "specimens/1/lore": {
+      "en": "Banded hematite, red on grey, laid down when this was a sea floor. The first expeditions sold these as souvenirs.",
+      "es": "Hematita bandeada, roja sobre gris, depositada cuando esto era fondo de mar. Las primeras expediciones las vendían como souvenirs."
+    },
+    "specimens/10/lore": {
+      "en": "A crystal grown in a perfect grid. Under the loupe the rows count 2, 6, 1. Nobody grew it.",
+      "es": "Un cristal que creció en una cuadrícula perfecta. Bajo la lupa, las filas cuentan 2, 6, 1. Nadie lo hizo crecer."
+    },
+    "specimens/2/lore": {
+      "en": "Gypsum petals from the brine pans. Keep it dry or it goes back to being the Salt Pit.",
+      "es": "Pétalos de yeso de las salinas. Mantenela seca o vuelve a ser el Salt Pit."
+    },
+    "specimens/3/lore": {
+      "en": "Botryoidal hematite, bubbled like something alive. Foundry smiths knock on it for luck.",
+      "es": "Hematita botroidal, burbujeada como algo vivo. Los herreros de La Forja le dan unos golpecitos para la suerte."
+    },
+    "specimens/4/lore": {
+      "en": "A perfect magnetite octahedron. Set it on a table and it turns, slowly, to face the same wall.",
+      "es": "Un octaedro perfecto de magnetita. Apoyalo en una mesa y gira, despacio, hasta quedar mirando la misma pared."
+    },
+    "specimens/5/lore": {
+      "en": "Rock that melted when the breach opened and cooled before anyone could ask why.",
+      "es": "Roca que se fundió cuando se abrió la brecha y se enfrió antes de que alguien pudiera preguntar por qué."
+    },
+    "specimens/6/lore": {
+      "en": "A fossil from Bore 1's spoil. VDI's survey log lists it as \"debris\".",
+      "es": "Un fósil del escombro del Pozo 1. El registro de relevamiento de VDI lo anota como \"desechos\"."
+    },
+    "specimens/7/lore": {
+      "en": "A geode lined with Lumenita. It lights its own inside, and only its inside.",
+      "es": "Una geoda forrada de Lumenita. Ilumina su propio interior, y solo su interior."
+    },
+    "specimens/8/lore": {
+      "en": "A cluster of Lumenita needles that hum at the edge of hearing. Tamsin won't keep one at the station.",
+      "es": "Un racimo de agujas de Lumenita que zumban al borde de lo audible. Tamsin no quiere tener uno en la estación."
+    },
+    "specimens/9/lore": {
+      "en": "Magnetite so dense it bends a compass across the room. A tag wired to it reads PRIORITY BLACK.",
+      "es": "Magnetita tan densa que desvía una brújula desde la otra punta del cuarto. Una etiqueta atada con alambre dice PRIORIDAD NEGRA."
+    }
+  }
+}

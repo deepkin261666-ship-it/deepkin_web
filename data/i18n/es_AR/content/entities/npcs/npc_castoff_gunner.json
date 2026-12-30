@@ -1,0 +1,57 @@
+{
+  "source": "data/entities/npcs/npc_castoff_gunner.json",
+  "strings": {
+    "abilities/burst/name": {
+      "en": "Burst",
+      "es": "Ráfaga"
+    },
+    "abilities/suppressing_fire/name": {
+      "en": "Suppressing Fire",
+      "es": "Fuego de supresión"
+    },
+    "display_name": {
+      "en": "Castoff Gunner",
+      "es": "Tirador Castoff"
+    },
+    "habitat": {
+      "en": "The Castoff hideout under Frontier Road east: the middle floors.",
+      "es": "El escondite de los Castoffs bajo Frontier Road este: los pisos del medio."
+    },
+    "lore": {
+      "en": "PROVISIONAL. A deserter from a convoy guard who walked off with his gas mask and his habits. Nobody has seen his face since.",
+      "es": "PROVISIONAL. Un desertor de la guardia de un convoy que se fue con su máscara de gas y sus mañas. Nadie le vio la cara desde entonces."
+    },
+    "rules/0": {
+      "en": "He stays at rifle range. A burst follows a marked line — step off it or put a wall between you.",
+      "es": "Se queda a distancia de rifle. La ráfaga sigue una línea marcada: salite o poné una pared en el medio."
+    },
+    "rules/1": {
+      "en": "Suppressing fire sprays a narrow fan: get behind cover or out to its side, then he falls back to reload.",
+      "es": "El fuego de supresión rocía un abanico angosto: cubrite o salite por el costado, y después él se repliega a recargar."
+    },
+    "rules/2": {
+      "en": "Close the distance and he is slow to turn.",
+      "es": "Acortá la distancia: tarda en darse vuelta."
+    },
+    "species": {
+      "en": "Gunner",
+      "es": "Tirador"
+    },
+    "verbs/0": {
+      "en": "HOLD",
+      "es": "AGUANTE"
+    },
+    "verbs/1": {
+      "en": "BURST",
+      "es": "RÁFAGA"
+    },
+    "verbs/2": {
+      "en": "SUPPRESS",
+      "es": "SUPRESIÓN"
+    },
+    "verbs/3": {
+      "en": "FALL BACK",
+      "es": "REPLIEGUE"
+    }
+  }
+}

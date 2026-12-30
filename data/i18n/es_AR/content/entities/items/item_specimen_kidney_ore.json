@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_specimen_kidney_ore.json",
+  "strings": {
+    "description": {
+      "en": "Botryoidal hematite, bubbled like something alive. Foundry smiths knock on it for luck. A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+      "es": "Hematita botroidal, burbujeada como algo vivo. Los herreros de La Forja le dan unos golpecitos para la suerte. Un espécimen geológico: queda registrado en tu catálogo cuando lo encontrás; Vesko y Tamsin los compran."
+    },
+    "display_name": {
+      "en": "Kidney Ore",
+      "es": "Mineral arriñonado"
+    }
+  }
+}

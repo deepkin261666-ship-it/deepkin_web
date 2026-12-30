@@ -1,0 +1,41 @@
+{
+  "source": "data/quests/quest_z_bounty_saltbacks.json",
+  "strings": {
+    "offer/accept": {
+      "en": "I'll thin them out.",
+      "es": "Los voy a ralear."
+    },
+    "offer/decline": {
+      "en": "Not today.",
+      "es": "Hoy no."
+    },
+    "offer/text": {
+      "en": "Standing paper, never comes off the board. The salt syndicate wants the galleries under the Salt Pit kept thin: Saltback Beetles and Brine Grubs breed down there faster than anyone shoots them. Eight of them, any mix, and I'll pay a small drive. Bring friends; anyone who's with you when they drop counts the kill. Same paper goes up again every day.",
+      "es": "Papel fijo, nunca sale del tablero. El sindicato de la sal quiere las galerías bajo el Salt Pit raleadas: los Escarabajos de sal y las Larvas de salmuera se reproducen ahí abajo más rápido de lo que nadie los baja. Ocho, mezclados como sea, y pago un pendrive chico. Traé amigos; la baja cuenta para todos los que estén con vos cuando caen. El mismo papel vuelve a subir todos los días."
+    },
+    "steps/cull/lines": {
+      "en": "Down the Salt Pit's haul road to the floor, through ADIT 1 into the Old Workings, or on to the Haul East yards. The beetles carry salt on their backs like armour; the grubs come up out of the brine. Eight of them. Party up if you like: anyone standing with you when one drops gets it on their tally.",
+      "es": "Bajá por el camino de acarreo del Salt Pit hasta el fondo, por el ADIT 1 a las Old Workings, o seguí hasta los patios de Haul East. Los escarabajos llevan sal en el lomo como armadura; las larvas salen de la salmuera. Ocho. Armá grupo si querés: el que esté con vos cuando cae uno se lo anota."
+    },
+    "steps/cull/objective": {
+      "en": "Kill Saltback Beetles or Brine Grubs in the Underworks below the Salt Pit",
+      "es": "Matá Escarabajos de sal o Larvas de salmuera en las Underworks, abajo del Salt Pit"
+    },
+    "steps/redeem/lines": {
+      "en": "Eight less to worry about. Small paper, small drive: BANK app, INSERT DRIVE, as always. The board puts the same paper up again tomorrow; they'll have bred back by then.",
+      "es": "Ocho menos de qué preocuparse. Papel chico, pendrive chico: app BANK, INSERT DRIVE, como siempre. El tablero vuelve a colgar el mismo papel mañana; para entonces ya se reprodujeron."
+    },
+    "steps/redeem/objective": {
+      "en": "Collect the bounty from Lister at the contract board",
+      "es": "Cobrá la recompensa con Lister en el tablero de contratos"
+    },
+    "steps/redeem/reply": {
+      "en": "Pay up.",
+      "es": "Pagá."
+    },
+    "title": {
+      "en": "SALT IN THE WOUND",
+      "es": "SAL EN LA HERIDA"
+    }
+  }
+}

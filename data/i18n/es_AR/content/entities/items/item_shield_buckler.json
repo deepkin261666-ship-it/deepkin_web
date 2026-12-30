@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_shield_buckler.json",
+  "strings": {
+    "description": {
+      "en": "A small round iron-and-wood shield, rust-red. Little cover, no weight to speak of: it never slows you.",
+      "es": "Un escudo chico y redondo de hierro y madera, rojo óxido. Poca cobertura, casi nada de peso: nunca te frena."
+    },
+    "display_name": {
+      "en": "Buckler",
+      "es": "Rodela"
+    }
+  }
+}

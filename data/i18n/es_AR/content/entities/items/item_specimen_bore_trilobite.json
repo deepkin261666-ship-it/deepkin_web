@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_specimen_bore_trilobite.json",
+  "strings": {
+    "description": {
+      "en": "A fossil from Bore 1's spoil. VDI's survey log lists it as \"debris\". A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+      "es": "Un fósil del escombro del Pozo 1. El registro de relevamiento de VDI lo anota como \"desechos\". Un espécimen geológico: queda registrado en tu catálogo cuando lo encontrás; Vesko y Tamsin los compran."
+    },
+    "display_name": {
+      "en": "Bore Trilobite",
+      "es": "Trilobite del pozo"
+    }
+  }
+}

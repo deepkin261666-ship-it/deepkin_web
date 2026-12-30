@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/vehicles/vehicle_turbine.json",
+  "strings": {
+    "display_name": {
+      "en": "Turbine",
+      "es": "Turbina"
+    }
+  }
+}

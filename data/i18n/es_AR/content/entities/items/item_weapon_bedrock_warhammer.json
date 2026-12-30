@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_bedrock_warhammer.json",
+  "strings": {
+    "description": {
+      "en": "A drum-headed hammer banded in deep iron, heavy enough to stop a charge and crack plate. Two-handed. Tier IV (Deep): level 22, Blunt 35.",
+      "es": "Un martillo de cabeza de tambor zunchado en hierro profundo, lo bastante pesado para frenar una embestida y partir blindaje. De dos manos. Tier IV (Profundo): nivel 22, Contundentes 35."
+    },
+    "display_name": {
+      "en": "Bedrock Warhammer",
+      "es": "Martillo de guerra de roca madre"
+    }
+  }
+}

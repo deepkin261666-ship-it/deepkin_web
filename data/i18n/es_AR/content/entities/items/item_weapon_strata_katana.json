@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_strata_katana.json",
+  "strings": {
+    "description": {
+      "en": "A long Company-issue blade of dark layered steel, one-handed, with a reach a little past a cleaver's. Tier III (Company): level 15, Blades 20.",
+      "es": "Una hoja larga reglamentaria de la Compañía, de acero oscuro en capas, de una mano, con un alcance un poco mayor que el de una cuchilla. Tier III (Compañía): nivel 15, Hojas 20."
+    },
+    "display_name": {
+      "en": "Strata Katana",
+      "es": "Katana de estratos"
+    }
+  }
+}

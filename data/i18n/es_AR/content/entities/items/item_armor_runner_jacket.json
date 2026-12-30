@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_runner_jacket.json",
+  "strings": {
+    "description": {
+      "en": "A light padded jacket with a high collar. Less armour than leather, but it moves with you.",
+      "es": "Una campera liviana acolchada, de cuello alto. Menos armadura que el cuero, pero se mueve con vos."
+    },
+    "display_name": {
+      "en": "Runner's Jacket",
+      "es": "Campera de corredor"
+    }
+  }
+}

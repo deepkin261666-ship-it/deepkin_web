@@ -1,0 +1,6 @@
+{
+  "comment": "Leather set drops (2026-10-13, NEXT_SESSION decision 4): the first kill of each mob kind (npc content id) of these factions gives each player who damaged it one roll at chance for one random piece of the set, dropped at the body. Rolled once per player per kind, hit or miss, and recorded in the character save (\"leather_drops\"), so it never repeats. Read by server/leather_drops.gd.",
+  "factions": ["faction.wyrms", "faction.castoffs"],
+  "chance": 0.25,
+  "items": ["item.armor.leather_suit_jacket", "item.armor.leather_suit_trousers", "item.armor.leather_boots", "item.armor.work_gloves"]
+}

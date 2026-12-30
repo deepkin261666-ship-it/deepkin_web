@@ -1,0 +1,24 @@
+{
+  "id": "item.weapon.vantage_autocarbine",
+  "display_name": "Vantage Autocarbine",
+  "equipment_slot": "primary_weapon",
+  "description": "A VDI-issue autocarbine in Company teal, stencil-numbered on the receiver. A fast cycle on light rounds, steadier than the field models. Tier III (Company): level 15, Firearms 20.",
+  "visual_id": "visual.weapon.vantage_autocarbine",
+  "weapon_type": "ranged",
+  "weapon_family": "skill.firearms",
+  "hands": 2,
+  "ammo_item_id": "item.ammunition.field_round",
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_skills": {
+      "skill.firearms": 20
+    }
+  },
+  "properties": {
+    "base_damage": 19,
+    "attack_range": 10.0,
+    "attack_interval": 0.62,
+    "aim_width": 1.2
+  },
+  "weight": 5.0
+}

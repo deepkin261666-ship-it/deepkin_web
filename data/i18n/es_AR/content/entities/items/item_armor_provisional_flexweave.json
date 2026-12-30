@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_provisional_flexweave.json",
+  "strings": {
+    "description": {
+      "en": "A light placeholder shell for testing open armor replacement without civilization locks.",
+      "es": "Un armazón liviano provisional para probar el cambio libre de armadura sin bloqueos de civilización."
+    },
+    "display_name": {
+      "en": "Provisional Flexweave Shell",
+      "es": "Armazón flexitejido provisional"
+    }
+  }
+}

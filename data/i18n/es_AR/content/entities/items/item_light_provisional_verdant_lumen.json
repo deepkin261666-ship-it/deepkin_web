@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_light_provisional_verdant_lumen.json",
+  "strings": {
+    "description": {
+      "en": "A carried work lamp tuned for a short, warm pool of underground light.",
+      "es": "Una lámpara de trabajo portátil, ajustada para un charco de luz corto y cálido bajo tierra."
+    },
+    "display_name": {
+      "en": "Simple Lantern",
+      "es": "Farol simple"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_currency_metal_coin.json",
+  "strings": {
+    "description": {
+      "en": "Stamped scrap-metal coin with a square hole: the base unit of DEEPKIN money. Value 1 Metal. Creatures and scavengers drop a few; nothing sells for them yet.",
+      "es": "Moneda de chatarra estampada con un agujero cuadrado: la unidad base de la plata de DEEPKIN. Valor: 1 Metal. Las criaturas y los carroñeros sueltan unas pocas; todavía no hay nada que se venda por ellas."
+    },
+    "display_name": {
+      "en": "Metal Coin",
+      "es": "Moneda de Metal"
+    }
+  }
+}

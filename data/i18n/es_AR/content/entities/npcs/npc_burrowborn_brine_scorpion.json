@@ -1,0 +1,57 @@
+{
+  "source": "data/entities/npcs/npc_burrowborn_brine_scorpion.json",
+  "strings": {
+    "abilities/salt_spray/name": {
+      "en": "Salt Spray",
+      "es": "Rociada de sal"
+    },
+    "abilities/tail_sting/name": {
+      "en": "Tail Sting",
+      "es": "Aguijonazo"
+    },
+    "display_name": {
+      "en": "Brine Scorpion",
+      "es": "Escorpión de salmuera"
+    },
+    "habitat": {
+      "en": "The Salt Pit's white flats around the brine ponds (packs of two to four)",
+      "es": "Los salares blancos del Salt Pit, alrededor de las piletas de salmuera (en grupos de dos a cuatro)"
+    },
+    "lore": {
+      "en": "PROVISIONAL. A Burrowborn that came up the Salt Pit's old adit and stayed in the light: its plates have crusted white with salt. It feels footsteps through the flats long before it sees you, and it never hunts alone.",
+      "es": "PROVISIONAL. Un Burrowborn que subió por el viejo socavón del Salt Pit y se quedó en la luz: las placas se le cubrieron de una costra blanca de sal. Siente los pasos por el salar mucho antes de verte, y nunca caza solo."
+    },
+    "rules/0": {
+      "en": "Before it sprays, a blue fan lights up in front of it: step out of it, or the salt slows you for two seconds.",
+      "es": "Antes de rociar se ilumina un abanico azul adelante: salite, o la sal te frena dos segundos."
+    },
+    "rules/1": {
+      "en": "Close in, its tail curls before it stings: a short red arc.",
+      "es": "De cerca, enrosca la cola antes de clavar el aguijón: un arco rojo corto."
+    },
+    "rules/2": {
+      "en": "Hit one and the rest of the pack comes running.",
+      "es": "Le pegás a uno y viene corriendo el resto del grupo."
+    },
+    "species": {
+      "en": "Brine Scorpion",
+      "es": "Escorpión de salmuera"
+    },
+    "verbs/0": {
+      "en": "SKITTER",
+      "es": "CORRETEO"
+    },
+    "verbs/1": {
+      "en": "SPRAY",
+      "es": "ROCIADA"
+    },
+    "verbs/2": {
+      "en": "STING",
+      "es": "AGUIJONAZO"
+    },
+    "verbs/3": {
+      "en": "CALL",
+      "es": "LLAMADO"
+    }
+  }
+}

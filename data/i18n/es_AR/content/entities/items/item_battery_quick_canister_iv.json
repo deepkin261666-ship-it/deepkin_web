@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_battery_quick_canister_iv.json",
+  "strings": {
+    "description": {
+      "en": "A fast-cycling canister: holds less, but recovers three times quicker on its own, keeps recovering in a fight and gives a bigger quick-charge.",
+      "es": "Un cilindro de ciclo rápido: guarda menos, pero se recupera solo tres veces más rápido, sigue recuperándose en combate y da una carga rápida más grande."
+    },
+    "display_name": {
+      "en": "Quick Canister IV",
+      "es": "Cilindro rápido IV"
+    }
+  }
+}

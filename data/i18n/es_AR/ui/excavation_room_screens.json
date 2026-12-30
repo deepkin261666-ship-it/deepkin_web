@@ -1,0 +1,32 @@
+{
+  "strings": {
+    "DOOR LOCKED · → %s": "PUERTA TRABADA · → %s",
+    "EXIT · %s": "SALIDA · %s",
+    "no reply (timeout 30 s)": "sin respuesta (timeout 30 s)",
+    "bore nominal · casing intact": "pozo nominal · camisa intacta",
+    "reset sent ... NO CARRIER": "reset enviado ... SIN PORTADORA",
+    "carrier not found": "portadora no encontrada",
+    "261.6.66 ... NO CARRIER": "261.6.66 ... SIN PORTADORA",
+    "relay vdi-%02d ..... silent": "relé vdi-%02d ..... en silencio",
+    "uplink retry in %ds": "reintento de enlace en %ds",
+    "> handshake 0x%04X refused": "> saludo 0x%04X rechazado",
+    "packet loss 100%": "pérdida de paquetes 100%",
+    "listening on 7.3.1/ch%d": "escuchando en 7.3.1/ch%d",
+    "instruction queue: %d pending (origin unknown)": "cola de instrucciones: %d pendientes (origen desconocido)",
+    "SEISMIC · BORE TELEMETRY": "SÍSMICA · TELEMETRÍA DEL POZO",
+    "DRILL %4d RPM   TORQUE %s": "MECHA %4d RPM   TORQUE %s",
+    "IDLE": "EN VACÍO",
+    "DEPTH %s ~%d m": "PROFUNDIDAD %s ~%d m",
+    "DEEPKIN NET · 261.6.66": "RED DEEPKIN · 261.6.66",
+    "LINK DOWN": "ENLACE CAÍDO"
+  },
+  "ignore": [
+    "> ping relay vdi-07",
+    "> scan 7.3.1",
+    "> status bore",
+    "> uplink reset",
+    "Courier New",
+    "DejaVu Sans Mono",
+    "Menlo"
+  ]
+}

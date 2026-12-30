@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_drone_scan.json",
+  "strings": {
+    "description": {
+      "en": "A heavy, cheap survey quad with a bulky sensor pod. Launch it and stand still at its laptop: you fly it with your movement keys and the camera follows it up to 30 m away, while its radar (18 m around it) marks terrain, ore and hostiles for you and your party. Moving or getting hit drops the link and it flies home. Draws 0.5 energy a second from your worn cell, 90 seconds a flight. Needs Tech 2. Relay Nine stock; Rask sells it in Dustline.",
+      "es": "Un cuadricóptero de relevamiento pesado y barato, con una cápsula de sensores voluminosa. Lanzalo y quedate quieto en su laptop: lo volás con las teclas de movimiento y la cámara lo sigue hasta 30 m, mientras su radar (18 m a su alrededor) te marca terreno, mineral y hostiles a vos y a tu grupo. Si te movés o te pegan se corta el enlace y vuelve solo. Consume 0.5 de energía por segundo de la celda que llevás puesta, 90 segundos por vuelo. Requiere Tecnología 2. Mercadería de Relay Nine; Rask lo vende en Dustline."
+    },
+    "display_name": {
+      "en": "Mule Scan Drone",
+      "es": "Dron de escaneo Mula"
+    }
+  }
+}

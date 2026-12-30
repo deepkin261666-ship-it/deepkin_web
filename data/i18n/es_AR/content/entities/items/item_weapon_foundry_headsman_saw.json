@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_foundry_headsman_saw.json",
+  "strings": {
+    "description": {
+      "en": "A two-handed long-bar chainsaw for slow, brutal bites at the longest melee reach. Each cut burns 0.4 L of gas from the first gas can in your cargo that holds enough; a running chain bites at full Heat from the first cut. Out of gas it still swings, unpowered, as a dead-engine club (12 damage, burns nothing).",
+      "es": "Una motosierra de dos manos y espada larga para mordidas lentas y brutales con el mayor alcance cuerpo a cuerpo. Cada corte quema 0.4 L de nafta del primer bidón de tu carga que tenga suficiente; una cadena en marcha muerde a pleno Calor desde el primer corte. Sin nafta igual se puede revolear, apagada, como un garrote de motor muerto (12 de daño, no quema nada)."
+    },
+    "display_name": {
+      "en": "Headsman Saw",
+      "es": "Motosierra Verdugo"
+    }
+  }
+}

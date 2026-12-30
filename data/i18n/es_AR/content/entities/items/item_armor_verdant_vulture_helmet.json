@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_verdant_vulture_helmet.json",
+  "strings": {
+    "description": {
+      "en": "A winged flight helm with a green visor and an oxygen line, for Verdant spotters who work above the canopy. Tier IV. Not issued yet.",
+      "es": "Un casco de vuelo con alas, visor verde y línea de oxígeno, para los vigías de Lo Vivo que trabajan por encima del dosel. Tier IV. Todavía no se entrega."
+    },
+    "display_name": {
+      "en": "Vulture Helm",
+      "es": "Casco Buitre"
+    }
+  }
+}

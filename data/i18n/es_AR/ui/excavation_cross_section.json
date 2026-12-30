@@ -1,0 +1,26 @@
+{
+  "strings": {
+    "VDI · BORE CROSS-SECTION": "VDI · CORTE DEL POZO",
+    "NO EXCAVATION LINKED": "NO HAY EXCAVACIÓN ENLAZADA",
+    "FLOOR −%d": "PISO −%d",
+    "VDI · %s": "VDI · %s",
+    "SHIP AT %s": "NAVE EN %s",
+    "DRILLING → %s · %.0f s": "PERFORANDO → %s · %.0f s",
+    "RESERVES": "RESERVAS",
+    "FUEL": "NAFTA",
+    "NEXT FLOOR −%d COSTS %d E · %d L": "SIGUIENTE PISO −%d CUESTA %d E · %d L",
+    "DEEPEST FLOOR REACHED": "PISO MÁS HONDO ALCANZADO",
+    "ROSTER %d / %d": "NÓMINA %d / %d",
+    "OFFLINE": "DESCONECTADO",
+    "CONTROL ROOM": "SALA DE CONTROL",
+    "BELOW": "ABAJO",
+    "AT THE SITE": "EN EL SITIO",
+    "AWAY": "AUSENTE"
+  },
+  "ignore": [
+    "Courier New",
+    "DejaVu Sans Mono",
+    "IBM Plex Mono",
+    "Menlo"
+  ]
+}

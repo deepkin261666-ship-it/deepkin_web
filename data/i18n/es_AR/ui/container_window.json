@@ -1,0 +1,12 @@
+{
+  "strings": {
+    "TAKE ALL": "AGARRAR TODO",
+    "Move everything into your cargo": "Pasá todo a tu carga",
+    "EQUIP": "EQUIPAR",
+    "Put this bag on (your current pack is set down in its place)": "Ponete este bolso (tu mochila actual queda en su lugar)",
+    "ON GROUND": "EN EL PISO",
+    "IN POUCH": "EN LA RIÑONERA",
+    "Bag": "Bolso",
+    "HOLD · %.1f / %.0f KG": "BAÚL · %.1f / %.0f KG"
+  }
+}

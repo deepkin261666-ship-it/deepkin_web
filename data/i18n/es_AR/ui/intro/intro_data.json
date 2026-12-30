@@ -1,0 +1,25 @@
+{
+  "strings": {
+    "IN COMBAT": "EN COMBATE",
+    "DRILLING": "PERFORANDO",
+    "PILOTING": "PILOTEANDO",
+    "WINDOW OPEN": "VENTANA ABIERTA"
+  },
+  "ignore": [
+    "%s %s: bad %s pose",
+    "%s %s: camera outside %s",
+    "%s %s: not contiguous",
+    "%s %s: swing must leave time for the hand-off",
+    "%s %s: unknown beat %s",
+    "%s %s: unknown ease",
+    "%s: a radio line falls outside the descent and the car",
+    "%s: must open on the terminal and end on the swing into the gameplay view",
+    "%s: no %s shot",
+    "%s: no shots",
+    "desktop runs %.1f s",
+    "light runs %.1f s",
+    "no lists",
+    "no terminal text",
+    "staging %s: %s outside the zone"
+  ]
+}

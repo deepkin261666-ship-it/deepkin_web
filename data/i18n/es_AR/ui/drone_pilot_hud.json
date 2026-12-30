@@ -1,0 +1,19 @@
+{
+  "strings": {
+    "   DETONATE": "   DETONAR",
+    "STICK  LEFT / RIGHT TURN   ·   UP THROTTLE   ·   DOWN BRAKE": "STICK  IZQ / DER GIRA   ·   ARRIBA ACELERA   ·   ABAJO FRENA",
+    "A / D TURN   ·   W THROTTLE   ·   S BRAKE": "A / D GIRA   ·   W ACELERA   ·   S FRENA",
+    "STICK FLIES  ·  RECALL BUTTON  ·  MOVING OR A HIT DROPS THE LINK": "EL STICK VUELA  ·  BOTÓN RECALL  ·  MOVERTE O UN GOLPE CORTA EL ENLACE",
+    "WASD FLY  ·  %s RECALL  ·  MOVING OR A HIT DROPS THE LINK": "WASD VUELA  ·  %s LLAMA  ·  MOVERTE O UN GOLPE CORTA EL ENLACE",
+    "USE AGAIN": "USAR DE NUEVO",
+    "%s  ·  SCAN LINK": "%s  ·  ENLACE DE ESCANEO",
+    "%s LEFT": "QUEDAN %s",
+    "RANGE %s": "ALCANCE %s",
+    "%s  ·  STRIKE LINK": "%s  ·  ENLACE DE ATAQUE",
+    "THROTTLE": "ACELERADOR"
+  },
+  "ignore": [
+    "SPACE",
+    "SPACE / %d"
+  ]
+}

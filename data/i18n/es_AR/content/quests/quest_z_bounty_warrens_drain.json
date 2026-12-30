@@ -1,0 +1,41 @@
+{
+  "source": "data/quests/quest_z_bounty_warrens_drain.json",
+  "strings": {
+    "offer/accept": {
+      "en": "I'll clear the Drain.",
+      "es": "Voy a limpiar el Drain."
+    },
+    "offer/decline": {
+      "en": "Not today.",
+      "es": "Hoy no."
+    },
+    "offer/text": {
+      "en": "The market pays Brand to keep the Drain's gate shut, and pays me to hear when it isn't. The Brood breed in the culvert and the Red Mandibles come up the bend after them. Put six of them down, any mix, and I'll pass you a small drive from the stalls' kitty. Bring friends; anyone with you when one drops counts it. The kitty fills again every day.",
+      "es": "El mercado le paga a Brand para que mantenga cerrado el portón del Drain, y a mí para enterarme cuando no lo está. Las Crías se reproducen en la alcantarilla y las Mandíbulas Rojas suben por la curva detrás de ellas. Bajá seis, mezclados como sea, y te paso un pendrive chico de la vaquita de los puestos. Traé amigos; cuenta para todos los que estén con vos cuando cae uno. La vaquita se vuelve a llenar todos los días."
+    },
+    "steps/cull/lines": {
+      "en": "Through Brand's gate at the trackbed, down the culvert. The Brood run in packs along the loop; the Mandibles hold the west bend by the rust seep. Six of them. Party up if you like: anyone standing with you when one drops gets it on their tally.",
+      "es": "Por el portón de Brand en las vías, bajando la alcantarilla. Las Crías andan en manada por el circuito; las Mandíbulas tienen la curva oeste, junto a la filtración de óxido. Seis. Armá grupo si querés: el que esté con vos cuando cae uno se lo anota."
+    },
+    "steps/cull/objective": {
+      "en": "Kill Brood or Red Mandibles in the Drain, behind the Lower Warrens market",
+      "es": "Matá Crías o Mandíbulas Rojas en el Drain, detrás del mercado de los Lower Warrens"
+    },
+    "steps/redeem/lines": {
+      "en": "Quieter already. Small kitty, small drive: BANK app, INSERT DRIVE. Come back tomorrow; the Drain never stays empty.",
+      "es": "Ya está más tranquilo. Vaquita chica, pendrive chico: app BANK, INSERT DRIVE. Volvé mañana; el Drain nunca queda vacío."
+    },
+    "steps/redeem/objective": {
+      "en": "Collect the kitty from Whisper at the RUMOURS stall",
+      "es": "Cobrá la vaquita con Whisper en el puesto de RUMORES"
+    },
+    "steps/redeem/reply": {
+      "en": "Pay up.",
+      "es": "Pagá."
+    },
+    "title": {
+      "en": "THE DRAIN",
+      "es": "EL DRAIN"
+    }
+  }
+}

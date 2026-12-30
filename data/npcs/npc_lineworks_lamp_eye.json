@@ -1,0 +1,123 @@
+{
+  "id": "npc.lineworks_lamp_eye",
+  "display_name": "Lamp Eye",
+  "max_health": 240,
+  "movement_speed": 2.2,
+  "detection_range": 14.0,
+  "attack_range": 8.0,
+  "attack_damage": 11,
+  "attack_cooldown": 1.0,
+  "faction": "faction.lineworks",
+  "species": "Lamp Eye",
+  "role": "controller",
+  "archetype": "controller",
+  "tier": "normal",
+  "hunt_tier": 3,
+  "threat": 6,
+  "xp": 240,
+  "coins": [
+    8,
+    16
+  ],
+  "body_radius": 0.5,
+  "habitat": "The Old Tunnels: hovering in the Running Tunnels",
+  "lore": "PROVISIONAL. A signal lamp DISPATCH taught to fly. It still shows red to anything on the line, and it does not let it pass.",
+  "verbs": [
+    "HOVER",
+    "GLARE",
+    "BEAM",
+    "KEEP AWAY"
+  ],
+  "rules": [
+    "It keeps 5 to 9 m away and shoots along the line it faces: walls and pillars stop the beam.",
+    "When its lens fills red, a cone of glare blinds and slows you for 2 s: turn out of the cone.",
+    "Close the gap and it backs off; corner it."
+  ],
+  "perception": {
+    "aggro_radius": 12.0,
+    "memory_seconds": 8.0,
+    "call_radius": 6.0
+  },
+  "movement": {
+    "preferred_range": [
+      5.0,
+      9.0
+    ],
+    "leash_radius": 20.0,
+    "lure": "territorial",
+    "retreat_health": 0.0,
+    "retreat_seconds": 0.0
+  },
+  "abilities": [
+    {
+      "id": "beam",
+      "name": "Beam",
+      "shape": "line",
+      "damage": 18,
+      "windup": 0.9,
+      "range": 12.0,
+      "width": 0.7,
+      "min_range": 3.0,
+      "trigger_range": 12.0,
+      "los": true,
+      "cooldown": 6.0,
+      "recovery": 0.5,
+      "fx": "firearm"
+    },
+    {
+      "id": "signal_glare",
+      "name": "Signal Glare",
+      "shape": "cone",
+      "damage": 8,
+      "windup": 1.1,
+      "radius": 7.0,
+      "half_angle": 24.0,
+      "trigger_range": 7.0,
+      "cooldown": 10.0,
+      "recovery": 0.6,
+      "retreat": 1.2,
+      "slow": 0.6,
+      "slow_seconds": 2.0
+    }
+  ],
+  "loot": [
+    {
+      "item": "item.material.catenary_copper",
+      "quantity": [
+        1,
+        2
+      ],
+      "chance": 0.3
+    },
+    {
+      "item": "item.component.servo_core",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.05
+    }
+  ],
+  "visual": {
+    "model": "res://assets/game/mobs/lineworks/lamp_eye.glb",
+    "size": 1.4,
+    "fit": "height",
+    "gait": "hover",
+    "hover": 1.6,
+    "yaw": 0,
+    "tint": "d8b070",
+    "metallic": 0.5,
+    "roughness": 0.45,
+    "mouth": [
+      0.0,
+      0.0,
+      -0.4
+    ],
+    "glow": {
+      "color": "ff3a2a",
+      "energy": 1.2,
+      "range": 3.5,
+      "height": 0.0
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "strings": {
+    "POUR A GAS CAN · GATE FUEL, FRONTIER ROAD": "VOLCÁ UN BIDÓN · NAFTA EN GATE FUEL, FRONTIER ROAD",
+    "POWER PACK OR SPARE CELL · POSTS: FRONTIER GATE, DUSTLINE YARD": "PACK DE ENERGÍA O CELDA DE REPUESTO · POSTES: FRONTIER GATE, DUSTLINE YARD",
+    "GAS CAN OR POWER PACK · GATE FUEL, DUSTLINE YARD POSTS": "BIDÓN O PACK DE ENERGÍA · GATE FUEL, POSTES DE DUSTLINE YARD",
+    "MOTORCYCLE": "MOTO",
+    "OUT OF CHARGE": "SIN CARGA",
+    "OUT OF POWER": "SIN ENERGÍA",
+    "OUT OF FUEL": "SIN NAFTA",
+    "VEHICLE DISABLED · G TO GET OFF\n": "VEHÍCULO INUTILIZADO · G PARA BAJARTE\n",
+    "LOW CHARGE": "CARGA BAJA",
+    "%d%% LEFT": "QUEDA %d%%",
+    "LOW FUEL": "NAFTA BAJA",
+    "EMPTY · ": "VACÍO · ",
+    "RANGE ≈ ": "AUTONOMÍA ≈ ",
+    "Fuel %d %% (%.0f / %.0f L)": "Nafta %d %% (%.0f / %.0f L)",
+    "Electric · charge %d %% (%.1f / %.0f kWh)": "Eléctrica · carga %d %% (%.1f / %.0f kWh)",
+    "Hybrid · battery %d %% · fuel %d %%": "Híbrida · batería %d %% · nafta %d %%",
+    "%s · EMPTY: %s.": "%s · VACÍA: %s.",
+    "%s · range ≈ %s.": "%s · autonomía ≈ %s.",
+    "ENG": "MOT",
+    "EV": "EV",
+    "RIDING": "ANDANDO",
+    "PARKED": "ESTACIONADA",
+    "CHARGE %": "CARGA %",
+    "ENGINE": "MOTOR",
+    "FRAME": "CHASIS",
+    "KM/H": "KM/H",
+    "VEHICLE DISABLED · G TO GET OFF": "VEHÍCULO INUTILIZADO · G PARA BAJARTE"
+  }
+}

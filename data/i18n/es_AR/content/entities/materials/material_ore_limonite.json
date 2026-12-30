@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/materials/material_ore_limonite.json",
+  "strings": {
+    "display_name": {
+      "en": "Limonite Seam",
+      "es": "Manto de limonita"
+    }
+  }
+}

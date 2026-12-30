@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_chip_bloom.json",
+  "strings": {
+    "description": {
+      "en": "A Lo Vivo-pattern combat chip that slots behind the ear (MOD I). C: Bloom. Always on: Regrowth (2 health every 2 s out of combat). Swap it only out of combat.",
+      "es": "Un chip de combate de patrón Lo Vivo que va detrás de la oreja (MOD I). C: Brote. Siempre activo: Rebrote (2 de vida cada 2 s fuera de combate). Cambialo solo fuera de combate."
+    },
+    "display_name": {
+      "en": "Power Chip · Bloom",
+      "es": "Chip de poder · Brote"
+    }
+  }
+}

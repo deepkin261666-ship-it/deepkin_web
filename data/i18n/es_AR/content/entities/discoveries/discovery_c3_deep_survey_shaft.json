@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/discoveries/discovery_c3_deep_survey_shaft.json",
+  "strings": {
+    "display_name": {
+      "en": "Deep Survey Shaft",
+      "es": "Pozo del Deep Survey"
+    }
+  }
+}

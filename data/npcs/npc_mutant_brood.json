@@ -91,7 +91,8 @@
       },
       "walk": {
         "animation": "Armature|Armature|Armature|Armature|Armature|RunFWD_NoRoot*",
-        "speed": 0.9
+        "speed": 0.9,
+        "stride_m": 2.23
       }
     },
     "mouth": [

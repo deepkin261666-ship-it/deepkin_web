@@ -1,0 +1,77 @@
+{
+  "source": "data/entities/npcs/npc_burrowborn_pit_wyrm.json",
+  "strings": {
+    "abilities/brine_geyser/name": {
+      "en": "Brine Geyser",
+      "es": "Géiser de salmuera"
+    },
+    "abilities/brine_spit/name": {
+      "en": "Brine Spit",
+      "es": "Escupitajo de salmuera"
+    },
+    "abilities/burrow/name": {
+      "en": "Burrow",
+      "es": "Zambullida"
+    },
+    "abilities/tail_sweep/name": {
+      "en": "Body Sweep",
+      "es": "Coletazo"
+    },
+    "display_name": {
+      "en": "Pit Wyrm",
+      "es": "Pit Wyrm"
+    },
+    "habitat": {
+      "en": "The Underworks, Old Workings (-1): the north-east lair behind ADIT 1 on the Salt Pit floor. An occasional boss: it does not always come up.",
+      "es": "Las Underworks, Old Workings (-1): la guarida del noreste detrás del ADIT 1, en el fondo del Salt Pit. Jefe ocasional: no siempre sube."
+    },
+    "lore": {
+      "en": "PROVISIONAL. The thing the miners sealed the adit on. A Burrowborn worm as long as a haul truck, its hide gone grey with brine; the Brine Scorpions on the flats are its brood's leftovers. It hunts by vibration and moves through salt as if it were water.",
+      "es": "PROVISIONAL. Aquello por lo que los mineros sellaron el socavón. Un gusano Burrowborn largo como un camión de acarreo, con el cuero grisáceo de salmuera; los Escorpiones de salmuera del salar son lo que sobró de su cría. Caza por vibración y se mueve por la sal como si fuera agua."
+    },
+    "rules/0": {
+      "en": "Keep your distance and it dives: the ground cracks in a red ring under your feet. Move before it fills: the Wyrm comes up there.",
+      "es": "Si mantenés la distancia, se sumerge: el piso se raja en un anillo rojo bajo tus pies. Movete antes de que se llene: el Wyrm sale ahí."
+    },
+    "rules/1": {
+      "en": "While it is under the salt your blows barely reach it.",
+      "es": "Mientras está bajo la sal, tus golpes casi no le llegan."
+    },
+    "rules/2": {
+      "en": "At range it rears and spits brine along a green line: step off the line.",
+      "es": "A distancia se levanta y escupe salmuera por una línea verde: salite de la línea."
+    },
+    "rules/3": {
+      "en": "Up close its body sweeps a wide red arc.",
+      "es": "De cerca, el cuerpo barre un arco rojo ancho."
+    },
+    "rules/4": {
+      "en": "Wounded to half, it rears and slams: brine geysers burst in red rings along its aim.",
+      "es": "Herido a la mitad, se levanta y golpea: revientan géiseres de salmuera en anillos rojos por donde apunta."
+    },
+    "species": {
+      "en": "Pit Wyrm",
+      "es": "Pit Wyrm"
+    },
+    "verbs/0": {
+      "en": "BURROW",
+      "es": "ZAMBULLIDA"
+    },
+    "verbs/1": {
+      "en": "EMERGE",
+      "es": "EMERSIÓN"
+    },
+    "verbs/2": {
+      "en": "SWEEP",
+      "es": "BARRIDO"
+    },
+    "verbs/3": {
+      "en": "SPIT",
+      "es": "ESCUPITAJO"
+    },
+    "verbs/4": {
+      "en": "GEYSER",
+      "es": "GÉISER"
+    }
+  }
+}

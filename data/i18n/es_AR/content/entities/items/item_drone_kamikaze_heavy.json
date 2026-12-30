@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_drone_kamikaze_heavy.json",
+  "strings": {
+    "description": {
+      "en": "A heavier single-use FPV quad carrying twice the charge. Launch it and stand still at its tablet: you fly it in first person (movement keys; up to 55 m away) until it hits something or you detonate it (Space or its key again). The blast hurts every hostile within 4.5 m (75 at the centre, less at the edge; elites and bosses shrug off most of it). The drone is spent. Draws 1 energy a second while it flies, 45 seconds at most. Relay Nine stock; Rask sells it in Dustline.",
+      "es": "Un cuadricóptero FPV de un solo uso, más pesado, con el doble de carga. Lanzalo y quedate quieto en su tablet: lo volás en primera persona (teclas de movimiento; hasta 55 m) hasta que choca con algo o lo detonás (Space o su tecla otra vez). La explosión lastima a todo hostil a menos de 4.5 m (75 en el centro, menos en el borde; los élites y los jefes se bancan casi todo). El dron se gasta. Consume 1 de energía por segundo mientras vuela, 45 segundos como máximo. Mercadería de Relay Nine; Rask lo vende en Dustline."
+    },
+    "display_name": {
+      "en": "Hammerhead Strike Drone",
+      "es": "Dron de ataque Martillo"
+    }
+  }
+}

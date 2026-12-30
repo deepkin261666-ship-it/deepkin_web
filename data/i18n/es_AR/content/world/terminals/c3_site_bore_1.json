@@ -1,0 +1,141 @@
+{
+  "source": "data/world/terminals/c3_site_bore_1.json",
+  "strings": {
+    "entries/0/lines/0": {
+      "en": "BORE 1 ........ TURNING ON SCHEDULE",
+      "es": "POZO 1 ........ GIRANDO SEGÚN HORARIO"
+    },
+    "entries/0/lines/1": {
+      "en": "HEAD .......... 1 140 m · BEARING 0.0 (STRAIGHT DOWN)",
+      "es": "CABEZAL ....... 1 140 m · RUMBO 0.0 (DERECHO ABAJO)"
+    },
+    "entries/0/lines/2": {
+      "en": "PRIORITY ...... BLACK",
+      "es": "PRIORIDAD ..... NEGRA"
+    },
+    "entries/0/lines/3": {
+      "en": "CREW .......... 0 OF 14 ON SHIFT",
+      "es": "CUADRILLA ..... 0 DE 14 EN TURNO"
+    },
+    "entries/0/lines/4": {
+      "en": "MAINTENANCE ... BY UNIT (RUSTBOUND MINER, 3 ON ROSTER)",
+      "es": "MANTENIMIENTO . POR UNIDAD (MINERO RUSTBOUND, 3 EN LISTA)"
+    },
+    "entries/0/lines/6": {
+      "en": "NOTE: KEEP OFF THE DECK WHILE THE BORE TURNS. THE DECK SHAKES.",
+      "es": "NOTA: NO PISAR LA CUBIERTA MIENTRAS GIRA EL POZO. LA CUBIERTA TIEMBLA."
+    },
+    "entries/0/title": {
+      "en": "STATUS",
+      "es": "ESTADO"
+    },
+    "entries/1/lines/0": {
+      "en": "SUBSTATION C3-R (RIM, EAST) ...... LIVE",
+      "es": "SUBESTACIÓN C3-R (BORDE, ESTE) ...... CON TENSIÓN"
+    },
+    "entries/1/lines/1": {
+      "en": "FEEDERS 1-4 (PIT LIGHTS, TURRETS, BORE) ..... ON BREAKER 3",
+      "es": "ALIMENTADORES 1-4 (LUCES, TORRETAS, POZO) ..... EN INTERRUPTOR 3"
+    },
+    "entries/1/lines/3": {
+      "en": "BREAKER 3 IS A MANUAL TRIP. A TRIP DROPS THE WHOLE PIT FOR",
+      "es": "EL INTERRUPTOR 3 ES DE DISPARO MANUAL. UN DISPARO CORTA TODO EL POZO POR"
+    },
+    "entries/1/lines/4": {
+      "en": "ONE RESTART CYCLE (150 s). THE TURRETS AND THE BORE STOP.",
+      "es": "UN CICLO DE REINICIO (150 s). LAS TORRETAS Y EL POZO SE DETIENEN."
+    },
+    "entries/1/lines/5": {
+      "en": "THE UNITS DO NOT: THEY RUN ON THEIR OWN CELLS.",
+      "es": "LAS UNIDADES NO: FUNCIONAN CON SUS PROPIAS CELDAS."
+    },
+    "entries/1/lines/7": {
+      "en": "DO NOT TRIP BREAKER 3 WITH CREW ON THE BENCHES.",
+      "es": "NO DISPARAR EL INTERRUPTOR 3 CON CUADRILLA EN LAS BANCADAS."
+    },
+    "entries/1/title": {
+      "en": "GRID",
+      "es": "RED"
+    },
+    "entries/2/lines/0": {
+      "en": "CORE 408 ..... 1 120 m · BASALT · WARM",
+      "es": "TESTIGO 408 ..... 1 120 m · BASALTO · TIBIO"
+    },
+    "entries/2/lines/1": {
+      "en": "CORE 409 ..... 1 124 m · BASALT · WARM",
+      "es": "TESTIGO 409 ..... 1 124 m · BASALTO · TIBIO"
+    },
+    "entries/2/lines/2": {
+      "en": "CORE 410 ..... 1 131 m · BASALT · WARM, GLASSY RIND",
+      "es": "TESTIGO 410 ..... 1 131 m · BASALTO · TIBIO, CORTEZA VÍTREA"
+    },
+    "entries/2/lines/3": {
+      "en": "CORE 411 ..... 1 136 m · VOID 0.4 m · NO SAMPLE",
+      "es": "TESTIGO 411 ..... 1 136 m · VACÍO 0.4 m · SIN MUESTRA"
+    },
+    "entries/2/lines/4": {
+      "en": "CORE 412 ..... 1 140 m · LUMENITA SEAM · LIGHT IN THE CORE BOX",
+      "es": "TESTIGO 412 ..... 1 140 m · VETA DE LUMENITA · LUZ EN LA CAJA DE TESTIGOS"
+    },
+    "entries/2/lines/6": {
+      "en": "CORES 411-412 FLAGGED FOR HEAD OFFICE. NO ANSWER.",
+      "es": "TESTIGOS 411-412 MARCADOS PARA CASA CENTRAL. SIN RESPUESTA."
+    },
+    "entries/2/title": {
+      "en": "CORE LOG (LAST 5)",
+      "es": "REGISTRO DE TESTIGOS (ÚLTIMOS 5)"
+    },
+    "entries/3/lines/0": {
+      "en": "ORDER 7/3/9 · SOURCE: (NOT RECORDED)",
+      "es": "ORDEN 7/3/9 · ORIGEN: (NO REGISTRADO)"
+    },
+    "entries/3/lines/1": {
+      "en": "  CONTINUE BORE 1 TO TARGET DEPTH.",
+      "es": "  CONTINUAR POZO 1 HASTA LA PROFUNDIDAD OBJETIVO."
+    },
+    "entries/3/lines/2": {
+      "en": "  TARGET DEPTH: (NOT RECORDED)",
+      "es": "  PROFUNDIDAD OBJETIVO: (NO REGISTRADA)"
+    },
+    "entries/3/lines/3": {
+      "en": "  ON CONTACT: SEAL THE CAGE. DO NOT BRING IT UP.",
+      "es": "  AL HACER CONTACTO: SELLAR LA JAULA. NO SUBIRLA."
+    },
+    "entries/3/lines/5": {
+      "en": "ORDER ACKNOWLEDGED BY UNIT. ORDER ACKNOWLEDGED BY UNIT.",
+      "es": "ORDEN CONFIRMADA POR UNIDAD. ORDEN CONFIRMADA POR UNIDAD."
+    },
+    "entries/3/lines/6": {
+      "en": "ORDER ACKNOWLEDGED BY UNIT.",
+      "es": "ORDEN CONFIRMADA POR UNIDAD."
+    },
+    "entries/3/title": {
+      "en": "ORDERS",
+      "es": "ÓRDENES"
+    },
+    "entries/4/lines/0": {
+      "en": "CAGE ......... OFFLINE",
+      "es": "JAULA ........ FUERA DE LÍNEA"
+    },
+    "entries/4/lines/1": {
+      "en": "LAST RUN ..... DOWN, 2 CREW · NOT RETURNED",
+      "es": "ÚLTIMO VIAJE . ABAJO, 2 OPERARIOS · NO VOLVIERON"
+    },
+    "entries/4/lines/2": {
+      "en": "INTERLOCK .... SEALED BY ORDER 7/3/9",
+      "es": "ENCLAVAMIENTO  SELLADO POR ORDEN 7/3/9"
+    },
+    "entries/4/lines/4": {
+      "en": "CAGE CALL REFUSED.",
+      "es": "LLAMADA A LA JAULA RECHAZADA."
+    },
+    "entries/4/title": {
+      "en": "BORE CAGE",
+      "es": "JAULA DEL POZO"
+    },
+    "title": {
+      "en": "BORE 1",
+      "es": "POZO 1"
+    }
+  }
+}

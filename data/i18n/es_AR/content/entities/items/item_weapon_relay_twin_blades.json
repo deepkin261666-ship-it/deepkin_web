@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_relay_twin_blades.json",
+  "strings": {
+    "description": {
+      "en": "A matched pair of short blades, one in each hand. Quick cuts that open a target up, and a finishing stroke for anyone already on their knees.",
+      "es": "Un par de hojas cortas gemelas, una en cada mano. Cortes rápidos que abren al objetivo, y un golpe de gracia para cualquiera que ya esté de rodillas."
+    },
+    "display_name": {
+      "en": "Twin Blades",
+      "es": "Hojas gemelas"
+    }
+  }
+}

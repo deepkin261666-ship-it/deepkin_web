@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/vehicles/vehicle_vantage_hazard.json",
+  "strings": {
+    "display_name": {
+      "en": "Vantage Hazard",
+      "es": "Vantage Hazard"
+    }
+  }
+}

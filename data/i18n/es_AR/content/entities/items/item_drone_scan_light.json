@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_drone_scan_light.json",
+  "strings": {
+    "description": {
+      "en": "A light survey quad with a floodlamp under its sensor. Launch it and stand still at its laptop: you fly it with your movement keys and the camera follows it up to 45 m away, lighting the ground under it while its radar (28 m around it) marks terrain, ore and hostiles for you and your party. Moving or getting hit drops the link and it flies home. Draws 0.55 energy a second from your worn cell, 2:30 a flight. Needs Tech 5. Relay Nine stock; Rask sells it in Dustline.",
+      "es": "Un cuadricóptero de relevamiento liviano con un reflector debajo del sensor. Lanzalo y quedate quieto en su laptop: lo volás con las teclas de movimiento y la cámara lo sigue hasta 45 m, iluminando el suelo debajo mientras su radar (28 m a su alrededor) te marca terreno, mineral y hostiles a vos y a tu grupo. Si te movés o te pegan se corta el enlace y vuelve solo. Consume 0.55 de energía por segundo de la celda que llevás puesta, 2:30 por vuelo. Requiere Tecnología 5. Mercadería de Relay Nine; Rask lo vende en Dustline."
+    },
+    "display_name": {
+      "en": "Owl Scan-Light Drone",
+      "es": "Dron escáner-luz Lechuza"
+    }
+  }
+}

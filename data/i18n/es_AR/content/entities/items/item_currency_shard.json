@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_currency_shard.json",
+  "strings": {
+    "description": {
+      "en": "A cut crystal shard used for large trades and settlement reserves. Worth 10,000 Metal.",
+      "es": "Una esquirla de cristal tallado que se usa para los grandes negocios y las reservas de los asentamientos. Vale 10,000 Metal."
+    },
+    "display_name": {
+      "en": "Shard",
+      "es": "Esquirla"
+    }
+  }
+}

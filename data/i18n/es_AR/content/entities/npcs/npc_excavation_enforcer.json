@@ -1,0 +1,57 @@
+{
+  "source": "data/entities/npcs/npc_excavation_enforcer.json",
+  "strings": {
+    "abilities/rush/name": {
+      "en": "Shoulder Rush",
+      "es": "Embestida de hombro"
+    },
+    "abilities/slam/name": {
+      "en": "Pneumatic Slam",
+      "es": "Golpe neumático"
+    },
+    "display_name": {
+      "en": "Excavation Enforcer",
+      "es": "Custodio de la excavación"
+    },
+    "habitat": {
+      "en": "The Deep Survey — the abandoned works below the Shallows, held for the Castoffs",
+      "es": "La Prospección Profunda: las obras abandonadas bajo las Shallows, tomadas para los Castoffs"
+    },
+    "lore": {
+      "en": "PROVISIONAL. Former VDI site security who stayed when the contract ended. They kept the rig suits and the pneumatic gauntlets and now hold the abandoned works for the Castoffs, charging anyone who digs there.",
+      "es": "PROVISIONAL. Ex seguridad de obra de VDI que se quedó cuando terminó el contrato. Se quedaron con los trajes de obra y los guanteletes neumáticos, y ahora cuidan las obras abandonadas para los Castoffs y le cobran a cualquiera que cave ahí."
+    },
+    "rules/0": {
+      "en": "The only Castoffs with a telegraph: the stolen rig suit hisses before the gauntlet comes down — get out of the red ring.",
+      "es": "Los únicos Castoffs que avisan: el traje robado silba antes de que baje el guantelete. Salite del anillo rojo."
+    },
+    "rules/1": {
+      "en": "Back away and it shoulders into you along a short red lane.",
+      "es": "Retrocedé y te embiste con el hombro por un carril rojo corto."
+    },
+    "rules/2": {
+      "en": "Hit one and the other enforcers in the works come to help.",
+      "es": "Le pegás a uno y los otros custodios de la obra vienen a ayudar."
+    },
+    "species": {
+      "en": "Enforcer",
+      "es": "Custodio"
+    },
+    "verbs/0": {
+      "en": "GUARD",
+      "es": "GUARDIA"
+    },
+    "verbs/1": {
+      "en": "SHOVE",
+      "es": "EMPUJÓN"
+    },
+    "verbs/2": {
+      "en": "SLAM",
+      "es": "GOLPAZO"
+    },
+    "verbs/3": {
+      "en": "CALL",
+      "es": "LLAMADO"
+    }
+  }
+}

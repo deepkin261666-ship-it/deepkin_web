@@ -1,0 +1,61 @@
+{
+  "source": "data/entities/npcs/npc_castoff_trooper.json",
+  "strings": {
+    "abilities/burst/name": {
+      "en": "Burst",
+      "es": "Ráfaga"
+    },
+    "abilities/frag_charge/name": {
+      "en": "Frag Charge",
+      "es": "Carga de fragmentación"
+    },
+    "abilities/rifle_butt/name": {
+      "en": "Rifle Butt",
+      "es": "Culatazo"
+    },
+    "display_name": {
+      "en": "Castoff Trooper",
+      "es": "Soldado Castoff"
+    },
+    "habitat": {
+      "en": "The Castoff hideout under Frontier Road east: the lower floors.",
+      "es": "El escondite de los Castoffs bajo Frontier Road este: los pisos de abajo."
+    },
+    "lore": {
+      "en": "PROVISIONAL. Wears armour nobody in the Frontier makes. The Castoffs say the Warlord brought a crate of it up from somewhere deep and handed it out to the ones he trusted.",
+      "es": "PROVISIONAL. Lleva una armadura que nadie en la Frontera fabrica. Los Castoffs dicen que el Warlord subió un cajón de esas desde algún lugar profundo y las repartió entre los que le tenían confianza."
+    },
+    "rules/0": {
+      "en": "He lobs a frag charge where you stand: a red ring fills on the ground — be out of it when it does.",
+      "es": "Te tira una carga de fragmentación donde estás parado: se llena un anillo rojo en el piso. Cuando se llene, estate afuera."
+    },
+    "rules/1": {
+      "en": "At range he bursts along a marked line like the gunners; too close and he swings the rifle butt in a short arc.",
+      "es": "A distancia tira ráfagas por una línea marcada como los tiradores; muy cerca te revolea la culata en un arco corto."
+    },
+    "rules/2": {
+      "en": "Kit salvaged from somewhere much richer than the Outpost: harder to put down than he looks.",
+      "es": "Equipo rescatado de algún lugar mucho más rico que el Outpost: cuesta más tumbarlo de lo que parece."
+    },
+    "species": {
+      "en": "Trooper",
+      "es": "Soldado"
+    },
+    "verbs/0": {
+      "en": "LOB",
+      "es": "BOMBEO"
+    },
+    "verbs/1": {
+      "en": "BURST",
+      "es": "RÁFAGA"
+    },
+    "verbs/2": {
+      "en": "BASH",
+      "es": "PORRAZO"
+    },
+    "verbs/3": {
+      "en": "CALL",
+      "es": "LLAMADO"
+    }
+  }
+}

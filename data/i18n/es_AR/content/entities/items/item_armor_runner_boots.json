@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_runner_boots.json",
+  "strings": {
+    "description": {
+      "en": "Light soft-soled boots with a sprung heel. Barely any armour, but you cover ground faster in them.",
+      "es": "Botas livianas de suela blanda con taco amortiguado. Casi nada de armadura, pero con ellas cubrís terreno más rápido."
+    },
+    "display_name": {
+      "en": "Runner's Boots",
+      "es": "Botas de corredor"
+    }
+  }
+}

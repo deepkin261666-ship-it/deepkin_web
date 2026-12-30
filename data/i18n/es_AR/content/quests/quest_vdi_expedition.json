@@ -1,0 +1,53 @@
+{
+  "source": "data/quests/quest_vdi_expedition.json",
+  "strings": {
+    "offer/accept": {
+      "en": "I'll take the trial.",
+      "es": "Acepto la prueba."
+    },
+    "offer/decline": {
+      "en": "Not now.",
+      "es": "Ahora no."
+    },
+    "offer/text": {
+      "en": "Operator. Vantage Deep Industries extends a trial contract: one Expedition Service, no charge. Use it on open ground and a VDI drillship comes down for you. Terms: you report the result.",
+      "es": "Operador. Vantage Deep Industries le ofrece un contrato de prueba: un Servicio de expedición, sin cargo. Úselo en terreno abierto y una nave perforadora de VDI baja a buscarlo. Condiciones: usted informa el resultado."
+    },
+    "steps/call_out/lines": {
+      "en": "Leave by the Frontier Gate and walk south onto Frontier Road. VDI keeps a survey clearing off the bay by the Dustline gate, past the Castoff stair pit; the board marks it. Any open ground of a wild map counts, here or anywhere else, away from roads, settlements, gates, wrecks and stair pits. Use the Expedition Service there ({double-click|double-tap} it, or put it on a hotkey). The ship lands thirteen metres ahead of you. Do not stand under it.",
+      "es": "Salga por la Puerta de la Frontera y camine al sur hasta Frontier Road. VDI tiene un claro de relevamiento junto a la bahía de la puerta de Dustline, pasando el foso de escalera de los Castoffs; el cartel lo marca. Cualquier terreno abierto de un mapa salvaje sirve, acá o en cualquier otro lado, lejos de rutas, asentamientos, puertas, chatarra y fosos de escalera. Use ahí el Servicio de expedición ({doble clic|doble toque} sobre él, o póngalo en un atajo). La nave aterriza trece metros delante suyo. No se pare debajo."
+    },
+    "steps/call_out/objective": {
+      "en": "Call the drillship on open ground outside the cities (the VDI survey clearing on Frontier Road, south of Dustline, is the nearest)",
+      "es": "Llamá a la nave perforadora en terreno abierto fuera de las ciudades (el claro de relevamiento de VDI en Frontier Road, al sur de Dustline, es el más cercano)"
+    },
+    "steps/issue/lines": {
+      "en": "Issuing one Expedition Service. It is a tablet; keep it in your cargo. It is spent when the ship is called.",
+      "es": "Emitiendo un Servicio de expedición. Es una tablet; llévela en la carga. Se consume cuando se llama a la nave."
+    },
+    "steps/issue/objective": {
+      "en": "Collect the trial Expedition Service from the VDI agent",
+      "es": "Retirá el Servicio de expedición de prueba del agente de VDI"
+    },
+    "steps/issue/reply": {
+      "en": "Hand it over.",
+      "es": "Pasámelo."
+    },
+    "steps/report/lines": {
+      "en": "Call-out logged. The ship is yours while it stands: its door opens to the control room, the terminal by the door runs the bore. Load batteries and gas cans before you go deep. Further Expedition Services: ten thousand Metal, at this unit.",
+      "es": "Llamada registrada. La nave es suya mientras esté en pie: la puerta da a la sala de control, la terminal junto a la puerta maneja la perforación. Cargue baterías y bidones de nafta antes de bajar. Más Servicios de expedición: diez mil de Metal, en esta unidad."
+    },
+    "steps/report/objective": {
+      "en": "Report the call-out to the VDI agent in Dustline",
+      "es": "Reportá la llamada al agente de VDI en Dustline"
+    },
+    "steps/report/reply": {
+      "en": "It's down. It's mine.",
+      "es": "Ya bajó. Es mía."
+    },
+    "title": {
+      "en": "WHERE THE WORLD ENDS",
+      "es": "DONDE TERMINA EL MUNDO"
+    }
+  }
+}

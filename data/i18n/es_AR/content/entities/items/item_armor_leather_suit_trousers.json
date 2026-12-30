@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_leather_suit_trousers.json",
+  "strings": {
+    "description": {
+      "en": "Reinforced leather work trousers. Part of the Leather Suit.",
+      "es": "Pantalón de trabajo de cuero reforzado. Parte del Traje de cuero."
+    },
+    "display_name": {
+      "en": "Leather Suit Trousers",
+      "es": "Pantalón del Traje de cuero"
+    }
+  }
+}

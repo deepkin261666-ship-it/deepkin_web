@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_specimen_breach_glass.json",
+  "strings": {
+    "description": {
+      "en": "Rock that melted when the breach opened and cooled before anyone could ask why. A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+      "es": "Roca que se fundió cuando se abrió la brecha y se enfrió antes de que alguien pudiera preguntar por qué. Un espécimen geológico: queda registrado en tu catálogo cuando lo encontrás; Vesko y Tamsin los compran."
+    },
+    "display_name": {
+      "en": "Breach Glass",
+      "es": "Vidrio de la brecha"
+    }
+  }
+}

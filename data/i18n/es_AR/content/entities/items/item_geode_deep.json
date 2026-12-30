@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_geode_deep.json",
+  "strings": {
+    "description": {
+      "en": "A heavy geode from the deep strata, cold to the touch. Its full table opens only for an operator with Geology 8; below that it splits like a Rough Geode. Never refused.",
+      "es": "Una geoda pesada de los estratos profundos, fría al tacto. Su tabla completa solo se abre para un operador con Geología 8; por debajo de eso se parte como una Geoda tosca. Nunca se rechaza."
+    },
+    "display_name": {
+      "en": "Deep Geode",
+      "es": "Geoda profunda"
+    }
+  }
+}

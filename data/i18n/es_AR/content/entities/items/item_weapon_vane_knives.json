@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_vane_knives.json",
+  "strings": {
+    "description": {
+      "en": "A pair of curved, ring-handled knives, one in each hand. Faster than the eye in close and made for finishing. Tier II (Field): level 8, Short Blades 10.",
+      "es": "Un par de cuchillos curvos con anilla en el mango, uno en cada mano. Más rápidos que el ojo de cerca y hechos para rematar. Tier II (Campo): nivel 8, Hojas cortas 10."
+    },
+    "display_name": {
+      "en": "Vane Knives",
+      "es": "Cuchillos Aspa"
+    }
+  }
+}

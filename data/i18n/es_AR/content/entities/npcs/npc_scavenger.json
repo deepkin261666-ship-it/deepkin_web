@@ -1,0 +1,45 @@
+{
+  "source": "data/entities/npcs/npc_scavenger.json",
+  "strings": {
+    "display_name": {
+      "en": "Scavenger",
+      "es": "Carroñero"
+    },
+    "habitat": {
+      "en": "Camps and wreck yards just outside the Outpost, on the old convoy roads and the first open shafts.",
+      "es": "Campamentos y depósitos de chatarra apenas afuera del Outpost, en las viejas rutas de los convoyes y los primeros pozos abiertos."
+    },
+    "lore": {
+      "en": "Miners who were laid off, deserted or never signed on. They strip what the Outpost throws away and whatever an operator drops.",
+      "es": "Mineros que echaron, que desertaron o que nunca firmaron. Desarman lo que el Outpost tira y lo que suelte un operador."
+    },
+    "rules/0": {
+      "en": "Hit one and the camp hears it: scavengers shout for each other and come together.",
+      "es": "Le pegás a uno y el campamento se entera: los carroñeros se llaman a los gritos y vienen juntos."
+    },
+    "rules/1": {
+      "en": "They are only people: no armour plates, no telegraphs — a fair fight one on one.",
+      "es": "Son gente nomás: sin placas de blindaje, sin avisos; uno contra uno es una pelea pareja."
+    },
+    "species": {
+      "en": "Scavenger",
+      "es": "Carroñero"
+    },
+    "verbs/0": {
+      "en": "LOOT",
+      "es": "SAQUEO"
+    },
+    "verbs/1": {
+      "en": "SHOUT",
+      "es": "GRITO"
+    },
+    "verbs/2": {
+      "en": "SLASH",
+      "es": "TAJO"
+    },
+    "verbs/3": {
+      "en": "GANG UP",
+      "es": "PATOTEO"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_fuel_power_pack.json",
+  "strings": {
+    "description": {
+      "en": "A sealed 4 kWh canister with a vehicle plug. Fill it at a charging post and pour it into an electric or hybrid bike when you are near it (right-click it or put it on a hotkey: Charge vehicle). It cannot charge suit cells.",
+      "es": "Un cilindro sellado de 4 kWh con enchufe para vehículos. Cargalo en un poste de carga y pasáselo a una moto eléctrica o híbrida cuando estés cerca (clic derecho o ponelo en una tecla rápida: Cargar vehículo). No sirve para cargar las celdas del traje."
+    },
+    "display_name": {
+      "en": "Vehicle Power Pack",
+      "es": "Batería de vehículo"
+    }
+  }
+}

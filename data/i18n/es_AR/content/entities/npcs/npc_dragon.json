@@ -1,0 +1,77 @@
+{
+  "source": "data/entities/npcs/npc_dragon.json",
+  "strings": {
+    "abilities/bite/name": {
+      "en": "Bite",
+      "es": "Mordida"
+    },
+    "abilities/fire_bolt/name": {
+      "en": "Fire Spit",
+      "es": "Escupitajo de fuego"
+    },
+    "abilities/fire_wave/name": {
+      "en": "Scorching Breath",
+      "es": "Aliento abrasador"
+    },
+    "abilities/heal/name": {
+      "en": "Lick Wounds",
+      "es": "Lamerse las heridas"
+    },
+    "display_name": {
+      "en": "Dragon",
+      "es": "Dragón"
+    },
+    "habitat": {
+      "en": "The Cinder Deep — the ruined galleries off Frontier Road east, hunting in the ash hall and the bridge gallery",
+      "es": "The Cinder Deep: las galerías en ruinas al costado de Frontier Road este, cazando en el salón de ceniza y en la galería del puente"
+    },
+    "lore": {
+      "en": "PROVISIONAL. A low, long-tailed wyrm that walks on its wing-arms. It ranges the galleries around the nest and hunts anything that comes down the cleft.",
+      "es": "PROVISIONAL. Un wyrm bajo, de cola larga, que camina sobre los brazos-ala. Recorre las galerías alrededor del nido y caza todo lo que baja por la grieta."
+    },
+    "rules/0": {
+      "en": "It hunts: once it has your scent it follows you far beyond its gallery.",
+      "es": "Caza: una vez que te huele, te sigue mucho más allá de su galería."
+    },
+    "rules/1": {
+      "en": "Close in it bites; step away from it and it spits fire along the ground — the line glows before it does.",
+      "es": "De cerca muerde; alejate y te escupe fuego a ras del piso: la línea brilla antes."
+    },
+    "rules/2": {
+      "en": "Its scorching breath fans out in front of it: get behind it or behind stone. Then it backs off to spit again.",
+      "es": "El aliento abrasador se abre en abanico adelante: ponete atrás de él o detrás de la piedra. Después retrocede para volver a escupir."
+    },
+    "rules/3": {
+      "en": "Leave it alone and it stops to lick its wounds: keep hitting it and the healing never comes.",
+      "es": "Si lo dejás tranquilo, se para a lamerse las heridas: seguí pegándole y la cura no llega nunca."
+    },
+    "species": {
+      "en": "Dragon",
+      "es": "Dragón"
+    },
+    "verbs/0": {
+      "en": "PROWL",
+      "es": "MERODEO"
+    },
+    "verbs/1": {
+      "en": "BITE",
+      "es": "MORDIDA"
+    },
+    "verbs/2": {
+      "en": "SPIT",
+      "es": "ESCUPITAJO"
+    },
+    "verbs/3": {
+      "en": "SCORCH",
+      "es": "QUEMAZÓN"
+    },
+    "verbs/4": {
+      "en": "RETREAT",
+      "es": "RETIRADA"
+    },
+    "verbs/5": {
+      "en": "LICK WOUNDS",
+      "es": "LAMER HERIDAS"
+    }
+  }
+}

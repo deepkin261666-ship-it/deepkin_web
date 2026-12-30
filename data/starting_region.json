@@ -584,7 +584,7 @@
       0.35,
       2.47
      ],
-     "text": "NEWCOMER CRATES\nclick to open"
+     "text": "NEWCOMER CRATES\nyour kit, once"
     },
     {
      "position": [
@@ -1024,7 +1024,7 @@
       22.4,
       14.4
      ],
-     "rotation": 0,
+     "rotation": -90,
      "dialog": {
       "start": "line",
       "nodes": {
@@ -1038,6 +1038,24 @@
         ]
        }
       }
+     },
+     "body": {
+      "operator": true,
+      "pose": "drill",
+      "look": {
+       "accent": "accent.rust",
+       "headgear": "headgear.cap"
+      },
+      "head": "item.armor.combat_helmet_k6",
+      "face": {
+       "size": [
+        2.4,
+        2.0,
+        1.4
+       ],
+       "distance": 1.45,
+       "yaw": 8
+      }
      }
     },
     {
@@ -1047,7 +1065,7 @@
       -10.05,
       17.42
      ],
-     "rotation": -30,
+     "rotation": -120,
      "dialog": {
       "start": "line",
       "nodes": {
@@ -1061,16 +1079,34 @@
         ]
        }
       }
+     },
+     "body": {
+      "operator": true,
+      "pose": "drill",
+      "look": {
+       "accent": "accent.moss",
+       "headgear": "headgear.filter_mask"
+      },
+      "head": "item.armor.foundry_pressure_helmet",
+      "face": {
+       "size": [
+        2.0,
+        1.8,
+        1.3
+       ],
+       "distance": 1.45,
+       "yaw": -12
+      }
      }
     },
     {
      "id": "npc.outpost_miner_southwest",
      "name": "KITO  ·  MINER",
      "position": [
-      -21.91,
-      -18.42
+      -19.0,
+      -23.0
      ],
-     "rotation": -130,
+     "rotation": 20,
      "dialog": {
       "start": "line",
       "nodes": {
@@ -1084,6 +1120,24 @@
         ]
        }
       }
+     },
+     "body": {
+      "operator": true,
+      "pose": "drill",
+      "look": {
+       "accent": "accent.teal",
+       "headgear": "headgear.goggles"
+      },
+      "head": "",
+      "face": {
+       "size": [
+        2.6,
+        2.2,
+        1.5
+       ],
+       "distance": 1.45,
+       "yaw": 15
+      }
      }
     },
     {
@@ -1093,7 +1147,7 @@
       14.35,
       -24.72
      ],
-     "rotation": 150,
+     "rotation": 60,
      "dialog": {
       "start": "line",
       "nodes": {
@@ -1106,6 +1160,24 @@
          ]
         ]
        }
+      }
+     },
+     "body": {
+      "operator": true,
+      "pose": "drill",
+      "look": {
+       "accent": "accent.bone",
+       "headgear": "headgear.welder"
+      },
+      "head": "",
+      "face": {
+       "size": [
+        2.2,
+        1.9,
+        1.4
+       ],
+       "distance": 1.45,
+       "yaw": -6
       }
      }
     }
@@ -2132,6 +2204,24 @@
        ]
       ],
       "width": 4.78
+     },
+     {
+      "name": "west_line_old_tunnels",
+      "points": [
+       [
+        -9.0,
+        -1.0
+       ],
+       [
+        -9.0,
+        -5.0
+       ],
+       [
+        -9.0,
+        -9.4
+       ]
+      ],
+      "width": 5.4
      }
     ],
     "wet": [
@@ -2614,7 +2704,8 @@
    ],
    "set": "res://data/world/sets/shallows.json",
    "extra_sets": [
-    "res://data/world/sets/visual_pass_shallows.json"
+    "res://data/world/sets/visual_pass_shallows.json",
+    "res://data/world/sets/shallows_west_line.json"
    ]
   },
   {
@@ -3524,24 +3615,6 @@
       "width": 5.88
      },
      {
-      "name": "c3_site",
-      "points": [
-       [
-        -28.0,
-        0.0
-       ],
-       [
-        -28.99,
-        -4.0
-       ],
-       [
-        -43.5,
-        -4.0
-       ]
-      ],
-      "width": 9.0
-     },
-     {
       "name": "scarp_sump",
       "points": [
        [
@@ -3559,6 +3632,24 @@
        [
         0.0,
         -43.52
+       ]
+      ],
+      "width": 9.0
+     },
+     {
+      "name": "saltpan_trail",
+      "points": [
+       [
+        -28.0,
+        0.0
+       ],
+       [
+        -28.99,
+        -4.0
+       ],
+       [
+        -43.5,
+        -4.0
        ]
       ],
       "width": 9.0
@@ -3638,28 +3729,6 @@
       "width": 2.2
      },
      {
-      "name": "c3_site",
-      "points": [
-       [
-        -12.73,
-        -1.41
-       ],
-       [
-        -28.0,
-        0.0
-       ],
-       [
-        -32.99,
-        -4.0
-       ],
-       [
-        -39.99,
-        -4.0
-       ]
-      ],
-      "width": 3.6
-     },
-     {
       "name": "scarp_sump",
       "points": [
        [
@@ -3677,6 +3746,28 @@
        [
         0.0,
         -40.01
+       ]
+      ],
+      "width": 3.6
+     },
+     {
+      "name": "saltpan_trail",
+      "points": [
+       [
+        -12.73,
+        -1.41
+       ],
+       [
+        -28.0,
+        0.0
+       ],
+       [
+        -32.99,
+        -4.0
+       ],
+       [
+        -39.99,
+        -4.0
        ]
       ],
       "width": 3.6
@@ -3804,7 +3895,10 @@
       ],
       "rotation": 45
      }
-    ]
+    ],
+    "skirt": {
+     "width": 60.0
+    }
    },
    "pieces": [],
    "lights": [
@@ -4249,8 +4343,8 @@
    },
    "links": "res://data/world/sets/links_surface_scarp.json",
    "extra_sets": [
-    "res://data/world/sets/c3_site_scarp_trail.json",
-    "res://data/world/sets/map_match_scarp.json"
+    "res://data/world/sets/map_match_scarp.json",
+    "res://data/world/sets/scarp_saltpan_trail.json"
    ]
   },
   {
@@ -4346,23 +4440,6 @@
       "width": 7.0
      },
      {
-      "points": [
-       [
-        2.0,
-        46.0
-       ],
-       [
-        1.0,
-        36.0
-       ],
-       [
-        0.0,
-        24.0
-       ]
-      ],
-      "width": 7.0
-     },
-     {
       "name": "portal_0",
       "points": [
        [
@@ -4415,6 +4492,24 @@
        ]
       ],
       "width": 9.0
+     },
+     {
+      "name": "saltpan_trail",
+      "points": [
+       [
+        -26.87,
+        -2.83
+       ],
+       [
+        -29.0,
+        -19.0
+       ],
+       [
+        -43.51,
+        -19.0
+       ]
+      ],
+      "width": 9.0
      }
     ],
     "wet": [],
@@ -4447,27 +4542,6 @@
        ]
       ],
       "width": 4.0
-     },
-     {
-      "points": [
-       [
-        2.0,
-        46.0
-       ],
-       [
-        1.0,
-        30.0
-       ],
-       [
-        -2.0,
-        14.0
-       ],
-       [
-        -6.0,
-        3.0
-       ]
-      ],
-      "width": 3.0
      },
      {
       "name": "east_road",
@@ -4512,6 +4586,28 @@
        ]
       ],
       "width": 3.8
+     },
+     {
+      "name": "saltpan_trail",
+      "points": [
+       [
+        -16.97,
+        -2.83
+       ],
+       [
+        -26.87,
+        -2.83
+       ],
+       [
+        -33.0,
+        -19.0
+       ],
+       [
+        -40.0,
+        -19.0
+       ]
+      ],
+      "width": 3.6
      }
     ],
     "props": [
@@ -4563,7 +4659,10 @@
       ],
       "seed": 304
      }
-    ]
+    ],
+    "skirt": {
+     "width": 60.0
+    }
    },
    "pieces": [],
    "lights": [
@@ -5153,7 +5252,8 @@
    "set": "res://data/world/sets/surface_saltpan.json",
    "extra_sets": [
     "res://data/world/sets/underworks_saltpan_tube.json",
-    "res://data/world/sets/salt_pit_saltpan_gate.json"
+    "res://data/world/sets/salt_pit_saltpan_gate.json",
+    "res://data/world/sets/saltpan_scarp_trail.json"
    ]
   },
   {
@@ -5531,7 +5631,10 @@
       ],
       "rotation": 225
      }
-    ]
+    ],
+    "skirt": {
+     "width": 60.0
+    }
    },
    "pieces": [],
    "lights": [],
@@ -5997,7 +6100,10 @@
       ],
       "rotation": 45.0
      }
-    ]
+    ],
+    "skirt": {
+     "width": 60.0
+    }
    },
    "pieces": [],
    "lights": [],
@@ -9485,7 +9591,10 @@
       ],
       "rotation": 45
      }
-    ]
+    ],
+    "skirt": {
+     "width": 60.0
+    }
    },
    "pieces": [],
    "lights": [],
@@ -10183,20 +10292,7 @@
     "holes": []
    },
    "pieces": [],
-   "lights": [
-    {
-     "position": [
-      -13.0,
-      3.6,
-      29.0
-     ],
-     "color": "9fc4ff",
-     "energy": 2.2,
-     "range": 11.0,
-     "shadow": false,
-     "fixture": false
-    }
-   ],
+   "lights": [],
    "signs": [],
    "drill_sites": [],
    "atmosphere": {
@@ -10577,7 +10673,10 @@
       ],
       "rotation": 45
      }
-    ]
+    ],
+    "skirt": {
+     "width": 60.0
+    }
    },
    "links": "res://data/world/sets/links_floodlands.json",
    "pieces": [],
@@ -11312,7 +11411,11 @@
       "rotation": 45.0
      }
     ],
-    "props": []
+    "props": [],
+    "skirt": {
+     "width": 60.0,
+     "sediment": 0.85
+    }
    },
    "pieces": [],
    "lights": [],
@@ -17327,6 +17430,512 @@
    "lights": [],
    "signs": [],
    "drill_sites": []
+  },
+  {
+   "zone_id": "zone.old_metro",
+   "name": "The Old Tunnels",
+   "anchor": [
+    -600.0,
+    0.0,
+    1500.0
+   ],
+   "bounds": [
+    -70,
+    73,
+    -73,
+    70
+   ],
+   "arrival": [
+    -550.54,
+    0.0,
+    1508.04
+   ],
+   "set": "res://data/world/sets/old_tunnels.json",
+   "atmosphere": {
+    "ambient_color": "8a929a",
+    "ambient_energy": 0.55,
+    "fog_color": "0c0e12",
+    "fog_density": 0.004,
+    "exposure": 1.15,
+    "pool_strength": 1.0,
+    "contrast": 1.06,
+    "saturation": 0.98,
+    "time_of_day": false
+   },
+   "cavern": {
+    "seed": 3600,
+    "cell": 0.5,
+    "material": "res://assets/game/materials/hideout/geology_hideout.tres",
+    "wall_height": 6.0,
+    "near_wall_height": 1.4,
+    "smooth": 1.6,
+    "warp": 0.4,
+    "chambers": [
+     {
+      "center": [
+       40.31,
+       -27.58
+      ],
+      "radius": [
+       8.5,
+       7.65
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       22.63,
+       -24.04
+      ],
+      "radius": [
+       10.0,
+       9.0
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       17.68,
+       -29.7
+      ],
+      "radius": [
+       6.0,
+       5.4
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -22.27,
+       -12.37
+      ],
+      "radius": [
+       6.0,
+       5.4
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       20.51,
+       -48.79
+      ],
+      "radius": [
+       6.0,
+       5.4
+      ],
+      "rotation": 0.0
+     }
+    ],
+    "passages": [
+     {
+      "points": [
+       [
+        -13.08,
+        10.96
+       ],
+       [
+        17.32,
+        -19.45
+       ]
+      ],
+      "width": 18.0,
+      "name": "platform_hall"
+     },
+     {
+      "points": [
+       [
+        35.36,
+        -24.04
+       ],
+       [
+        24.75,
+        -17.68
+       ],
+       [
+        18.38,
+        -15.56
+       ]
+      ],
+      "width": 8.0,
+      "name": "spur_platform"
+     },
+     {
+      "points": [
+       [
+        15.34,
+        -32.03
+       ],
+       [
+        9.55,
+        -37.83
+       ]
+      ],
+      "width": 3.6,
+      "name": "box_north"
+     },
+     {
+      "points": [
+       [
+        -41.01,
+        12.73
+       ],
+       [
+        14.14,
+        -42.43
+       ]
+      ],
+      "width": 5.0,
+      "name": "tube_south"
+     },
+     {
+      "points": [
+       [
+        -47.38,
+        6.36
+       ],
+       [
+        0.71,
+        -41.72
+       ]
+      ],
+      "width": 5.0,
+      "name": "tube_north"
+     },
+     {
+      "points": [
+       [
+        13.44,
+        -41.72
+       ],
+       [
+        19.09,
+        -47.38
+       ]
+      ],
+      "width": 5.0,
+      "name": "handcar_bay"
+     },
+     {
+      "points": [
+       [
+        -40.31,
+        -12.02
+       ],
+       [
+        -34.65,
+        -6.36
+       ]
+      ],
+      "width": 4.6,
+      "name": "north_incline"
+     },
+     {
+      "points": [
+       [
+        -5.66,
+        12.73
+       ],
+       [
+        -4.95,
+        20.51
+       ],
+       [
+        -3.54,
+        24.75
+       ]
+      ],
+      "width": 6.5,
+      "name": "hall_cutting"
+     },
+     {
+      "points": [
+       [
+        -7.78,
+        37.48
+       ],
+       [
+        5.66,
+        25.46
+       ],
+       [
+        19.09,
+        10.61
+       ]
+      ],
+      "width": 17.0,
+      "name": "cutting"
+     },
+     {
+      "points": [
+       [
+        -9.9,
+        33.94
+       ],
+       [
+        -18.38,
+        33.94
+       ]
+      ],
+      "width": 5.0,
+      "name": "depot_yard"
+     },
+     {
+      "points": [
+       [
+        -6.36,
+        41.72
+       ],
+       [
+        -12.73,
+        48.08
+       ]
+      ],
+      "width": 5.0,
+      "name": "crags_rockfall"
+     },
+     {
+      "points": [
+       [
+        18.38,
+        11.31
+       ],
+       [
+        19.09,
+        2.12
+       ]
+      ],
+      "width": 4.6,
+      "name": "south_line"
+     },
+     {
+      "points": [
+       [
+        -35.36,
+        7.07
+       ],
+       [
+        -41.72,
+        0.71
+       ]
+      ],
+      "width": 3.4,
+      "name": "cross_0"
+     },
+     {
+      "points": [
+       [
+        -7.07,
+        -21.21
+       ],
+       [
+        -13.44,
+        -27.58
+       ]
+      ],
+      "width": 3.4,
+      "name": "cross_1"
+     },
+     {
+      "name": "portal_0",
+      "points": [
+       [
+        40.66,
+        -35.59
+       ],
+       [
+        40.66,
+        -37.59
+       ]
+      ],
+      "width": 4.78
+     },
+     {
+      "name": "portal_1",
+      "points": [
+       [
+        20.15,
+        -53.98
+       ],
+       [
+        20.15,
+        -55.98
+       ]
+      ],
+      "width": 4.78
+     },
+     {
+      "points": [
+       [
+        -51.97,
+        7.42
+       ],
+       [
+        -42.07,
+        17.32
+       ]
+      ],
+      "width": 4.0,
+      "name": "depot_throat"
+     }
+    ],
+    "wet": [
+     {
+      "center": [
+       7.07,
+       24.04
+      ],
+      "radius": [
+       18.0,
+       8.0
+      ],
+      "rotation": 45.0
+     }
+    ],
+    "worn": [
+     {
+      "points": [
+       [
+        38.18,
+        -26.87
+       ],
+       [
+        24.04,
+        -18.38
+       ],
+       [
+        6.36,
+        -10.61
+       ],
+       [
+        -9.19,
+        4.95
+       ]
+      ],
+      "width": 3.0,
+      "name": "walk_platform"
+     },
+     {
+      "points": [
+       [
+        -5.66,
+        12.73
+       ],
+       [
+        -4.24,
+        22.63
+       ],
+       [
+        4.95,
+        24.75
+       ],
+       [
+        17.68,
+        12.02
+       ]
+      ],
+      "width": 2.6,
+      "name": "walk_cutting"
+     },
+     {
+      "points": [
+       [
+        16.62,
+        -30.76
+       ],
+       [
+        9.55,
+        -37.83
+       ],
+       [
+        -38.18,
+        9.9
+       ]
+      ],
+      "width": 2.4,
+      "name": "walk_tunnels"
+     }
+    ],
+    "props": [
+     {
+      "type": "boulder",
+      "position": [
+       -5.66,
+       45.25
+      ],
+      "size": [
+       2.4,
+       1.3,
+       2.0
+      ],
+      "seed": 3610
+     },
+     {
+      "type": "boulder",
+      "position": [
+       26.16,
+       13.44
+      ],
+      "size": [
+       2.0,
+       1.1,
+       1.8
+      ],
+      "seed": 3611
+     }
+    ]
+   },
+   "pieces": [],
+   "lights": [],
+   "signs": [],
+   "drill_sites": [
+    {
+     "entity_id": 380,
+     "content_id": "material.ore_magnetite",
+     "position": [
+      -597.88,
+      0.85,
+      1519.09
+     ],
+     "size": [
+      2.2,
+      1.7,
+      1.1
+     ],
+     "rotation": 3.927,
+     "yield": {
+      "item_id": "item.ore.magnetite",
+      "quantity": 2,
+      "offset": [
+       1.06,
+       1.06
+      ]
+     }
+    },
+    {
+     "entity_id": 381,
+     "content_id": "material.lumenita",
+     "position": [
+      -581.62,
+      0.75,
+      1521.21
+     ],
+     "size": [
+      1.6,
+      1.5,
+      1.0
+     ],
+     "rotation": 0.785,
+     "yield": {
+      "item_id": "item.mineral.lumenita",
+      "quantity": 1,
+      "offset": [
+       -1.06,
+       -1.06
+      ]
+     }
+    }
+   ]
   }
  ],
  "transitions": [
@@ -17482,21 +18091,22 @@
    "entity_id": 127,
    "from_zone": "zone.surface_scarp",
    "position": [
-    -36.0,
+    -42.2,
     0.0,
-    254.0
+    216.0
    ],
    "to_zone": "zone.surface_saltpan",
    "arrival": [
-    1.0,
+    -37.0,
     0.0,
-    377.0
+    321.0
    ],
-   "label": "SW CANYON · THE SALTPAN",
-   "presentation": "tunnel",
+   "arrival_rotation": -1.571,
+   "label": "WEST TRAIL · THE SALTPAN",
+   "presentation": "gate",
    "label_offset": [
     0.0,
-    3.0,
+    3.2,
     0.0
    ]
   },
@@ -17504,21 +18114,22 @@
    "entity_id": 128,
    "from_zone": "zone.surface_saltpan",
    "position": [
-    2.0,
+    -42.21,
     0.0,
-    382.0
+    321.0
    ],
    "to_zone": "zone.surface_scarp",
    "arrival": [
-    -32.0,
+    -37.0,
     0.0,
-    250.0
+    216.0
    ],
-   "label": "SOUTH CANYON · THE SCARP",
+   "arrival_rotation": -1.571,
+   "label": "NORTH-WEST TRAIL · THE SCARP",
    "presentation": "gate",
    "label_offset": [
     0.0,
-    2.6,
+    3.2,
     0.0
    ]
   },
@@ -17755,9 +18366,9 @@
    "entity_id": 302,
    "from_zone": "zone.castoff_hideout_f1",
    "position": [
-    -674.26,
+    -678.36,
     0.0,
-    286.14
+    282.04
    ],
    "to_zone": "zone.castoff_hideout_f2",
    "arrival": [
@@ -17801,9 +18412,9 @@
    "entity_id": 304,
    "from_zone": "zone.castoff_hideout_f2",
    "position": [
-    -670.02,
+    -674.12,
     0.0,
-    400.48
+    396.38
    ],
    "to_zone": "zone.castoff_hideout_f3",
    "arrival": [
@@ -17847,9 +18458,9 @@
    "entity_id": 306,
    "from_zone": "zone.castoff_hideout_f3",
    "position": [
-    -679.21,
+    -683.31,
     0.0,
-    515.53
+    511.43
    ],
    "to_zone": "zone.castoff_hideout_f4",
    "arrival": [
@@ -17939,9 +18550,9 @@
    "entity_id": 502,
    "from_zone": "zone.the_sump",
    "position": [
-    -480.95,
+    -485.05,
     0.0,
-    543.55
+    539.45
    ],
    "to_zone": "zone.robot_hideout_f1",
    "arrival": [
@@ -17985,9 +18596,9 @@
    "entity_id": 504,
    "from_zone": "zone.robot_hideout_f1",
    "position": [
-    -491.95,
+    -496.05,
     0.0,
-    774.05
+    769.95
    ],
    "to_zone": "zone.robot_hideout_f2",
    "arrival": [
@@ -18031,9 +18642,9 @@
    "entity_id": 506,
    "from_zone": "zone.robot_hideout_f2",
    "position": [
-    -489.95,
+    -494.05,
     0.0,
-    872.05
+    867.95
    ],
    "to_zone": "zone.robot_hideout_f3",
    "arrival": [
@@ -18077,9 +18688,9 @@
    "entity_id": 508,
    "from_zone": "zone.robot_hideout_f3",
    "position": [
-    -490.95,
+    -495.05,
     0.0,
-    1012.05
+    1007.95
    ],
    "to_zone": "zone.robot_hideout_f4",
    "arrival": [
@@ -18308,9 +18919,9 @@
    "entity_id": 652,
    "from_zone": "zone.floodlands",
    "position": [
-    671.42,
+    667.32,
     0.0,
-    767.68
+    763.58
    ],
    "to_zone": "zone.floodlands_cellar",
    "arrival": [
@@ -18538,9 +19149,9 @@
    "entity_id": 400,
    "from_zone": "zone.surface_scarp",
    "position": [
-    -42.2,
+    -36.0,
     0.0,
-    216.0
+    254.0
    ],
    "to_zone": "zone.c3_site",
    "arrival": [
@@ -18549,11 +19160,11 @@
     1139.45
    ],
    "arrival_rotation": -3.142,
-   "label": "SOUTH-WEST TRAIL · EXCAVATION C-3",
-   "presentation": "gate",
+   "label": "SW CANYON · EXCAVATION C-3",
+   "presentation": "tunnel",
    "label_offset": [
     0.0,
-    3.2,
+    3.0,
     0.0
    ]
   },
@@ -18567,11 +19178,11 @@
    ],
    "to_zone": "zone.surface_scarp",
    "arrival": [
-    -37.0,
+    -32.0,
     0.0,
-    216.0
+    250.0
    ],
-   "arrival_rotation": -1.571,
+   "arrival_rotation": -0.785,
    "label": "NORTH · THE SCARP",
    "presentation": "gate",
    "label_offset": [
@@ -18814,9 +19425,9 @@
    "entity_id": 664,
    "from_zone": "zone.salt_pit_old_workings",
    "position": [
-    2389.88,
+    2385.78,
     0.0,
-    1249.37
+    1245.27
    ],
    "to_zone": "zone.salt_pit_haul_east",
    "arrival": [
@@ -18975,9 +19586,9 @@
    "entity_id": 762,
    "from_zone": "zone.c3_bore_station",
    "position": [
-    1677.65,
+    1673.55,
     0.0,
-    1365.34
+    1361.24
    ],
    "to_zone": "zone.c3_bore_foot",
    "arrival": [
@@ -19177,6 +19788,52 @@
     2.6,
     0.0
    ]
+  },
+  {
+   "entity_id": 360,
+   "from_zone": "zone.shallows",
+   "position": [
+    51.0,
+    0.0,
+    94.4
+   ],
+   "to_zone": "zone.old_metro",
+   "arrival": [
+    -559.34,
+    0.0,
+    1470.71
+   ],
+   "arrival_rotation": 1.998,
+   "label": "WEST LINE · THE OLD TUNNELS",
+   "presentation": "tunnel",
+   "label_offset": [
+    0.0,
+    3.0,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 361,
+   "from_zone": "zone.old_metro",
+   "position": [
+    -559.34,
+    0.0,
+    1465.71
+   ],
+   "to_zone": "zone.shallows",
+   "arrival": [
+    51.0,
+    0.0,
+    99.2
+   ],
+   "arrival_rotation": 0.0,
+   "label": "EAST LINE · THE SHALLOWS",
+   "presentation": "tunnel",
+   "label_offset": [
+    0.0,
+    3.0,
+    0.0
+   ]
   }
  ],
  "entities": [
@@ -19373,7 +20030,8 @@
      "item.tool.big_daddy_drill",
      "item.consumable.health_capsule"
     ]
-   }
+   },
+   "requires_quest": "quest.newcomer_kit"
   },
   {
    "entity_id": 926,
@@ -19386,7 +20044,8 @@
     101.48
    ],
    "quantity": 1,
-   "claim": "claim.outpost_chip_case"
+   "claim": "claim.outpost_chip_case",
+   "requires_quest": "quest.newcomer_kit"
   },
   {
    "entity_id": 32,
@@ -23313,6 +23972,228 @@
    ],
    "safe_radius": 16.0,
    "max_alive": 1
+  },
+  {
+   "id": "spawn.old_tunnels_platform_camp",
+   "zone_id": "zone.old_metro",
+   "center": [
+    -608.84,
+    1503.89
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -608.84,
+     1503.89
+    ],
+    [
+     -606.72,
+     1498.94
+    ],
+    [
+     -613.44,
+     1504.24
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.castoff_trooper",
+     "count": 2
+    },
+    {
+     "content_id": "npc.castoff_gunner",
+     "count": 1
+    }
+   ],
+   "threat_budget": 24,
+   "respawn_seconds": [
+    60.0,
+    90.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.old_tunnels_platform_vanguard",
+   "zone_id": "zone.old_metro",
+   "center": [
+    -601.06,
+    1497.53
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -601.06,
+     1497.53
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.castoff_vanguard",
+     "count": 1
+    }
+   ],
+   "threat_budget": 14,
+   "respawn_seconds": [
+    120.0,
+    180.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 1
+  },
+  {
+   "id": "spawn.old_tunnels_tunnel_linesmen",
+   "zone_id": "zone.old_metro",
+   "center": [
+    -632.53,
+    1504.24
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -632.53,
+     1504.24
+    ],
+    [
+     -630.41,
+     1489.39
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.lineworks_linesman",
+     "count": 2
+    }
+   ],
+   "threat_budget": 16,
+   "respawn_seconds": [
+    75.0,
+    110.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 2,
+   "patrol": [
+    [
+     -635.36,
+     1507.07
+    ],
+    [
+     -607.07,
+     1478.79
+    ],
+    [
+     -613.44,
+     1472.42
+    ],
+    [
+     -641.72,
+     1500.71
+    ]
+   ]
+  },
+  {
+   "id": "spawn.old_tunnels_tunnel_lamp_eyes",
+   "zone_id": "zone.old_metro",
+   "center": [
+    -612.73,
+    1484.44
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -612.73,
+     1484.44
+    ],
+    [
+     -623.33,
+     1482.32
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.lineworks_lamp_eye",
+     "count": 2
+    }
+   ],
+   "threat_budget": 12,
+   "respawn_seconds": [
+    60.0,
+    95.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 2
+  },
+  {
+   "id": "spawn.old_tunnels_cutting_rats_west",
+   "zone_id": "zone.old_metro",
+   "center": [
+    -603.54,
+    1533.23
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -603.54,
+     1533.23
+    ],
+    [
+     -600.35,
+     1533.59
+    ],
+    [
+     -606.01,
+     1532.88
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.lineworks_rail_rat",
+     "count": 3
+    }
+   ],
+   "threat_budget": 15,
+   "respawn_seconds": [
+    55.0,
+    85.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.old_tunnels_cutting_rats_east",
+   "zone_id": "zone.old_metro",
+   "center": [
+    -584.44,
+    1518.38
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -584.44,
+     1518.38
+    ],
+    [
+     -584.8,
+     1514.5
+    ],
+    [
+     -581.62,
+     1514.85
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.lineworks_rail_rat",
+     "count": 3
+    }
+   ],
+   "threat_budget": 15,
+   "respawn_seconds": [
+    55.0,
+    85.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 3
   }
  ],
  "elevators": [

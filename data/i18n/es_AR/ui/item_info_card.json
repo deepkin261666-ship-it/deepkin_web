@@ -1,0 +1,25 @@
+{
+  "strings": {
+    "AMMUNITION": "MUNICIÓN",
+    "FOOD": "COMIDA",
+    "SUPPLY": "SUMINISTRO",
+    "TWO-HANDED": "A DOS MANOS",
+    "ONE-HANDED": "A UNA MANO",
+    "TIER %s": "RANGO %s",
+    "IMPROVED  ×%d": "MEJORADA  ×%d",
+    "REQUIRES  %s%s": "PIDE  %s%s",
+    "  ·  CAN'T WEAR YET": "  ·  TODAVÍA NO PODÉS USARLO",
+    "%.2f KG%s": "%.2f KG%s",
+    "×%d IN THIS STACK": "×%d EN ESTA PILA",
+    "SELL-BACK  UP TO %s  (IMPROVED ×%s)": "REVENTA  HASTA %s  (MEJORADA ×%s)",
+    "SELL-BACK  UP TO %s EACH": "REVENTA  HASTA %s C/U",
+    "WORTH  %s": "VALE  %s",
+    "NO TRADER BUYS IT": "NINGÚN COMERCIANTE LO COMPRA"
+  },
+  "ignore": [
+    "II",
+    "III",
+    "IV",
+    "VI"
+  ]
+}

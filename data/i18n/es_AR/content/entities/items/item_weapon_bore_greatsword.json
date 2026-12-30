@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_bore_greatsword.json",
+  "strings": {
+    "description": {
+      "en": "A cutting bar from a C-3 bore head, ground to an edge and given a grip. Two-handed, the longest blade reach underground. Tier IV (Deep): level 22, Blades 35.",
+      "es": "Una barra de corte de un cabezal de perforación de C-3, amolada hasta tener filo y con empuñadura. De dos manos, el mayor alcance de hoja bajo tierra. Tier IV (Profundo): nivel 22, Hojas 35."
+    },
+    "display_name": {
+      "en": "Bore Greatsword",
+      "es": "Mandoble del pozo"
+    }
+  }
+}

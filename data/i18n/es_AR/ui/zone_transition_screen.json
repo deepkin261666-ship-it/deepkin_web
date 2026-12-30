@@ -1,0 +1,25 @@
+{
+  "strings": {
+    "SURFACE · 0 m": "SUPERFICIE · 0 m",
+    "%s · DEPTH UNCHARTED": "%s · PROFUNDIDAD SIN MAPEAR",
+    "IN TRANSIT": "EN TRÁNSITO",
+    "ROUTE: %s → %s": "RUTA: %s → %s",
+    "DESCENDING": "DESCENDIENDO",
+    "ASCENDING": "ASCENDIENDO",
+    "ROUTE: → %s": "RUTA: → %s",
+    "LINKING ROUTE": "ENLAZANDO RUTA",
+    "%s · DOORS CLOSED": "%s · PUERTAS CERRADAS",
+    "SIGNAL LOCKED": "SEÑAL FIJADA",
+    "ACCESS DENIED": "ACCESO DENEGADO",
+    "NO CARRIER": "SIN PORTADORA",
+    "ROUTE LOST · NODE DID NOT ANSWER": "RUTA PERDIDA · EL NODO NO RESPONDIÓ"
+  },
+  "ignore": [
+    "Courier New",
+    "DejaVu Sans Mono",
+    "Liberation Mono",
+    "Menlo",
+    "Monaco",
+    "THE "
+  ]
+}

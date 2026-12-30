@@ -1,0 +1,27 @@
+{
+  "strings": {},
+  "ignore": [
+    "files.json: %s has no %s",
+    "files.json: %s is longer than %d chars",
+    "files.json: a file is not an object",
+    "files.json: files missing",
+    "files.json: missing or duplicate id '%s'",
+    "os.json: %s missing",
+    "os.json: a fragment has no text",
+    "os.json: a net line is empty",
+    "os.json: about missing",
+    "os.json: boot.lines missing",
+    "os.json: fragment longer than %d chars: %s",
+    "os.json: fragment without a positive weight: %s",
+    "os.json: fragments missing",
+    "os.json: legend missing",
+    "os.json: net line '%s' has a bad delay",
+    "os.json: net.lines missing",
+    "os.json: net.refusal missing",
+    "os.json: the last net line must be the refusal",
+    "zones.json: %s has no note",
+    "zones.json: %s temp_c is not a number",
+    "zones.json: unknown zone %s",
+    "zones.json: zones missing"
+  ]
+}

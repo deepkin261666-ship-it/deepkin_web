@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_piston_maul.json",
+  "strings": {
+    "description": {
+      "en": "A rail-gang sledge re-headed with a piston-forged steel block. Slow, two-handed, and it stops what it hits. Tier II (Field): level 8, Blunt 10.",
+      "es": "Una maza de cuadrilla ferroviaria con cabeza nueva: un bloque de acero forjado a pistón. Lenta, de dos manos, y frena lo que golpea. Tier II (Campo): nivel 8, Contundentes 10."
+    },
+    "display_name": {
+      "en": "Piston Maul",
+      "es": "Mazo de pistón"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "strings": {
+    "ELEVATOR": "ELEVADOR",
+    "SURFACE · OPEN SKY": "SUPERFICIE · CIELO ABIERTO",
+    "%d m DOWN": "%d m ABAJO",
+    "DEPTH UNKNOWN": "PROFUNDIDAD DESCONOCIDA",
+    "CHOOSE A FLOOR": "ELEGÍ UN PISO",
+    "YOU ARE HERE": "ESTÁS ACÁ",
+    "UP": "SUBE",
+    "DOWN": "BAJA",
+    "TAP A FLOOR, THEN GO": "TOCÁ UN PISO Y DESPUÉS IR",
+    "SELECT": "ELEGIR",
+    "ENTER": "ENTRAR",
+    "GO": "IR"
+  },
+  "ignore": [
+    "G / ESC"
+  ]
+}

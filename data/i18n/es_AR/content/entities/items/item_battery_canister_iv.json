@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_battery_canister_iv.json",
+  "strings": {
+    "description": {
+      "en": "A sealed power canister from the deep workings.",
+      "es": "Un cilindro de energía sellado, de las galerías profundas."
+    },
+    "display_name": {
+      "en": "Power Canister IV",
+      "es": "Cilindro de energía IV"
+    }
+  }
+}

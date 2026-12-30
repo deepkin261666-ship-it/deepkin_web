@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_vantage_marksman.json",
+  "strings": {
+    "description": {
+      "en": "The Company's survey marksman rifle: white housing, teal optics, a long barrel for the long shot. Tier III (Company): level 15, Precision 20.",
+      "es": "El rifle de tirador de relevamiento de la Compañía: carcasa blanca, óptica verde azulada, caño largo para el tiro largo. Tier III (Compañía): nivel 15, Precisión 20."
+    },
+    "display_name": {
+      "en": "Vantage Marksman",
+      "es": "Tirador Vantage"
+    }
+  }
+}

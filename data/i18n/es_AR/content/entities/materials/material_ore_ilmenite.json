@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/materials/material_ore_ilmenite.json",
+  "strings": {
+    "display_name": {
+      "en": "Ilmenite Lode",
+      "es": "Filón de ilmenita"
+    }
+  }
+}

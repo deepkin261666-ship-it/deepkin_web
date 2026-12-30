@@ -1,0 +1,29 @@
+{
+  "source": "data/dialog/dustline_relay.json",
+  "strings": {
+    "speakers/npc.dustline_relay_envoy/lines/0": {
+      "en": "Relay Nine keeps a list of everyone still on the air. It's a short list. I'm trying to make it longer.",
+      "es": "Relay Nine lleva una lista de todos los que siguen al aire. Es una lista corta. Estoy tratando de alargarla."
+    },
+    "speakers/npc.dustline_relay_envoy/lines/1": {
+      "en": "The Tannoy is on 96.40. The yard talks to its convoys on 88.60. Pirates move around, but they like the 100s.",
+      "es": "La Tannoy está en 96.40. El patio les habla a sus convoyes en 88.60. Los piratas se mueven, pero les gustan los 100."
+    },
+    "speakers/npc.dustline_relay_envoy/lines/2": {
+      "en": "Underground the local band drowns. Rock eats it. Stand near a shaft and you'll catch a little.",
+      "es": "Bajo tierra la banda local se ahoga. La roca se la come. Parate cerca de un pozo y algo vas a agarrar."
+    },
+    "speakers/npc.dustline_relay_envoy/lines/3": {
+      "en": "There's a station that only says numbers. Thirteen, it calls itself. Nobody owns up to it.",
+      "es": "Hay una estación que solo dice números. Trece, se hace llamar. Nadie se hace cargo."
+    },
+    "speakers/npc.dustline_relay_envoy/lines/4": {
+      "en": "The RX-1 only listens. Talking back takes a licence, and the licence takes Relay Nine.",
+      "es": "El RX-1 solo escucha. Para contestar hace falta licencia, y la licencia la da Relay Nine."
+    },
+    "speakers/npc.dustline_relay_envoy/name": {
+      "en": "SELA MORO  ·  RELAY ENVOY",
+      "es": "SELA MORO  ·  ENVIADA DE RELAY"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_verdant_hornet_helmet.json",
+  "strings": {
+    "description": {
+      "en": "A hex-plated shell grown over a rebreather, the Verdant canopy crews' climbing helmet. Tier III. Not issued yet.",
+      "es": "Un caparazón de placas hexagonales crecido sobre un recirculador: el casco de escalada de las cuadrillas del dosel de Lo Vivo. Tier III. Todavía no se entrega."
+    },
+    "display_name": {
+      "en": "Hornet Helmet",
+      "es": "Casco Avispón"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_contract_drive_150.json",
+  "strings": {
+    "description": {
+      "en": "A cheap USB stick with a smear of yellow wax over the port: a small payment in crypto, 150 Metal. Insert it at the BANK app of any 261.6.66 terminal (INSERT DRIVE) to credit your account; the drive is wiped and kept by the bank.",
+      "es": "Un pendrive barato con un manchón de lacre amarillo sobre el puerto: un pago chico en cripto, 150 Metal. Insertalo en la app BANK de cualquier terminal 261.6.66 (INSERT DRIVE) para acreditarlo en tu cuenta; el banco borra el pendrive y se lo queda."
+    },
+    "display_name": {
+      "en": "Contract Drive (150)",
+      "es": "Pendrive de contrato (150)"
+    }
+  }
+}

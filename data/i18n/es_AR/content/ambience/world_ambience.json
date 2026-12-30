@@ -1,0 +1,165 @@
+{
+  "source": "data/ambience/world_ambience.json",
+  "strings": {
+    "zones/zone.c3_site/pa/lines/0": {
+      "en": "Contract Site 3. Shift four thousand one hundred and twelve begins. All crews to Bore 1.",
+      "es": "Sitio Contratado 3. Comienza el turno cuatro mil ciento doce. Todas las cuadrillas al Pozo 1."
+    },
+    "zones/zone.c3_site/pa/lines/1": {
+      "en": "Breaker 3 is locked out. Do not throw Breaker 3. This message is logged.",
+      "es": "El Interruptor 3 está bloqueado. No accione el Interruptor 3. Este mensaje queda registrado."
+    },
+    "zones/zone.c3_site/pa/lines/2": {
+      "en": "Survey overdue: one hundred years. A productivity review has been scheduled.",
+      "es": "Relevamiento atrasado: cien años. Se programó una evaluación de productividad."
+    },
+    "zones/zone.c3_site/pa/lines/3": {
+      "en": "Unauthorised persons on the rim will be counted, then ignored.",
+      "es": "Las personas no autorizadas en el borde serán contadas, y después ignoradas."
+    },
+    "zones/zone.c3_site/pa/speaker": {
+      "en": "VDI SITE 3 PA",
+      "es": "ALTOPARLANTE DEL SITIO 3 DE VDI"
+    },
+    "zones/zone.dustline/pa/lines/0": {
+      "en": "Everything has a price. Haggling is free. Once.",
+      "es": "Todo tiene un precio. Regatear es gratis. Una vez."
+    },
+    "zones/zone.dustline/pa/lines/1": {
+      "en": "Caravan to the frontier leaves when it's full. Pay at the yard, not the driver.",
+      "es": "La caravana a la frontera sale cuando se llena. Se paga en el patio, no al chofer."
+    },
+    "zones/zone.dustline/pa/lines/2": {
+      "en": "The Exchange holds banked Metal. Coins in your pocket are a gift to whoever finds you.",
+      "es": "El Exchange guarda el Metal en el banco. Las monedas en el bolsillo son un regalo para el que te encuentre."
+    },
+    "zones/zone.dustline/pa/lines/3": {
+      "en": "Contracts board updated. Read before you sign. Nobody reads after.",
+      "es": "Tablero de contratos actualizado. Lea antes de firmar. Después nadie lee."
+    },
+    "zones/zone.dustline/pa/lines/4": {
+      "en": "Gate inspection is mandatory. Bribes are not. Both are accepted.",
+      "es": "La inspección en la puerta es obligatoria. Las coimas no. Se aceptan las dos."
+    },
+    "zones/zone.dustline/pa/lines/5": {
+      "en": "Lost cargo is found cargo after one hour. City rule.",
+      "es": "Carga perdida es carga encontrada después de una hora. Regla de la ciudad."
+    },
+    "zones/zone.dustline/pa/speaker": {
+      "en": "DUSTLINE TANNOY",
+      "es": "ALTOPARLANTE DE DUSTLINE"
+    },
+    "zones/zone.dustline_warrens/pa/lines/0": {
+      "en": "Platform one. No service. No service. No service.",
+      "es": "Andén uno. Sin servicio. Sin servicio. Sin servicio."
+    },
+    "zones/zone.dustline_warrens/pa/lines/1": {
+      "en": "The North Line is closed until further notice. Further notice has not been given.",
+      "es": "La Línea Norte está cerrada hasta nuevo aviso. No se dio ningún nuevo aviso."
+    },
+    "zones/zone.dustline_warrens/pa/lines/2": {
+      "en": "Passengers are reminded that the Drain is not an exit.",
+      "es": "Se recuerda a los pasajeros que el Drain no es una salida."
+    },
+    "zones/zone.dustline_warrens/pa/lines/3": {
+      "en": "Lost property is now the property of whoever found it.",
+      "es": "Los objetos perdidos ahora son propiedad de quien los encontró."
+    },
+    "zones/zone.dustline_warrens/pa/speaker": {
+      "en": "CONCOURSE TANNOY",
+      "es": "ALTOPARLANTE DEL HALL"
+    },
+    "zones/zone.haul_level_140/pa/lines/0": {
+      "en": "Pumps at seventy percent. Somebody bring fuel or bring a bucket.",
+      "es": "Bombas al setenta por ciento. Que alguien traiga combustible o traiga un balde."
+    },
+    "zones/zone.haul_level_140/pa/lines/1": {
+      "en": "Brine level steady. Keep it that way. Shut the gate behind you.",
+      "es": "Nivel de salmuera estable. Que siga así. Cierren el portón al pasar."
+    },
+    "zones/zone.haul_level_140/pa/lines/2": {
+      "en": "Doc Amari's clinic is open. Payment up front. Screaming is free.",
+      "es": "La clínica de la Doc Amari está abierta. Se paga por adelantado. Gritar es gratis."
+    },
+    "zones/zone.haul_level_140/pa/lines/3": {
+      "en": "Haul tunnel lamps out past forty-eight. Bring your own or walk slow.",
+      "es": "Lámparas del túnel de acarreo apagadas pasando la cuarenta y ocho. Traigan la suya o caminen despacio."
+    },
+    "zones/zone.haul_level_140/pa/speaker": {
+      "en": "STATION 9 INTERCOM",
+      "es": "INTERCOMUNICADOR DE LA ESTACIÓN 9"
+    },
+    "zones/zone.old_metro/pa/lines/0": {
+      "en": "The 06:40 to Ironhaven is delayed. Delay: forty-one years.",
+      "es": "El de las 06:40 a Ironhaven viene demorado. Demora: cuarenta y un años."
+    },
+    "zones/zone.old_metro/pa/lines/1": {
+      "en": "Platform four for the West Line. Mind the gap. Mind the Castoffs.",
+      "es": "Andén cuatro para la Línea Oeste. Cuidado con el hueco. Cuidado con los Castoffs."
+    },
+    "zones/zone.old_metro/pa/lines/2": {
+      "en": "Signal failure at Westgate Junction. Engineers have been dispatched.",
+      "es": "Falla de señales en Westgate Junction. Ya se enviaron técnicos."
+    },
+    "zones/zone.old_metro/pa/lines/3": {
+      "en": "This station is monitored for your safety. Nobody is monitoring it.",
+      "es": "Esta estación está monitoreada por su seguridad. Nadie la está monitoreando."
+    },
+    "zones/zone.old_metro/pa/lines/4": {
+      "en": "Passengers are reminded not to feed the rats. The rats are fed.",
+      "es": "Se recuerda a los pasajeros no alimentar a las ratas. Las ratas ya comieron."
+    },
+    "zones/zone.old_metro/pa/speaker": {
+      "en": "WESTGATE TANNOY",
+      "es": "ALTOPARLANTE DE WESTGATE"
+    },
+    "zones/zone.outpost/pa/lines/0": {
+      "en": "Shaft 3 lift cycling. Keep clear of the gate until the car is parked.",
+      "es": "Elevador del Pozo 3 en ciclo. Alejarse del portón hasta que la cabina esté detenida."
+    },
+    "zones/zone.outpost/pa/lines/1": {
+      "en": "Shift change in ten. Drillers, log your metres before you log off.",
+      "es": "Cambio de turno en diez. Perforadores, anoten sus metros antes de desconectarse."
+    },
+    "zones/zone.outpost/pa/lines/2": {
+      "en": "Reminder: the lift goes down for free. Coming back up is your problem.",
+      "es": "Recordatorio: el elevador baja gratis. Volver a subir es problema suyo."
+    },
+    "zones/zone.outpost/pa/lines/3": {
+      "en": "Relay notice: the hum under the floor is logged. Do not report it again.",
+      "es": "Aviso de relés: el zumbido debajo del piso está registrado. No lo reporten de nuevo."
+    },
+    "zones/zone.outpost/pa/lines/4": {
+      "en": "Ore buyers in Dustline pay on weight, not on stories. Bring weight.",
+      "es": "Los compradores de mineral de Dustline pagan por peso, no por historias. Traigan peso."
+    },
+    "zones/zone.outpost/pa/lines/5": {
+      "en": "Lanterns charge at your own cost. Darkness below is free.",
+      "es": "Los faroles se cargan a costo propio. La oscuridad de abajo es gratis."
+    },
+    "zones/zone.outpost/pa/speaker": {
+      "en": "OUTPOST PA",
+      "es": "ALTOPARLANTE DEL OUTPOST"
+    },
+    "zones/zone.salt_pit/pa/lines/0": {
+      "en": "Shift ended. Shift ended. Shift ended.",
+      "es": "Turno terminado. Turno terminado. Turno terminado."
+    },
+    "zones/zone.salt_pit/pa/lines/1": {
+      "en": "Ore stamps cycling. Keep hands, feet and opinions clear of the stamps.",
+      "es": "Bocartes en ciclo. Mantengan manos, pies y opiniones lejos de los bocartes."
+    },
+    "zones/zone.salt_pit/pa/lines/2": {
+      "en": "Brine pans are not drinking water. Brine pans were never drinking water.",
+      "es": "Las piletas de salmuera no son agua potable. Las piletas de salmuera nunca fueron agua potable."
+    },
+    "zones/zone.salt_pit/pa/lines/3": {
+      "en": "VDI thanks you for your sixty-one years of service. Please return your helmet.",
+      "es": "VDI le agradece sus sesenta y un años de servicio. Por favor, devuelva su casco."
+    },
+    "zones/zone.salt_pit/pa/speaker": {
+      "en": "CRUSHER 2 PA",
+      "es": "ALTOPARLANTE DE LA TRITURADORA 2"
+    }
+  }
+}

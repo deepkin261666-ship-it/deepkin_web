@@ -1,0 +1,24 @@
+{
+  "id": "item.weapon.mycel_sporecaster",
+  "display_name": "Mycel Sporecaster",
+  "equipment_slot": "primary_weapon",
+  "description": "A bio-carbine Brack rebuilt around a woven Mycel Thread core: violet spores that cling and spread. Two-handed; fires Spore Cartridges. Never sold: forged, or found in deep caches. Tier IV (Deep): level 22, Spores 35.",
+  "visual_id": "visual.weapon.mycel_sporecaster",
+  "weapon_type": "ranged",
+  "weapon_family": "skill.spores",
+  "hands": 2,
+  "ammo_item_id": "item.ammunition.spore_cartridge",
+  "gear_tier": 4,
+  "requirements": {
+    "minimum_skills": {
+      "skill.spores": 35
+    }
+  },
+  "properties": {
+    "base_damage": 37,
+    "attack_range": 7.0,
+    "attack_interval": 0.9,
+    "aim_width": 1.4
+  },
+  "weight": 3.5
+}

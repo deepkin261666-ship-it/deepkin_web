@@ -1,0 +1,57 @@
+{
+  "source": "data/entities/npcs/npc_rustbound_skirmisher.json",
+  "strings": {
+    "abilities/cutter/name": {
+      "en": "Rotary Cutter",
+      "es": "Cortadora rotativa"
+    },
+    "abilities/plasma/name": {
+      "en": "Plasma Caster",
+      "es": "Lanzaplasma"
+    },
+    "display_name": {
+      "en": "Haze Skirmisher",
+      "es": "Escaramuzador de bruma"
+    },
+    "habitat": {
+      "en": "The Pump Works, the Robot hideout under the Sump (floor 3)",
+      "es": "Las Pump Works, el escondite de los robots bajo el Sump (piso 3)"
+    },
+    "lore": {
+      "en": "A light combat mech from a VDI security contract. Plasma caster on one arm, a rotary cutter on the other. Provisional lore.",
+      "es": "Un mech de combate liviano de un contrato de seguridad de VDI. Lanzaplasma en un brazo, cortadora rotativa en el otro. Lore provisional."
+    },
+    "rules/0": {
+      "en": "At range it charges its plasma caster along a long glowing line: sidestep it, or break line of sight.",
+      "es": "A distancia carga el lanzaplasma por una línea larga que brilla: esquivala de costado o cortale la línea de visión."
+    },
+    "rules/1": {
+      "en": "Close in, the rotary cutter sweeps a wide arc in front of it.",
+      "es": "De cerca, la cortadora rotativa barre un arco ancho adelante."
+    },
+    "rules/2": {
+      "en": "It does not leave its hall.",
+      "es": "No sale de su salón."
+    },
+    "species": {
+      "en": "Haze Skirmisher",
+      "es": "Escaramuzador de bruma"
+    },
+    "verbs/0": {
+      "en": "STRIDE",
+      "es": "ZANCADA"
+    },
+    "verbs/1": {
+      "en": "PLASMA",
+      "es": "PLASMA"
+    },
+    "verbs/2": {
+      "en": "SWEEP",
+      "es": "BARRIDO"
+    },
+    "verbs/3": {
+      "en": "HOLD THE LINE",
+      "es": "LÍNEA FIRME"
+    }
+  }
+}

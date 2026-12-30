@@ -1,5 +1,5 @@
 {
-  "comment": "Pump Station 9 traders (2026-11-02, docs/design/UNDERWORKS.md §5): Haul Level 140, the only safe room in the Underworks. Same format as dustline.json (ShopCatalog). Underground prices: everything a little dearer than Dustline, because it was carried down nine hundred steps. Tamsin (2026-12-25, Geology Phase 1, docs/design/GEOLOGY.md) buys specimens beside her core bench; Fuse also buys concentrates. All are bank shops (\"bank\": true, docs/ECONOMY.md \"Bank shops\"): no terminal in reach, so coins pay first and the bank the rest, and sales pay into the bank. Fuse also keeps one each of two Tier-III (Company) weapons per server run, the only Tier-III goods for sale (2026-12-26, docs/design/ITEM_PROGRESSION.md §4.1 rule 1), and buys back the equipment she sells at 25 %. Provisional balance.",
+  "comment": "Pump Station 9 traders (2026-11-02, docs/design/UNDERWORKS.md §5): Haul Level 140, the only safe room in the Underworks. Same format as dustline.json (ShopCatalog). Underground prices: everything a little dearer than Dustline, because it was carried down nine hundred steps. Tamsin (2026-12-25, Geology Phase 1, docs/design/GEOLOGY.md) buys specimens beside her core bench; Fuse also buys concentrates. All are bank shops (\"bank\": true, docs/ECONOMY.md \"Bank shops\"): no terminal in reach, so coins pay first and the bank the rest, and sales pay into the bank. Fuse also keeps one each of six Tier-III (Company) weapons per server run (the Vantage Autocarbine, Marksman, Poleaxe and the Cinder Projector since 2026-12-28), the only Tier-III goods for sale (2026-12-26, docs/design/ITEM_PROGRESSION.md §4.1 rule 1), and buys back the equipment she sells at 25 %. Provisional balance.",
   "shops": {
     "npc.underworks_fuse": {
       "bank": true,
@@ -8,6 +8,10 @@
         {"item": "item.battery.cell_ii", "buy": 760, "sell": 190, "stock": 2},
         {"item": "item.weapon.strata_katana", "buy": 900, "sell": 225, "stock": 1},
         {"item": "item.weapon.press_hammer", "buy": 1000, "sell": 250, "stock": 1},
+        {"item": "item.weapon.vantage_autocarbine", "buy": 750, "sell": 187, "stock": 1},
+        {"item": "item.weapon.vantage_marksman", "buy": 900, "sell": 225, "stock": 1},
+        {"item": "item.weapon.vantage_poleaxe", "buy": 850, "sell": 212, "stock": 1},
+        {"item": "item.weapon.cinder_projector", "buy": 850, "sell": 212, "stock": 1},
         {"item": "item.ammunition.field_round", "buy": 3, "sell": 1, "stock": 120},
         {"item": "item.ammunition.hardened_round", "buy": 8, "sell": 2, "stock": 60},
         {"item": "item.food.empanada", "buy": 9, "stock": 20},

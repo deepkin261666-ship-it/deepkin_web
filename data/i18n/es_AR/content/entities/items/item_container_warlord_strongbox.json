@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_container_warlord_strongbox.json",
+  "strings": {
+    "description": {
+      "en": "The Warlord's own box, bolted to the floor of his hall. Each operator gets to open it once: the first thing you take claims it, and it stays empty for you after that.",
+      "es": "La caja del propio Warlord, abulonada al piso de su sala. Cada operador la puede abrir una vez: lo primero que agarrás la reclama, y después queda vacía para vos."
+    },
+    "display_name": {
+      "en": "Warlord's Strongbox",
+      "es": "Caja fuerte del Warlord"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_combat_helmet_k6.json",
+  "strings": {
+    "description": {
+      "en": "Standard-issue ballistic helmet with a raised visor. Any operator can wear it.",
+      "es": "Casco balístico reglamentario con el visor levantado. Lo puede usar cualquier operador."
+    },
+    "display_name": {
+      "en": "K6-3 Combat Helmet",
+      "es": "Casco de combate K6-3"
+    }
+  }
+}

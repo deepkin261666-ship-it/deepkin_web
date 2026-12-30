@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_backpack_provisional_drift_pack.json",
+  "strings": {
+    "description": {
+      "en": "A survey pack: twenty cells that travel with the pack (drop it and its contents go with it) and 15 kg more carry capacity.",
+      "es": "Una mochila de relevamiento: veinte casillas que viajan con la mochila (si la tirás, lo que tiene adentro se va con ella) y 15 kg más de capacidad."
+    },
+    "display_name": {
+      "en": "Backpack",
+      "es": "Mochila"
+    }
+  }
+}

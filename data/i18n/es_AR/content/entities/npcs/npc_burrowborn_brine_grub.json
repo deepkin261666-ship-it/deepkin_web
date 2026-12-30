@@ -1,0 +1,61 @@
+{
+  "source": "data/entities/npcs/npc_burrowborn_brine_grub.json",
+  "strings": {
+    "abilities/brine_burst/name": {
+      "en": "Brine Burst",
+      "es": "Estallido de salmuera"
+    },
+    "abilities/maw_bite/name": {
+      "en": "Maw Bite",
+      "es": "Mordida de fauces"
+    },
+    "display_name": {
+      "en": "Brine Grub",
+      "es": "Larva de salmuera"
+    },
+    "habitat": {
+      "en": "The Underworks, Old Workings (-1): the flooded salt galleries behind ADIT 1, in packs of three to five under the brine",
+      "es": "Las Underworks, Old Workings (-1): las galerías de sal inundadas detrás del ADIT 1, en grupos de tres a cinco bajo la salmuera"
+    },
+    "lore": {
+      "en": "PROVISIONAL. When the old salt workings behind ADIT 1 flooded, the Pit Wyrm's brood moved into the brine. Grubs lie under the surface of the drowned galleries in nests of five, feel a footstep through the water and come up all at once, mouth first. Haulers called them brine teeth and walked the galleries in pairs, back to back.",
+      "es": "PROVISIONAL. Cuando se inundaron las viejas galerías de sal detrás del ADIT 1, la cría del Pit Wyrm se mudó a la salmuera. Las larvas se quedan bajo la superficie de las galerías ahogadas en nidos de cinco, sienten un paso a través del agua y salen todas juntas, boca primero. Los acarreadores les decían dientes de salmuera y recorrían las galerías de a dos, espalda con espalda."
+    },
+    "rules/0": {
+      "en": "At range a grub dives and a red ring fills under your feet: keep moving, it bursts up where the ring was.",
+      "es": "A distancia, la larva se sumerge y se llena un anillo rojo bajo tus pies: no te quedes quieto, sale donde estaba el anillo."
+    },
+    "rules/1": {
+      "en": "Close in, its round maw rears back before it bites: a short red arc in front of it.",
+      "es": "De cerca, la boca redonda se echa para atrás antes de morder: un arco rojo corto adelante."
+    },
+    "rules/2": {
+      "en": "They come in packs: hit one and the rest of the nest surfaces.",
+      "es": "Vienen en manada: le pegás a una y sale el resto del nido."
+    },
+    "species": {
+      "en": "Brine Grub",
+      "es": "Larva de salmuera"
+    },
+    "verbs/0": {
+      "en": "LURK",
+      "es": "ACECHO"
+    },
+    "verbs/1": {
+      "en": "BURST",
+      "es": "RÁFAGA"
+    },
+    "verbs/2": {
+      "en": "BITE",
+      "es": "MORDIDA"
+    },
+    "verbs/3": {
+      "en": "SWARM",
+      "es": "ENJAMBRE"
+    },
+    "verbs/4": {
+      "en": "CALL",
+      "es": "LLAMADO"
+    }
+  }
+}

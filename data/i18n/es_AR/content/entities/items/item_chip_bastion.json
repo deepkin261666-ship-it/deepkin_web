@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_chip_bastion.json",
+  "strings": {
+    "description": {
+      "en": "A La Forja-pattern combat chip that slots behind the ear (MOD I). C: Bastion. Always on: Momentum (every third hit you take braces you and nearby allies). Swap it only out of combat.",
+      "es": "Un chip de combate de patrón La Forja que va detrás de la oreja (MOD I). C: Bastión. Siempre activo: Impulso (cada tercer golpe que recibís te afirma a vos y a los aliados cercanos). Cambialo solo fuera de combate."
+    },
+    "display_name": {
+      "en": "Power Chip · Bastion",
+      "es": "Chip de poder · Bastión"
+    }
+  }
+}

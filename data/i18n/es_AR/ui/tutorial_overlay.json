@@ -1,0 +1,19 @@
+{
+  "strings": {
+    "YOUR PACK": "TU CARGA",
+    "Left, what you wear. Right, what you carry. Double-click a piece to put it on, right-click for its actions and quickbar key.": "A la izquierda, lo que tenés puesto. A la derecha, lo que cargás. Doble clic en una pieza para ponértela, clic derecho para sus acciones y su tecla de la barra rápida.",
+    "Left, what you wear. Right, what you carry. Tap a piece twice to put it on. Hold it for its card: ACTIONS sets a quickbar key.": "A la izquierda, lo que tenés puesto. A la derecha, lo que cargás. Tocá dos veces una pieza para ponértela. Mantenela para ver su ficha: ACCIONES le asigna una tecla de la barra rápida.",
+    "THE TABLET": "LA TABLET",
+    "Apps on the home screen. MAP shows where you stand and the whole world, and sets your GPS.": "Apps en la pantalla de inicio. MAPA muestra dónde estás y el mundo entero, y te pone el GPS.",
+    "You at a glance: health, energy, level, your kit's numbers. It never stops you moving.": "Vos de un vistazo: vida, energía, nivel, los números de tu equipo. Nunca te frena.",
+    "QUESTS": "MISIONES",
+    "Everything you've taken on. The one you're on shows under the radar.": "Todo lo que agarraste. La que estás haciendo se ve abajo del radar.",
+    "SKILLS": "HABILIDADES",
+    "Every weapon family levels as you fight with it. Click a column for its numbers.": "Cada familia de armas sube de nivel mientras peleás con ella. Hacé clic en una columna para ver sus números.",
+    "Every weapon family levels as you fight with it. Tap a column for its numbers.": "Cada familia de armas sube de nivel mientras peleás con ella. Tocá una columna para ver sus números.",
+    "PARTY": "GRUPO",
+    "Run with others: type a name to invite them. Partners near a kill share it.": "Andá con otros: escribí un nombre para invitarlo. Los compañeros cerca de una baja la comparten.",
+    "NO MORE TIPS": "NO MÁS CONSEJOS",
+    "GOT IT": "ENTENDIDO"
+  }
+}

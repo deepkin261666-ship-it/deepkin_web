@@ -1,0 +1,45 @@
+{
+  "source": "data/entities/npcs/npc_castoff_raider.json",
+  "strings": {
+    "abilities/rush/name": {
+      "en": "Rush",
+      "es": "Embestida"
+    },
+    "display_name": {
+      "en": "Castoff Raider",
+      "es": "Saqueador Castoff"
+    },
+    "habitat": {
+      "en": "The Castoff hideout under Frontier Road east: every floor.",
+      "es": "El escondite de los Castoffs bajo Frontier Road este: todos los pisos."
+    },
+    "lore": {
+      "en": "PROVISIONAL. Laid-off shaft crew who kept their work boots and their grudge. The hideout's muscle.",
+      "es": "PROVISIONAL. Cuadrillas de pozo despedidas que se quedaron con los botines de trabajo y el rencor. La fuerza bruta del escondite."
+    },
+    "rules/0": {
+      "en": "From a few metres away he lowers his head and rushes along a red lane: sidestep it and he stumbles past, open.",
+      "es": "A pocos metros baja la cabeza y embiste por un carril rojo: esquivalo de costado y pasa de largo trastabillando, regalado."
+    },
+    "rules/1": {
+      "en": "Up close it is a knife fight; he hits harder than a scavenger but has no tricks.",
+      "es": "De cerca es una pelea a cuchillo; pega más fuerte que un carroñero pero no tiene trucos."
+    },
+    "species": {
+      "en": "Raider",
+      "es": "Saqueador"
+    },
+    "verbs/0": {
+      "en": "RUSH",
+      "es": "EMBESTIDA"
+    },
+    "verbs/1": {
+      "en": "SLASH",
+      "es": "TAJO"
+    },
+    "verbs/2": {
+      "en": "GANG UP",
+      "es": "PATOTEO"
+    }
+  }
+}

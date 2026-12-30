@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_ammunition_hardened_round.json",
+  "strings": {
+    "description": {
+      "en": "A refined, denser round: 25% more damage from any firearm or precision weapon. Rarer than field rounds.",
+      "es": "Una bala refinada y más densa: 25% más de daño con cualquier arma de fuego o de precisión. Más rara que las balas de campaña."
+    },
+    "display_name": {
+      "en": "Hardened Round",
+      "es": "Bala endurecida"
+    }
+  }
+}

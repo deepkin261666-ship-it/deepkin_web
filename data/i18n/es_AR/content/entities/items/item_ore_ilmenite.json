@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_ore_ilmenite.json",
+  "strings": {
+    "description": {
+      "en": "Heavy black iron-titanium ore with a dull ember sheen, cut from the hot rock deep under the Salt Pit and the Cinder Deep. Too hard for a starter drill to cut quickly; Fuse and Mama Zuri pay well for it.",
+      "es": "Mineral pesado y negro de hierro y titanio, con un brillo apagado de brasa, sacado de la roca caliente bien abajo del Salt Pit y del Cinder Deep. Demasiado duro para que un taladro de principiante lo corte rápido; Fuse y Mama Zuri pagan bien por él."
+    },
+    "display_name": {
+      "en": "Cinder Ilmenite",
+      "es": "Ilmenita de brasa"
+    }
+  }
+}

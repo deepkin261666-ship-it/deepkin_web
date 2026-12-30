@@ -1,0 +1,53 @@
+{
+  "source": "data/entities/npcs/npc_burrowborn_crawler.json",
+  "strings": {
+    "display_name": {
+      "en": "Crawler",
+      "es": "Reptador"
+    },
+    "habitat": {
+      "en": "The Shallows — the nest chamber in front of the way down to the Deep Survey",
+      "es": "Las Shallows: la cámara del nido frente a la bajada a la Prospección Profunda"
+    },
+    "lore": {
+      "en": "Hand-sized at birth, dog-sized at a year. Crawlers feel footsteps through stone long before they see anything.",
+      "es": "Del tamaño de una mano al nacer, de un perro al año. Los Reptadores sienten los pasos a través de la piedra mucho antes de ver nada."
+    },
+    "rules/0": {
+      "en": "Weak alone, dangerous in numbers: pull them one at a time or kill them fast.",
+      "es": "Débiles solos, peligrosos en número: sacalos de a uno o matalos rápido."
+    },
+    "rules/1": {
+      "en": "A hurt Crawler calls every Crawler nearby onto you.",
+      "es": "Un Reptador herido llama a todos los Reptadores cercanos para que vengan por vos."
+    },
+    "rules/2": {
+      "en": "Badly wounded Crawlers run for the nest — and come back.",
+      "es": "Los Reptadores muy heridos corren al nido, y vuelven."
+    },
+    "species": {
+      "en": "Crawler",
+      "es": "Reptador"
+    },
+    "verbs/0": {
+      "en": "SWARM",
+      "es": "ENJAMBRE"
+    },
+    "verbs/1": {
+      "en": "SKITTER",
+      "es": "CORRETEO"
+    },
+    "verbs/2": {
+      "en": "BITE",
+      "es": "MORDIDA"
+    },
+    "verbs/3": {
+      "en": "CALL",
+      "es": "LLAMADO"
+    },
+    "verbs/4": {
+      "en": "FLEE",
+      "es": "HUIDA"
+    }
+  }
+}

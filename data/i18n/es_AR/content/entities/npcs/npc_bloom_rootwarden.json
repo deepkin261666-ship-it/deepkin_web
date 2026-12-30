@@ -1,0 +1,57 @@
+{
+  "source": "data/entities/npcs/npc_bloom_rootwarden.json",
+  "strings": {
+    "abilities/root_rush/name": {
+      "en": "Root Rush",
+      "es": "Embestida de raíces"
+    },
+    "abilities/stomp/name": {
+      "en": "Root Stomp",
+      "es": "Pisotón de raíces"
+    },
+    "display_name": {
+      "en": "Rootwarden",
+      "es": "Guardarraíz"
+    },
+    "habitat": {
+      "en": "The Fungal Depths: the Warden's Root, the crossing in front of the Heart of the Bloom",
+      "es": "Las Fungal Depths: la Raíz del Guardián, el cruce frente al Corazón del Bloom"
+    },
+    "lore": {
+      "en": "PROVISIONAL. Bark, stone and mycelium grown into the shape of a guard. It stands where the roots cross and lets nothing through to the Heart.",
+      "es": "PROVISIONAL. Corteza, piedra y micelio crecidos con forma de guardia. Se para donde se cruzan las raíces y no deja pasar nada hasta el Corazón."
+    },
+    "rules/0": {
+      "en": "It holds the crossing and will not follow you far.",
+      "es": "Defiende el cruce y no te sigue lejos."
+    },
+    "rules/1": {
+      "en": "From range it lowers its head and rushes along a red lane: step off the lane. A rush into a wall or a cap hurts nobody.",
+      "es": "A distancia baja la cabeza y embiste por un carril rojo: salite del carril. Una embestida contra una pared o un sombrero no lastima a nadie."
+    },
+    "rules/2": {
+      "en": "Up close it stomps: a red ring fills round its feet and roots grab whoever stays in it (slowed). Step out, then come back.",
+      "es": "De cerca pisotea: se llena un anillo rojo alrededor de sus pies y las raíces agarran al que se quede adentro (frenado). Salite y volvé."
+    },
+    "species": {
+      "en": "Rootwarden",
+      "es": "Guardarraíz"
+    },
+    "verbs/0": {
+      "en": "GUARD",
+      "es": "GUARDIA"
+    },
+    "verbs/1": {
+      "en": "RUSH",
+      "es": "EMBESTIDA"
+    },
+    "verbs/2": {
+      "en": "STOMP",
+      "es": "PISOTÓN"
+    },
+    "verbs/3": {
+      "en": "ROOT",
+      "es": "ARRAIGO"
+    }
+  }
+}

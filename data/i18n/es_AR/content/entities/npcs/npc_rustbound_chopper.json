@@ -1,0 +1,89 @@
+{
+  "source": "data/entities/npcs/npc_rustbound_chopper.json",
+  "strings": {
+    "abilities/barrage/name": {
+      "en": "Barrage",
+      "es": "Bombardeo"
+    },
+    "abilities/charge/name": {
+      "en": "Charge",
+      "es": "Arremetida"
+    },
+    "abilities/rotor/name": {
+      "en": "Piston Sweep",
+      "es": "Barrido de pistones"
+    },
+    "abilities/shield/name": {
+      "en": "Shield Lock",
+      "es": "Escudo cerrado"
+    },
+    "boss/title": {
+      "en": "PUMP WORKS FOREMAN",
+      "es": "CAPATAZ DE LAS PUMP WORKS"
+    },
+    "display_name": {
+      "en": "Chopper",
+      "es": "Chopper"
+    },
+    "habitat": {
+      "en": "The Pump Works, the Robot hideout under the Sump - the Switchyard, floor 4",
+      "es": "Las Pump Works, el escondite de los robots bajo el Sump: el Switchyard, piso 4"
+    },
+    "lore": {
+      "en": "The Pump Works' foreman: a steel golem of pipes and armour plate, its piston fists driven by a red core, that still receives instructions from somewhere below. Nobody knows who sends them. Provisional lore.",
+      "es": "El capataz de las Pump Works: un gólem de acero hecho de caños y placas de blindaje, con puños de pistón movidos por un núcleo rojo, que todavía recibe instrucciones de algún lugar de abajo. Nadie sabe quién las manda. Lore provisional."
+    },
+    "rules/0": {
+      "en": "It stands powered down until you come close; waking takes it a moment, and nothing hurts it until its core is lit.",
+      "es": "Está apagado hasta que te acercás; despertarse le lleva un momento, y nada lo daña hasta que se le prende el núcleo."
+    },
+    "rules/1": {
+      "en": "Below 70 % it calls two War Drones in from the edges of the room, and from then on it locks down behind a shield: blows barely scratch it, and when the shield ends it releases a shockwave. Back out of the red ring before it fills.",
+      "es": "Por debajo del 70 % llama a dos Drones de guerra desde los bordes del cuarto, y desde ahí se encierra detrás de un escudo: los golpes casi no lo rayan, y cuando se le termina el escudo larga una onda expansiva. Salite del anillo rojo antes de que se llene."
+    },
+    "rules/2": {
+      "en": "From 70 % it also calls a barrage: red circles walk out along its aim and the shells land where they glow.",
+      "es": "Desde el 70 % también pide un bombardeo: círculos rojos avanzan por donde apunta y los proyectiles caen donde brillan."
+    },
+    "rules/3": {
+      "en": "At range it charges along a red lane: step off. A charge that ends in a wall or a pillar leaves it stuck for two seconds and taking half again as much damage.",
+      "es": "A distancia arremete por un carril rojo: salite. Si la arremetida termina contra una pared o un pilar, queda trabado dos segundos y recibe la mitad más de daño."
+    },
+    "rules/4": {
+      "en": "Up close its piston fists sweep a wide arc.",
+      "es": "De cerca, los puños de pistón barren un arco ancho."
+    },
+    "rules/5": {
+      "en": "Below 35 % it overheats: faster, quicker to strike again, it charges twice in a row and leaves burning patches where it stands.",
+      "es": "Por debajo del 35 % se recalienta: más rápido, vuelve a pegar antes, arremete dos veces seguidas y deja manchas ardiendo donde pisa."
+    },
+    "rules/6": {
+      "en": "The blackouts do not stop it: it hunts by sensor.",
+      "es": "Los apagones no lo frenan: caza por sensor."
+    },
+    "species": {
+      "en": "Chopper",
+      "es": "Chopper"
+    },
+    "verbs/0": {
+      "en": "GUARD",
+      "es": "GUARDIA"
+    },
+    "verbs/1": {
+      "en": "CHARGE",
+      "es": "ARREMETIDA"
+    },
+    "verbs/2": {
+      "en": "BARRAGE",
+      "es": "BOMBARDEO"
+    },
+    "verbs/3": {
+      "en": "SHIELD",
+      "es": "ESCUDO"
+    },
+    "verbs/4": {
+      "en": "SWEEP",
+      "es": "BARRIDO"
+    }
+  }
+}

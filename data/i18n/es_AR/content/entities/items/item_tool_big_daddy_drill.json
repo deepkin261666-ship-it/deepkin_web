@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_tool_big_daddy_drill.json",
+  "strings": {
+    "description": {
+      "en": "The settlement's standard gathering drill. Worn in the tool slot; hold F at a drill site to bore out ore. Other drills come later.",
+      "es": "El taladro de recolección estándar del asentamiento. Va en la ranura de herramienta; mantené F en un punto de perforación para sacar mineral. Otros taladros vienen después."
+    },
+    "display_name": {
+      "en": "Big Daddy Drill",
+      "es": "Taladro Big Daddy"
+    }
+  }
+}

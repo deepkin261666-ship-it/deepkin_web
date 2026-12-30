@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_ammunition_synapse_dart.json",
+  "strings": {
+    "description": {
+      "en": "A living dart for Synapse Carbines. It wounds an enemy and mends an operator: aim it at an ally to heal them.",
+      "es": "Un dardo vivo para Carabinas sinápticas. Hiere a un enemigo y cura a un operador: apuntale a un aliado para curarlo."
+    },
+    "display_name": {
+      "en": "Synapse Dart",
+      "es": "Dardo sináptico"
+    }
+  }
+}

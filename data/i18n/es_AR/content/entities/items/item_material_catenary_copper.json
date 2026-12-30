@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_material_catenary_copper.json",
+  "strings": {
+    "description": {
+      "en": "Hard-drawn copper from the old lines' overhead wire, still green with a century of tunnel damp. A tier-3 forge material: Brack takes it for haft wire, coil windings and arc contacts.",
+      "es": "Cobre trefilado en duro del cable aéreo de las viejas líneas, todavía verde por un siglo de humedad de túnel. Material de forja de tier 3: Brack lo usa para alambre de mangos, bobinados y contactos de arco."
+    },
+    "display_name": {
+      "en": "Catenary Copper",
+      "es": "Cobre de catenaria"
+    }
+  }
+}

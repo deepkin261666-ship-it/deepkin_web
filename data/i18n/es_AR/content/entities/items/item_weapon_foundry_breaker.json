@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_foundry_breaker.json",
+  "strings": {
+    "description": {
+      "en": "A one-handed excavation axe for fast, brutal close-range damage.",
+      "es": "Un hacha de excavación de una mano para daño rápido y brutal de cerca."
+    },
+    "display_name": {
+      "en": "Breaker Axe",
+      "es": "Hacha rompedora"
+    }
+  }
+}

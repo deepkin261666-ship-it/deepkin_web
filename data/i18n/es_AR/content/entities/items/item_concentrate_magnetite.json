@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_concentrate_magnetite.json",
+  "strings": {
+    "description": {
+      "en": "Black, glittering lodestone grit, still faintly drawn to a blade. Worth the most of the three concentrates. Vesko, Mama Zuri and Fuse buy it.",
+      "es": "Arenilla de magnetita negra y brillante, que todavía se pega apenas a una hoja. El que más vale de los tres concentrados. Lo compran Vesko, Mama Zuri y Fuse."
+    },
+    "display_name": {
+      "en": "Lodestone Concentrate",
+      "es": "Concentrado de magnetita"
+    }
+  }
+}

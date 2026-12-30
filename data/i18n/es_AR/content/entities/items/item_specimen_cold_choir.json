@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_specimen_cold_choir.json",
+  "strings": {
+    "description": {
+      "en": "A cluster of Lumenita needles that hum at the edge of hearing. Tamsin won't keep one at the station. A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+      "es": "Un racimo de agujas de Lumenita que zumban al borde de lo audible. Tamsin no quiere tener uno en la estación. Un espécimen geológico: queda registrado en tu catálogo cuando lo encontrás; Vesko y Tamsin los compran."
+    },
+    "display_name": {
+      "en": "Cold Choir",
+      "es": "Coro frío"
+    }
+  }
+}

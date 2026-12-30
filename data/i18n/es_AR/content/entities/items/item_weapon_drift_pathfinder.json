@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_drift_pathfinder.json",
+  "strings": {
+    "description": {
+      "en": "A one-handed scattergun for close, spreading fire: each shot also strikes up to two more enemies in a 30° cone behind and beside the target for 60% of the hit.",
+      "es": "Una escopeta de una mano para fuego cercano y abierto: cada disparo también le pega hasta a dos enemigos más en un cono de 30° detrás y al costado del objetivo, con el 60% del golpe."
+    },
+    "display_name": {
+      "en": "Frontier Shotgun",
+      "es": "Escopeta de la Frontera"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "strings": {
+    "PARTY": "GRUPO",
+    "SHARED XP · ON": "XP COMPARTIDA · SÍ",
+    "SHARED XP · OFF": "XP COMPARTIDA · NO",
+    "SHARED XP · LV GAP": "XP COMPARTIDA · DIF. NV",
+    "LEAVE": "SALIR",
+    "RIGHT-CLICK AN OPERATOR · FOLLOW / INVITE": "CLIC DERECHO EN UN OPERADOR · SEGUIR / INVITAR",
+    "%d–%d OF %d · WHEEL TO SCROLL": "%d–%d DE %d · RUEDITA PARA DESPLAZAR",
+    "  (YOU)": "  (VOS)",
+    "LEAD": "LÍDER",
+    "PROMOTE": "ASCENDER",
+    "KICK": "ECHAR",
+    "RESPAWN": "REAPARECE",
+    "DOWN": "BAJA",
+    "+%d MORE · CREW": "+%d MÁS · CREW"
+  }
+}

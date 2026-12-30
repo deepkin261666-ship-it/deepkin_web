@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/materials/material_ore_magnetite.json",
+  "strings": {
+    "display_name": {
+      "en": "Magnetite Lode",
+      "es": "Filón de magnetita"
+    }
+  }
+}

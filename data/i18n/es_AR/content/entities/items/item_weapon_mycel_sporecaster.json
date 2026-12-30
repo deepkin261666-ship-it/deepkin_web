@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_mycel_sporecaster.json",
+  "strings": {
+    "description": {
+      "en": "A bio-carbine Brack rebuilt around a woven Mycel Thread core: violet spores that cling and spread. Two-handed; fires Spore Cartridges. Never sold: forged, or found in deep caches. Tier IV (Deep): level 22, Spores 35.",
+      "es": "Una biocarabina que Brack rehízo alrededor de un núcleo tejido de Hilo de micelio: esporas violetas que se pegan y se esparcen. De dos manos; dispara Cartuchos de esporas. Nunca se vende: se forja o se encuentra en alijos profundos. Tier IV (Profundo): nivel 22, Esporas 35."
+    },
+    "display_name": {
+      "en": "Mycel Sporecaster",
+      "es": "Lanzaesporas de micelio"
+    }
+  }
+}

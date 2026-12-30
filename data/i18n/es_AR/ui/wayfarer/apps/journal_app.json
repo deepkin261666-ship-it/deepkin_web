@@ -1,0 +1,9 @@
+{
+  "strings": {
+    "ARCHIVE COPY · ESC / ◁ BACK": "COPIA DE ARCHIVO · ESC / ◁ VOLVER",
+    "%d ACTIVE · %d COMPLETED": "%d ACTIVAS · %d COMPLETADAS",
+    "No Reading Log in your cargo.": "No hay Registros de lectura en tu carga.",
+    "ARCHIVE · OPENED ON THIS UNIT": "ARCHIVO · ABIERTOS EN ESTA UNIDAD",
+    "Empty. Logs you read are kept here.": "Vacío. Los registros que leas quedan guardados acá."
+  }
+}

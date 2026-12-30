@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_chip_overload.json",
+  "strings": {
+    "description": {
+      "en": "A La Red-pattern combat chip that slots behind the ear (MOD I). C: Overload. Always on: Relay (Overload also feeds allies within 8 m energy and Dash time). Swap it only out of combat.",
+      "es": "Un chip de combate de patrón La Red que va detrás de la oreja (MOD I). C: Sobrecarga. Siempre activo: Relevo (Sobrecarga también les da energía y tiempo de Envión a los aliados a menos de 8 m). Cambialo solo fuera de combate."
+    },
+    "display_name": {
+      "en": "Power Chip · Overload",
+      "es": "Chip de poder · Sobrecarga"
+    }
+  }
+}

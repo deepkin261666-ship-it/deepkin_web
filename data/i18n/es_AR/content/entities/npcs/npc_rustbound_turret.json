@@ -1,0 +1,49 @@
+{
+  "source": "data/entities/npcs/npc_rustbound_turret.json",
+  "strings": {
+    "abilities/volley/name": {
+      "en": "Volley",
+      "es": "Andanada"
+    },
+    "display_name": {
+      "en": "Sentry Turret",
+      "es": "Torreta centinela"
+    },
+    "habitat": {
+      "en": "The Pump Works, the Robot hideout under the Sump (floors 2-4)",
+      "es": "Las Pump Works, el escondite de los robots bajo el Sump (pisos 2-4)"
+    },
+    "lore": {
+      "en": "A wall-fed sentry gun on the hideout's grid. When the grid drops, so does it. Provisional lore.",
+      "es": "Un arma centinela alimentada desde la pared, en la red del escondite. Cuando cae la red, cae ella. Lore provisional."
+    },
+    "rules/0": {
+      "en": "It never moves: it turns and fires a volley along a glowing line. Walls and crates block it.",
+      "es": "Nunca se mueve: gira y tira una andanada por una línea que brilla. Las paredes y los cajones la tapan."
+    },
+    "rules/1": {
+      "en": "It runs on the floor's power: in a blackout it goes dark and stops shooting - that is the moment to push.",
+      "es": "Funciona con la energía del piso: en un apagón se apaga y deja de tirar; ese es el momento de avanzar."
+    },
+    "rules/2": {
+      "en": "Kill it from behind cover, or rush it between volleys.",
+      "es": "Matala desde atrás de una cobertura, o corré hacia ella entre andanada y andanada."
+    },
+    "species": {
+      "en": "Sentry Turret",
+      "es": "Torreta centinela"
+    },
+    "verbs/0": {
+      "en": "TRACK",
+      "es": "RASTREO"
+    },
+    "verbs/1": {
+      "en": "VOLLEY",
+      "es": "ANDANADA"
+    },
+    "verbs/2": {
+      "en": "GO DARK",
+      "es": "APAGÓN"
+    }
+  }
+}

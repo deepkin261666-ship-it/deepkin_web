@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_battery_stable_cell_iii.json",
+  "strings": {
+    "description": {
+      "en": "A cushioned, potted cell: holds a little less, but loses no charge when you are hit.",
+      "es": "Una celda amortiguada y encapsulada: guarda un poco menos, pero no pierde carga cuando te pegan."
+    },
+    "display_name": {
+      "en": "Stable Cell III",
+      "es": "Celda estable III"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_backpack_hauler_frame.json",
+  "strings": {
+    "description": {
+      "en": "A rigid load frame with a sealed pack: thirty-two cells and 35 kg more carry capacity, at the cost of some speed.",
+      "es": "Un armazón de carga rígido con mochila sellada: treinta y dos casillas y 35 kg más de capacidad, a costa de algo de velocidad."
+    },
+    "display_name": {
+      "en": "Hauler Frame",
+      "es": "Armazón de carguero"
+    }
+  }
+}

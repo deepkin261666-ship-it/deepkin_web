@@ -74,22 +74,25 @@ func resolve_attack(
 	var range := _attack_range(source, weapon_definition_id) * range_scale
 	if _horizontal_distance_squared(source.state.position, target.state.position) > range * range:
 		return _rejected("out_of_range")
-	var cooldown := _attack_cooldown(source, weapon_definition_id)
+	var weapon := _weapon_definition(source, weapon_definition_id)
+	# Unpowered attack (2026-12-29, docs/COMBAT.md "Chainsaws"): a fuel-fed weapon whose gate finds no gas falls back to
+	# its unpowered attack (item data: softer, its own interval, no Revved) instead of being refused; nothing is spent.
+	var unpowered := source.state.entity_type == EntityState.TYPE_PLAYER and weapon != null and weapon.has_unpowered_attack() and ammo_available <= 0
+	var cooldown := _attack_cooldown(source, weapon_definition_id, unpowered)
 	if _cooling_down(source, cooldown, server_time):
 		return _rejected("cooldown")
-	var weapon := _weapon_definition(source, weapon_definition_id)
 	# Rounds, cartridges, darts and energy for ranged weapons; gas for fuel-fed melee weapons (chainsaws, 2026-10-24).
-	if source.state.entity_type == EntityState.TYPE_PLAYER and weapon != null and (weapon.weapon_type == "ranged" or weapon.uses_fuel()):
+	if source.state.entity_type == EntityState.TYPE_PLAYER and weapon != null and (weapon.weapon_type == "ranged" or weapon.uses_fuel()) and not unpowered:
 		if ammo_available <= 0:
 			return _rejected("insufficient_ammunition")
 		if not ammo_commit.is_valid() or not bool(ammo_commit.call()):
 			return _rejected("ammunition_commit_failed")
-	var requested_damage := _attack_damage(source, weapon_definition_id)
+	var requested_damage := weapon.unpowered_damage() if unpowered else _attack_damage(source, weapon_definition_id)
 	var mods := mods_for(source, weapon_definition_id)
 	if source.state.entity_type == EntityState.TYPE_PLAYER:
 		# Percent traits and passives (2026-10-24) add up and scale the hit once, with the class and skill factors.
 		# An improved weapon (2026-12-27): Breaching adds to them against elites and bosses, Damage scales the hit.
-		var bonus := _passive_damage_percent(source, target, server_time) + _weapon_trait_percent(source, target, weapon, server_time)
+		var bonus := _passive_damage_percent(source, target, server_time) + _weapon_trait_percent(source, target, weapon, server_time, not unpowered)
 		if WeaponMods.breaching(mods) > 0.0 and target.npc_definition != null and target.npc_definition.tier in ["elite", "boss"]:
 			bonus += WeaponMods.breaching(mods)
 		requested_damage = RpgRules.outgoing_damage(
@@ -135,7 +138,7 @@ func resolve_attack(
 	var bleed := 0
 	if source.state.entity_type == EntityState.TYPE_PLAYER and not target.health.is_dead() and target.state.entity_type == EntityState.TYPE_NPC and not WeaponMods.bleed_immune(target.npc_definition):
 		bleed = WeaponMods.bleed_per_second(weapon, mods)
-	return {"accepted": true, "event": event, "reason": "", "damage": requested_damage, "staggered": staggered, "bleed": bleed}
+	return {"accepted": true, "event": event, "reason": "", "damage": requested_damage, "staggered": staggered, "bleed": bleed, "unpowered": unpowered}
 
 ## Shotgun spread (2026-10-24, docs/COMBAT.md): after an accepted hit with a weapon whose spread_targets > 0, up to
 ## that many other live mobs inside the cone (spread_half_angle either side of the axis) and within the weapon's reach
@@ -460,21 +463,22 @@ func _passive_damage_percent(source: WorldEntity, target: WorldEntity, server_ti
 # Weapon-skill traits (2026-10-09; percentages since 2026-10-24, numbers in WeaponSkills): they follow the family of
 # the weapon in hand, for any class.
 #   Blades (skill.edge)         Heat        — chained hits within 3 s: +5 / +10 / +15 %. A fuel-fed Blades weapon (a
-#                                             chainsaw) is Revved: its running chain hits at full Heat from the first cut.
+#                                             chainsaw) is Revved: its running chain hits at full Heat from the first cut
+#                                             (`revved` false: its unpowered attack builds Heat like any blade).
 #   Short Blades (skill.blades) Ambush      — +30 % after moving 2 m or more since the last hit.
 #   Precision                   Range       — +15 % at 6 m or more.
 #   Firearms                    Suppression — +5 % per consecutive hit on the same target within 2 s, up to +15 %.
 #   Tech                        Overcharge  — +15 % while the worn cell is above half charge.
 #   Blunt                       Crush       — + the weapon's armored_damage_bonus against elite and boss mobs (its
 #                                             Stagger is applied after the hit lands: _stagger).
-func _weapon_trait_percent(source: WorldEntity, target: WorldEntity, weapon: ItemDefinition, server_time: float) -> float:
+func _weapon_trait_percent(source: WorldEntity, target: WorldEntity, weapon: ItemDefinition, server_time: float, revved: bool = true) -> float:
 	var family := weapon.weapon_family if weapon != null else ""
 	var source_id := source.state.entity_id
 	match family:
 		"skill.edge":
 			var heat: Dictionary = _breaker_heat.get(source_id, {"stacks": 0, "expires": 0.0})
 			var stacks := int(heat.stacks) + 1 if float(heat.expires) >= server_time else 1
-			stacks = HEAT_MAX_STACKS if weapon.uses_fuel() else mini(stacks, HEAT_MAX_STACKS)
+			stacks = HEAT_MAX_STACKS if weapon.uses_fuel() and revved else mini(stacks, HEAT_MAX_STACKS)
 			_breaker_heat[source_id] = {"stacks": stacks, "expires": server_time + WeaponSkills.HEAT_WINDOW}
 			return WeaponSkills.HEAT_PERCENT_PER_STACK * float(stacks)
 		"skill.precision":
@@ -585,11 +589,11 @@ func _damage_type(damage_type_name: String) -> int:
 		_:
 			return RpgRules.DamageType.PHYSICAL
 
-func _attack_cooldown(source: WorldEntity, weapon_definition_id: String = "") -> float:
+func _attack_cooldown(source: WorldEntity, weapon_definition_id: String = "", unpowered: bool = false) -> float:
 	if source.state.entity_type == EntityState.TYPE_NPC:
 		return source.npc_definition.attack_cooldown
 	var weapon := ItemDefinition.load_by_id(weapon_definition_id) if not weapon_definition_id.is_empty() else null
-	return WeaponMods.attack_interval(weapon, mods_for(source, weapon_definition_id)) if weapon != null else attack_interval_for(null)
+	return WeaponMods.attack_interval(weapon, mods_for(source, weapon_definition_id), unpowered) if weapon != null else attack_interval_for(null)
 
 ## Seconds between a player's attacks with this weapon (its attack_interval, else the 0.75 s default).
 static func attack_interval_for(weapon: ItemDefinition) -> float:

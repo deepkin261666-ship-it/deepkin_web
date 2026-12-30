@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_consumable_health_capsule.json",
+  "strings": {
+    "description": {
+      "en": "A sealed relay cell refilled with coagulant and stimulant gel. Crack it against the skin to restore 40 health. One use; the body needs a few seconds before the next one takes.",
+      "es": "Una celda de La Red sellada, rellenada con gel coagulante y estimulante. Rompela contra la piel para recuperar 40 de vida. Un solo uso; el cuerpo necesita unos segundos antes de que la siguiente haga efecto."
+    },
+    "display_name": {
+      "en": "Health Capsule",
+      "es": "Cápsula de salud"
+    }
+  }
+}

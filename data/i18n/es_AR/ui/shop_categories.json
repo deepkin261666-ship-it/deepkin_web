@@ -1,0 +1,17 @@
+{
+  "strings": {
+    "WEAPONS": "ARMAS",
+    "SHIELDS": "ESCUDOS",
+    "ARMOUR": "ARMADURA",
+    "LIGHTS": "LUCES",
+    "BAGS": "BOLSOS",
+    "CELLS": "CELDAS",
+    "CHIPS": "CHIPS",
+    "GEAR": "EQUIPO",
+    "DRONES": "DRONES",
+    "FOOD": "COMIDA",
+    "LOGS": "REGISTROS",
+    "SUPPLIES": "SUMINISTROS",
+    "ALL": "TODO"
+  }
+}

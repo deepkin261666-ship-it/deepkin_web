@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/vehicles/vehicle_vdi_commuter.json",
+  "strings": {
+    "display_name": {
+      "en": "VDI Commuter \"Solar\"",
+      "es": "VDI Commuter \"Solar\""
+    }
+  }
+}

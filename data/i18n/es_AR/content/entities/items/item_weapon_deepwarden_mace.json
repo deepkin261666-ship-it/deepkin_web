@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_deepwarden_mace.json",
+  "strings": {
+    "description": {
+      "en": "A long flanged mace the Rootwardens' keepers carried into the Bloom; the flanges bite through shell and bark alike. Staggers and crushes. Tier IV (Deep): level 22, Blunt 35.",
+      "es": "Una maza larga con aletas que los guardianes de los Rootwardens llevaron al Bloom; las aletas muerden caparazón y corteza por igual. Hace tambalear y aplasta. Tier IV (Profundo): nivel 22, Contundentes 35."
+    },
+    "display_name": {
+      "en": "Deepwarden Mace",
+      "es": "Maza Guardahondo"
+    }
+  }
+}

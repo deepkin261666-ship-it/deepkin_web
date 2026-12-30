@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_plated_gauntlets.json",
+  "strings": {
+    "description": {
+      "en": "Tactical gloves with plate over the knuckles and forearms.",
+      "es": "Guantes tácticos con placas sobre los nudillos y los antebrazos."
+    },
+    "display_name": {
+      "en": "Plated Gauntlets",
+      "es": "Guanteletes blindados"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "source": "data/entities/npcs/npc_rustbound_pelter.json",
+  "strings": {
+    "abilities/salvo/name": {
+      "en": "Salvo",
+      "es": "Salva"
+    },
+    "abilities/stomp/name": {
+      "en": "Stomp",
+      "es": "Pisotón"
+    },
+    "display_name": {
+      "en": "Pelter",
+      "es": "Hondero"
+    },
+    "habitat": {
+      "en": "The Pump Works, the Robot hideout under the Sump (floor 3)",
+      "es": "Las Pump Works, el escondite de los robots bajo el Sump (piso 3)"
+    },
+    "lore": {
+      "en": "An artillery walker that lobs shells at whatever its targeting array marks. Its shells land where the circles glow. Provisional lore.",
+      "es": "Un caminante de artillería que tira obuses a lo que marque su sistema de puntería. Los obuses caen donde brillan los círculos. Lore provisional."
+    },
+    "rules/0": {
+      "en": "From range it plants its legs and lobs a salvo: red circles walk out toward you, and the shells land where they glow. Leave the circles.",
+      "es": "A distancia clava las patas y tira una salva: círculos rojos avanzan hacia vos y los obuses caen donde brillan. Salite de los círculos."
+    },
+    "rules/1": {
+      "en": "Up close it stomps a ring around itself.",
+      "es": "De cerca pisotea un anillo alrededor suyo."
+    },
+    "rules/2": {
+      "en": "Slow: get inside its range and stay mobile.",
+      "es": "Lento: metete dentro de su alcance y no te quedes quieto."
+    },
+    "species": {
+      "en": "Pelter",
+      "es": "Hondero"
+    },
+    "verbs/0": {
+      "en": "PLANT",
+      "es": "ANCLAJE"
+    },
+    "verbs/1": {
+      "en": "SHELL",
+      "es": "OBUSES"
+    },
+    "verbs/2": {
+      "en": "STOMP",
+      "es": "PISOTÓN"
+    }
+  }
+}

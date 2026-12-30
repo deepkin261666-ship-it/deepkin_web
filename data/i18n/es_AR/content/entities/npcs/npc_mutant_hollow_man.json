@@ -1,0 +1,57 @@
+{
+  "source": "data/entities/npcs/npc_mutant_hollow_man.json",
+  "strings": {
+    "abilities/blade_lunge/name": {
+      "en": "Blade Lunge",
+      "es": "Estocada de cuchilla"
+    },
+    "abilities/twin_blades/name": {
+      "en": "Twin Blades",
+      "es": "Hojas gemelas"
+    },
+    "display_name": {
+      "en": "Hollow Man",
+      "es": "Hollow Man"
+    },
+    "habitat": {
+      "en": "The Underworks, Haul East (-2): the haulers' side of the rail level, in twos and threes",
+      "es": "Las Underworks, Haul East (-2): el lado de los acarreadores del nivel de vías, de a dos y de a tres"
+    },
+    "lore": {
+      "en": "PROVISIONAL. They were VDI's haulers on the east side of the 140 level, the crews who stayed down when the shafts were opened too deep. Whatever came up those shafts hollowed them out: the skin split and stayed raw, the forearm bones grew through the wrists into blades, and they still walk the haul routes at a hauler's pace, looking for work.",
+      "es": "PROVISIONAL. Eran los acarreadores de VDI del lado este del nivel 140, las cuadrillas que se quedaron abajo cuando abrieron los pozos demasiado hondo. Lo que sea que subió por esos pozos los dejó huecos: la piel se partió y quedó en carne viva, los huesos del antebrazo crecieron a través de las muñecas hasta volverse cuchillas, y todavía recorren las rutas de acarreo a paso de acarreador, buscando laburo."
+    },
+    "rules/0": {
+      "en": "It shambles, but at a few metres it crouches and lunges along a red lane: step off it.",
+      "es": "Arrastra los pies, pero a pocos metros se agacha y se tira por un carril rojo: salite."
+    },
+    "rules/1": {
+      "en": "Close in, both blades scissor across a wide red arc in front of it: get behind it.",
+      "es": "De cerca, las dos cuchillas cortan en tijera un arco rojo ancho adelante: ponete atrás."
+    },
+    "rules/2": {
+      "en": "It does not give up: once it has you it follows you down the haul routes.",
+      "es": "No se rinde: una vez que te agarra, te sigue por las rutas de acarreo."
+    },
+    "species": {
+      "en": "Hollow Man",
+      "es": "Hollow Man"
+    },
+    "verbs/0": {
+      "en": "SHAMBLE",
+      "es": "TAMBALEO"
+    },
+    "verbs/1": {
+      "en": "LUNGE",
+      "es": "ESTOCADA"
+    },
+    "verbs/2": {
+      "en": "SCISSOR",
+      "es": "TIJERETAZO"
+    },
+    "verbs/3": {
+      "en": "FOLLOW",
+      "es": "PERSECUCIÓN"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_vantage_poleaxe.json",
+  "strings": {
+    "description": {
+      "en": "A Company breaching axe on a long carbon haft, a status lamp under the head. Two-handed, it keeps a crawler at the end of the pole. Tier III (Company): level 15, Blades 20.",
+      "es": "Un hacha de brecha de la Compañía en un asta larga de carbono, con una luz de estado bajo la cabeza. De dos manos, te deja a un reptador en la punta del palo. Tier III (Compañía): nivel 15, Hojas 20."
+    },
+    "display_name": {
+      "en": "Vantage Poleaxe",
+      "es": "Hacha de asta Vantage"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "strings": {
+    "LV %d+": "NV %d+",
+    "GPS · %s": "GPS · %s",
+    "NO KNOWN WAY THROUGH THE PASSAGES.": "NO HAY CAMINO CONOCIDO POR LOS PASOS.",
+    "GPS · %s%s": "GPS · %s%s",
+    " (WHOLE ZONE)": " (TODA LA ZONA)",
+    "%d STEP  ·  %s  ·  ON FOOT ≈ %s": "%d TRAMO  ·  %s  ·  A PIE ≈ %s",
+    "%d STEPS  ·  %s  ·  ON FOOT ≈ %s": "%d TRAMOS  ·  %s  ·  A PIE ≈ %s",
+    "  · LOCKED · QUEST": "  · BLOQUEADO · MISIÓN",
+    "  · LOCKED LV %d+": "  · BLOQUEADO NV %d+",
+    "  · SEALED UNTIL DRILLED": "  · SELLADO HASTA PERFORARLO",
+    "%s %d  WAYPOINT  (%s)": "%s %d  DESTINO  (%s)",
+    "A QUEST GATE ON THE ONLY WAY: FINISH ITS QUEST FIRST.": "UNA PUERTA DE MISIÓN EN EL ÚNICO CAMINO: TERMINÁ SU MISIÓN PRIMERO.",
+    "A LEVEL DOOR ON THE ONLY WAY: COME BACK STRONGER.": "UNA PUERTA DE NIVEL EN EL ÚNICO CAMINO: VOLVÉ MÁS FUERTE.",
+    "%.1f km": "%.1f km"
+  }
+}

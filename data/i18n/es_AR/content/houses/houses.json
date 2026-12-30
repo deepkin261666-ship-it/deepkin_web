@@ -1,0 +1,45 @@
+{
+  "source": "data/houses/houses.json",
+  "strings": {
+    "houses/house.dustline/fixtures/fixture.dustline.old_terminal/label": {
+      "en": "Old terminal",
+      "es": "Terminal vieja"
+    },
+    "houses/house.dustline/fixtures/fixture.dustline.radio/label": {
+      "en": "Radio",
+      "es": "Radio"
+    },
+    "houses/house.dustline/mounts/mount.dustline.back_a/label": {
+      "en": "Shelf · by the bed",
+      "es": "Estante · junto a la cama"
+    },
+    "houses/house.dustline/mounts/mount.dustline.back_b/label": {
+      "en": "Shelf · by the light",
+      "es": "Estante · junto a la luz"
+    },
+    "houses/house.dustline/mounts/mount.dustline.end_a/label": {
+      "en": "Hook · end wall left",
+      "es": "Gancho · pared del fondo, izquierda"
+    },
+    "houses/house.dustline/mounts/mount.dustline.end_b/label": {
+      "en": "Hook · end wall right",
+      "es": "Gancho · pared del fondo, derecha"
+    },
+    "houses/house.dustline/mounts/mount.dustline.left_a/label": {
+      "en": "Rack · left wall",
+      "es": "Soporte · pared izquierda"
+    },
+    "houses/house.dustline/mounts/mount.dustline.left_b/label": {
+      "en": "Rack · over the desk",
+      "es": "Soporte · sobre el escritorio"
+    },
+    "houses/house.dustline/name": {
+      "en": "Dustline Container Apartment",
+      "es": "Departamento contenedor de Dustline"
+    },
+    "houses/house.dustline/upgrades/house.dustline.terminal/name": {
+      "en": "261.6.66 Terminal",
+      "es": "Terminal 261.6.66"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_light_power_cell_lantern.json",
+  "strings": {
+    "description": {
+      "en": "A green-glowing cell lantern: the brightest carried light, and the hungriest. Sam in Dustline stocks a few.",
+      "es": "Un farol de celda de brillo verde: la luz portátil más potente, y la más glotona. Sam, en Dustline, tiene algunos."
+    },
+    "display_name": {
+      "en": "Power Cell Lantern",
+      "es": "Farol de celda"
+    }
+  }
+}

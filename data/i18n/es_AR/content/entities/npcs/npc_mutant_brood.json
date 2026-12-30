@@ -1,0 +1,53 @@
+{
+  "source": "data/entities/npcs/npc_mutant_brood.json",
+  "strings": {
+    "abilities/triple_bite/name": {
+      "en": "Triple Bite",
+      "es": "Triple mordida"
+    },
+    "display_name": {
+      "en": "Brood",
+      "es": "Cría"
+    },
+    "habitat": {
+      "en": "The Saltpan — the salt flats' north rim, in packs",
+      "es": "El Saltpan: el borde norte de los salares, en manada"
+    },
+    "lore": {
+      "en": "PROVISIONAL. Three heads on one small, swollen body. Nobody knows what it was before the shaft breathed on it. They come in packs and they squeal for each other.",
+      "es": "PROVISIONAL. Tres cabezas en un solo cuerpito hinchado. Nadie sabe qué era antes de que el pozo le respirara encima. Vienen en manada y chillan llamándose."
+    },
+    "rules/0": {
+      "en": "One is nothing; the pack is the danger. A hurt one squeals and every brood nearby runs at you.",
+      "es": "Una sola no es nada; el peligro es la manada. Una herida chilla y todas las crías cercanas corren hacia vos."
+    },
+    "rules/1": {
+      "en": "All three heads bite at once: the red arc in front of it is where.",
+      "es": "Las tres cabezas muerden a la vez: el arco rojo adelante marca dónde."
+    },
+    "rules/2": {
+      "en": "Badly hurt, it scatters for a moment and comes back.",
+      "es": "Muy herida, se dispersa un momento y vuelve."
+    },
+    "species": {
+      "en": "Brood",
+      "es": "Cría"
+    },
+    "verbs/0": {
+      "en": "SWARM",
+      "es": "ENJAMBRE"
+    },
+    "verbs/1": {
+      "en": "SQUEAL",
+      "es": "CHILLIDO"
+    },
+    "verbs/2": {
+      "en": "TRIPLE BITE",
+      "es": "TRIPLE MORDIDA"
+    },
+    "verbs/3": {
+      "en": "SCATTER",
+      "es": "DESBANDADA"
+    }
+  }
+}

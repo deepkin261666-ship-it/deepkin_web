@@ -1,0 +1,9 @@
+{
+  "strings": {
+    "NO CREW ON THIS UNIT · P OPENS THE PARTY MENU": "SIN EQUIPO EN ESTA UNIDAD · P ABRE EL MENÚ DE GRUPO",
+    "CREW · %d OPERATORS · SHARED XP %s": "EQUIPO · %d OPERADORES · XP COMPARTIDA %s",
+    "── DOWN ──  ": "── CAÍDO ──  ",
+    "RESPAWNING  ": "REAPARECIENDO  ",
+    "%s %-12s LV %-3d %-9s %-18s CELL %3d %%  %s · %s  %s": "%s %-12s NV %-3d %-9s %-18s CELDA %3d %%  %s · %s  %s"
+  }
+}

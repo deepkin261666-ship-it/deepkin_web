@@ -1,0 +1,85 @@
+{
+  "source": "data/entities/npcs/npc_bloom_fungal_golem.json",
+  "strings": {
+    "abilities/root_lanes/name": {
+      "en": "Root Lanes",
+      "es": "Carriles de raíces"
+    },
+    "abilities/rot_bloom/name": {
+      "en": "Rot Bloom",
+      "es": "Floración podrida"
+    },
+    "abilities/slam/name": {
+      "en": "Slam",
+      "es": "Golpazo"
+    },
+    "abilities/spore_burst/name": {
+      "en": "Spore Burst",
+      "es": "Estallido de esporas"
+    },
+    "boss/title": {
+      "en": "HEART OF THE BLOOM",
+      "es": "CORAZÓN DEL BLOOM"
+    },
+    "display_name": {
+      "en": "The Fungal Golem",
+      "es": "El Gólem Fúngico"
+    },
+    "habitat": {
+      "en": "The Fungal Depths: the Heart of the Bloom, the round chamber at the cave's far end",
+      "es": "Las Fungal Depths: el Corazón del Bloom, la cámara redonda en el fondo de la cueva"
+    },
+    "lore": {
+      "en": "PROVISIONAL. The Bloom's oldest body: a hill of caps, roots and stone that stood up. The threads of the whole cave run into it. When it is hurt the cave answers.",
+      "es": "PROVISIONAL. El cuerpo más viejo del Bloom: una loma de sombreros, raíces y piedra que se puso de pie. Los hilos de toda la cueva desembocan en él. Cuando lo lastimás, la cueva contesta."
+    },
+    "rules/0": {
+      "en": "It sleeps as a hill of caps in the middle of the Heart: come close and it stands up. Nothing hurts it until it is on its feet.",
+      "es": "Duerme como una loma de sombreros en el medio del Corazón: acercate y se levanta. Nada lo daña hasta que está de pie."
+    },
+    "rules/1": {
+      "en": "Roots erupt along three lanes of red circles walking out from it, one straight at you: step off the lanes, or stay close (they start 4 m out).",
+      "es": "Las raíces revientan por tres carriles de círculos rojos que salen de él, uno derecho hacia vos: salite de los carriles, o quedate cerca (arrancan a 4 m)."
+    },
+    "rules/2": {
+      "en": "When its caps swell a wide ring fills all round it: run out of it. The spores burn and slow.",
+      "es": "Cuando se le hinchan los sombreros, se llena un anillo ancho alrededor: salí corriendo. Las esporas queman y frenan."
+    },
+    "rules/3": {
+      "en": "Up close it raises both fists and slams the ground in front of it: step aside. A slam that hits nobody sticks its fists in the floor: it is stuck for two seconds and takes half again as much damage.",
+      "es": "De cerca levanta los dos puños y golpea el piso adelante: correte. Si el golpe no le pega a nadie, se le clavan los puños en el piso: queda trabado dos segundos y recibe la mitad más de daño."
+    },
+    "rules/4": {
+      "en": "Below 70 % the Bloom sends a Cap Crawler to help it (more for a group).",
+      "es": "Por debajo del 70 % el Bloom le manda un Reptador de sombrero de ayuda (más si vienen en grupo)."
+    },
+    "rules/5": {
+      "en": "Below 40 % the Bloom answers: roots erupt along five lanes at once, and more often; the effort leaves it spent for a moment after each one. Bring capsules and a friend.",
+      "es": "Por debajo del 40 % el Bloom contesta: las raíces revientan por cinco carriles a la vez, y más seguido; el esfuerzo lo deja agotado un momento después de cada una. Traé cápsulas y un amigo."
+    },
+    "species": {
+      "en": "Fungal Golem",
+      "es": "Gólem Fúngico"
+    },
+    "verbs/0": {
+      "en": "GUARD",
+      "es": "GUARDIA"
+    },
+    "verbs/1": {
+      "en": "ROOT",
+      "es": "ARRAIGO"
+    },
+    "verbs/2": {
+      "en": "BURST",
+      "es": "RÁFAGA"
+    },
+    "verbs/3": {
+      "en": "SLAM",
+      "es": "GOLPAZO"
+    },
+    "verbs/4": {
+      "en": "BLOOM",
+      "es": "FLORACIÓN"
+    }
+  }
+}

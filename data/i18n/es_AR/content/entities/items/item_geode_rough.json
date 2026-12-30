@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_geode_rough.json",
+  "strings": {
+    "description": {
+      "en": "A round, dull lump that sounds hollow when you knock on it. Split it at an assay bench and something is waiting inside: usually a common stone, now and then a rare one.",
+      "es": "Un terrón redondo y opaco que suena hueco cuando lo golpeás. Partilo en un banco de ensayo y adentro hay algo esperando: casi siempre una piedra común, de vez en cuando una rara."
+    },
+    "display_name": {
+      "en": "Rough Geode",
+      "es": "Geoda tosca"
+    }
+  }
+}

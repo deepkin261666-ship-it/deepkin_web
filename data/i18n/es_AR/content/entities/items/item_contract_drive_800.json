@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_contract_drive_800.json",
+  "strings": {
+    "description": {
+      "en": "A scuffed USB stick with a wax seal over the port: an employer's payment in crypto, 800 Metal. Insert it at the BANK app of any 261.6.66 terminal (INSERT DRIVE) to credit your account; the drive is wiped and kept by the bank.",
+      "es": "Un pendrive rayado con un sello de lacre sobre el puerto: el pago de un empleador en cripto, 800 Metal. Insertalo en la app BANK de cualquier terminal 261.6.66 (INSERT DRIVE) para acreditarlo en tu cuenta; el banco borra el pendrive y se lo queda."
+    },
+    "display_name": {
+      "en": "Contract Drive",
+      "es": "Pendrive de contrato"
+    }
+  }
+}

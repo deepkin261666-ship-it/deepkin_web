@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_vantage_autocarbine.json",
+  "strings": {
+    "description": {
+      "en": "A VDI-issue autocarbine in Company teal, stencil-numbered on the receiver. A fast cycle on light rounds, steadier than the field models. Tier III (Company): level 15, Firearms 20.",
+      "es": "Una autocarabina reglamentaria de VDI en el verde azulado de la Compañía, con el número pintado con esténcil en el cajón de mecanismos. Ciclo rápido con balas livianas, más estable que los modelos de campaña. Tier III (Compañía): nivel 15, Armas de fuego 20."
+    },
+    "display_name": {
+      "en": "Vantage Autocarbine",
+      "es": "Autocarabina Vantage"
+    }
+  }
+}

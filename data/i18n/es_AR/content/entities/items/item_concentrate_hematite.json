@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_concentrate_hematite.json",
+  "strings": {
+    "description": {
+      "en": "Redvein hematite opened at an assay bench and sorted by hand: dense red flakes with the grey rind knocked off. Vesko, Mama Zuri and Fuse buy it.",
+      "es": "Hematita de veta roja abierta en un banco de ensayo y separada a mano: escamas rojas y densas, sin la cáscara gris. Lo compran Vesko, Mama Zuri y Fuse."
+    },
+    "display_name": {
+      "en": "Redvein Concentrate",
+      "es": "Concentrado de veta roja"
+    }
+  }
+}

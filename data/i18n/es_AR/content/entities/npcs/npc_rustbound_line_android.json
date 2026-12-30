@@ -1,0 +1,53 @@
+{
+  "source": "data/entities/npcs/npc_rustbound_line_android.json",
+  "strings": {
+    "abilities/twin_shot/name": {
+      "en": "Twin Shot",
+      "es": "Tiro doble"
+    },
+    "abilities/twin_shot_second/name": {
+      "en": "Twin Shot (second)",
+      "es": "Tiro doble (segundo)"
+    },
+    "display_name": {
+      "en": "Line Android",
+      "es": "Androide de línea"
+    },
+    "habitat": {
+      "en": "The Underworks under Excavation C-3: Bore Station (-1) and Bore Foot (-2), VDI's bore levels",
+      "es": "Las Underworks bajo Excavation C-3: la Estación del Pozo (-1) y el Pie del Pozo (-2), los niveles del pozo de VDI"
+    },
+    "lore": {
+      "en": "PROVISIONAL. VDI's slim labour android, built to stand a shift on the bore line where the air would kill a person. When the bore's security contract lapsed, its foreman loaded a guard routine into the line units and never came back to unload it. They keep their distance, as the routine says, and they shoot in pairs.",
+      "es": "PROVISIONAL. El androide de trabajo flaco de VDI, hecho para aguantar un turno en la línea del pozo donde el aire mataría a una persona. Cuando venció el contrato de seguridad del pozo, su capataz les cargó una rutina de guardia a las unidades de línea y nunca volvió a sacársela. Mantienen la distancia, como dice la rutina, y tiran de a dos."
+    },
+    "rules/0": {
+      "en": "It keeps 6 to 11 m away and backs off if you close in.",
+      "es": "Se mantiene a 6–11 m y retrocede si te acercás."
+    },
+    "rules/1": {
+      "en": "A marked line runs out from its rifle: the shot follows it. Step off the line.",
+      "es": "Sale una línea marcada del rifle: el tiro la sigue. Salite de la línea."
+    },
+    "rules/2": {
+      "en": "It always fires twice: the second line is drawn from where you stand after the first, and comes faster. Keep moving.",
+      "es": "Siempre tira dos veces: la segunda línea sale desde donde estás después del primero, y viene más rápido. No te quedes quieto."
+    },
+    "species": {
+      "en": "Line Android",
+      "es": "Androide de línea"
+    },
+    "verbs/0": {
+      "en": "KEEP RANGE",
+      "es": "ALCANCE"
+    },
+    "verbs/1": {
+      "en": "MARK",
+      "es": "MARCA"
+    },
+    "verbs/2": {
+      "en": "FIRE TWICE",
+      "es": "DOBLE TIRO"
+    }
+  }
+}

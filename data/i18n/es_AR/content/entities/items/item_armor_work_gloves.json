@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_work_gloves.json",
+  "strings": {
+    "description": {
+      "en": "Thick leather work gloves. They keep your hands on the drill and off the rock.",
+      "es": "Guantes gruesos de cuero. Te mantienen las manos en el taladro y lejos de la roca."
+    },
+    "display_name": {
+      "en": "Work Gloves",
+      "es": "Guantes de trabajo"
+    }
+  }
+}

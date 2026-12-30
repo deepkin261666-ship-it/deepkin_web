@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_container_operator_remains.json",
+  "strings": {
+    "description": {
+      "en": "What a fallen operator left behind: their backpack with everything in it, and anything else they dropped. Anyone can loot it. It crumbles away after a while.",
+      "es": "Lo que dejó un operador caído: su mochila con todo adentro y cualquier otra cosa que haya tirado. Cualquiera la puede saquear. Al rato se deshace."
+    },
+    "display_name": {
+      "en": "Operator Remains",
+      "es": "Restos de operador"
+    }
+  }
+}

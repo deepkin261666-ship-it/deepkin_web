@@ -1,0 +1,57 @@
+{
+  "source": "data/entities/npcs/npc_burrowborn_red_mandible.json",
+  "strings": {
+    "abilities/lunge/name": {
+      "en": "Skitter Lunge",
+      "es": "Estocada rastrera"
+    },
+    "abilities/pincer/name": {
+      "en": "Pincer",
+      "es": "Pinza"
+    },
+    "display_name": {
+      "en": "Red Mandible",
+      "es": "Mandíbula Roja"
+    },
+    "habitat": {
+      "en": "The Shallows' south bay and the dark end of the Deep Survey's first chamber",
+      "es": "La bahía sur de las Shallows y el extremo oscuro de la primera cámara de la Prospección Profunda"
+    },
+    "lore": {
+      "en": "PROVISIONAL. A Burrowborn hunter with a rust-red carapace and a pair of pincers that close like a rock drill's jaws. It strikes, backs off and comes in again.",
+      "es": "PROVISIONAL. Un cazador Burrowborn de caparazón rojo óxido y un par de pinzas que cierran como las mordazas de una perforadora. Golpea, retrocede y vuelve a entrar."
+    },
+    "rules/0": {
+      "en": "Its pincers open before they close: when the red arc lights up in front of it, step aside.",
+      "es": "Las pinzas se abren antes de cerrarse: cuando se ilumina el arco rojo adelante, correte."
+    },
+    "rules/1": {
+      "en": "From a few metres away it lunges along a red lane, then skitters back to strike again.",
+      "es": "A pocos metros se lanza por un carril rojo, y después corretea para atrás para volver a golpear."
+    },
+    "rules/2": {
+      "en": "It guards its corner of the cave and gives up past it.",
+      "es": "Defiende su rincón de la cueva y más allá se rinde."
+    },
+    "species": {
+      "en": "Red Mandible",
+      "es": "Mandíbula Roja"
+    },
+    "verbs/0": {
+      "en": "STALK",
+      "es": "ACOSO"
+    },
+    "verbs/1": {
+      "en": "PINCER",
+      "es": "PINZA"
+    },
+    "verbs/2": {
+      "en": "LUNGE",
+      "es": "ESTOCADA"
+    },
+    "verbs/3": {
+      "en": "BACK OFF",
+      "es": "RETROCESO"
+    }
+  }
+}

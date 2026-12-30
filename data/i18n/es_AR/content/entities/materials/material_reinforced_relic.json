@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/materials/material_reinforced_relic.json",
+  "strings": {
+    "display_name": {
+      "en": "Reinforced Relic Material",
+      "es": "Material de reliquia reforzado"
+    }
+  }
+}

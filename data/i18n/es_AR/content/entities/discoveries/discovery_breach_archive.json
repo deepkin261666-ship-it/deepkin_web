@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/discoveries/discovery_breach_archive.json",
+  "strings": {
+    "display_name": {
+      "en": "Excavation Survey Archive",
+      "es": "Archivo de relevamiento de la excavación"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "source": "data/entities/npcs/npc_bloom_cap_crawler.json",
+  "strings": {
+    "abilities/leap/name": {
+      "en": "Spore Leap",
+      "es": "Salto de esporas"
+    },
+    "display_name": {
+      "en": "Cap Crawler",
+      "es": "Reptador de sombrero"
+    },
+    "habitat": {
+      "en": "The Fungal Depths: the Glowcap Hollow, in clusters under the giant caps",
+      "es": "Las Fungal Depths: el Glowcap Hollow, en grupos bajo los sombreros gigantes"
+    },
+    "lore": {
+      "en": "PROVISIONAL. A crawler the Bloom grew a cap on. It feels the threads under the floor: when one is hurt, all of them know where.",
+      "es": "PROVISIONAL. Un reptador al que el Bloom le hizo crecer un sombrero. Siente los hilos bajo el piso: cuando lastiman a uno, todos saben dónde."
+    },
+    "rules/0": {
+      "en": "Never alone: hit one and every Cap Crawler within 12 m comes for you. Pull from the edge of a cluster.",
+      "es": "Nunca anda solo: le pegás a uno y todos los Reptadores de sombrero a 12 m vienen por vos. Sacalos desde el borde del grupo."
+    },
+    "rules/1": {
+      "en": "From a few metres it crouches and leaps along a short red lane: step aside.",
+      "es": "A pocos metros se agacha y salta por un carril rojo corto: correte."
+    },
+    "rules/2": {
+      "en": "Badly hurt ones scuttle back under the caps, then return.",
+      "es": "Los muy lastimados se escabullen bajo los sombreros y después vuelven."
+    },
+    "species": {
+      "en": "Cap Crawler",
+      "es": "Reptador de sombrero"
+    },
+    "verbs/0": {
+      "en": "SWARM",
+      "es": "ENJAMBRE"
+    },
+    "verbs/1": {
+      "en": "CALL",
+      "es": "LLAMADO"
+    },
+    "verbs/2": {
+      "en": "LEAP",
+      "es": "SALTO"
+    },
+    "verbs/3": {
+      "en": "FLEE",
+      "es": "HUIDA"
+    }
+  }
+}

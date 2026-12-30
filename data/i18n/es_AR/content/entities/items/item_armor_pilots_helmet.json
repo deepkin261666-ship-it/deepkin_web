@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_pilots_helmet.json",
+  "strings": {
+    "description": {
+      "en": "A sealed flight helmet with a tinted visor and a hose-fed mask, older than the Frontier. The Warlord kept it in his strongbox; nobody in the hideout ever flew. Tier II.",
+      "es": "Un casco de vuelo sellado, con visor polarizado y máscara alimentada por manguera, más viejo que la Frontera. El Warlord lo guardaba en su caja fuerte; en la guarida nadie voló nunca. Tier II."
+    },
+    "display_name": {
+      "en": "Pilot's Helmet",
+      "es": "Casco de piloto"
+    }
+  }
+}

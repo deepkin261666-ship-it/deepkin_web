@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_ammunition_virulent_cartridge.json",
+  "strings": {
+    "description": {
+      "en": "A concentrated spore strain for Spore Projectors: a harder poison that lasts longer. Rarer than spore cartridges.",
+      "es": "Una cepa concentrada de esporas para Proyectores de esporas: un veneno más fuerte que dura más. Más raro que los cartuchos de esporas."
+    },
+    "display_name": {
+      "en": "Virulent Cartridge",
+      "es": "Cartucho virulento"
+    }
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "source": "data/loot/weapon_mods.json",
+  "strings": {
+    "mods/mod.bleed/label": {
+      "en": "Bleed",
+      "es": "Sangrado"
+    },
+    "mods/mod.bleed/prefix": {
+      "en": "Serrated",
+      "es": "Dentado"
+    },
+    "mods/mod.bleed/suffix": {
+      "en": "of Bleeding",
+      "es": "de sangrado"
+    },
+    "mods/mod.breaching/label": {
+      "en": "Breaching",
+      "es": "Perforante"
+    },
+    "mods/mod.breaching/prefix": {
+      "en": "Breaching",
+      "es": "Perforante"
+    },
+    "mods/mod.breaching/suffix": {
+      "en": "of Breaching",
+      "es": "de perforación"
+    },
+    "mods/mod.damage/label": {
+      "en": "Damage",
+      "es": "Daño"
+    },
+    "mods/mod.damage/prefix": {
+      "en": "Honed",
+      "es": "Afilado"
+    },
+    "mods/mod.damage/suffix": {
+      "en": "of Force",
+      "es": "de fuerza"
+    },
+    "mods/mod.efficient/label": {
+      "en": "Efficient",
+      "es": "Eficiente"
+    },
+    "mods/mod.efficient/prefix": {
+      "en": "Efficient",
+      "es": "Eficiente"
+    },
+    "mods/mod.efficient/suffix": {
+      "en": "of Thrift",
+      "es": "de ahorro"
+    },
+    "mods/mod.frugal/label": {
+      "en": "Frugal",
+      "es": "Frugal"
+    },
+    "mods/mod.frugal/prefix": {
+      "en": "Frugal",
+      "es": "Frugal"
+    },
+    "mods/mod.frugal/suffix": {
+      "en": "of Plenty",
+      "es": "de abundancia"
+    },
+    "mods/mod.light/label": {
+      "en": "Light",
+      "es": "Liviano"
+    },
+    "mods/mod.light/prefix": {
+      "en": "Light-frame",
+      "es": "Liviano"
+    },
+    "mods/mod.light/suffix": {
+      "en": "of Lightness",
+      "es": "de liviandad"
+    },
+    "mods/mod.reach/label": {
+      "en": "Reach",
+      "es": "Alcance"
+    },
+    "mods/mod.reach/prefix": {
+      "en": "Long",
+      "es": "Largo"
+    },
+    "mods/mod.reach/suffix": {
+      "en": "of Reach",
+      "es": "de alcance"
+    },
+    "mods/mod.speed/label": {
+      "en": "Speed",
+      "es": "Velocidad"
+    },
+    "mods/mod.speed/prefix": {
+      "en": "Tuned",
+      "es": "Ajustado"
+    },
+    "mods/mod.speed/suffix": {
+      "en": "of Haste",
+      "es": "de presteza"
+    },
+    "mods/mod.staggering/label": {
+      "en": "Stagger",
+      "es": "Tambaleo"
+    },
+    "mods/mod.staggering/prefix": {
+      "en": "Heavy",
+      "es": "Pesado"
+    },
+    "mods/mod.staggering/suffix": {
+      "en": "of Stagger",
+      "es": "de tambaleo"
+    },
+    "mods/mod.virulent/label": {
+      "en": "Virulent",
+      "es": "Virulento"
+    },
+    "mods/mod.virulent/prefix": {
+      "en": "Virulent",
+      "es": "Virulento"
+    },
+    "mods/mod.virulent/suffix": {
+      "en": "of Blight",
+      "es": "de plaga"
+    }
+  }
+}

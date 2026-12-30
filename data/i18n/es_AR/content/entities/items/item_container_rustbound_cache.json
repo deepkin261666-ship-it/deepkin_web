@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_container_rustbound_cache.json",
+  "strings": {
+    "description": {
+      "en": "The Chopper's locker in the Switchyard: whatever the foreman machine kept. Each operator can empty it once; after that it is just a box.",
+      "es": "El casillero del Chopper en el Switchyard: lo que sea que guardaba la máquina capataz. Cada operador lo puede vaciar una vez; después es solo una caja."
+    },
+    "display_name": {
+      "en": "Switchyard Cache",
+      "es": "Alijo del Switchyard"
+    }
+  }
+}

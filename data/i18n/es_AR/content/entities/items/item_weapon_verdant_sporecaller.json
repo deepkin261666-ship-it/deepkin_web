@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_verdant_sporecaller.json",
+  "strings": {
+    "description": {
+      "en": "A one-handed biological projector for controlled close-area pressure. Loads spore cartridges, not rounds: every hit leaves the target poisoned.",
+      "es": "Un proyector biológico de una mano para presión controlada en área cercana. Carga cartuchos de esporas, no balas: cada golpe deja al objetivo envenenado."
+    },
+    "display_name": {
+      "en": "Spore Projector",
+      "es": "Proyector de esporas"
+    }
+  }
+}

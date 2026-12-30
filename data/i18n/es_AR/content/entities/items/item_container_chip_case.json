@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_container_chip_case.json",
+  "strings": {
+    "description": {
+      "en": "A flat VDI case with four power chips under foam. The company pays for one: take one and the case locks for you.",
+      "es": "Un estuche plano de VDI con cuatro chips de poder bajo goma espuma. La Compañía te paga uno: agarrá uno y el estuche se te traba."
+    },
+    "display_name": {
+      "en": "Chip Case",
+      "es": "Estuche de chips"
+    }
+  }
+}

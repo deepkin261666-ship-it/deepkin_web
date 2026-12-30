@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_shield_breach_wall.json",
+  "strings": {
+    "description": {
+      "en": "A full-height riot shield. The heaviest cover an operator can carry: off hand only, and it slows you.",
+      "es": "Un escudo antidisturbios de cuerpo entero. La cobertura más pesada que puede cargar un operador: solo en la mano secundaria, y te hace más lento."
+    },
+    "display_name": {
+      "en": "Breach Wall",
+      "es": "Muro de brecha"
+    }
+  }
+}

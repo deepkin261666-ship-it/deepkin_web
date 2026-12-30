@@ -1,0 +1,57 @@
+{
+  "source": "data/entities/npcs/npc_rustbound_picket_walker.json",
+  "strings": {
+    "abilities/long_shot/name": {
+      "en": "Long Shot",
+      "es": "Tiro largo"
+    },
+    "abilities/stomp/name": {
+      "en": "Stomp",
+      "es": "Pisotón"
+    },
+    "display_name": {
+      "en": "Picket Walker",
+      "es": "Caminante de guardia"
+    },
+    "habitat": {
+      "en": "The Underworks under Excavation C-3: Bore Foot (-2), the cage's old terminus",
+      "es": "Las Underworks bajo Excavation C-3: el Pie del Pozo (-2), la vieja terminal de la jaula"
+    },
+    "lore": {
+      "en": "PROVISIONAL. VDI posted Picket Walkers at the bore's chokepoints when the strikes started: reverse-kneed sentries with a rifle arm, told to hold the line and fire on anything that crossed it. Nobody ever stood them down. They plant their feet where they were posted, and the line is wherever you are.",
+      "es": "PROVISIONAL. VDI puso Caminantes de guardia en los cuellos de botella del pozo cuando empezaron las huelgas: centinelas de rodillas invertidas con un brazo-rifle, con orden de sostener la línea y tirarle a lo que la cruzara. Nadie les dio la orden de retirarse. Clavan los pies donde los apostaron, y la línea es donde estés vos."
+    },
+    "rules/0": {
+      "en": "It never leaves its post: it turns to aim, but it does not walk.",
+      "es": "Nunca deja su puesto: gira para apuntar, pero no camina."
+    },
+    "rules/1": {
+      "en": "A long line runs out from its rifle and fills for almost two seconds before the shot: step off it, or put a wall between you.",
+      "es": "Una línea larga sale de su rifle y se llena durante casi dos segundos antes del tiro: salite, o poné una pared en el medio."
+    },
+    "rules/2": {
+      "en": "Get under it and it stomps: a red ring fills all around its feet. Step out, then come back in.",
+      "es": "Metete debajo y pisotea: se llena un anillo rojo alrededor de sus pies. Salite y después volvé a entrar."
+    },
+    "species": {
+      "en": "Picket Walker",
+      "es": "Caminante de guardia"
+    },
+    "verbs/0": {
+      "en": "HOLD",
+      "es": "AGUANTE"
+    },
+    "verbs/1": {
+      "en": "AIM",
+      "es": "PUNTERÍA"
+    },
+    "verbs/2": {
+      "en": "SNIPE",
+      "es": "TIRO CERTERO"
+    },
+    "verbs/3": {
+      "en": "STOMP",
+      "es": "PISOTÓN"
+    }
+  }
+}

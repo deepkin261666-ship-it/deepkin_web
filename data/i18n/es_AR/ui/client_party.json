@@ -1,0 +1,33 @@
+{
+  "strings": {
+    "IN YOUR PARTY": "EN TU GRUPO",
+    "LEADER ONLY": "SOLO EL LÍDER",
+    "PARTY FULL": "GRUPO LLENO",
+    "Stopped following.": "Dejaste de seguir.",
+    "Following %s. Move to stop.": "Siguiendo a %s. Movete para cortar.",
+    "Invite sent to %s.": "Invitación enviada a %s.",
+    "Lost sight of %s.": "Perdiste de vista a %s.",
+    "%s invites you to their party.": "%s te invita a su grupo.",
+    "You joined %s's party.": "Te sumaste al grupo de %s.",
+    "%s joined the party.": "%s se sumó al grupo.",
+    "You left the party.": "Saliste del grupo.",
+    "%s left the party.": "%s salió del grupo.",
+    "%s removed you from the party.": "%s te sacó del grupo.",
+    "You lead the party now.": "Ahora liderás el grupo.",
+    "%s leads the party now.": "Ahora %s lidera el grupo.",
+    "The party disbanded.": "El grupo se disolvió.",
+    "%s declined your invite.": "%s rechazó tu invitación.",
+    "The invite between you and %s lapsed.": "La invitación entre vos y %s venció.",
+    "That operator is not here.": "Ese operador no está acá.",
+    "Not yourself.": "A vos mismo no.",
+    "Too far to invite.": "Muy lejos para invitarlo.",
+    "Already in a party.": "Ya está en un grupo.",
+    "Only the party leader can do that.": "Eso lo puede hacer solo el líder del grupo.",
+    "The party is at the server's limit (%d).": "El grupo llegó al límite del servidor (%d).",
+    "That invite is no longer open.": "Esa invitación ya no está abierta.",
+    "You are not in a party.": "No estás en un grupo.",
+    "Not a member of your party.": "No es miembro de tu grupo.",
+    "Party request refused.": "Pedido de grupo rechazado.",
+    "Lost sight of the operator you followed.": "Perdiste de vista al operador que seguías."
+  }
+}

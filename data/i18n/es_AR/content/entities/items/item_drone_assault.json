@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_drone_assault.json",
+  "strings": {
+    "description": {
+      "en": "A quad with a short carbine slung under its frame. Deployed, it flies beside you for up to 45 seconds and fires at whatever you are fighting, loading Field or Hardened rounds from your cargo (24 a flight at most) and drawing 0.6 energy a second from your worn cell. Needs Tech 3. Elites and bosses shrug off most of its fire. Relay Nine stock; Rask sells it in Dustline.",
+      "es": "Un cuadricóptero con una carabina corta colgada bajo el armazón. Desplegado, vuela a tu lado hasta 45 segundos y le tira a lo que sea que estés peleando; carga balas de campaña o endurecidas de tu carga (24 por vuelo como máximo) y consume 0.6 de energía por segundo de la celda que llevás puesta. Requiere Tecnología 3. Los élites y los jefes se bancan casi todos sus tiros. Mercadería de Relay Nine; Rask lo vende en Dustline."
+    },
+    "display_name": {
+      "en": "Kestrel Assault Drone",
+      "es": "Dron de asalto Cernícalo"
+    }
+  }
+}

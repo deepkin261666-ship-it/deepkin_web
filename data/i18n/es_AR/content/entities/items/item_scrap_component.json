@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_scrap_component.json",
+  "strings": {
+    "description": {
+      "en": "Salvaged machine parts: a worn gear and its fittings. Every creature you kill drops one, and traders buy them.",
+      "es": "Piezas de máquina rescatadas: un engranaje gastado y sus accesorios. Toda criatura que matás suelta uno, y los comerciantes los compran."
+    },
+    "display_name": {
+      "en": "Scrap Component",
+      "es": "Componente de chatarra"
+    }
+  }
+}

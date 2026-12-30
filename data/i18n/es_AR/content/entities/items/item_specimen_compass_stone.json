@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_specimen_compass_stone.json",
+  "strings": {
+    "description": {
+      "en": "A perfect magnetite octahedron. Set it on a table and it turns, slowly, to face the same wall. A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+      "es": "Un octaedro perfecto de magnetita. Apoyalo en una mesa y gira, despacio, hasta quedar mirando la misma pared. Un espécimen geológico: queda registrado en tu catálogo cuando lo encontrás; Vesko y Tamsin los compran."
+    },
+    "display_name": {
+      "en": "Compass Stone",
+      "es": "Piedra brújula"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "strings": {
+    "INVITE TO PARTY BY NAME": "INVITAR AL GRUPO POR NOMBRE",
+    "NOT A VALID NAME": "NOMBRE NO VÁLIDO",
+    "[ENTER] INVITE   ·   TAP OUTSIDE TO CLOSE": "[ENTER] INVITAR   ·   TOCÁ AFUERA PARA CERRAR",
+    "[ENTER] INVITE   [ESC] CLOSE": "[ENTER] INVITAR   [ESC] CERRAR"
+  },
+  "ignore": [
+    "Consolas",
+    "Courier New",
+    "DejaVu Sans Mono",
+    "Liberation Mono",
+    "Menlo",
+    "SF Mono"
+  ]
+}

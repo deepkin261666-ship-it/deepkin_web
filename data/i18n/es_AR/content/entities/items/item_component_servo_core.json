@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_component_servo_core.json",
+  "strings": {
+    "description": {
+      "en": "The sealed drive unit out of a Rustbound machine: motor, controller and a radio that is still listening. Salvagers pay for them; nobody admits what they are rebuilt into.",
+      "es": "La unidad motriz sellada de una máquina Rustbound: motor, controlador y una radio que sigue escuchando. Los chatarreros pagan por ellos; nadie admite en qué los reconvierten."
+    },
+    "display_name": {
+      "en": "Servo Core",
+      "es": "Núcleo servo"
+    }
+  }
+}

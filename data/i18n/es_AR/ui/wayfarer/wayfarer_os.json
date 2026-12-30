@@ -1,0 +1,13 @@
+{
+  "strings": {
+    "◢ HOME": "◢ INICIO",
+    "░ BAY EMPTY ░": "░ BAHÍA VACÍA ░"
+  },
+  "ignore": [
+    "Mara",
+    "Rook",
+    "VINTAGE DEEP INDUSTRIES",
+    "You",
+    "frame %.2f ms · main GPU %.2f ms · tablet GPU %.2f ms · process %.2f ms"
+  ]
+}

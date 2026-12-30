@@ -1,0 +1,77 @@
+{
+  "source": "data/entities/npcs/npc_rustbound_sluice_maw.json",
+  "strings": {
+    "abilities/sap_spray/name": {
+      "en": "Sap Spray",
+      "es": "Rociada de savia"
+    },
+    "abilities/snap/name": {
+      "en": "Snap",
+      "es": "Tarascón"
+    },
+    "abilities/tendril_lash/name": {
+      "en": "Tendril Lash",
+      "es": "Latigazo de zarcillo"
+    },
+    "abilities/thrash/name": {
+      "en": "Thrash",
+      "es": "Sacudón"
+    },
+    "display_name": {
+      "en": "Sluice Maw",
+      "es": "Fauces de Esclusa"
+    },
+    "habitat": {
+      "en": "The Floodlands: the drowned quay and the south marsh, rooted in the shallows",
+      "es": "Los Floodlands: el muelle ahogado y el pantano del sur, arraigadas en el agua baja"
+    },
+    "lore": {
+      "en": "PROVISIONAL. When the east drowned, VDI's floodworks bolted Sluice Maws along the quays: an intake head on a hydraulic stalk that clamps whatever drifts into the channel - timber, drums, the odd body - and feeds it to the pumps so nothing jams them. The pumps stopped long ago; the maws never got the instruction. Weed and rust grew over the plating, and they still clear the water of anything that moves.",
+      "es": "PROVISIONAL. Cuando se ahogó el este, las obras hidráulicas de VDI atornillaron Fauces de Esclusa a lo largo de los muelles: una boca de toma sobre un tallo hidráulico que atrapa lo que flote en el canal (troncos, tambores, algún cuerpo) y se lo da a las bombas para que nada las trabe. Las bombas pararon hace mucho; las fauces nunca recibieron la orden. Les crecieron yuyos y óxido sobre las placas, y todavía limpian el agua de todo lo que se mueve."
+    },
+    "rules/0": {
+      "en": "It never moves. Past its tendril's reach (about 12 m) it can only watch you.",
+      "es": "Nunca se mueve. Más allá del alcance de su zarcillo (unos 12 m) solo puede mirarte."
+    },
+    "rules/1": {
+      "en": "A blue line along the water is its tendril: it lashes out and snares whoever it catches (45 % speed for 2.5 s). Step off the line.",
+      "es": "Una línea azul sobre el agua es su zarcillo: latiguea y enreda al que agarre (45 % de velocidad durante 2.5 s). Salite de la línea."
+    },
+    "rules/2": {
+      "en": "Close in front, its jaws gape over a red arc: step to its side before they snap shut.",
+      "es": "De cerca y de frente, abre las fauces sobre un arco rojo: andá a su costado antes de que se cierren de golpe."
+    },
+    "rules/3": {
+      "en": "A green fan: it spits sap from its throat (acid; Resistance helps).",
+      "es": "Un abanico verde: escupe savia desde la garganta (ácido; la Resistencia ayuda)."
+    },
+    "rules/4": {
+      "en": "Hug its stalk and it thrashes: a red ring fills all around it. Step out.",
+      "es": "Pegate al tallo y se sacude: se llena un anillo rojo alrededor. Salite."
+    },
+    "species": {
+      "en": "Sluice Maw",
+      "es": "Fauces de Esclusa"
+    },
+    "verbs/0": {
+      "en": "ROOT",
+      "es": "ARRAIGO"
+    },
+    "verbs/1": {
+      "en": "LASH",
+      "es": "LATIGAZO"
+    },
+    "verbs/2": {
+      "en": "SNAP",
+      "es": "TARASCÓN"
+    },
+    "verbs/3": {
+      "en": "SPRAY",
+      "es": "ROCIADA"
+    },
+    "verbs/4": {
+      "en": "THRASH",
+      "es": "SACUDÓN"
+    }
+  }
+}

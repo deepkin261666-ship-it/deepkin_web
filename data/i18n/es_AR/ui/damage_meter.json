@@ -1,0 +1,11 @@
+{
+  "strings": {
+    "BLEED": "SANGRADO",
+    "LONG SHOT": "TIRO LARGO",
+    "OVERLOAD": "SOBRECARGA",
+    "EXECUTE": "REMATE",
+    "HEAVY": "PESADO",
+    "WEAPON": "ARMA",
+    "POISON": "VENENO"
+  }
+}

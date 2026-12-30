@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_black_visor_helmet.json",
+  "strings": {
+    "description": {
+      "en": "Sealed black shell with a mirrored visor. Castoff Vanguards wear them; some come off.",
+      "es": "Carcasa negra sellada con visor espejado. Los usan los Vanguard de los Castoffs; a veces se les salen."
+    },
+    "display_name": {
+      "en": "Black Visor Helmet",
+      "es": "Casco de visor negro"
+    }
+  }
+}

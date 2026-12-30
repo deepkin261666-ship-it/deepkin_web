@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/materials/material_ore_hematite.json",
+  "strings": {
+    "display_name": {
+      "en": "Hematite Vein",
+      "es": "Veta de hematita"
+    }
+  }
+}

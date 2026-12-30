@@ -1,0 +1,165 @@
+{
+  "source": "data/dialog/dustline_camp.json",
+  "strings": {
+    "speakers/npc.dustline_camp_driver/lines/0": {
+      "en": "The bus runs on whatever burns. Last week that was a chair.",
+      "es": "El bondi anda con lo que se queme. La semana pasada fue una silla."
+    },
+    "speakers/npc.dustline_camp_driver/lines/1": {
+      "en": "Mama says we leave when the price of fuel drops. Mama has said that for a month.",
+      "es": "La vieja dice que nos vamos cuando baje la nafta. Hace un mes que dice lo mismo."
+    },
+    "speakers/npc.dustline_camp_driver/lines/2": {
+      "en": "Don't park near the laundry. Ilka throws rocks, and she doesn't miss.",
+      "es": "No estaciones cerca de la ropa tendida. Ilka tira piedras y no le erra nunca."
+    },
+    "speakers/npc.dustline_camp_driver/lines/3": {
+      "en": "The road east floods every spring. We wait it out here, where the dust at least stays dry.",
+      "es": "La ruta del este se inunda cada primavera. Esperamos acá, donde por lo menos el polvo está seco."
+    },
+    "speakers/npc.dustline_camp_driver/name": {
+      "en": "TOMAS  ·  CARAVAN FAMILY",
+      "es": "TOMAS  ·  FAMILIA DE CARAVANA"
+    },
+    "speakers/npc.dustline_camp_guard_road/lines/0": {
+      "en": "The Exchange guards the gate. We guard the people the gate won't let in.",
+      "es": "La Exchange cuida el portón. Nosotros cuidamos a los que el portón no deja pasar."
+    },
+    "speakers/npc.dustline_camp_guard_road/lines/1": {
+      "en": "Keep the road clear. Caravans don't brake for tents.",
+      "es": "Dejá la ruta libre. Las caravanas no frenan por una carpa."
+    },
+    "speakers/npc.dustline_camp_guard_road/lines/2": {
+      "en": "Raiders come to the camp first. Easier pickings than the wall. That's why I'm here.",
+      "es": "Los saqueadores vienen primero al campamento. Es más fácil que la muralla. Por eso estoy acá."
+    },
+    "speakers/npc.dustline_camp_guard_road/lines/3": {
+      "en": "Nobody pays me. The families feed me. Fair trade, by Dustline standards.",
+      "es": "Nadie me paga. Las familias me dan de comer. Un trato justo, para lo que es Dustline."
+    },
+    "speakers/npc.dustline_camp_guard_road/name": {
+      "en": "BRENN  ·  CAMP GUARD",
+      "es": "BRENN  ·  GUARDIA DEL CAMPAMENTO"
+    },
+    "speakers/npc.dustline_camp_guard_west/lines/0": {
+      "en": "The west tents are the quiet ones. Keep them that way.",
+      "es": "Las carpas del oeste son las tranquilas. Que sigan así."
+    },
+    "speakers/npc.dustline_camp_guard_west/lines/1": {
+      "en": "That wall has eyes. They watch us more than they watch the desert.",
+      "es": "Esa muralla tiene ojos. Nos miran más a nosotros que al desierto."
+    },
+    "speakers/npc.dustline_camp_guard_west/lines/2": {
+      "en": "Fires out by midnight. Smoke brings questions from the tower.",
+      "es": "Los fuegos se apagan a la medianoche. El humo trae preguntas desde la torre."
+    },
+    "speakers/npc.dustline_camp_guard_west/lines/3": {
+      "en": "If something comes over the dunes, run for the gate. They'll open it. Eventually.",
+      "es": "Si algo aparece por las dunas, corré al portón. Te van a abrir. En algún momento."
+    },
+    "speakers/npc.dustline_camp_guard_west/name": {
+      "en": "SAL  ·  CAMP GUARD",
+      "es": "SAL  ·  GUARDIA DEL CAMPAMENTO"
+    },
+    "speakers/npc.dustline_camp_laundress/lines/0": {
+      "en": "Wash it, hang it, it's brown again by noon. That's Dustline for you.",
+      "es": "La lavás, la colgás, y al mediodía ya está marrón de nuevo. Así es Dustline."
+    },
+    "speakers/npc.dustline_camp_laundress/lines/1": {
+      "en": "My brother thinks the guards at the gate are friendly. My brother is new.",
+      "es": "Mi hermano cree que los guardias del portón son buena gente. Mi hermano es nuevo."
+    },
+    "speakers/npc.dustline_camp_laundress/lines/2": {
+      "en": "If you're going inside, buy the water at the market. Ours is for washing. Mostly.",
+      "es": "Si vas a entrar, comprá el agua en el mercado. La nuestra es para lavar. Más o menos."
+    },
+    "speakers/npc.dustline_camp_laundress/lines/3": {
+      "en": "Every caravan that comes back is a little shorter than the one that left. You learn to count wheels.",
+      "es": "Cada caravana que vuelve viene un poco más corta que la que salió. Aprendés a contar ruedas."
+    },
+    "speakers/npc.dustline_camp_laundress/name": {
+      "en": "ILKA  ·  CARAVAN FAMILY",
+      "es": "ILKA  ·  FAMILIA DE CARAVANA"
+    },
+    "speakers/npc.dustline_camp_matriarch/lines/0": {
+      "en": "Inside the walls they tax the air you breathe. Out here you only pay me, and I'm cheaper.",
+      "es": "Adentro de las murallas te cobran hasta el aire que respirás. Acá afuera me pagás a mí nomás, y salgo más barata."
+    },
+    "speakers/npc.dustline_camp_matriarch/lines/1": {
+      "en": "Bring me ore. Hematite, limonite, lodestone — the forges in there buy it from me, not from you.",
+      "es": "Traeme mineral. Hematita, limonita, magnetita: las forjas de adentro me lo compran a mí, no a vos."
+    },
+    "speakers/npc.dustline_camp_matriarch/lines/2": {
+      "en": "Six wheels, four children, one stove. We've crossed the Saltpan eleven times. The Exchange still calls us visitors.",
+      "es": "Seis ruedas, cuatro pibes, una cocina. Cruzamos el Saltpan once veces. La Exchange igual nos dice visitas."
+    },
+    "speakers/npc.dustline_camp_matriarch/lines/3": {
+      "en": "Rounds, yes, I sell rounds. A family on the road sleeps better armed.",
+      "es": "Balas, sí, vendo balas. Una familia en la ruta duerme mejor armada."
+    },
+    "speakers/npc.dustline_camp_matriarch/name": {
+      "en": "MAMA ZURI  ·  CARAVAN FAMILY",
+      "es": "MAMA ZURI  ·  FAMILIA DE CARAVANA"
+    },
+    "speakers/npc.dustline_camp_pilgrim/lines/0": {
+      "en": "I walked from the Outpost. My boots did not. These are someone else's.",
+      "es": "Vine caminando desde el Outpost. Mis botas no. Estas son de otro."
+    },
+    "speakers/npc.dustline_camp_pilgrim/lines/1": {
+      "en": "The deeper you go, the more they pay. The more they pay, the fewer come back to collect.",
+      "es": "Cuanto más bajás, más te pagan. Cuanto más te pagan, menos vuelven a cobrar."
+    },
+    "speakers/npc.dustline_camp_pilgrim/lines/2": {
+      "en": "Sit a while. Nobody out here asks what you're carrying.",
+      "es": "Sentate un rato. Acá afuera nadie te pregunta qué llevás."
+    },
+    "speakers/npc.dustline_camp_pilgrim/lines/3": {
+      "en": "I came to see the city. Turns out the city charges for that too.",
+      "es": "Vine a ver la ciudad. Resulta que eso también lo cobran."
+    },
+    "speakers/npc.dustline_camp_pilgrim/name": {
+      "en": "OSKAR  ·  PILGRIM",
+      "es": "OSKAR  ·  PEREGRINO"
+    },
+    "speakers/npc.dustline_camp_tinker/lines/0": {
+      "en": "Gas cans, servo cores, whatever fell off a convoy. I don't ask where it fell from.",
+      "es": "Bidones, servomotores, lo que se haya caído de un convoy. No pregunto de dónde se cayó."
+    },
+    "speakers/npc.dustline_camp_tinker/lines/1": {
+      "en": "The Row won't let me in with a bench. Out here I don't need their permission, just their customers.",
+      "es": "En el Row no me dejan entrar con el banco de trabajo. Acá afuera no necesito su permiso, nomás a sus clientes."
+    },
+    "speakers/npc.dustline_camp_tinker/lines/2": {
+      "en": "Bring me ferrous samples. I melt them down into things that almost work.",
+      "es": "Traeme muestras ferrosas. Las fundo y hago cosas que casi funcionan."
+    },
+    "speakers/npc.dustline_camp_tinker/lines/3": {
+      "en": "A can costs more here than at the gate pump. The pump is down the road, past the raiders. Your call.",
+      "es": "Un bidón acá sale más caro que en el surtidor del portón. El surtidor queda ruta abajo, pasando a los saqueadores. Vos sabrás."
+    },
+    "speakers/npc.dustline_camp_tinker/name": {
+      "en": "ODO FERRANT  ·  TINKER",
+      "es": "ODO FERRANT  ·  HOJALATERO"
+    },
+    "speakers/npc.dustline_camp_traveller/lines/0": {
+      "en": "Three days waiting for an escort to the Scarp. The fire's warm, the company's cheap.",
+      "es": "Tres días esperando escolta para el Scarp. El fuego calienta y la compañía sale barata."
+    },
+    "speakers/npc.dustline_camp_traveller/lines/1": {
+      "en": "They wanted twenty Metal to sleep inside. I have a blanket and a knife. That's free.",
+      "es": "Querían veinte de Metal para dormir adentro. Tengo una frazada y un cuchillo. Eso es gratis."
+    },
+    "speakers/npc.dustline_camp_traveller/lines/2": {
+      "en": "Someone at the fire swears the Floodlands have church bells. Under the water.",
+      "es": "Uno del fogón jura que en las Floodlands suenan campanas de iglesia. Abajo del agua."
+    },
+    "speakers/npc.dustline_camp_traveller/lines/3": {
+      "en": "If you see a red caravan on the road, tell them Lenka's still here. Or don't. They owe me money.",
+      "es": "Si ves una caravana roja en la ruta, deciles que Lenka sigue acá. O no. Me deben plata."
+    },
+    "speakers/npc.dustline_camp_traveller/name": {
+      "en": "LENKA  ·  TRAVELLER",
+      "es": "LENKA  ·  VIAJERA"
+    }
+  }
+}

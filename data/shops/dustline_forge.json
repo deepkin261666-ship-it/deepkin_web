@@ -1,0 +1,20 @@
+{
+  "comment": "Brack's forge (2026-12-28, docs/design/ITEM_PROGRESSION.md §4.4 and §12): Brack the smith (npc.dustline_smith, Scrapper's Row) forges Tier IV (Deep) weapons, which no shop sells. A forge good costs Metal plus the items in \"cost_items\" per unit (ShopCatalog.cost_items), all taken from the cargo in one record write, or nothing changes (TradeStatus NO_REAGENT names what is missing). Mycel Thread (the Fungal Depths' material) is the Sporecaster's core, the Lumen Rifle's chamber lining, the Warhammer's haft wrap and the Wakizashi's temper; Relic Fragments, Servo Cores and Lumenita are the deep forge materials. Catenary Copper (2026-12-30, the Old Tunnels' Lineworks material, docs/design/OLD_TUNNELS.md) is his Tier III line: one each a run of the Nightwire Knife (its wire), the Press Hammer (haft wire) and the Cinder Projector (coil windings), cheaper in Metal than Fuse's because the player brings the copper. Brack buys back what he forges at 25 % of the Metal and gives a fair price for the two Tier IV weapons he cannot forge (the Bore Greatsword and the Deepwarden Mace, found only). A bank shop like the rest of Dustline. Provisional balance.",
+  "shops": {
+    "npc.dustline_smith": {
+      "bank": true,
+      "goods": [
+        {"item": "item.weapon.mycel_sporecaster", "buy": 1600, "sell": 400, "cost_items": [{"item": "item.material.mycel_thread", "quantity": 12}, {"item": "item.relic_fragment", "quantity": 2}, {"item": "item.mineral.lumenita", "quantity": 3}]},
+        {"item": "item.weapon.lumen_rifle", "buy": 2000, "sell": 500, "cost_items": [{"item": "item.material.mycel_thread", "quantity": 4}, {"item": "item.relic_fragment", "quantity": 3}, {"item": "item.component.servo_core", "quantity": 4}, {"item": "item.mineral.lumenita", "quantity": 4}]},
+        {"item": "item.weapon.furnace_axe", "buy": 1800, "sell": 450, "cost_items": [{"item": "item.relic_fragment", "quantity": 3}, {"item": "item.component.servo_core", "quantity": 3}, {"item": "item.mineral.lumenita", "quantity": 2}]},
+        {"item": "item.weapon.bedrock_warhammer", "buy": 2100, "sell": 525, "cost_items": [{"item": "item.material.mycel_thread", "quantity": 4}, {"item": "item.relic_fragment", "quantity": 3}, {"item": "item.component.servo_core", "quantity": 3}]},
+        {"item": "item.weapon.lumen_wakizashi", "buy": 1700, "sell": 425, "cost_items": [{"item": "item.material.mycel_thread", "quantity": 6}, {"item": "item.relic_fragment", "quantity": 2}, {"item": "item.mineral.lumenita", "quantity": 3}]},
+        {"item": "item.weapon.nightwire_knife", "buy": 650, "sell": 162, "stock": 1, "cost_items": [{"item": "item.material.catenary_copper", "quantity": 6}]},
+        {"item": "item.weapon.press_hammer", "buy": 750, "sell": 187, "stock": 1, "cost_items": [{"item": "item.material.catenary_copper", "quantity": 8}]},
+        {"item": "item.weapon.cinder_projector", "buy": 650, "sell": 162, "stock": 1, "cost_items": [{"item": "item.material.catenary_copper", "quantity": 6}, {"item": "item.component.servo_core", "quantity": 1}]},
+        {"item": "item.weapon.bore_greatsword", "sell": 500},
+        {"item": "item.weapon.deepwarden_mace", "sell": 450}
+      ]
+    }
+  }
+}

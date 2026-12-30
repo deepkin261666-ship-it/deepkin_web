@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_arc_emitter.json",
+  "strings": {
+    "description": {
+      "en": "A coil rifle that throws a bolt from the worn cell. It loads no rounds: every shot draws 1.5 energy, and hits 15% harder while the cell is above half (Overcharge). Tier II (Field): level 8, Tech 10.",
+      "es": "Un rifle de bobina que lanza un rayo desde la celda que llevás puesta. No carga balas: cada disparo consume 1.5 de energía, y pega 15% más fuerte mientras la celda está por encima de la mitad (Sobretensión). Tier II (Campo): nivel 8, Tecnología 10."
+    },
+    "display_name": {
+      "en": "Arc Emitter",
+      "es": "Emisor de arco"
+    }
+  }
+}

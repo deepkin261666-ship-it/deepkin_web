@@ -1,0 +1,161 @@
+{
+  "source": "data/wayfarer/zones.json",
+  "strings": {
+    "zones/zone.c3_bore_foot/note": {
+      "en": "Old terminus of the cage. Drill gallery, long hall, spoil cavern. The walkers hold the back wall.",
+      "es": "Vieja terminal de la jaula. Galería de perforación, salón largo, caverna de escombros. Los walkers sostienen la pared del fondo."
+    },
+    "zones/zone.c3_bore_station/note": {
+      "en": "Bore Cage first stop. Maintenance deck, still worked by its machines. They will ask for a badge.",
+      "es": "Primera parada de la Jaula del Pozo. Cubierta de mantenimiento, todavía trabajada por sus máquinas. Te van a pedir credencial."
+    },
+    "zones/zone.c3_site/note": {
+      "en": "Open-cast spiral. The blue work lights never went out. Nobody pays the grid; the grid stays on.",
+      "es": "Espiral a cielo abierto. Las luces de trabajo azules nunca se apagaron. Nadie paga la red; la red sigue prendida."
+    },
+    "zones/zone.castoff_hideout_f1/note": {
+      "en": "Containers and tarps behind a barricade. Lookouts on the high stacks see you before you see them.",
+      "es": "Contenedores y lonas detrás de una barricada. Los vigías de las pilas altas te ven antes que vos a ellos."
+    },
+    "zones/zone.castoff_hideout_f2/note": {
+      "en": "Workshop and scrap hall. Whatever the Castoffs take ends up on these benches in pieces.",
+      "es": "Taller y galpón de chatarra. Lo que se llevan los Castoffs termina en estos bancos, en pedazos."
+    },
+    "zones/zone.castoff_hideout_f3/note": {
+      "en": "Barracks and a firing line down the long hall. Do not walk the middle.",
+      "es": "Barracas y una línea de tiro a lo largo del salón. No camines por el medio."
+    },
+    "zones/zone.castoff_hideout_f4/note": {
+      "en": "The Warlord's hall. His guard holds the door. He holds the rest.",
+      "es": "La sala del Warlord. Su guardia cuida la puerta. Él cuida el resto."
+    },
+    "zones/zone.dragon_lair/air": {
+      "en": "HOT · SULPHUR",
+      "es": "CALIENTE · AZUFRE"
+    },
+    "zones/zone.dragon_lair/note": {
+      "en": "Galleries of an older people under the basalt. Heat comes up through the floor. The hunters here are not crawlers.",
+      "es": "Galerías de un pueblo más antiguo bajo el basalto. El calor sube por el piso. Los cazadores de acá no son crawlers."
+    },
+    "zones/zone.dustline/note": {
+      "en": "Trading city. Neutral ground, armed gates. The Exchange booths reach 261.6.66 over the ring. This unit cannot.",
+      "es": "Ciudad de comercio. Terreno neutral, puertas armadas. Las cabinas del Exchange llegan a 261.6.66 por el anillo. Esta unidad no puede."
+    },
+    "zones/zone.dustline_warrens/air": {
+      "en": "STALE · DAMP",
+      "es": "VICIADO · HÚMEDO"
+    },
+    "zones/zone.dustline_warrens/note": {
+      "en": "Old Concourse platform. Departure board reads CANCELLED. Market lives on the platform; the Drain past the gate does not pay rent.",
+      "es": "Andén del Old Concourse. El tablero de salidas dice CANCELADO. El mercado vive en el andén; el Drain, pasando la puerta, no paga alquiler."
+    },
+    "zones/zone.excavation_c3/note": {
+      "en": "VDI survey workings. Guards still wear the badge and still follow the last order they got. Seal at the east end.",
+      "es": "Galerías de relevamiento de VDI. Los guardias todavía llevan la credencial y todavía cumplen la última orden que recibieron. Sello en el extremo este."
+    },
+    "zones/zone.excavation_c3_f2/note": {
+      "en": "Basalt. 340 M. The sensor drifts down here and the clock does not care. Keep the cage in sight.",
+      "es": "Basalto. 340 M. El sensor deriva acá abajo y al reloj no le importa. No pierdas de vista la jaula."
+    },
+    "zones/zone.excavation_c3_f3/air": {
+      "en": "STALE · DRY",
+      "es": "VICIADO · SECO"
+    },
+    "zones/zone.excavation_c3_f3/note": {
+      "en": "Cut stone below the rock. Not ours, not VDI's. Survey grid does not fit it.",
+      "es": "Piedra tallada debajo de la roca. No es nuestra, no es de VDI. La grilla de relevamiento no le calza."
+    },
+    "zones/zone.floodlands/note": {
+      "en": "Drowned east. Causeway, sunk church, dead quay. The crane still turns in a strong wind.",
+      "es": "El este ahogado. Calzada, iglesia hundida, muelle muerto. La grúa todavía gira cuando sopla fuerte."
+    },
+    "zones/zone.floodlands_cellar/note": {
+      "en": "Flooded cellar under a gateway. Crawler nest. Something bigger in the back room.",
+      "es": "Sótano inundado bajo un portal. Nido de crawlers. Algo más grande en el cuarto del fondo."
+    },
+    "zones/zone.frontier_road_east/note": {
+      "en": "Long valley, relay pylons, wrecks. Dustline walls at the end. One pump still sells fuel at the gate.",
+      "es": "Valle largo, torres de relé, restos. Los muros de Dustline al final. Un surtidor en la puerta todavía vende nafta."
+    },
+    "zones/zone.fungal_depths/air": {
+      "en": "HUMID · SPORES",
+      "es": "HÚMEDO · ESPORAS"
+    },
+    "zones/zone.fungal_depths/light": {
+      "en": "BIOLUMINESCENT",
+      "es": "BIOLUMINISCENTE"
+    },
+    "zones/zone.fungal_depths/note": {
+      "en": "Mycelium cave under the Sump sinkhole. The light is the fungus; it breathes. Spore count off the scale: keep your filter on and your distance from anything that swells.",
+      "es": "Cueva de micelio bajo la dolina del Sump. La luz es el hongo; respira. Conteo de esporas fuera de escala: dejá el filtro puesto y guardá distancia de todo lo que se hinche."
+    },
+    "zones/zone.haul_level_140/note": {
+      "en": "VDI haul tunnel, 140 M. Pump Station 9 is lit and dry. Everything either side of it is neither.",
+      "es": "Túnel de acarreo de VDI, 140 M. La Estación de Bombeo 9 está iluminada y seca. Lo que hay a los costados, ni una cosa ni la otra."
+    },
+    "zones/zone.old_metro/air": {
+      "en": "STALE · DAMP",
+      "es": "VICIADO · HÚMEDO"
+    },
+    "zones/zone.old_metro/light": {
+      "en": "SIGNAL LAMPS",
+      "es": "LUCES DE SEÑALES"
+    },
+    "zones/zone.old_metro/note": {
+      "en": "Westgate Junction, the old lines' western hub. The trains are gone; the timetable is not. Signals still change for nothing. The Signal Box keeps a lamp lit.",
+      "es": "Westgate Junction, el nudo oeste de las viejas líneas. Los trenes no están; el horario sí. Las señales siguen cambiando para nada. La cabina de señales mantiene un farol prendido."
+    },
+    "zones/zone.outpost/note": {
+      "en": "Settlement. Walls hold. Shaft 3 lift on the east side is the way down; the cage runs when Brannock says it runs.",
+      "es": "Asentamiento. Los muros aguantan. El elevador del Pozo 3, del lado este, es la bajada; la jaula anda cuando Brannock dice que anda."
+    },
+    "zones/zone.robot_hideout_f1/note": {
+      "en": "Under the pump station hatch. Settling tanks, a patrol that still keeps time. Drones in the side bay.",
+      "es": "Bajo la escotilla de la estación de bombeo. Tanques de decantación, una patrulla que todavía cumple horario. Drones en la bahía lateral."
+    },
+    "zones/zone.robot_hideout_f2/note": {
+      "en": "Relay racks the length of the gallery. Turrets, floor spikes. The relays hum on a carrier this unit cannot read.",
+      "es": "Racks de relés a lo largo de toda la galería. Torretas, púas en el piso. Los relés zumban en una portadora que esta unidad no puede leer."
+    },
+    "zones/zone.robot_hideout_f3/note": {
+      "en": "Two conveyor lines, three lanes. Keep moving; the Pelter does not.",
+      "es": "Dos cintas transportadoras, tres carriles. No te quedes quieto; el Pelter sí se queda."
+    },
+    "zones/zone.robot_hideout_f4/note": {
+      "en": "The core and its breakers. The grid drops every thirty seconds. Count it.",
+      "es": "El núcleo y sus disyuntores. La red se cae cada treinta segundos. Contalo."
+    },
+    "zones/zone.salt_pit/note": {
+      "en": "Open-cast pit, rust-red terraces, haul road to the floor. Adit 1 on the floor goes where the salt goes.",
+      "es": "Cantera a cielo abierto, terrazas rojo óxido, camino de acarreo hasta el fondo. El ADIT 1 del fondo va adonde va la sal."
+    },
+    "zones/zone.salt_pit_haul_east/note": {
+      "en": "Loading dock, barracks, bunkers. The haulers never clocked off. They are still on shift.",
+      "es": "Muelle de carga, barracas, búnkeres. Los acarreadores nunca ficharon la salida. Siguen de turno."
+    },
+    "zones/zone.salt_pit_old_workings/note": {
+      "en": "Old salt galleries half under brine. The pools are not empty. Something here keeps talking to itself.",
+      "es": "Viejas galerías de sal medio bajo salmuera. Los charcos no están vacíos. Algo acá sigue hablando solo."
+    },
+    "zones/zone.shallows/note": {
+      "en": "Water finds every crack here. The crawlers nest where it pools; listen before you step into the dark.",
+      "es": "Acá el agua encuentra cada grieta. Los crawlers anidan donde se junta; escuchá antes de meterte en lo oscuro."
+    },
+    "zones/zone.surface_saltpan/note": {
+      "en": "Salt flat on the old road. A convoy died here and the salt kept it. Raiders pick what is left.",
+      "es": "Salar sobre la vieja ruta. Acá murió un convoy y la sal lo conservó. Los saqueadores se llevan lo que queda."
+    },
+    "zones/zone.surface_scarp/note": {
+      "en": "Open sky. Mud cracks and hoodoos. Scavenger camp near the crater; the shaft drops to the Threshold.",
+      "es": "Cielo abierto. Barro agrietado y columnas de roca. Campamento de carroñeros cerca del cráter; el pozo baja al Threshold."
+    },
+    "zones/zone.the_sump/note": {
+      "en": "Drained reservoir gone back to marsh. Peat holds your boots; the standing water holds worse.",
+      "es": "Embalse drenado que volvió a ser pantano. La turba te agarra las botas; el agua estancada guarda cosas peores."
+    },
+    "zones/zone.threshold/note": {
+      "en": "Painted arrows on every wall: somebody wanted the way out found in the dark. Lift west, tunnel east.",
+      "es": "Flechas pintadas en cada pared: alguien quería que la salida se encontrara a oscuras. Elevador al oeste, túnel al este."
+    }
+  }
+}

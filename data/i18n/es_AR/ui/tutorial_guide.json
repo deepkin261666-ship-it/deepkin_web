@@ -1,0 +1,27 @@
+{
+  "strings": {
+    "TAP · LANTERN": "TOCÁ · FAROL",
+    "PRESS T · LANTERN": "APRETÁ T · FAROL",
+    "OPEN YOUR PACK": "ABRÍ LA MOCHILA",
+    "PRESS I · YOUR PACK": "APRETÁ I · MOCHILA",
+    "HOLD TO DRILL": "MANTENÉ PARA PERFORAR",
+    "HOLD F": "MANTENÉ F",
+    "PICK THIS FLOOR": "ELEGÍ ESTE PISO",
+    "TAP %s · UP": "TOCÁ %s · ARRIBA",
+    "PICK %s · UP": "ELEGÍ %s · ARRIBA",
+    "KEY %d": "TECLA %d",
+    "PICK A KEY": "ELEGÍ UNA TECLA",
+    "HOLD IT · KEY %d": "MANTENELO · TECLA %d",
+    "RIGHT-CLICK · KEY %d": "CLIC DERECHO · TECLA %d",
+    "TAP TO SWAP": "TOCÁ PARA CAMBIAR",
+    "PRESS %d": "APRETÁ %d",
+    "TAP GO": "TOCÁ IR",
+    "TAP HERE": "TOCÁ ACÁ",
+    "PRESS G": "APRETÁ G",
+    "OPEN YOUR TABLET": "ABRÍ LA TABLETA",
+    "PRESS M · TABLET": "APRETÁ M · TABLETA",
+    "OPEN MAP": "ABRÍ MAPA",
+    "TAP %s": "TOCÁ %s",
+    "MARK IT": "MARCALO"
+  }
+}

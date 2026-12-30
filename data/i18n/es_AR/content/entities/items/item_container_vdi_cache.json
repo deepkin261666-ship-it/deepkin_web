@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_container_vdi_cache.json",
+  "strings": {
+    "description": {
+      "en": "A Vantage Deep Industries supply locker left on an excavation floor. Deeper floors keep better stock. What's inside is yours alone. (Provisional.)",
+      "es": "Un casillero de suministros de Vantage Deep Industries abandonado en un piso de excavación. Los pisos más hondos guardan mejor mercadería. Lo de adentro es solo tuyo. (Provisional.)"
+    },
+    "display_name": {
+      "en": "VDI Strata Cache",
+      "es": "Alijo de estratos VDI"
+    }
+  }
+}

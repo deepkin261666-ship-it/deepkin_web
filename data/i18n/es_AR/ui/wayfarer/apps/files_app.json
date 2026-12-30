@@ -1,0 +1,8 @@
+{
+  "strings": {
+    "FILE STORE · /USR/OPERATOR": "ARCHIVOS · /USR/OPERATOR",
+    "ESC / ◁ BACK TO THE FILE STORE": "ESC / ◁ VOLVER A LOS ARCHIVOS",
+    "%s  %-14s  STAMP %s": "%s  %-14s  FECHA %s",
+    "STAMP %s": "FECHA %s"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_ammunition_field_round.json",
+  "strings": {
+    "description": {
+      "en": "Standard field round. Firearms and precision weapons fire it; the first ammunition stack in your cargo is the one loaded.",
+      "es": "Bala de campaña estándar. La disparan las armas de fuego y las de precisión; se usa la primera pila de munición que llevás en la carga."
+    },
+    "display_name": {
+      "en": "Field Round",
+      "es": "Bala de campaña"
+    }
+  }
+}

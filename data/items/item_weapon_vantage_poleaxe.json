@@ -1,0 +1,22 @@
+{
+  "id": "item.weapon.vantage_poleaxe",
+  "display_name": "Vantage Poleaxe",
+  "equipment_slot": "primary_weapon",
+  "description": "A Company breaching axe on a long carbon haft, a status lamp under the head. Two-handed, it keeps a crawler at the end of the pole. Tier III (Company): level 15, Blades 20.",
+  "visual_id": "visual.weapon.vantage_poleaxe",
+  "weapon_type": "melee",
+  "weapon_family": "skill.edge",
+  "hands": 2,
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_skills": {
+      "skill.edge": 20
+    }
+  },
+  "properties": {
+    "base_damage": 40,
+    "attack_range": 2.8,
+    "attack_interval": 1.3
+  },
+  "weight": 6.5
+}

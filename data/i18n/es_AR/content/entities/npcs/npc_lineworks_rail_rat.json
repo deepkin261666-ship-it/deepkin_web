@@ -1,0 +1,53 @@
+{
+  "source": "data/entities/npcs/npc_lineworks_rail_rat.json",
+  "strings": {
+    "abilities/gnaw_rush/name": {
+      "en": "Gnaw Rush",
+      "es": "Embestida roedora"
+    },
+    "display_name": {
+      "en": "Rail Rat",
+      "es": "Rata de vía"
+    },
+    "habitat": {
+      "en": "The Old Tunnels: the nests in the Flooded Cutting",
+      "es": "The Old Tunnels: los nidos del Flooded Cutting"
+    },
+    "lore": {
+      "en": "PROVISIONAL. Rats that grew huge on the depot's grease and the cable insulation. The Lineworks never cleared them: they keep the copper bare.",
+      "es": "PROVISIONAL. Ratas que se pusieron enormes con la grasa del depósito y el aislante de los cables. Los Lineworks nunca las sacaron: mantienen el cobre pelado."
+    },
+    "rules/0": {
+      "en": "Hit one and the nest comes: a hurt rat squeals for every rat within 10 m.",
+      "es": "Le pegás a una y viene el nido: una rata herida chilla para todas las ratas a 10 m."
+    },
+    "rules/1": {
+      "en": "At range it rushes along a red lane: step off it.",
+      "es": "A distancia embiste por un carril rojo: salite."
+    },
+    "rules/2": {
+      "en": "Alone they are weak; pull them one nest at a time.",
+      "es": "Solas son débiles; sacalas de a un nido por vez."
+    },
+    "species": {
+      "en": "Rail Rat",
+      "es": "Rata de vía"
+    },
+    "verbs/0": {
+      "en": "SWARM",
+      "es": "ENJAMBRE"
+    },
+    "verbs/1": {
+      "en": "RUSH",
+      "es": "EMBESTIDA"
+    },
+    "verbs/2": {
+      "en": "GNAW",
+      "es": "MORDISQUEO"
+    },
+    "verbs/3": {
+      "en": "CALL",
+      "es": "LLAMADO"
+    }
+  }
+}

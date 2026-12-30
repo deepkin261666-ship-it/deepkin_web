@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_container_document_case.json",
+  "strings": {
+    "description": {
+      "en": "A battered field case left where someone stopped writing. Whatever is inside is yours to take; everyone finds their own copy.",
+      "es": "Un maletín de campo golpeado, abandonado donde alguien dejó de escribir. Lo que haya adentro es tuyo; cada uno encuentra su propia copia."
+    },
+    "display_name": {
+      "en": "Document Case",
+      "es": "Portadocumentos"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_drift_tactical_helmet.json",
+  "strings": {
+    "description": {
+      "en": "A cut-down ballistic helmet with night optics, comms and a cloth cover; insignia removed. Tier IV. Not issued yet.",
+      "es": "Un casco balístico recortado con óptica nocturna, comunicaciones y funda de tela; sin insignias. Tier IV. Todavía no se entrega."
+    },
+    "display_name": {
+      "en": "Tactical Helmet",
+      "es": "Casco táctico"
+    }
+  }
+}

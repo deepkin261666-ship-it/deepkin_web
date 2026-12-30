@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_foundry_scrapblade.json",
+  "strings": {
+    "description": {
+      "en": "A curved one-handed blade hammered out of salvage. Fast cuts, light enough to keep a shield up.",
+      "es": "Una hoja curva de una mano, martillada a partir de rezagos. Cortes rápidos, y lo bastante liviana para mantener un escudo arriba."
+    },
+    "display_name": {
+      "en": "Scrapblade",
+      "es": "Hoja de chatarra"
+    }
+  }
+}

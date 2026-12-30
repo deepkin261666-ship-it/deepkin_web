@@ -1,0 +1,14 @@
+{
+  "strings": {
+    "[LOOK] Nothing there.": "[LOOK] No hay nada ahí.",
+    "Move closer to pick it up (%.1f m).": "Acercate para agarrarlo (%.1f m).",
+    "Walk closer to open it (%.1f m).": "Acercate para abrirlo (%.1f m).",
+    "Move closer to the passage (%.1f m).": "Acercate al paso (%.1f m).",
+    "Move closer to ride it (%.1f m).": "Acercate para subirte (%.1f m).",
+    "Cannot ride that now.": "Ahora no te podés subir.",
+    "[TALK] Move closer to talk to %s (%.1f m).": "[TALK] Acercate para hablar con %s (%.1f m).",
+    "Move closer to use it (%.1f m).": "Acercate para usarlo (%.1f m).",
+    "Computer terminal": "Terminal de computadora",
+    "PASSAGE": "PASO"
+  }
+}

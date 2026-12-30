@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_ore_hematite.json",
+  "strings": {
+    "description": {
+      "en": "Blood-red banded iron ore. Dense, reliable, and the reason the first expeditions went down at all.",
+      "es": "Mineral de hierro bandeado, rojo sangre. Denso, confiable, y la razón por la que las primeras expediciones bajaron."
+    },
+    "display_name": {
+      "en": "Redvein Hematite",
+      "es": "Hematita de veta roja"
+    }
+  }
+}

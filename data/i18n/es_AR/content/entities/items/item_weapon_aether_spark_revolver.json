@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_aether_spark_revolver.json",
+  "strings": {
+    "description": {
+      "en": "A six-chamber sidearm from an Aether workshop. Fires ordinary Field Rounds; the spark is only the name. One-handed, so a shield still fits.",
+      "es": "Un arma corta de seis recámaras, de un taller de Aether. Dispara Balas de campaña comunes; la chispa es solo el nombre. De una mano, así que todavía te entra un escudo."
+    },
+    "display_name": {
+      "en": "Aether Spark Revolver",
+      "es": "Revólver Chispa Aether"
+    }
+  }
+}

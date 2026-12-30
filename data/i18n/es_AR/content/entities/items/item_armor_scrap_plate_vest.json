@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_scrap_plate_vest.json",
+  "strings": {
+    "description": {
+      "en": "Cut steel plates riveted into a carrier vest. Stops a lot; slows you down.",
+      "es": "Chapas de acero cortadas y remachadas en un chaleco portaplacas. Para mucho; te hace más lento."
+    },
+    "display_name": {
+      "en": "Scrap Plate Vest",
+      "es": "Chaleco de chapa de chatarra"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/vehicles/vehicle_motorcycle.json",
+  "strings": {
+    "display_name": {
+      "en": "Motorcycle",
+      "es": "Moto"
+    }
+  }
+}

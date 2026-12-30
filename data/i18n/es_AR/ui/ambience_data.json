@@ -1,0 +1,19 @@
+{
+  "strings": {},
+  "ignore": [
+    "%s has an empty or repeated PA line",
+    "%s has an unknown bed %s",
+    "%s has an unknown layer %s",
+    "%s has an unknown one-shot %s",
+    "%s has unknown motes %s",
+    "%s is not a zone id",
+    "%s needs a PA speaker and at least %d lines",
+    "%s needs a profile",
+    "layer %s needs recorded clips",
+    "mote %s needs a colour and 1-%d particles",
+    "needs \"%s\"",
+    "needs an object",
+    "recorded %s has a bad clip path %s",
+    "recorded %s needs a list of clips"
+  ]
+}

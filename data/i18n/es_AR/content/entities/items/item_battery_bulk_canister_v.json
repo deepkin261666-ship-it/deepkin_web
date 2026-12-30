@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_battery_bulk_canister_v.json",
+  "strings": {
+    "description": {
+      "en": "A heavy twin-core canister: a quarter more reserve than its tier, at three times the weight.",
+      "es": "Un cilindro pesado de doble núcleo: un cuarto más de reserva que su tier, al triple de peso."
+    },
+    "display_name": {
+      "en": "Bulk Canister V",
+      "es": "Cilindro pesado V"
+    }
+  }
+}

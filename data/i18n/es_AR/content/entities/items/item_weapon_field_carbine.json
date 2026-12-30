@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_field_carbine.json",
+  "strings": {
+    "description": {
+      "en": "A belt-fed carbine in hazard yellow, Company surplus. Light rounds, a fast cycle and the range to keep it up. Tier II (Field): level 8, Firearms 10.",
+      "es": "Una carabina alimentada por cinta, amarillo peligro, excedente de la Compañía. Balas livianas, ciclo rápido y el alcance para sostenerlo. Tier II (Campo): nivel 8, Armas de fuego 10."
+    },
+    "display_name": {
+      "en": "Field Carbine",
+      "es": "Carabina de campaña"
+    }
+  }
+}

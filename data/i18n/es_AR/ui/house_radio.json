@@ -1,0 +1,11 @@
+{
+  "strings": {
+    "OLD SET · ROOM RADIO": "APARATO VIEJO · RADIO DEL CUARTO",
+    "PLAYS IN THE ROOM · GRANTS NOTHING": "SUENA EN EL CUARTO · NO DA NADA",
+    "— OFF —": "— APAGADA —",
+    "%d STATIONS ON THIS SET": "%d EMISORAS EN ESTE APARATO"
+  },
+  "ignore": [
+    "%.2f MHZ · FM"
+  ]
+}

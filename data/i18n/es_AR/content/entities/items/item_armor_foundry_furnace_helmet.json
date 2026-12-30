@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_foundry_furnace_helmet.json",
+  "strings": {
+    "description": {
+      "en": "Black pressed-steel helm with a breathing grille, built for the heat at the Foundry's pour floors. Tier III. Not issued yet.",
+      "es": "Casco negro de acero prensado con rejilla para respirar, hecho para el calor de las playas de colada de La Forja. Tier III. Todavía no se entrega."
+    },
+    "display_name": {
+      "en": "Furnace Helm",
+      "es": "Casco de horno"
+    }
+  }
+}

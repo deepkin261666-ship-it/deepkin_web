@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_drift_scout_rifle.json",
+  "strings": {
+    "description": {
+      "en": "A two-handed bullpup rifle for steady, sustained fire at mid range.",
+      "es": "Un rifle bullpup de dos manos para fuego firme y sostenido a media distancia."
+    },
+    "display_name": {
+      "en": "Scout Rifle",
+      "es": "Rifle de explorador"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "strings": {
+    "QUEST LOG": "REGISTRO DE MISIONES",
+    "L or Esc closes  ·  the server keeps the score": "L o Esc cierra  ·  el servidor lleva la cuenta",
+    "COMPLETE": "CUMPLIDA",
+    "AVAILABLE AGAIN IN %s": "DISPONIBLE DE NUEVO EN %s",
+    "AVAILABLE AT %s": "DISPONIBLE CON %s",
+    "%d ACTIVE  ·  %d COMPLETED": "%d ACTIVAS  ·  %d CUMPLIDAS",
+    "ACTIVE": "ACTIVAS",
+    "No quest in progress. Talk to the people in the settlements (E).": "No hay misiones en curso. Hablá con la gente de los asentamientos (E).",
+    "COMPLETED": "CUMPLIDAS",
+    "Nothing finished yet.": "Todavía no terminaste nada.",
+    "STEP %s": "PASO %s"
+  }
+}

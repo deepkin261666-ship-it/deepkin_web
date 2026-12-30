@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_specimen_lumen_heart.json",
+  "strings": {
+    "description": {
+      "en": "A geode lined with Lumenita. It lights its own inside, and only its inside. A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+      "es": "Una geoda forrada de Lumenita. Ilumina su propio interior, y solo su interior. Un espécimen geológico: queda registrado en tu catálogo cuando lo encontrás; Vesko y Tamsin los compran."
+    },
+    "display_name": {
+      "en": "Lumen Heart",
+      "es": "Corazón de lumen"
+    }
+  }
+}

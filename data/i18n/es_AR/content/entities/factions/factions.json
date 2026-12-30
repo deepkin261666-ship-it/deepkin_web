@@ -1,0 +1,305 @@
+{
+  "source": "data/entities/factions/factions.json",
+  "strings": {
+    "factions/faction.architects/communication": {
+      "en": "Unknown.",
+      "es": "Desconocida."
+    },
+    "factions/faction.architects/hierarchy": {
+      "en": "Unknown.",
+      "es": "Desconocida."
+    },
+    "factions/faction.architects/identity": {
+      "en": "Ancient + technological",
+      "es": "Antiguos + tecnológicos"
+    },
+    "factions/faction.architects/name": {
+      "en": "The Architects",
+      "es": "Los Arquitectos"
+    },
+    "factions/faction.architects/territory": {
+      "en": "Pre-human structures deep below.",
+      "es": "Estructuras prehumanas muy abajo."
+    },
+    "factions/faction.architects/traits/1": {
+      "en": "pale energy",
+      "es": "energía pálida"
+    },
+    "factions/faction.architects/traits/2": {
+      "en": "guards structures",
+      "es": "custodian estructuras"
+    },
+    "factions/faction.bloom/communication": {
+      "en": "Spores and the mycelium under the floor: a hurt cap calls the swarm through the threads.",
+      "es": "Esporas y el micelio bajo el piso: un sombrero herido llama al enjambre a través de los hilos."
+    },
+    "factions/faction.bloom/hierarchy": {
+      "en": "Caps and drifters → the taken (Sporebound) → Rootwardens → the Fungal Golem → the Rot Queen (below, planned)",
+      "es": "Sombreros y errantes → los tomados (Esporados) → Guardarraíces → el Gólem Fúngico → la Rot Queen (abajo, planeada)"
+    },
+    "factions/faction.bloom/identity": {
+      "en": "Fungus + host + mycelium network",
+      "es": "Hongo + huésped + red de micelio"
+    },
+    "factions/faction.bloom/name": {
+      "en": "The Bloom",
+      "es": "El Bloom"
+    },
+    "factions/faction.bloom/territory": {
+      "en": "The Fungal Depths under the Sump's north-east sinkhole, 220 m down; it grows toward the Floodlands and Verdant Reach.",
+      "es": "Las Fungal Depths bajo la dolina noreste del Sump, a 220 m; crece hacia los Floodlands y Verdant Reach."
+    },
+    "factions/faction.bloom/traits/0": {
+      "en": "one network, many bodies",
+      "es": "una red, muchos cuerpos"
+    },
+    "factions/faction.bloom/traits/1": {
+      "en": "grows over whatever it kills",
+      "es": "crece sobre lo que mata"
+    },
+    "factions/faction.bloom/traits/2": {
+      "en": "slow to anger, slow to forget",
+      "es": "tarda en enojarse, tarda en olvidar"
+    },
+    "factions/faction.bloom/traits/3": {
+      "en": "poisons and slows rather than bites",
+      "es": "envenena y frena más de lo que muerde"
+    },
+    "factions/faction.burrowborn/communication": {
+      "en": "Vibration through rock: a hurt Burrowborn calls its kind nearby.",
+      "es": "Vibración a través de la roca: un Burrowborn herido llama a los suyos que estén cerca."
+    },
+    "factions/faction.burrowborn/hierarchy": {
+      "en": "Swarm → Brute → Alpha → Deepmaw",
+      "es": "Enjambre → Bruto → Alfa → Deepmaw"
+    },
+    "factions/faction.burrowborn/identity": {
+      "en": "Organic + mineral + subterranean",
+      "es": "Orgánico + mineral + subterráneo"
+    },
+    "factions/faction.burrowborn/name": {
+      "en": "Burrowborn",
+      "es": "Burrowborn"
+    },
+    "factions/faction.burrowborn/territory": {
+      "en": "Nests and tunnels in the Shallows; they rarely chase far from home.",
+      "es": "Nidos y túneles en las Shallows; rara vez persiguen lejos de casa."
+    },
+    "factions/faction.burrowborn/traits/2": {
+      "en": "perceives by vibration and heat",
+      "es": "perciben por vibración y calor"
+    },
+    "factions/faction.burrowborn/traits/3": {
+      "en": "high aggression, low individual intelligence",
+      "es": "agresividad alta, inteligencia individual baja"
+    },
+    "factions/faction.castoffs/communication": {
+      "en": "Shouting across the camp: hit one and the others nearby come running.",
+      "es": "Gritos de punta a punta del campamento: le pegás a uno y los que están cerca vienen corriendo."
+    },
+    "factions/faction.castoffs/hierarchy": {
+      "en": "Scavenger → Lookout / Raider (tier 1) → Gunner (tier 2) → Trooper / Vanguard (tier 3) → the Warlord (hideout boss)",
+      "es": "Carroñero → Vigía / Saqueador (tier 1) → Tirador (tier 2) → Soldado / Vanguardia (tier 3) → el Warlord (jefe del escondite)"
+    },
+    "factions/faction.castoffs/identity": {
+      "en": "Human + desperate",
+      "es": "Humanos + desesperados"
+    },
+    "factions/faction.castoffs/name": {
+      "en": "The Castoffs",
+      "es": "Los Castoffs"
+    },
+    "factions/faction.castoffs/territory": {
+      "en": "Camps and wreck yards outside the Outpost, the old convoy roads and the first open shafts; their hideout is four floors under Frontier Road east. They never go deeper.",
+      "es": "Campamentos y depósitos de chatarra afuera del Outpost, las viejas rutas de los convoyes y los primeros pozos abiertos; su escondite está cuatro pisos bajo Frontier Road este. Nunca bajan más."
+    },
+    "factions/faction.castoffs/traits/1": {
+      "en": "gang up on the lone operator",
+      "es": "patotean al operador solitario"
+    },
+    "factions/faction.castoffs/traits/2": {
+      "en": "shout for each other",
+      "es": "se llaman a los gritos"
+    },
+    "factions/faction.castoffs/traits/3": {
+      "en": "camp scavengers fight without tricks; the hideout crews telegraph every real blow",
+      "es": "los carroñeros de los campamentos pelean sin trucos; las cuadrillas del escondite avisan cada golpe en serio"
+    },
+    "factions/faction.hollow/communication": {
+      "en": "Unknown.",
+      "es": "Desconocida."
+    },
+    "factions/faction.hollow/hierarchy": {
+      "en": "Unknown.",
+      "es": "Desconocida."
+    },
+    "factions/faction.hollow/identity": {
+      "en": "Organic + unnatural",
+      "es": "Orgánico + antinatural"
+    },
+    "factions/faction.hollow/name": {
+      "en": "The Hollow",
+      "es": "The Hollow"
+    },
+    "factions/faction.hollow/territory": {
+      "en": "The deepest regions.",
+      "es": "Las regiones más profundas."
+    },
+    "factions/faction.hollow/traits/1": {
+      "en": "crystalline growth",
+      "es": "crecimiento cristalino"
+    },
+    "factions/faction.hollow/traits/2": {
+      "en": "deeper is worse",
+      "es": "cuanto más hondo, peor"
+    },
+    "factions/faction.lineworks/communication": {
+      "en": "DISPATCH, the old timetable machine at Westgate Junction, sends them out over the signal circuits; the tannoy reads their orders.",
+      "es": "DISPATCH, la vieja máquina de horarios de Westgate Junction, los manda por los circuitos de señales; la megafonía lee sus órdenes."
+    },
+    "factions/faction.lineworks/hierarchy": {
+      "en": "Rail Rats (feral, tolerated) → Lamp Eyes and Linesmen → the Tunnel Weaver (planned) → the Dispatcher (planned)",
+      "es": "Ratas de vía (salvajes, toleradas) → Ojos de farol y Guardalíneas → la Tejedora de Túneles (planeada) → el Despachante (planeado)"
+    },
+    "factions/faction.lineworks/identity": {
+      "en": "Old-world transit maintenance machines (pre-VDI)",
+      "es": "Máquinas de mantenimiento del transporte del viejo mundo (anteriores a VDI)"
+    },
+    "factions/faction.lineworks/name": {
+      "en": "The Lineworks",
+      "es": "Los Lineworks"
+    },
+    "factions/faction.lineworks/territory": {
+      "en": "The Old Tunnels, Westgate Junction, 80 m under the north-west: the Running Tunnels and the Flooded Cutting.",
+      "es": "The Old Tunnels, Westgate Junction, 80 m bajo el noroeste: los Running Tunnels y el Flooded Cutting."
+    },
+    "factions/faction.lineworks/traits/0": {
+      "en": "still running the timetable",
+      "es": "siguen cumpliendo el horario"
+    },
+    "factions/faction.lineworks/traits/1": {
+      "en": "every living thing on the line is an obstruction",
+      "es": "todo lo vivo en la vía es un obstáculo"
+    },
+    "factions/faction.lineworks/traits/2": {
+      "en": "patrol on a beat",
+      "es": "patrullan con ronda fija"
+    },
+    "factions/faction.lineworks/traits/3": {
+      "en": "not VDI: enamel, brass and signal red",
+      "es": "no son de VDI: esmalte, bronce y rojo de señal"
+    },
+    "factions/faction.mutants/communication": {
+      "en": "Squeals and calls within a species: a hurt brood brings the pack.",
+      "es": "Chillidos y llamados dentro de cada especie: una cría herida trae a la manada."
+    },
+    "factions/faction.mutants/hierarchy": {
+      "en": "Brood → Zombine Miner / Ripper / Acid Spitter → Tribal Bug",
+      "es": "Cría → Minero Zombine / Destripador / Escupidor ácido → Bicho tribal"
+    },
+    "factions/faction.mutants/identity": {
+      "en": "Human + animal + whatever came up the shafts (PROVISIONAL)",
+      "es": "Humano + animal + lo que sea que subió por los pozos (PROVISIONAL)"
+    },
+    "factions/faction.mutants/name": {
+      "en": "The Mutants",
+      "es": "Los Mutantes"
+    },
+    "factions/faction.mutants/territory": {
+      "en": "The Saltpan's edges: the north-west hoodoo hollow, the north rim and the south-west flats. They keep off the convoy road.",
+      "es": "Los bordes del Saltpan: la hondonada de columnas de roca del noroeste, el borde norte y los salares del suroeste. No se meten en la ruta de los convoyes."
+    },
+    "factions/faction.mutants/traits/0": {
+      "en": "people and animals changed by what VDI's deepest shafts let out",
+      "es": "gente y animales cambiados por lo que soltaron los pozos más hondos de VDI"
+    },
+    "factions/faction.mutants/traits/1": {
+      "en": "surface at the Saltpan; the salt flats' edges are theirs",
+      "es": "salen a la superficie en el Saltpan; los bordes de los salares son suyos"
+    },
+    "factions/faction.mutants/traits/2": {
+      "en": "stronger than the Castoffs, weaker than the Wyrms",
+      "es": "más fuertes que los Castoffs, más débiles que los Wyrms"
+    },
+    "factions/faction.mutants/traits/3": {
+      "en": "detect from further and follow further than people do",
+      "es": "te detectan desde más lejos y te siguen más lejos que la gente"
+    },
+    "factions/faction.mutants/traits/4": {
+      "en": "telegraph every special blow: a red arc, ring or lane, a green line for acid",
+      "es": "avisan cada golpe especial: un arco, anillo o carril rojo, una línea verde para el ácido"
+    },
+    "factions/faction.rustbound/communication": {
+      "en": "Radio chatter and warning lights; turrets and traps share the floor's power grid.",
+      "es": "Charla de radio y luces de advertencia; las torretas y las trampas comparten la red eléctrica del piso."
+    },
+    "factions/faction.rustbound/hierarchy": {
+      "en": "War Drone → Miner Unit / Sentry Turret / Millennium Bug → Haze Skirmisher / Pelter → Chopper (foreman)",
+      "es": "Dron de guerra → Unidad minera / Torreta centinela / Bug del Milenio → Escaramuzador de bruma / Hondero → Chopper (capataz)"
+    },
+    "factions/faction.rustbound/identity": {
+      "en": "Industrial + decayed: VDI machines still receiving instructions (PROVISIONAL)",
+      "es": "Industriales + decadentes: máquinas de VDI que siguen recibiendo instrucciones (PROVISIONAL)"
+    },
+    "factions/faction.rustbound/name": {
+      "en": "The Rustbound",
+      "es": "Los Rustbound"
+    },
+    "factions/faction.rustbound/territory": {
+      "en": "The Pump Works: a drowned VDI pump station under the Sump, four floors down.",
+      "es": "Las Pump Works: una estación de bombeo de VDI ahogada bajo el Sump, cuatro pisos hacia abajo."
+    },
+    "factions/faction.rustbound/traits/0": {
+      "en": "patrol fixed routes",
+      "es": "patrullan rutas fijas"
+    },
+    "factions/faction.rustbound/traits/1": {
+      "en": "rely on turrets and traps",
+      "es": "dependen de torretas y trampas"
+    },
+    "factions/faction.rustbound/traits/2": {
+      "en": "heavier, slower and harder-hitting than the Castoffs",
+      "es": "más pesados, más lentos y pegan más fuerte que los Castoffs"
+    },
+    "factions/faction.rustbound/traits/3": {
+      "en": "hunt by sensor in the dark",
+      "es": "cazan por sensor en la oscuridad"
+    },
+    "factions/faction.wyrms/communication": {
+      "en": "None observed: each wyrm hunts alone; they gather only around the nest.",
+      "es": "No se observó ninguna: cada wyrm caza solo; se juntan nada más alrededor del nido."
+    },
+    "factions/faction.wyrms/hierarchy": {
+      "en": "Dragon → Greater Dragon (provisional labels)",
+      "es": "Dragón → Gran Dragón (nombres provisionales)"
+    },
+    "factions/faction.wyrms/identity": {
+      "en": "Reptile + fire + deep stone (PROVISIONAL)",
+      "es": "Reptil + fuego + piedra profunda (PROVISIONAL)"
+    },
+    "factions/faction.wyrms/name": {
+      "en": "The Wyrms",
+      "es": "Los Wyrms"
+    },
+    "factions/faction.wyrms/territory": {
+      "en": "The Cinder Deep: ruined galleries of an older people, swallowed by rock, under the cleft off Frontier Road east.",
+      "es": "The Cinder Deep: galerías en ruinas de un pueblo más antiguo, tragadas por la roca, bajo la grieta al costado de Frontier Road este."
+    },
+    "factions/faction.wyrms/traits/0": {
+      "en": "solitary hunters that share one nest",
+      "es": "cazadores solitarios que comparten un mismo nido"
+    },
+    "factions/faction.wyrms/traits/1": {
+      "en": "territorial around the nest, predatory in the galleries",
+      "es": "territoriales alrededor del nido, depredadores en las galerías"
+    },
+    "factions/faction.wyrms/traits/2": {
+      "en": "breathe fire (telegraphed: they rear back first)",
+      "es": "escupen fuego (con aviso: primero se echan para atrás)"
+    },
+    "factions/faction.wyrms/traits/3": {
+      "en": "lick their wounds when left alone",
+      "es": "se lamen las heridas cuando los dejan tranquilos"
+    }
+  }
+}

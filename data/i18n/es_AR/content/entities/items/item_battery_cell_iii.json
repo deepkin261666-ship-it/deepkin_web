@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_battery_cell_iii.json",
+  "strings": {
+    "description": {
+      "en": "A deep-cycle cell rated for long shifts below.",
+      "es": "Una celda de ciclo profundo, preparada para turnos largos allá abajo."
+    },
+    "display_name": {
+      "en": "Battery Cell III",
+      "es": "Celda de batería III"
+    }
+  }
+}

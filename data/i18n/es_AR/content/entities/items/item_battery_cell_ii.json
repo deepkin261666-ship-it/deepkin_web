@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_battery_cell_ii.json",
+  "strings": {
+    "description": {
+      "en": "A denser cell of the Dustline pattern: about a third more reserve than the first.",
+      "es": "Una celda más densa del modelo de Dustline: más o menos un tercio más de reserva que la primera."
+    },
+    "display_name": {
+      "en": "Battery Cell II",
+      "es": "Celda de batería II"
+    }
+  }
+}

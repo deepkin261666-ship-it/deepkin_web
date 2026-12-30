@@ -1,0 +1,41 @@
+{
+  "strings": {
+    "ATTACK": "ATACAR",
+    "DASH": "ESQUIVE",
+    "USE": "USAR",
+    "LIGHT": "LUZ",
+    "EXIT": "SALIR",
+    "BAG": "CARGA",
+    "MAP": "MAPA",
+    "QUEST": "MISIÓN",
+    "MORE": "MÁS",
+    "SKILLS": "HABILIDADES",
+    "PARTY": "GRUPO",
+    "SETUP": "AJUSTES",
+    "DETONATE": "DETONAR",
+    "[COMBAT] Hold ATTACK to aim, drag a little any way to steer, release to fire; slide back to the ring's centre to cancel. Tap an enemy to fire at it.": "[COMBAT] Mantené ATACAR para apuntar, arrastrá un poco para corregir, soltá para disparar; volvé al centro del anillo para cancelar. Tocá un enemigo para dispararle.",
+    "[COMBAT] ATTACK strikes the nearest enemy; tap an enemy to strike it.": "[COMBAT] ATACAR le pega al enemigo más cercano; tocá un enemigo para pegarle a ese.",
+    "AUTO ON": "AUTO SÍ",
+    "RECALL": "LLAMAR",
+    "AUTO · DRAG TO STEER": "AUTO · ARRASTRÁ PARA GIRAR",
+    "MOVE": "MOVER",
+    "NO GAS": "SIN NAFTA",
+    "UNPOWERED": "SIN MOTOR",
+    "CLUB SWING": "COMO GARROTE",
+    "NO AMMO": "SIN MUNICIÓN",
+    "AMMO": "MUNICIÓN",
+    "SHOTS": "TIROS"
+  },
+  "ignore": [
+    "Consolas",
+    "Courier New",
+    "DejaVu Sans Mono",
+    "ESC",
+    "LMB",
+    "Liberation Mono",
+    "Menlo",
+    "RMB",
+    "SF Mono",
+    "SPC"
+  ]
+}

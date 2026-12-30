@@ -1,0 +1,31 @@
+{
+  "strings": {
+    "HOME": "INICIO",
+    "SURROUNDINGS": "ENTORNO",
+    "JOURNAL": "DIARIO",
+    "BESTIARY": "BESTIARIO",
+    "SYSTEM": "SISTEMA",
+    "FILES": "ARCHIVOS",
+    "NO FIX": "SIN POSICIÓN",
+    "%s BACKUP CELL": "%s CELDA DE RESPALDO",
+    "%s CELL LOW %d %%": "%s CELDA BAJA %d %%",
+    "⟟ SEARCHING…": "⟟ BUSCANDO…",
+    "⟟ NO NODE": "⟟ SIN NODO",
+    "RESTART %s": "REINICIO %s",
+    "BACKUP": "RESPALDO",
+    "WORN": "GASTADA",
+    "NO MODULE ░": "SIN MÓDULO ░",
+    "RX-1 · %d LOGGED": "RX-1 · %d REGISTRADAS",
+    "%d ACTIVE": "%d ACTIVAS",
+    "SOLO": "SOLO",
+    "%d / %d NEARBY": "%d / %d CERCA",
+    "INDEXING ░": "INDEXANDO ░",
+    "● %d UNREAD": "● %d SIN LEER",
+    "%d FILES": "%d ARCHIVOS",
+    "SEND · CONTACTS": "ENVIAR · CONTACTOS"
+  },
+  "ignore": [
+    "FW 3.1 · OK",
+    "NET 261.6.66"
+  ]
+}

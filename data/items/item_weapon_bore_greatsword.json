@@ -1,0 +1,22 @@
+{
+  "id": "item.weapon.bore_greatsword",
+  "display_name": "Bore Greatsword",
+  "equipment_slot": "primary_weapon",
+  "description": "A cutting bar from a C-3 bore head, ground to an edge and given a grip. Two-handed, the longest blade reach underground. Tier IV (Deep): level 22, Blades 35.",
+  "visual_id": "visual.weapon.bore_greatsword",
+  "weapon_type": "melee",
+  "weapon_family": "skill.edge",
+  "hands": 2,
+  "gear_tier": 4,
+  "requirements": {
+    "minimum_skills": {
+      "skill.edge": 35
+    }
+  },
+  "properties": {
+    "base_damage": 52,
+    "attack_range": 2.8,
+    "attack_interval": 1.3
+  },
+  "weight": 7.5
+}

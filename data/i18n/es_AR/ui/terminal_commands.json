@@ -1,0 +1,32 @@
+{
+  "strings": {
+    "COMMANDS": "COMANDOS",
+    "  connect             log in to the network": "  connect             entrar a la red",
+    "  connect <address>   open a session on a network node": "  connect <address>   abrir sesión en un nodo de la red",
+    "  menu                back to the menu  [ESC]": "  menu                volver al menú  [ESC]",
+    "  help                this list": "  help                esta lista",
+    "  clear               clear the screen": "  clear               limpiar la pantalla",
+    "  exit                leave the terminal  [ESC]": "  exit                salir de la terminal  [ESC]",
+    "connect: %s: host unreachable": "connect: %s: host inalcanzable",
+    "%s: command not found": "%s: comando no encontrado",
+    "ERR ": "ERR ",
+    "BANK COMMANDS  (amounts in Metal; 1 Lumen Coin = 100, 1 Shard = 10,000)": "COMANDOS DEL BANCO  (montos en Metal; 1 Moneda de lumen = 100, 1 Esquirla = 10,000)",
+    "  balance                     show your balance": "  balance                     ver tu saldo",
+    "  deposit all | deposit <n>   coins from your cargo into the bank": "  deposit all | deposit <n>   monedas de tu carga al banco",
+    "  withdraw all | withdraw <n> coins out, in the largest coins that fit": "  withdraw all | withdraw <n> sacar monedas, en las más grandes que entren",
+    "  transfer <n> to <name>      send Metal to another operator": "  transfer <n> to <name>      mandar Metal a otro operador",
+    "  insert drive                cash a contract drive from your cargo": "  insert drive                cobrar un disco de contrato de tu carga",
+    "  clear                       clear the screen": "  clear                       limpiar la pantalla",
+    "  exit                        back to the menu  [ESC]": "  exit                        volver al menú  [ESC]",
+    "usage: %s all | %s <amount>": "uso: %s all | %s <monto>",
+    "%s: invalid amount '%s'": "%s: monto inválido '%s'",
+    "usage: insert drive": "uso: insert drive",
+    "usage: transfer <amount> to <name>": "uso: transfer <monto> to <nombre>",
+    "transfer: invalid amount '%s'": "transfer: monto inválido '%s'",
+    "transfer: name too long": "transfer: nombre demasiado largo",
+    "%s: unknown bank command (type help)": "%s: comando de banco desconocido (escribí help)"
+  },
+  "ignore": [
+    "connect "
+  ]
+}

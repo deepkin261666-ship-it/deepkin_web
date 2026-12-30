@@ -1,0 +1,26 @@
+{
+  "id": "item.weapon.cinder_projector",
+  "display_name": "Cinder Projector",
+  "equipment_slot": "primary_weapon",
+  "description": "A VDI vent-clearing torch with a ceramic tank, rebuilt to throw a burning arc from the worn cell. It loads no rounds: every shot draws 1.8 energy, and hits 15% harder while the cell is above half (Overcharge). Tier III (Company): level 15, Tech 20.",
+  "visual_id": "visual.weapon.cinder_projector",
+  "weapon_type": "ranged",
+  "weapon_family": "skill.tech",
+  "sound": "arc",
+  "hands": 2,
+  "damage_type": "energy",
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_skills": {
+      "skill.tech": 20
+    }
+  },
+  "properties": {
+    "base_damage": 24,
+    "attack_range": 8.0,
+    "attack_interval": 0.8,
+    "aim_width": 1.2,
+    "energy_per_shot": 1.8
+  },
+  "weight": 4.5
+}

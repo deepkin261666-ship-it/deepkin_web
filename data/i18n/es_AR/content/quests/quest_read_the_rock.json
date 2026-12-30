@@ -1,0 +1,41 @@
+{
+  "source": "data/quests/quest_read_the_rock.json",
+  "strings": {
+    "offer/accept": {
+      "en": "Teach me.",
+      "es": "Enseñame."
+    },
+    "offer/decline": {
+      "en": "Another time.",
+      "es": "En otro momento."
+    },
+    "offer/text": {
+      "en": "You've got rock dust on your boots and none in your head. Everyone down here drills and sells and never looks at what they're holding. Sit at my core bench, split one rock, and tell me what you read in it. Four Metal for the lamp and the chisel, the rock stays yours. Do it properly and there's a geode in it for you.",
+      "es": "Tenés polvo de piedra en las botas y nada en la cabeza. Acá abajo todos perforan y venden y nunca miran lo que tienen en la mano. Sentate en mi mesa de testigos, partí una piedra y decime qué leíste en ella. Cuatro de Metal por la lámpara y el cincel, la piedra sigue siendo tuya. Hacelo bien y te llevás una geoda."
+    },
+    "steps/report/lines": {
+      "en": "Good. You struck with the grain, not against it. Forty years ago I'd have put you on a survey crew. Here, a geode: one in every few dozen ores hides one. Split it on my bench when you want. Anything pretty, I buy. Anything that hums, sell to the Alchemist.",
+      "es": "Bien. Golpeaste con la veta, no contra ella. Hace cuarenta años te mandaba a una cuadrilla de relevamiento. Tomá, una geoda: uno de cada tantas docenas de minerales esconde una. Partila en mi mesa cuando quieras. Lo que sea lindo, te lo compro. Lo que zumbe, vendéselo al Alquimista."
+    },
+    "steps/report/objective": {
+      "en": "Tell Old Tamsin what you read in it",
+      "es": "Contale a la vieja Tamsin qué leíste en ella"
+    },
+    "steps/report/reply": {
+      "en": "It split clean.",
+      "es": "Partió limpio."
+    },
+    "steps/split/lines": {
+      "en": "The steel top by my table. Any ore you drilled, a Ferrous Sample, a geode if you have one. Turn it slow under the lamp. Where two grain lines cross, they wink: strike there. Not my bench at the Assay Office, mind. Mine.",
+      "es": "La tapa de acero al lado de mi mesa. Cualquier mineral que hayas perforado, una Muestra ferrosa, una geoda si tenés. Girala despacio bajo la lámpara. Donde se cruzan dos líneas de veta, guiñan: golpeá ahí. No en mi mesa de la Oficina de Ensayo, ojo. Acá. La mía."
+    },
+    "steps/split/objective": {
+      "en": "Split a rock at Old Tamsin's core bench in Pump Station 9",
+      "es": "Partí una piedra en la mesa de testigos de la vieja Tamsin, en la Estación de Bombeo 9"
+    },
+    "title": {
+      "en": "READ THE ROCK",
+      "es": "LEER LA PIEDRA"
+    }
+  }
+}

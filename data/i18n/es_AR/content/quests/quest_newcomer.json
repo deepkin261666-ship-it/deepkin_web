@@ -1,0 +1,177 @@
+{
+  "source": "data/quests/quest_newcomer.json",
+  "strings": {
+    "offer/accept": {
+      "en": "Ready.",
+      "es": "Listo."
+    },
+    "offer/decline": {
+      "en": "Later.",
+      "es": "Después."
+    },
+    "offer/text": {
+      "en": "Fresh boots, clean hands, nothing on your back. Let's fix that. Kit, a chip, one quick shift below, then you're off to Dustline. Ready?",
+      "es": "Botas nuevas, manos limpias, nada en la espalda. Arreglemos eso. Equipo, un chip, un turno cortito abajo, y después rajás para Dustline. ¿Listo?"
+    },
+    "steps/back/highlight/points/0/label": {
+      "en": "LIFT UP",
+      "es": "ELEVADOR ARRIBA"
+    },
+    "steps/back/lines": {
+      "en": "You came back up. Most do, the first time. Give that here: first ore goes on my wall, every one of them. Here's your pay, and my old lantern tag. Kept me lucky thirty years. And this: your map tablet. It has a GPS. Let's set it.",
+      "es": "Volviste arriba. La mayoría vuelve, la primera vez. Dame eso: el primer mineral va a mi pared, el de todos. Acá tenés tu paga, y mi vieja chapa de farol. Me tuvo con suerte treinta años. Y esto: tu tablet de mapa. Tiene GPS. Vamos a configurarlo."
+    },
+    "steps/back/objective": {
+      "en": "Pick up your ore and bring it to Old Brannock",
+      "es": "Juntá tu mineral y llevaselo al viejo Brannock"
+    },
+    "steps/back/radio": {
+      "en": "Breathe. Lights are back. Pick up your ore and ride up. Show me what you dug.",
+      "es": "Respirá. Volvieron las luces. Juntá tu mineral y subí. Mostrame qué sacaste."
+    },
+    "steps/back/reply": {
+      "en": "Thanks, Brannock.",
+      "es": "Gracias, Brannock."
+    },
+    "steps/chip/highlight/label": {
+      "en": "CHIP CASE",
+      "es": "ESTUCHE DE CHIPS"
+    },
+    "steps/chip/lines": {
+      "en": "The flat case by the crate. One chip, on the company. Read all four, pick one. {C fires it|The POWER button fires it}. The others cost real Metal in Dustline.",
+      "es": "El estuche chato al lado del cajón. Un chip, invita la empresa. Leé los cuatro, elegí uno. {Lo disparás con la C|Lo disparás con el botón PODER}. Los otros cuestan Metal de verdad en Dustline."
+    },
+    "steps/chip/objective": {
+      "en": "Pick your power chip at the chip case",
+      "es": "Elegí tu chip de poder en el estuche de chips"
+    },
+    "steps/crates/lines": {
+      "en": "The big crate on the pallet is yours. Your whole kit, once. {Click it to open it|Walk up to it and tap it, or USE, to open it}.",
+      "es": "El cajón grande del pallet es tuyo. Todo tu equipo, una sola vez. {Hacele clic para abrirlo|Acercate y tocalo, o USAR, para abrirlo}."
+    },
+    "steps/crates/objective": {
+      "en": "Open the Starter Crate on the pallet",
+      "es": "Abrí el cajón inicial del pallet"
+    },
+    "steps/dark/lines": {
+      "en": "Don't move. ...That's no rockfall. Lantern up, weapon out. It's coming for your light.",
+      "es": "No te muevas. ...Eso no es un derrumbe. Farol arriba, arma afuera. Viene por tu luz."
+    },
+    "steps/dark/objective": {
+      "en": "Something's in the dark. Fight it off",
+      "es": "Hay algo en la oscuridad. Sacátelo de encima"
+    },
+    "steps/gear_up/goal/items/0/label": {
+      "en": "Backpack on",
+      "es": "Mochila puesta"
+    },
+    "steps/gear_up/goal/items/1/label": {
+      "en": "Suit and helmet on",
+      "es": "Traje y casco puestos"
+    },
+    "steps/gear_up/goal/items/2/label": {
+      "en": "Battery fitted",
+      "es": "Batería colocada"
+    },
+    "steps/gear_up/goal/items/3/label": {
+      "en": "Lantern lit ({T|LIGHT button})",
+      "es": "Farol prendido ({T|botón LUZ})"
+    },
+    "steps/gear_up/goal/items/4/label": {
+      "en": "Weapon in hand",
+      "es": "Arma en mano"
+    },
+    "steps/gear_up/goal/items/5/label": {
+      "en": "Drill in the tool slot",
+      "es": "Taladro en la ranura de herramienta"
+    },
+    "steps/gear_up/lines": {
+      "en": "Now put it on. {Double-click|Tap twice on} each piece. Pack first, for room. Suit and helmet. Battery: it feeds your lamp and your chip. Lantern on, {T lights it|the small LIGHT button in the bottom-right corner lights it}. A weapon. Drill in the tool slot. The list ticks as you go.",
+      "es": "Ahora ponételo. {Hacé doble clic en|Tocá dos veces} cada pieza. Primero la mochila, para tener lugar. Traje y casco. Batería: alimenta tu farol y tu chip. Farol prendido: {lo prende la T|lo prende el botoncito LUZ de abajo a la derecha}. Un arma. El taladro en la ranura de herramienta. La lista se va tildando sola."
+    },
+    "steps/gear_up/objective": {
+      "en": "Gear up",
+      "es": "Equipate"
+    },
+    "steps/gps/highlight/points/0/label": {
+      "en": "LIFT UP",
+      "es": "ELEVADOR ARRIBA"
+    },
+    "steps/gps/lines": {
+      "en": "Open the tablet. MAP, then WORLD, tap Dustline and mark it. Your radar points the way from there, passage by passage. Then the lift, up to the Scarp.",
+      "es": "Abrí la tablet. MAPA, después MUNDO, tocá Dustline y marcalo. Desde ahí tu radar te marca el camino, paso por paso. Después el elevador, arriba hasta el Scarp."
+    },
+    "steps/gps/objective": {
+      "en": "Mark Dustline on your GPS, then ride the lift up",
+      "es": "Marcá Dustline en tu GPS y después subí en el elevador"
+    },
+    "steps/hotkeys/lines": {
+      "en": "Good pick. One more habit before you go below: your quickbar. A capsule on 1, the revolver on 2, the blade on 3, so your {fingers|thumb} find them blind. {Right-click|Hold} each one in your pack and give it its key. Then swap to the other weapon from the bar, not by digging through your pack with something chewing on you.",
+      "es": "Buena elección. Una costumbre más antes de bajar: tu barra rápida. Una cápsula en el 1, el revólver en el 2, la hoja en el 3, así los encontrás a ciegas con {los dedos|el pulgar}. {Hacé clic derecho en|Mantené apretado} cada uno en tu mochila y asignale su tecla. Después cambiá a la otra arma desde la barra, no revolviendo la mochila con algo mordiéndote."
+    },
+    "steps/hotkeys/objective": {
+      "en": "Set up your quickbar, then swap weapons from it",
+      "es": "Armá tu barra rápida y cambiá de arma desde ahí"
+    },
+    "steps/lift/highlight/label": {
+      "en": "LIFT",
+      "es": "ELEVADOR"
+    },
+    "steps/lift/lines": {
+      "en": "The lift's in the well behind me. Step onto the car, open its panel, pick the Threshold.",
+      "es": "El elevador está en el pozo, atrás mío. Subite a la cabina, abrí su panel y elegí el Threshold."
+    },
+    "steps/lift/objective": {
+      "en": "Ride the lift down to the Threshold",
+      "es": "Bajá en el elevador hasta el Threshold"
+    },
+    "steps/ore/highlight/label": {
+      "en": "ORE FACE",
+      "es": "FRENTE DE MINERAL"
+    },
+    "steps/ore/lines": {
+      "en": "See the chalk mark by the lift? That's your face. Stand at it and {hold F|hold the DRILL button} till it breaks. Then pick up the ore.",
+      "es": "¿Ves la marca de tiza al lado del elevador? Ese es tu frente. Parate ahí y {mantené F|mantené apretado el botón TALADRO} hasta que se rompa. Después juntá el mineral."
+    },
+    "steps/ore/objective": {
+      "en": "Drill the marked ore face ({hold F|hold DRILL})",
+      "es": "Perforá el frente de mineral marcado ({mantené F|mantené TALADRO})"
+    },
+    "steps/report/lines": {
+      "en": "Look at you. Company issue: a status device. It shows you yourself: health, energy, kit. Now your first shift. One floor down, the Threshold. Drill the face I chalked by the lift and bring me the ore. Nothing deeper.",
+      "es": "Mirate. Provisión de la empresa: un dispositivo de estado. Te muestra a vos mismo: vida, energía, equipo. Ahora, tu primer turno. Un piso abajo, el Threshold. Perforá el frente que marqué con tiza al lado del elevador y traeme el mineral. Nada más hondo."
+    },
+    "steps/report/objective": {
+      "en": "Talk to Old Brannock",
+      "es": "Hablá con el viejo Brannock"
+    },
+    "steps/report/radio": {
+      "en": "Kitted out? Come here, I've got something for you.",
+      "es": "¿Ya estás equipado? Vení, que tengo algo para vos."
+    },
+    "steps/report/reply": {
+      "en": "One floor. Got it.",
+      "es": "Un piso. Entendido."
+    },
+    "steps/road/lines": {
+      "en": "Brannock's tag. He still hands those out? Then you're expected. Welcome to Dustline. Market's down Gate Road, the contract board's on the square. Keep your head down.",
+      "es": "La chapa de Brannock. ¿Todavía las reparte? Entonces te esperaban. Bienvenido a Dustline. El mercado queda bajando por la Calle de la Puerta, el tablero de contratos está en la plaza. Y no te hagas notar."
+    },
+    "steps/road/objective": {
+      "en": "Go to Dustline and talk to Margo at the outer gate",
+      "es": "Andá a Dustline y hablá con Margo en la puerta exterior"
+    },
+    "steps/road/radio": {
+      "en": "Topside. From here on it's real, so go careful. East across the Saltpan, then Frontier Road to the gate. Margo keeps it. Spend that pay on rounds.",
+      "es": "Superficie. De acá en adelante va en serio, así que andá con cuidado. Al este cruzando el Saltpan, después Frontier Road hasta la puerta. La cuida Margo. Gastate esa paga en balas."
+    },
+    "steps/road/reply": {
+      "en": "Thanks, Margo.",
+      "es": "Gracias, Margo."
+    },
+    "title": {
+      "en": "FRESH BOOTS",
+      "es": "BOTAS NUEVAS"
+    }
+  }
+}

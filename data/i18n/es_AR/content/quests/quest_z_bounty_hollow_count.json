@@ -1,0 +1,41 @@
+{
+  "source": "data/quests/quest_z_bounty_hollow_count.json",
+  "strings": {
+    "offer/accept": {
+      "en": "Twenty of them.",
+      "es": "Veinte."
+    },
+    "offer/decline": {
+      "en": "Not today.",
+      "es": "Hoy no."
+    },
+    "offer/text": {
+      "en": "Some haulers walked out when the cage stopped coming. Some stayed in the east barracks to wait for it. Sixty years waiting changes a man; you've met the Hollow Men. They come down the haul tunnel at my pumps. Twenty of them and I'll pay what the water board pays me, a full drive. Bring friends: anyone with you when one drops counts. They'll be back tomorrow. They always come back.",
+      "es": "Algunos acarreadores se fueron caminando cuando la jaula dejó de venir. Otros se quedaron en las barracas del este a esperarla. Sesenta años esperando le cambian a uno; ya conociste a los Hollow Men. Bajan por el túnel de acarreo hasta mis bombas. Veinte y te pago lo que me paga a mí la junta del agua, un pendrive entero. Traé amigos: cuenta para todos los que estén con vos cuando cae uno. Mañana vuelven. Siempre vuelven."
+    },
+    "steps/cull/lines": {
+      "en": "Along the haul tunnel here and on into the Haul East yards under the Salt Pit. They lunge from five metres; when one goes down low, step sideways, not back. Twenty. Don't take three at once if you can help it.",
+      "es": "Por el túnel de acarreo de acá y siguiendo hasta los patios de Haul East, abajo del Salt Pit. Se te tiran desde cinco metros; cuando uno se agacha, correte al costado, no para atrás. Veinte. No te agarres tres a la vez si podés evitarlo."
+    },
+    "steps/cull/objective": {
+      "en": "Kill Hollow Men on Haul Level 140 or in Haul East",
+      "es": "Matá Hollow Men en el Nivel de Acarreo 140 o en Haul East"
+    },
+    "steps/redeem/lines": {
+      "en": "Twenty. The tunnel will be quiet tonight, and I'll hear the pumps instead of the shuffling. Here's the drive: BANK app, INSERT DRIVE, any terminal. They'll be back tomorrow. So will the paper.",
+      "es": "Veinte. El túnel va a estar tranquilo esta noche, y voy a escuchar las bombas en vez de los pies arrastrándose. Acá tenés el pendrive: app BANK, INSERT DRIVE, cualquier terminal. Mañana vuelven. El papel también."
+    },
+    "steps/redeem/objective": {
+      "en": "Collect the bounty from Ilsa Varga at Pump Station 9",
+      "es": "Cobrá la recompensa con Ilsa Varga en la Estación de Bombeo 9"
+    },
+    "steps/redeem/reply": {
+      "en": "Pay up.",
+      "es": "Pagá."
+    },
+    "title": {
+      "en": "HOLLOW COUNT",
+      "es": "CUENTA DE HUECOS"
+    }
+  }
+}

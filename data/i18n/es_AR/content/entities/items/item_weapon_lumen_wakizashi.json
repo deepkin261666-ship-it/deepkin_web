@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_lumen_wakizashi.json",
+  "strings": {
+    "description": {
+      "en": "A short blade of pale Lumen-tempered steel that glows faintly in the dark, quick enough to finish what an ambush starts. Tier IV (Deep): level 22, Short Blades 35.",
+      "es": "Una hoja corta de acero pálido templado con Lumen, que brilla apenas en la oscuridad, lo bastante rápida para terminar lo que empieza una emboscada. Tier IV (Profundo): nivel 22, Hojas cortas 35."
+    },
+    "display_name": {
+      "en": "Lumen Wakizashi",
+      "es": "Wakizashi de lumen"
+    }
+  }
+}

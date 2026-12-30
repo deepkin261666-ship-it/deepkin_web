@@ -1,0 +1,22 @@
+{
+  "strings": {
+    "TUNED": "SINTONÍA",
+    "SIGNAL": "SEÑAL",
+    "› ← → TUNE · SHIFT FINE · WHEEL / DRAG THE DIAL · TAP A LINE TO JUMP": "› ← → SINTONIZAR · SHIFT FINO · RUEDA / ARRASTRÁ EL DIAL · TOCÁ UNA LÍNEA PARA SALTAR",
+    "RADIO LV %d · %d / %d LOGGED": "RADIO NV %d · %d / %d REGISTRADAS",
+    "› SIGNAL LOST": "› SE PERDIÓ LA SEÑAL",
+    "› LOCK %s · %s": "› ENGANCHE %s · %s",
+    "› REPORTING LOCK…": "› REPORTANDO ENGANCHE…",
+    "› LOGGED %s · +%d RADIO XP": "› REGISTRADA %s · +%d XP DE RADIO",
+    "› LOCK CONFIRMED · %s ALREADY LOGGED": "› ENGANCHE CONFIRMADO · %s YA REGISTRADA",
+    "› NO CONFIRM · TOO WEAK HERE": "› SIN CONFIRMAR · MUY DÉBIL ACÁ",
+    "› NO CONFIRM · OFF FREQUENCY": "› SIN CONFIRMAR · FUERA DE FRECUENCIA",
+    "› NO MODULE": "› SIN MÓDULO",
+    "› LOG BUSY · HOLD THE LOCK": "› REGISTRO OCUPADO · MANTENÉ EL ENGANCHE",
+    "  ✓ LOGGED": "  ✓ REGISTRADA"
+  },
+  "ignore": [
+    "%.2f MHZ · FM",
+    "RADIO · RX-1 · %s %.2f–%.2f"
+  ]
+}

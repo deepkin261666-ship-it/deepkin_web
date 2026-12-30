@@ -1,0 +1,10 @@
+{
+  "id": "item.material.catenary_copper",
+  "display_name": "Catenary Copper",
+  "description": "Hard-drawn copper from the old lines' overhead wire, still green with a century of tunnel damp. A tier-3 forge material: Brack takes it for haft wire, coil windings and arc contacts.",
+  "visual_id": "visual.material.catenary_copper",
+  "properties": {
+    "stack_size": 25
+  },
+  "weight": 0.4
+}

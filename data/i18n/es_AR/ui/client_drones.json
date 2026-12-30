@@ -1,0 +1,33 @@
+{
+  "strings": {
+    "%s up · stand still, fly it with the stick · RECALL": "%s en el aire · quedate quieto, volalo con el stick · RECALL",
+    "%s up · stand still and fly it · same key to recall": "%s en el aire · quedate quieto y volalo · la misma tecla lo llama",
+    "%s up · fly it with the stick · tap DETONATE": "%s en el aire · volalo con el stick · tocá DETONAR",
+    "%s up · fly it in · Space or the same key detonates": "%s en el aire · metelo · Espacio o la misma tecla lo detona",
+    "%s deployed · same key to recall": "%s desplegado · la misma tecla lo llama",
+    "No %s in your cargo": "No hay %s en tu carga",
+    "%s can't fly": "%s no puede volar",
+    "%s needs Tech %d": "%s pide Tecnología %d",
+    "Not enough charge in your worn cell to launch %s": "No alcanza la carga de tu celda puesta para lanzar %s",
+    "%s needs Field or Hardened rounds in your cargo": "%s necesita balas de Campo o Endurecidas en tu carga",
+    "%s can't do that now": "%s no puede hacer eso ahora",
+    "%s detonated · spent": "%s detonado · gastado",
+    "%s lost its link and blew up · spent": "%s perdió el enlace y voló por el aire · gastado",
+    "%s ran out of flight and blew up · spent": "%s se quedó sin vuelo y explotó · gastado",
+    "%s blew up · worn cell empty · spent": "%s explotó · celda puesta vacía · gastado",
+    "%s fizzled · it left your cargo": "%s se apagó · salió de tu carga",
+    "%s fell dead · spent": "%s cayó muerto · gastado",
+    "%s spent": "%s gastado",
+    "%s link dropped · you moved or were hit · it flew home": "%s perdió el enlace · te moviste o te pegaron · volvió solo",
+    "%s recalled to your cargo": "%s llamado de vuelta a tu carga",
+    "%s returned · worn cell empty": "%s volvió · celda puesta vacía",
+    "%s returned · flight time up": "%s volvió · se acabó el tiempo de vuelo",
+    "%s returned · it left your cargo": "%s volvió · salió de tu carga",
+    "%s returned · out of rounds": "%s volvió · sin balas",
+    "%s fell back into your cargo": "%s cayó de vuelta en tu carga",
+    "%s returned": "%s volvió",
+    "SCAN": "ESCANEO",
+    "PARTY · %s": "GRUPO · %s",
+    "PARTY SCAN": "ESCANEO DE GRUPO"
+  }
+}

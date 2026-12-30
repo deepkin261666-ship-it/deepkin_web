@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_battery_stable_canister_vi.json",
+  "strings": {
+    "description": {
+      "en": "A shock-mounted canister: holds a little less, but loses no charge when you are hit.",
+      "es": "Un cilindro con montaje antigolpes: guarda un poco menos, pero no pierde carga cuando te pegan."
+    },
+    "display_name": {
+      "en": "Stable Canister VI",
+      "es": "Cilindro estable VI"
+    }
+  }
+}

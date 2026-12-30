@@ -1,0 +1,139 @@
+{
+  "id": "npc.lineworks_linesman",
+  "display_name": "Linesman",
+  "max_health": 330,
+  "movement_speed": 2.4,
+  "detection_range": 13.0,
+  "attack_range": 2.4,
+  "attack_damage": 14,
+  "attack_cooldown": 1.2,
+  "faction": "faction.lineworks",
+  "species": "Linesman",
+  "role": "brute",
+  "archetype": "brute",
+  "tier": "normal",
+  "hunt_tier": 3,
+  "threat": 8,
+  "xp": 320,
+  "coins": [
+    10,
+    22
+  ],
+  "body_radius": 0.9,
+  "habitat": "The Old Tunnels: on patrol along the Running Tunnels",
+  "lore": "PROVISIONAL. A track-maintenance walker. Its last order was to clear the line, and every living thing on it is an obstruction.",
+  "verbs": [
+    "PATROL",
+    "SWEEP",
+    "CLEAR THE LINE",
+    "STALL"
+  ],
+  "rules": [
+    "Close in, it swings its cutter across a wide red arc in front of it.",
+    "At range it charges down the line: if the charge ends in a wall it stalls for 2 s and takes extra damage. Stand with a wall behind you, then step aside.",
+    "It walks the tubes on a beat; let it pass or meet it at a cross-passage."
+  ],
+  "perception": {
+    "aggro_radius": 11.0,
+    "memory_seconds": 8.0,
+    "call_radius": 0.0
+  },
+  "movement": {
+    "preferred_range": [
+      0.0,
+      2.2
+    ],
+    "leash_radius": 22.0,
+    "lure": "territorial",
+    "retreat_health": 0.0,
+    "retreat_seconds": 0.0
+  },
+  "abilities": [
+    {
+      "id": "track_cutter",
+      "name": "Track Cutter",
+      "shape": "cone",
+      "damage": 20,
+      "windup": 0.9,
+      "radius": 3.0,
+      "half_angle": 70.0,
+      "trigger_range": 2.6,
+      "cooldown": 6.0,
+      "recovery": 0.6
+    },
+    {
+      "id": "clear_the_line",
+      "name": "Clear the Line",
+      "shape": "charge",
+      "damage": 24,
+      "windup": 1.1,
+      "range": 9.0,
+      "width": 2.0,
+      "cooldown": 10.0,
+      "min_range": 4.0,
+      "trigger_range": 9.0,
+      "los": true,
+      "recovery": 0.9,
+      "stagger": {
+        "seconds": 2.0,
+        "damage_scale": 1.4
+      }
+    }
+  ],
+  "loot": [
+    {
+      "item": "item.material.catenary_copper",
+      "quantity": [
+        1,
+        2
+      ],
+      "chance": 0.4
+    },
+    {
+      "item": "item.component.servo_core",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.1
+    },
+    {
+      "item": "item.consumable.health_capsule",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.12
+    }
+  ],
+  "visual": {
+    "model": "res://assets/game/mobs/lineworks/linesman.glb",
+    "rig": "animated",
+    "size": 2.6,
+    "fit": "height",
+    "yaw": 0,
+    "clips": {
+      "idle": {
+        "animation": "Idle"
+      },
+      "walk": {
+        "animation": "Walking",
+        "from": 0.0,
+        "to": 4.8,
+        "speed": 1.5
+      },
+      "rear": {
+        "animation": "Running",
+        "speed": 0.8
+      }
+    },
+    "tint": "8fa08a",
+    "roughness": 0.5,
+    "glow": {
+      "color": "ffb347",
+      "energy": 0.8,
+      "range": 3.0,
+      "height": 2.0
+    }
+  }
+}

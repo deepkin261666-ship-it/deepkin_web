@@ -1,0 +1,8 @@
+{
+  "strings": {
+    "ABORTED": "ABORTADO"
+  },
+  "ignore": [
+    "NET 261.6.66"
+  ]
+}

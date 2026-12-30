@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_mineral_lumenita.json",
+  "strings": {
+    "description": {
+      "en": "A cold-light crystal that glows on its own and lights the caves it grows in. Rare and brittle; operators pack shards as emergency lamps, and no one has fully explained where the light comes from.",
+      "es": "Un cristal de luz fría que brilla solo e ilumina las cuevas donde crece. Raro y frágil; los operadores llevan esquirlas como lámparas de emergencia, y nadie terminó de explicar de dónde sale la luz."
+    },
+    "display_name": {
+      "en": "Lumenita",
+      "es": "Lumenita"
+    }
+  }
+}

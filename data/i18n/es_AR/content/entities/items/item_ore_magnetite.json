@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_ore_magnetite.json",
+  "strings": {
+    "description": {
+      "en": "Black, glinting magnetite that pulls at loose tools. Hard to cut, rich in iron, prized by the Foundry.",
+      "es": "Magnetita negra y brillante que tira de las herramientas sueltas. Difícil de cortar, rica en hierro, codiciada por La Forja."
+    },
+    "display_name": {
+      "en": "Lodestone Magnetite",
+      "es": "Magnetita imantada"
+    }
+  }
+}

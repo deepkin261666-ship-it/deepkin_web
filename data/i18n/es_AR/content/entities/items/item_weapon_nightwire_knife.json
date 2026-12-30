@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_nightwire_knife.json",
+  "strings": {
+    "description": {
+      "en": "A heavy fighting knife with a ringed leather grip, the kind Relay crews carry below level 140. Fast, one-handed, deadly on a lone target. Tier III (Company): level 15, Short Blades 20.",
+      "es": "Un cuchillo de combate pesado con empuñadura de cuero anillada, de los que llevan las cuadrillas de La Red por debajo del nivel 140. Rápido, de una mano, letal contra un objetivo solo. Tier III (Compañía): nivel 15, Hojas cortas 20."
+    },
+    "display_name": {
+      "en": "Nightwire Knife",
+      "es": "Cuchillo Nightwire"
+    }
+  }
+}

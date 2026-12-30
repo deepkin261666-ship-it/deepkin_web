@@ -1,0 +1,8 @@
+{
+  "comment": "Languages the client offers (2026-12-30, docs/LOCALIZATION.md). English is the source: every display string is written in English in code and data; other locales are overlays under data/i18n/<locale>/ (ui/*.json: English UI string -> translation; content/<same path as the data file>: field path -> {en, es}). Missing or stale entries fall back to English at runtime. The server never reads any of this.",
+  "source": "en",
+  "locales": {
+    "en": {"name": "English", "short": "EN", "title": "Deepkin"},
+    "es_AR": {"name": "Español (Argentina)", "short": "ES", "title": "Deepkin: Lo que yace debajo", "subtitle": "Lo que yace debajo"}
+  }
+}

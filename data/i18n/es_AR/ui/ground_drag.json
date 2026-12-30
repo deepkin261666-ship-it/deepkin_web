@@ -1,0 +1,18 @@
+{
+  "strings": {
+    "Moved.": "Movido.",
+    "That item is no longer there.": "Ese objeto ya no está ahí.",
+    "That cannot be moved.": "Eso no se puede mover.",
+    "That is not on this floor.": "Eso no está en este piso.",
+    "Too far away to move that (walk up to it).": "Muy lejos para moverlo (acercate).",
+    "Too far to throw (6 m at most).": "Muy lejos para tirarlo (6 m como máximo).",
+    "Something is in the way.": "Hay algo en el medio.",
+    "There is no floor there.": "Ahí no hay piso.",
+    "Not so fast.": "No tan rápido.",
+    "Could not move that.": "No se pudo mover."
+  },
+  "ignore": [
+    "did NOT land",
+    "landed as %d"
+  ]
+}

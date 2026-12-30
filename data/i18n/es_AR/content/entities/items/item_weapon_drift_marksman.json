@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_drift_marksman.json",
+  "strings": {
+    "description": {
+      "en": "A two-handed precision rifle that rewards distance and aim.",
+      "es": "Un rifle de precisión de dos manos que premia la distancia y la puntería."
+    },
+    "display_name": {
+      "en": "Longshot",
+      "es": "Tiro lejano"
+    }
+  }
+}

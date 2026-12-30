@@ -1,0 +1,7 @@
+{
+  "strings": {},
+  "ignore": [
+    "map route grid",
+    "map survey scan"
+  ]
+}

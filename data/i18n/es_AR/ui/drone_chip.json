@@ -1,0 +1,19 @@
+{
+  "strings": {
+    "drone deployed": "dron desplegado",
+    "ENGAGING": "COMBATIENDO",
+    "SCANNING": "ESCANEANDO",
+    "STRIKE": "ATAQUE",
+    "DEPLOYED": "DESPLEGADO",
+    "Draws %s energy/s from the worn cell": "Consume %s de energía/s de la celda puesta",
+    "You fly it at the laptop: stand still · its radar goes to your party": "Lo volás desde la laptop: quedate quieto · su radar va a tu grupo",
+    "You fly it at the tablet: Space detonates · spent when it blows": "Lo volás desde la tablet: Espacio lo detona · se gasta al explotar",
+    "Loads Field / Hardened rounds from your cargo · %d left this flight": "Carga balas de Campo / Endurecidas de tu carga · quedan %d en este vuelo",
+    "Press %d again to detonate it": "Apretá %d de nuevo para detonarlo",
+    "Press %d again to recall it": "Apretá %d de nuevo para llamarlo",
+    "Use it again from the cargo to detonate it": "Usalo de nuevo desde la carga para detonarlo",
+    "Use it again from the cargo to recall it": "Usalo de nuevo desde la carga para llamarlo",
+    "%s LEFT  ·  −%s/s": "QUEDAN %s  ·  −%s/s",
+    "  ·  %d RDS": "  ·  %d BALAS"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_foundry_ironbound_mace.json",
+  "strings": {
+    "description": {
+      "en": "A one-handed flanged mace. Pairs with a shield. Every blow staggers: the struck enemy's next attack comes 0.3 s later (Blunt Stagger), and it crushes elites and bosses for 10% more damage.",
+      "es": "Una maza con aletas de una mano. Va con escudo. Cada golpe hace tambalear: el próximo ataque del enemigo golpeado llega 0.3 s más tarde (Tambaleo contundente), y aplasta a élites y jefes con 10% más de daño."
+    },
+    "display_name": {
+      "en": "Breaker Mace",
+      "es": "Maza rompedora"
+    }
+  }
+}

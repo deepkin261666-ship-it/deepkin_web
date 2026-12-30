@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_specimen_redvein_ribbon.json",
+  "strings": {
+    "description": {
+      "en": "Banded hematite, red on grey, laid down when this was a sea floor. The first expeditions sold these as souvenirs. A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+      "es": "Hematita bandeada, roja sobre gris, depositada cuando esto era fondo de mar. Las primeras expediciones las vendían como souvenirs. Un espécimen geológico: queda registrado en tu catálogo cuando lo encontrás; Vesko y Tamsin los compran."
+    },
+    "display_name": {
+      "en": "Redvein Ribbon",
+      "es": "Cinta de veta roja"
+    }
+  }
+}

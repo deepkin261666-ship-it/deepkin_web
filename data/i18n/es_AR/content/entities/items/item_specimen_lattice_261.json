@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_specimen_lattice_261.json",
+  "strings": {
+    "description": {
+      "en": "A crystal grown in a perfect grid. Under the loupe the rows count 2, 6, 1. Nobody grew it. A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+      "es": "Un cristal que creció en una cuadrícula perfecta. Bajo la lupa, las filas cuentan 2, 6, 1. Nadie lo hizo crecer. Un espécimen geológico: queda registrado en tu catálogo cuando lo encontrás; Vesko y Tamsin los compran."
+    },
+    "display_name": {
+      "en": "261 Lattice",
+      "es": "Retícula 261"
+    }
+  }
+}

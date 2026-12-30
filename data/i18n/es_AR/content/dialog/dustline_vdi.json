@@ -1,0 +1,33 @@
+{
+  "source": "data/dialog/dustline_vdi.json",
+  "strings": {
+    "speakers/npc.dustline_vdi_agent/lines/0": {
+      "en": "Vantage Deep Industries. We go where the world ends. State your business.",
+      "es": "Vantage Deep Industries. Vamos donde termina el mundo. Indique su asunto."
+    },
+    "speakers/npc.dustline_vdi_agent/lines/1": {
+      "en": "One Expedition Service, one drillship, one hole in the ground with your name on it. Ten thousand Metal. Delivery is immediate.",
+      "es": "Un Servicio de Expedición, un barco perforador, un agujero en la tierra con su nombre. Diez mil de Metal. Entrega inmediata."
+    },
+    "speakers/npc.dustline_vdi_agent/lines/2": {
+      "en": "Our ships drill. You walk. Batteries and fuel keep the bore going; every floor down costs more than the last.",
+      "es": "Nuestros barcos perforan. Usted camina. Las baterías y el combustible mantienen el pozo andando; cada piso hacia abajo cuesta más que el anterior."
+    },
+    "speakers/npc.dustline_vdi_agent/lines/3": {
+      "en": "Settlements, roads and other people's sites are excluded. Open ground only. The ship is large; stand back when it lands.",
+      "es": "Quedan excluidos asentamientos, caminos y sitios ajenos. Solo terreno abierto. El barco es grande; aléjese cuando aterrice."
+    },
+    "speakers/npc.dustline_vdi_agent/lines/4": {
+      "en": "This unit has been operating for an unrecorded number of years. Instructions continue to arrive. They are followed.",
+      "es": "Esta unidad opera desde hace una cantidad de años no registrada. Las instrucciones siguen llegando. Se cumplen."
+    },
+    "speakers/npc.dustline_vdi_agent/lines/5": {
+      "en": "The 261.6.66 network does not reach our ships. VDI has its own lines. Nobody answers on them.",
+      "es": "La red 261.6.66 no llega a nuestros barcos. VDI tiene sus propias líneas. Nadie contesta en ellas."
+    },
+    "speakers/npc.dustline_vdi_agent/name": {
+      "en": "VDI FIELD UNIT  ·  EXPEDITION SERVICE",
+      "es": "UNIDAD DE CAMPO VDI  ·  SERVICIO DE EXPEDICIÓN"
+    }
+  }
+}

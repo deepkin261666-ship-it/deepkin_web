@@ -1,0 +1,53 @@
+{
+  "source": "data/entities/npcs/npc_castoff_lookout.json",
+  "strings": {
+    "abilities/aimed_shot/name": {
+      "en": "Aimed Shot",
+      "es": "Tiro apuntado"
+    },
+    "display_name": {
+      "en": "Castoff Lookout",
+      "es": "Vigía Castoff"
+    },
+    "habitat": {
+      "en": "The Castoff hideout under Frontier Road east: the upper floors, on the barricades.",
+      "es": "El escondite de los Castoffs bajo Frontier Road este: los pisos de arriba, en las barricadas."
+    },
+    "lore": {
+      "en": "PROVISIONAL. Young, sharp-eyed, too old for the Outpost's school and too young for its payroll. The hideout pays its lookouts in rounds.",
+      "es": "PROVISIONAL. Joven, de ojo filoso, muy grande para la escuela del Outpost y muy chica para su planilla de sueldos. El escondite les paga a sus vigías en balas."
+    },
+    "rules/0": {
+      "en": "She sees you first and shouts: every Castoff within earshot comes running.",
+      "es": "Te ve primero y grita: todos los Castoffs que la oyen vienen corriendo."
+    },
+    "rules/1": {
+      "en": "She keeps her distance and plinks; before a real shot she shoulders the rifle and a thin line marks where it goes — step off it.",
+      "es": "Mantiene la distancia y tira de a poco; antes de un tiro en serio se calza el rifle y una línea fina marca adónde va: salite."
+    },
+    "rules/2": {
+      "en": "Hurt, she backs away to shoot again: close the gap or use cover.",
+      "es": "Herida, retrocede para volver a tirar: acortá la distancia o cubrite."
+    },
+    "species": {
+      "en": "Lookout",
+      "es": "Vigía"
+    },
+    "verbs/0": {
+      "en": "WATCH",
+      "es": "VIGILANCIA"
+    },
+    "verbs/1": {
+      "en": "SHOUT",
+      "es": "GRITO"
+    },
+    "verbs/2": {
+      "en": "AIM",
+      "es": "PUNTERÍA"
+    },
+    "verbs/3": {
+      "en": "BACK OFF",
+      "es": "RETROCESO"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_service_expedition_service.json",
+  "strings": {
+    "description": {
+      "en": "A Vantage Deep Industries field tablet with one paid excavation on it. Use it on open ground of a wild map (not on a road, in a settlement or near a passage) and a VDI drillship comes down from the sky a few seconds later, thirteen metres ahead of you. You are its Owner: walk through its door, run the VDI Excavation software at the terminal, load batteries and gas cans into its reserves and take it down, floor by floor. \"We go where the world ends.\" Spent when the ship is called.",
+      "es": "Una tablet de campo de Vantage Deep Industries con una excavación paga cargada. Usala en terreno abierto de un mapa salvaje (no en un camino, en un asentamiento ni cerca de un paso) y unos segundos después baja del cielo una nave perforadora de VDI, trece metros delante tuyo. Sos su Dueño: entrá por la puerta, corré el software VDI Excavation en la terminal, cargá baterías y bidones de nafta en sus reservas y bajala, piso por piso. \"Llegamos donde termina el mundo.\" Se gasta cuando llamás a la nave."
+    },
+    "display_name": {
+      "en": "Expedition Service",
+      "es": "Servicio de Expedición"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_foundry_bulwark.json",
+  "strings": {
+    "description": {
+      "en": "A two-handed industrial hammer: slow, heavy blows. Each one staggers (the struck enemy's next attack comes 0.45 s later) and crushes elites and bosses for 20% more damage.",
+      "es": "Un martillo industrial de dos manos: golpes lentos y pesados. Cada uno hace tambalear (el próximo ataque del enemigo golpeado llega 0.45 s más tarde) y aplasta a élites y jefes con 20% más de daño."
+    },
+    "display_name": {
+      "en": "Breaker Hammer",
+      "es": "Martillo rompedor"
+    }
+  }
+}

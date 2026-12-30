@@ -1,0 +1,22 @@
+{
+  "id": "item.weapon.lumen_wakizashi",
+  "display_name": "Lumen Wakizashi",
+  "equipment_slot": "primary_weapon",
+  "description": "A short blade of pale Lumen-tempered steel that glows faintly in the dark, quick enough to finish what an ambush starts. Tier IV (Deep): level 22, Short Blades 35.",
+  "visual_id": "visual.weapon.lumen_wakizashi",
+  "weapon_type": "melee",
+  "weapon_family": "skill.blades",
+  "hands": 1,
+  "gear_tier": 4,
+  "requirements": {
+    "minimum_skills": {
+      "skill.blades": 35
+    }
+  },
+  "properties": {
+    "base_damage": 17,
+    "attack_range": 1.8,
+    "attack_interval": 0.5
+  },
+  "weight": 1.2
+}

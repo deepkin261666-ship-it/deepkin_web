@@ -120,7 +120,8 @@
         "animation": "rig|Idle"
       },
       "walk": {
-        "animation": "rig|Forward"
+        "animation": "rig|Forward",
+        "stride_m": 2.06
       },
       "rear": {
         "animation": "rig|Shot",

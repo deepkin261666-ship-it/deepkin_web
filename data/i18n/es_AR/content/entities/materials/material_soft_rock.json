@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/materials/material_soft_rock.json",
+  "strings": {
+    "display_name": {
+      "en": "Soft Rock",
+      "es": "Roca blanda"
+    }
+  }
+}

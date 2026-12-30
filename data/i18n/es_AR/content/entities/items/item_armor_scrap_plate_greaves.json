@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_scrap_plate_greaves.json",
+  "strings": {
+    "description": {
+      "en": "Plate knee and shin guards strapped over work trousers. Heavy, but they take the hits a frontliner takes.",
+      "es": "Rodilleras y canilleras de chapa atadas sobre el pantalón de trabajo. Pesadas, pero se bancan los golpes que se come el que va adelante."
+    },
+    "display_name": {
+      "en": "Scrap Plate Greaves",
+      "es": "Grebas de chapa de chatarra"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/discoveries/discovery_expedition_relic.json",
+  "strings": {
+    "display_name": {
+      "en": "Deep Stratum Relay",
+      "es": "Relé del estrato profundo"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "source": "data/entities/npcs/npc_castoff_warlord.json",
+  "strings": {
+    "abilities/arc_sweep/name": {
+      "en": "Arc Sweep",
+      "es": "Barrido eléctrico"
+    },
+    "abilities/overclock_charge/name": {
+      "en": "Overclock Charge",
+      "es": "Arremetida sobrecargada"
+    },
+    "abilities/rail_lance/name": {
+      "en": "Rail Lance",
+      "es": "Lanza de riel"
+    },
+    "abilities/shock_stomp/name": {
+      "en": "Shock Stomp",
+      "es": "Pisotón eléctrico"
+    },
+    "display_name": {
+      "en": "The Warlord",
+      "es": "El Warlord"
+    },
+    "habitat": {
+      "en": "The Castoff hideout under Frontier Road east, floor four: the Warlord's room.",
+      "es": "El escondite de los Castoffs bajo Frontier Road este, piso cuatro: el cuarto del Warlord."
+    },
+    "lore": {
+      "en": "PROVISIONAL. More machine than man below the collarbones. He came up out of the deep shafts with a crate of armour nobody in the Frontier can make, and the Castoffs have followed him since. He pays in rounds, in water and in whatever an operator drops.",
+      "es": "PROVISIONAL. De las clavículas para abajo es más máquina que hombre. Subió de los pozos profundos con un cajón de armaduras que nadie en la Frontera sabe hacer, y desde entonces los Castoffs lo siguen. Paga en balas, en agua y en lo que suelte un operador."
+    },
+    "rules/0": {
+      "en": "The boss of the hideout and its fourth floor. Hit him and every Castoff in the room comes for you.",
+      "es": "El jefe del escondite y de su cuarto piso. Le pegás y todos los Castoffs del cuarto vienen por vos."
+    },
+    "rules/1": {
+      "en": "At range he fires a rail lance down a long marked line; from a few metres he charges along a red lane.",
+      "es": "A distancia dispara una lanza de riel por una línea larga marcada; a pocos metros arremete por un carril rojo."
+    },
+    "rules/2": {
+      "en": "Close in he sweeps a wide arc and stomps a red ring around himself: the ring is the cue to step out, the arc to get behind him.",
+      "es": "De cerca barre un arco ancho y pisotea un anillo rojo alrededor suyo: el anillo es la señal para salirte, el arco para ponerte atrás."
+    },
+    "rules/3": {
+      "en": "He never heals. Keep the pressure on between his blows — each one leaves him open for a second.",
+      "es": "Nunca se cura. Mantené la presión entre sus golpes: cada uno lo deja abierto un segundo."
+    },
+    "species": {
+      "en": "Warlord",
+      "es": "Warlord"
+    },
+    "verbs/0": {
+      "en": "LANCE",
+      "es": "LANZAZO"
+    },
+    "verbs/1": {
+      "en": "CHARGE",
+      "es": "ARREMETIDA"
+    },
+    "verbs/2": {
+      "en": "STOMP",
+      "es": "PISOTÓN"
+    },
+    "verbs/3": {
+      "en": "SWEEP",
+      "es": "BARRIDO"
+    },
+    "verbs/4": {
+      "en": "CALL THE GUARD",
+      "es": "LLAMADO A LA GUARDIA"
+    }
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "source": "data/wayfarer/os.json",
+  "strings": {
+    "about/0": {
+      "en": "WAYFARER OS · FIELD SURVEY FIRMWARE",
+      "es": "WAYFARER OS · FIRMWARE DE RELEVAMIENTO DE CAMPO"
+    },
+    "about/1": {
+      "en": "(C) VINTAGE DEEP INDUSTRIES · SURVEY DIVISION · ALL RIGHTS RESERVED",
+      "es": "(C) VINTAGE DEEP INDUSTRIES · DIVISIÓN RELEVAMIENTO · TODOS LOS DERECHOS RESERVADOS"
+    },
+    "about/10": {
+      "en": "3.0  2148  Network resilience update. If the Network does not answer, the unit",
+      "es": "3.0  2148  Actualización de resiliencia de red. Si la Red no responde, la unidad"
+    },
+    "about/11": {
+      "en": "           will keep searching. Do not power down during a search.",
+      "es": "           va a seguir buscando. No apagar durante una búsqueda."
+    },
+    "about/12": {
+      "en": "3.1  ----  carrier search throttled. priority override pulled (mostly). maps",
+      "es": "3.1  ----  búsqueda de portadora limitada. anulación de prioridad sacada (casi). mapas"
+    },
+    "about/13": {
+      "en": "           re-cut from ring copies. it still dials. we could not find why.",
+      "es": "           recortados de copias del anillo. todavía marca. no encontramos por qué."
+    },
+    "about/14": {
+      "en": "           — no vendor",
+      "es": "           — sin proveedor"
+    },
+    "about/2": {
+      "en": "UNIT FS-4 · ASSET VDI-FS-0417 · ISSUED TO: ████████████",
+      "es": "UNIDAD FS-4 · ACTIVO VDI-FS-0417 · ASIGNADA A: ████████████"
+    },
+    "about/3": {
+      "en": "RTC UNSYNCED SINCE 2148 · SHOWING HOST TIME",
+      "es": "RTC SIN SINCRONIZAR DESDE 2148 · MOSTRANDO HORA DEL HOST"
+    },
+    "about/5": {
+      "en": "1.0  2139  First release for the FS-4. Your survey, synced to the Network every",
+      "es": "1.0  2139  Primera versión para el FS-4. Tu relevamiento, sincronizado con la Red cada"
+    },
+    "about/6": {
+      "en": "           thirty seconds. VDI thanks you for surveying responsibly.",
+      "es": "           treinta segundos. VDI te agradece por relevar con responsabilidad."
+    },
+    "about/7": {
+      "en": "2.0  2143  Route calculation. Depth layers. Hazard overlays from shared surveys.",
+      "es": "2.0  2143  Cálculo de rutas. Capas de profundidad. Superposición de peligros de relevamientos compartidos."
+    },
+    "about/8": {
+      "en": "2.6  2146  Priority traffic from node 261.6.66 now takes precedence over operator",
+      "es": "2.6  2146  El tráfico prioritario del nodo 261.6.66 ahora tiene precedencia sobre la"
+    },
+    "about/9": {
+      "en": "           input. This change is mandatory and cannot be declined.",
+      "es": "           entrada del operador. Este cambio es obligatorio y no se puede rechazar."
+    },
+    "bestiary/line": {
+      "en": "ENTRIES WILL APPEAR AS THE UNIT LOGS ENCOUNTERS.",
+      "es": "LAS ENTRADAS VAN A APARECER A MEDIDA QUE LA UNIDAD REGISTRE ENCUENTROS."
+    },
+    "bestiary/status": {
+      "en": "INDEX CORRUPT · REBUILDING",
+      "es": "ÍNDICE CORRUPTO · RECONSTRUYENDO"
+    },
+    "bestiary/title": {
+      "en": "BESTIARY · FIELD INDEX",
+      "es": "BESTIARIO · ÍNDICE DE CAMPO"
+    },
+    "boot/lines/0": {
+      "en": "WAYFARER OS 3.1 · FS-4 FIELD SURVEY UNIT · ASSET VDI-FS-0417",
+      "es": "WAYFARER OS 3.1 · UNIDAD DE RELEVAMIENTO FS-4 · ACTIVO VDI-FS-0417"
+    },
+    "boot/lines/1": {
+      "en": "MEM CHECK ............ 2048K OK",
+      "es": "CHEQUEO MEM .......... 2048K OK"
+    },
+    "boot/lines/2": {
+      "en": "DEPTH SENSOR ......... OK  {depth}",
+      "es": "SENSOR PROFUNDIDAD ... OK  {depth}"
+    },
+    "boot/lines/3": {
+      "en": "CELL ................. {cell}",
+      "es": "CELDA ................ {cell}"
+    },
+    "boot/lines/4": {
+      "en": "NETWORK .............. SEARCHING… NO CARRIER",
+      "es": "RED .................. BUSCANDO… NO CARRIER"
+    },
+    "boot/lines/5": {
+      "en": "RESUMING: {app}",
+      "es": "REANUDANDO: {app}"
+    },
+    "fragments/0/text": {
+      "en": "…SURVEY UNIT 0417 YOU ARE OVERDUE FOR CHECK-IN…",
+      "es": "…UNIDAD DE RELEVAMIENTO 0417 SU REPORTE ESTÁ ATRASADO…"
+    },
+    "fragments/1/text": {
+      "en": "PING 261.6.66: 1 PACKET RECEIVED (0 SENT)",
+      "es": "PING 261.6.66: 1 PAQUETE RECIBIDO (0 ENVIADOS)"
+    },
+    "fragments/2/text": {
+      "en": "…ALL RIGS HOLD POSITION · PRIORITY BLACK…",
+      "es": "…TODOS LOS EQUIPOS MANTENGAN POSICIÓN · PRIORIDAD NEGRA…"
+    },
+    "fragments/3/text": {
+      "en": "…ROUTE TABLE AGE 62,0■■ DAYS · REFRESH FAILED…",
+      "es": "…ANTIGÜEDAD DE LA TABLA DE RUTAS 62,0■■ DÍAS · ACTUALIZACIÓN FALLIDA…"
+    },
+    "fragments/4/text": {
+      "en": "…LOW SUN PHASE 3 CONFIRMED BELOW 1,000 M…",
+      "es": "…FASE 3 DE SOL BAJO CONFIRMADA DEBAJO DE 1,000 M…"
+    },
+    "fragments/5/text": {
+      "en": "…IS ANYONE STILL ON THIS RING…",
+      "es": "…QUEDA ALGUIEN EN ESTE ANILLO…"
+    },
+    "fragments/6/text": {
+      "en": "…OPERATOR RETURNING · OPERATOR RETURNING…",
+      "es": "…OPERADOR REGRESANDO · OPERADOR REGRESANDO…"
+    },
+    "legend/0/1": {
+      "en": "YOU (the operator) · the cone is where you face",
+      "es": "VOS (el operador) · el cono es hacia donde mirás"
+    },
+    "legend/1/1": {
+      "en": "CREW · a party member (named)",
+      "es": "CUADRILLA · un miembro del grupo (con nombre)"
+    },
+    "legend/10/1": {
+      "en": "VERTICAL LINK · up / down a level (WORLD)",
+      "es": "ENLACE VERTICAL · subir / bajar un nivel (MUNDO)"
+    },
+    "legend/11/1": {
+      "en": "LINK · a way between zones (WORLD)",
+      "es": "ENLACE · un camino entre zonas (MUNDO)"
+    },
+    "legend/12/1": {
+      "en": "WAYPOINT · the GPS route marches toward it",
+      "es": "PUNTO DE RUTA · la ruta del GPS avanza hacia él"
+    },
+    "legend/13/1": {
+      "en": "QUEST · who your quest waits on",
+      "es": "MISIÓN · quién espera tu misión"
+    },
+    "legend/14/1": {
+      "en": "HAS WORK FOR YOU · a quest to take",
+      "es": "TIENE TRABAJO PARA VOS · una misión para tomar"
+    },
+    "legend/15/1": {
+      "en": "TRADER",
+      "es": "COMERCIANTE"
+    },
+    "legend/16/1": {
+      "en": "TOWNSFOLK (zoom in)",
+      "es": "VECINOS (acercá el zoom)"
+    },
+    "legend/17/1": {
+      "en": "COMPUTER · BANK · DEPOT",
+      "es": "COMPUTADORA · BANCO · DEPÓSITO"
+    },
+    "legend/18/1": {
+      "en": "FUEL PUMP",
+      "es": "SURTIDOR"
+    },
+    "legend/19/1": {
+      "en": "ASSAY BENCH",
+      "es": "MESA DE ENSAYO"
+    },
+    "legend/2/1": {
+      "en": "OPERATOR · another player",
+      "es": "OPERADOR · otro jugador"
+    },
+    "legend/20/1": {
+      "en": "ORE · a live drill face or ore on the ground",
+      "es": "MINERAL · un frente de perforación activo o mineral en el piso"
+    },
+    "legend/21/1": {
+      "en": "YOUR REMAINS · while they last",
+      "es": "TUS RESTOS · mientras duren"
+    },
+    "legend/22/1": {
+      "en": "SAFE",
+      "es": "SEGURO"
+    },
+    "legend/23/1": {
+      "en": "LOW DANGER",
+      "es": "PELIGRO BAJO"
+    },
+    "legend/24/1": {
+      "en": "MEDIUM DANGER",
+      "es": "PELIGRO MEDIO"
+    },
+    "legend/25/1": {
+      "en": "HIGH DANGER",
+      "es": "PELIGRO ALTO"
+    },
+    "legend/26/1": {
+      "en": "DEADLY",
+      "es": "MORTAL"
+    },
+    "legend/3/1": {
+      "en": "HOSTILE · a creature this unit can see",
+      "es": "HOSTIL · una criatura que esta unidad puede ver"
+    },
+    "legend/4/1": {
+      "en": "STAIRS · tap any passage for the route",
+      "es": "ESCALERAS · tocá cualquier paso para ver la ruta"
+    },
+    "legend/5/1": {
+      "en": "GATE",
+      "es": "PUERTA"
+    },
+    "legend/6/1": {
+      "en": "TUNNEL",
+      "es": "TÚNEL"
+    },
+    "legend/7/1": {
+      "en": "TUBE",
+      "es": "TUBO"
+    },
+    "legend/8/1": {
+      "en": "DOOR",
+      "es": "PUERTA"
+    },
+    "legend/9/1": {
+      "en": "LIFT",
+      "es": "ELEVADOR"
+    },
+    "net/aborted": {
+      "en": "ABORTED BY OPERATOR",
+      "es": "ABORTADO POR EL OPERADOR"
+    },
+    "net/footer/0": {
+      "en": "PUBLIC BOOTHS REACH 261.6.66 OVER THE LOCAL RING.",
+      "es": "LAS CABINAS PÚBLICAS LLEGAN A 261.6.66 POR EL ANILLO LOCAL."
+    },
+    "net/footer/1": {
+      "en": "THIS UNIT HAS NO RING PORT.",
+      "es": "ESTA UNIDAD NO TIENE PUERTO DE ANILLO."
+    },
+    "net/idle": {
+      "en": "PRESS CONNECT TO DIAL THE NETWORK.",
+      "es": "TOCÁ CONECTAR PARA MARCAR A LA RED."
+    },
+    "net/lines/0/text": {
+      "en": "> CONNECT 261.6.66",
+      "es": "> CONNECT 261.6.66"
+    },
+    "net/lines/1/text": {
+      "en": "DIALING 261.6.66 ...",
+      "es": "MARCANDO 261.6.66 ..."
+    },
+    "net/lines/2/text": {
+      "en": "WAITING FOR CARRIER ......",
+      "es": "ESPERANDO PORTADORA ......"
+    },
+    "net/lines/3/text": {
+      "en": "CARRIER DETECTED   300 BAUD   (SIGNAL −112 DB)",
+      "es": "PORTADORA DETECTADA   300 BAUDIOS   (SEÑAL −112 DB)"
+    },
+    "net/lines/4/text": {
+      "en": "HANDSHAKE ................ [####------]",
+      "es": "HANDSHAKE ................ [####------]"
+    },
+    "net/lines/5/text": {
+      "en": "TX 1/8 ..... OK",
+      "es": "TX 1/8 ..... OK"
+    },
+    "net/lines/6/text": {
+      "en": "TX 2/8 ..... TIMEOUT",
+      "es": "TX 2/8 ..... TIEMPO AGOTADO"
+    },
+    "net/lines/7/text": {
+      "en": "TX 3/8 ..... TIMEOUT",
+      "es": "TX 3/8 ..... TIEMPO AGOTADO"
+    },
+    "net/lines/8/text": {
+      "en": "ROUTE  WAYFARER-0417 > ??? > 261.6.66   TTL EXPIRED",
+      "es": "RUTA  WAYFARER-0417 > ??? > 261.6.66   TTL VENCIDO"
+    },
+    "net/lines/9/text": {
+      "en": "NO CARRIER — NODE OUT OF RANGE. PROXIMITY LINK REQUIRED.",
+      "es": "NO CARRIER — NODO FUERA DE ALCANCE. SE REQUIERE ENLACE DE PROXIMIDAD."
+    },
+    "net/refusal": {
+      "en": "NO CARRIER — NODE OUT OF RANGE. PROXIMITY LINK REQUIRED.",
+      "es": "NO CARRIER — NODO FUERA DE ALCANCE. SE REQUIERE ENLACE DE PROXIMIDAD."
+    },
+    "net/title": {
+      "en": "NET 261.6.66 · WAYFARER LINK CLIENT 3.1",
+      "es": "NET 261.6.66 · CLIENTE DE ENLACE WAYFARER 3.1"
+    },
+    "radio/lines/0": {
+      "en": "SCANNER MODULE NOT INSTALLED",
+      "es": "MÓDULO DE ESCÁNER NO INSTALADO"
+    },
+    "radio/lines/1": {
+      "en": "FIT A VDI RX-2 MODULE TO THE BAY.",
+      "es": "INSTALÁ UN MÓDULO VDI RX-2 EN LA BAHÍA."
+    },
+    "radio/title": {
+      "en": "RADIO · RX SCANNER",
+      "es": "RADIO · ESCÁNER RX"
+    },
+    "ticker/keys": {
+      "en": "› SURVEY UNIT READY · NETWORK SEARCHING · 1–9 OPEN · ESC BACK · M CLOSE",
+      "es": "› UNIDAD DE RELEVAMIENTO LISTA · RED BUSCANDO · 1–9 ABRIR · ESC VOLVER · M CERRAR"
+    },
+    "ticker/touch": {
+      "en": "› TAP AN APP · ◁ BACK · ○ HOME · ✕ CLOSE",
+      "es": "› TOCÁ UNA APP · ◁ VOLVER · ○ INICIO · ✕ CERRAR"
+    }
+  }
+}

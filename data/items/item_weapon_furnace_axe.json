@@ -1,0 +1,22 @@
+{
+  "id": "item.weapon.furnace_axe",
+  "display_name": "Furnace Axe",
+  "equipment_slot": "primary_weapon",
+  "description": "A black axe head with ember seams that never quite cool, forged in a slag furnace. One-handed. Never sold: found deep or forged by Brack. Tier IV (Deep): level 22, Blades 35.",
+  "visual_id": "visual.weapon.furnace_axe",
+  "weapon_type": "melee",
+  "weapon_family": "skill.edge",
+  "hands": 1,
+  "gear_tier": 4,
+  "requirements": {
+    "minimum_skills": {
+      "skill.edge": 35
+    }
+  },
+  "properties": {
+    "base_damage": 37,
+    "attack_range": 2.4,
+    "attack_interval": 1.0
+  },
+  "weight": 4.5
+}

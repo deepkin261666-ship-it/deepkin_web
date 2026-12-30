@@ -1,0 +1,15 @@
+{
+  "strings": {
+    "CLOSE": "CERRAR"
+  },
+  "ignore": [
+    "Courier New",
+    "DejaVu Sans Mono",
+    "EN",
+    "ES",
+    "ESC",
+    "Liberation Mono",
+    "Menlo",
+    "Monaco"
+  ]
+}

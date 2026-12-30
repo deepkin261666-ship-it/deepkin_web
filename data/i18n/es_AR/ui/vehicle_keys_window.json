@@ -1,0 +1,26 @@
+{
+  "strings": {
+    "KEYS": "LLAVES",
+    "KEY HOLDERS · RIDE AND REFUEL": "CON LLAVE · MANEJAN Y CARGAN",
+    "HOLD FOR KEY HOLDERS · OFF": "BAÚL PARA LOS DE LA LLAVE · NO",
+    "GIVE A KEY · NEARBY (6 M) OR YOUR PARTY": "DAR UNA LLAVE · CERCA (6 M) O TU GRUPO",
+    "KEYS · %s": "LLAVES · %s",
+    "Asking the server…": "Preguntando al servidor…",
+    "REVOKE": "QUITAR",
+    "NOBODY · ONLY YOU RIDE IT": "NADIE · SOLO VOS LA MANEJÁS",
+    "HOLD FOR KEY HOLDERS · %s": "BAÚL PARA LOS DE LA LLAVE · %s",
+    "GIVE KEY": "DAR LLAVE",
+    "NOBODY CLOSE · STAND BY A PLAYER OR PARTY UP": "NADIE CERCA · PARATE AL LADO DE ALGUIEN O ARMÁ GRUPO",
+    "Key given. They can ride and refuel it.": "Llave entregada. Puede manejarla y cargarla.",
+    "Key taken back. A rider is put off where the bike stands.": "Llave recuperada. Si alguien la maneja, queda a pie donde esté la moto.",
+    "Saved.": "Guardado.",
+    "Only the owner hands out keys.": "Solo el dueño reparte llaves.",
+    "Stand at the bike to give a key.": "Parate junto a la moto para dar una llave.",
+    "They must stand within 6 m or be in your party.": "Tiene que estar a menos de 6 m o en tu grupo.",
+    "They already hold a key.": "Ya tiene una llave.",
+    "Eight keys at most. Revoke one first.": "Ocho llaves como máximo. Quitá una primero.",
+    "That bike is not in the world.": "Esa moto no está en el mundo.",
+    "Could not save; nothing changed.": "No se pudo guardar; no cambió nada.",
+    "They no longer hold a key.": "Ya no tiene llave."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "source": "data/entities/npcs/npc_lineworks_linesman.json",
+  "strings": {
+    "abilities/clear_the_line/name": {
+      "en": "Clear the Line",
+      "es": "Despejar la vía"
+    },
+    "abilities/track_cutter/name": {
+      "en": "Track Cutter",
+      "es": "Cortavías"
+    },
+    "display_name": {
+      "en": "Linesman",
+      "es": "Guardalínea"
+    },
+    "habitat": {
+      "en": "The Old Tunnels: on patrol along the Running Tunnels",
+      "es": "The Old Tunnels: patrullando los Running Tunnels"
+    },
+    "lore": {
+      "en": "PROVISIONAL. A track-maintenance walker. Its last order was to clear the line, and every living thing on it is an obstruction.",
+      "es": "PROVISIONAL. Un caminante de mantenimiento de vías. Su última orden fue despejar la vía, y todo lo vivo que esté en ella es un obstáculo."
+    },
+    "rules/0": {
+      "en": "Close in, it swings its cutter across a wide red arc in front of it.",
+      "es": "De cerca revolea la cortadora en un arco rojo ancho adelante."
+    },
+    "rules/1": {
+      "en": "At range it charges down the line: if the charge ends in a wall it stalls for 2 s and takes extra damage. Stand with a wall behind you, then step aside.",
+      "es": "A distancia arremete por la vía: si la arremetida termina contra una pared, se queda atascado 2 s y recibe daño extra. Parate con una pared atrás y después correte."
+    },
+    "rules/2": {
+      "en": "It walks the tubes on a beat; let it pass or meet it at a cross-passage.",
+      "es": "Recorre los tubos con una ronda fija; dejalo pasar o esperalo en un pasaje transversal."
+    },
+    "species": {
+      "en": "Linesman",
+      "es": "Guardalínea"
+    },
+    "verbs/0": {
+      "en": "PATROL",
+      "es": "PATRULLA"
+    },
+    "verbs/1": {
+      "en": "SWEEP",
+      "es": "BARRIDO"
+    },
+    "verbs/2": {
+      "en": "CLEAR THE LINE",
+      "es": "DESPEJAR LA VÍA"
+    },
+    "verbs/3": {
+      "en": "STALL",
+      "es": "ATASCO"
+    }
+  }
+}

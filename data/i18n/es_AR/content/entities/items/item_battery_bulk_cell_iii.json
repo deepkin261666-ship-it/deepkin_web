@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_battery_bulk_cell_iii.json",
+  "strings": {
+    "description": {
+      "en": "A heavy stacked cell: a quarter more reserve than its tier, at three times the weight.",
+      "es": "Una celda pesada apilada: un cuarto más de reserva que su tier, al triple de peso."
+    },
+    "display_name": {
+      "en": "Bulk Cell III",
+      "es": "Celda pesada III"
+    }
+  }
+}

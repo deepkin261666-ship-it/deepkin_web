@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_lumen_rifle.json",
+  "strings": {
+    "description": {
+      "en": "A heavy deep-survey rifle in hazard yellow, its chamber lined with lumenite so it cycles cool in the dark floors. Never sold: found deep or forged by Brack. Tier IV (Deep): level 22, Firearms 35.",
+      "es": "Un rifle pesado de relevamiento profundo, amarillo peligro, con la recámara forrada de lumenita para que cicle en frío en los pisos oscuros. Nunca se vende: se encuentra en lo hondo o la forja Brack. Tier IV (Profundo): nivel 22, Armas de fuego 35."
+    },
+    "display_name": {
+      "en": "Lumen Rifle",
+      "es": "Rifle de lumen"
+    }
+  }
+}

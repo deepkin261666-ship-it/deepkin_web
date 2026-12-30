@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_specimen_bog_pearl.json",
+  "strings": {
+    "description": {
+      "en": "A limonite concretion, round as a fist. The Shallows grow them in still water, one skin a year. A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+      "es": "Una concreción de limonita, redonda como un puño. Los Shallows las crían en agua quieta, una capa por año. Un espécimen geológico: queda registrado en tu catálogo cuando lo encontrás; Vesko y Tamsin los compran."
+    },
+    "display_name": {
+      "en": "Bog Pearl",
+      "es": "Perla de pantano"
+    }
+  }
+}

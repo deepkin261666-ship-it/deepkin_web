@@ -1,0 +1,65 @@
+{
+  "source": "data/entities/npcs/npc_mutant_brute.json",
+  "strings": {
+    "abilities/brute_charge/name": {
+      "en": "Brute Charge",
+      "es": "Arremetida bruta"
+    },
+    "abilities/claw_swipe/name": {
+      "en": "Claw Swipe",
+      "es": "Zarpazo"
+    },
+    "abilities/ground_slam/name": {
+      "en": "Ground Slam",
+      "es": "Golpe al piso"
+    },
+    "display_name": {
+      "en": "Brute",
+      "es": "Bruto"
+    },
+    "habitat": {
+      "en": "The Underworks, Haul East (-2): the wide haul galleries and loading bays, alone or with Hollow Men",
+      "es": "Las Underworks, Haul East (-2): las galerías anchas de acarreo y los andenes de carga, solo o con Hollow Men"
+    },
+    "lore": {
+      "en": "PROVISIONAL. Not every hauler the deep changed went hollow. Some it swelled: green-grey hide over twice the muscle, arms down past the knees and claws like pick heads. A Brute guards a loading bay as if the shift were still on, and when something moves in it, it puts its head down and charges.",
+      "es": "PROVISIONAL. No todo acarreador al que cambió lo profundo quedó hueco. A algunos los hinchó: cuero gris verdoso sobre el doble de músculo, brazos que pasan las rodillas y garras como cabezas de pico. Un Bruto cuida un andén de carga como si el turno siguiera, y cuando algo se mueve adentro, baja la cabeza y arremete."
+    },
+    "rules/0": {
+      "en": "At range it drops its head and a wide red lane fills ahead of it: step off before it charges.",
+      "es": "A distancia baja la cabeza y se llena un carril rojo ancho adelante: salite antes de que arremeta."
+    },
+    "rules/1": {
+      "en": "Close in, it raises both fists and a red ring fills all around it: get out before the slam.",
+      "es": "De cerca levanta los dos puños y se llena un anillo rojo alrededor: salite antes del golpe."
+    },
+    "rules/2": {
+      "en": "Between the two it mauls hard and slowly: keep moving.",
+      "es": "Entre una cosa y la otra da zarpazos fuertes y lentos: no te quedes quieto."
+    },
+    "species": {
+      "en": "Brute",
+      "es": "Bruto"
+    },
+    "verbs/0": {
+      "en": "LUMBER",
+      "es": "PASO PESADO"
+    },
+    "verbs/1": {
+      "en": "CHARGE",
+      "es": "ARREMETIDA"
+    },
+    "verbs/2": {
+      "en": "SLAM",
+      "es": "GOLPAZO"
+    },
+    "verbs/3": {
+      "en": "MAUL",
+      "es": "ZARPAZO"
+    },
+    "verbs/4": {
+      "en": "GUARD",
+      "es": "GUARDIA"
+    }
+  }
+}

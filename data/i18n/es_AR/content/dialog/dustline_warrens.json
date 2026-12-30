@@ -1,0 +1,173 @@
+{
+  "source": "data/dialog/dustline_warrens.json",
+  "strings": {
+    "speakers/npc.warrens_broker/lines/0": {
+      "en": "The North Line ran to Relay Nine. Welded shut before you were born. Something on the other side still knocks.",
+      "es": "La North Line iba a Relay Nine. La soldaron antes de que nacieras. Algo del otro lado todavía golpea."
+    },
+    "speakers/npc.warrens_broker/lines/1": {
+      "en": "West Line goes under the Sump, all the way to Ironhaven, they say. They say a lot.",
+      "es": "La West Line pasa por debajo del Sump, hasta Ironhaven, dicen. Dicen muchas cosas."
+    },
+    "speakers/npc.warrens_broker/lines/2": {
+      "en": "There's a hatch past the Drain marked UNDERGRID. Nobody's opened it. Nobody who talks, anyway.",
+      "es": "Pasando el Drain hay una escotilla que dice UNDERGRID. Nadie la abrió. Nadie que hable, por lo menos."
+    },
+    "speakers/npc.warrens_broker/lines/3": {
+      "en": "The Exchange hall upstairs? That was the booking hall. The whole city's a station that forgot to leave.",
+      "es": "¿El hall del Exchange, arriba? Era la boletería. La ciudad entera es una estación que se olvidó de irse."
+    },
+    "speakers/npc.warrens_broker/lines/4": {
+      "en": "Rumours are cheap. True ones cost extra. Today they're all cheap.",
+      "es": "Los rumores son baratos. Los ciertos salen más. Hoy son todos baratos."
+    },
+    "speakers/npc.warrens_broker/name": {
+      "en": "WHISPER  ·  RUMOURS",
+      "es": "WHISPER  ·  RUMORES"
+    },
+    "speakers/npc.warrens_cook/lines/0": {
+      "en": "Broth's free if you don't ask what's in it. The pies cost seven.",
+      "es": "El caldo es gratis si no preguntás qué tiene. Las empanadas, siete."
+    },
+    "speakers/npc.warrens_cook/lines/1": {
+      "en": "I served the last train out of here. Tea, two sugars. Nobody's come back for the change.",
+      "es": "Le serví al último tren que salió de acá. Té, dos de azúcar. Nadie volvió por el vuelto."
+    },
+    "speakers/npc.warrens_cook/lines/2": {
+      "en": "Pies are a Metal dearer than Rhea's. Rhea doesn't carry them down forty steps.",
+      "es": "Las empanadas salen un Metal más que las de Rhea. Rhea no las baja cuarenta escalones."
+    },
+    "speakers/npc.warrens_cook/lines/3": {
+      "en": "Sit. Eat. The Drain will still be there, and so will the things in it.",
+      "es": "Sentate. Comé. El Drain va a seguir ahí, y lo que vive adentro también."
+    },
+    "speakers/npc.warrens_cook/name": {
+      "en": "OLD TAM  ·  BROTH",
+      "es": "EL VIEJO TAM  ·  CALDO"
+    },
+    "speakers/npc.warrens_drain_warden/lines/0": {
+      "en": "Brood nests in the culvert, Red Mandibles past the bend. Shut the gate behind you.",
+      "es": "Los Brood anidan en la alcantarilla; los Red Mandibles, pasando la curva. Cerrá el portón al pasar."
+    },
+    "speakers/npc.warrens_drain_warden/lines/1": {
+      "en": "Market pays me to keep them on that side. Whisper pays for every one you put down.",
+      "es": "El mercado me paga para que se queden de ese lado. Whisper paga por cada uno que bajes."
+    },
+    "speakers/npc.warrens_drain_warden/lines/2": {
+      "en": "Water's knee-deep at the back and the lamps are older than me. Keep your eyes low.",
+      "es": "Al fondo el agua llega a la rodilla y las lámparas son más viejas que yo. Mirá para abajo."
+    },
+    "speakers/npc.warrens_drain_warden/lines/3": {
+      "en": "The hatch at the far end stays shut. That's not a rumour, that's an order.",
+      "es": "La escotilla del fondo se queda cerrada. Eso no es un rumor, es una orden."
+    },
+    "speakers/npc.warrens_drain_warden/name": {
+      "en": "GATE-KEEPER BRAND  ·  THE DRAIN",
+      "es": "PORTERO BRAND  ·  THE DRAIN"
+    },
+    "speakers/npc.warrens_dweller_a/lines/0": {
+      "en": "I live on the north track. Rent's free until a train comes.",
+      "es": "Vivo en la vía norte. El alquiler es gratis hasta que pase un tren."
+    },
+    "speakers/npc.warrens_dweller_a/lines/1": {
+      "en": "Keep off the bedrolls. Keep off the fire unless you brought something to burn.",
+      "es": "No pises los colchones. No te acerques al fuego si no trajiste algo para quemar."
+    },
+    "speakers/npc.warrens_dweller_a/lines/2": {
+      "en": "The robot sweeps the same rails every night. Nobody told it the trains stopped.",
+      "es": "El robot barre los mismos rieles todas las noches. Nadie le avisó que los trenes pararon."
+    },
+    "speakers/npc.warrens_dweller_a/lines/3": {
+      "en": "Down the Drain the Brood breed faster than the bounty pays. Whisper knows. Whisper always knows.",
+      "es": "Allá en el Drain los Brood se reproducen más rápido de lo que paga la recompensa. Whisper sabe. Whisper siempre sabe."
+    },
+    "speakers/npc.warrens_dweller_a/name": {
+      "en": "TRACK DWELLER",
+      "es": "HABITANTE DE LAS VÍAS"
+    },
+    "speakers/npc.warrens_dweller_b/lines/0": {
+      "en": "Departure board says CANCELLED. Been saying it for forty years. I still check.",
+      "es": "El tablero de salidas dice CANCELADO. Lo dice hace cuarenta años. Igual lo miro."
+    },
+    "speakers/npc.warrens_dweller_b/lines/1": {
+      "en": "Upstairs they've got the sun and the Exchange. Down here we've got neither. Even trade.",
+      "es": "Arriba tienen el sol y el Exchange. Acá abajo no tenemos ninguno de los dos. Trato justo."
+    },
+    "speakers/npc.warrens_dweller_b/lines/2": {
+      "en": "Ask Whisper about the North Line. Then don't sleep near it.",
+      "es": "Preguntale a Whisper por la North Line. Después no duermas cerca."
+    },
+    "speakers/npc.warrens_dweller_b/lines/3": {
+      "en": "Kobi buys anything with metal in it. Including, once, my boot. I was still wearing it.",
+      "es": "Kobi te compra cualquier cosa que tenga metal. Una vez me compró la bota. Yo la tenía puesta."
+    },
+    "speakers/npc.warrens_dweller_b/name": {
+      "en": "PLATFORM DRIFTER",
+      "es": "VAGO DEL ANDÉN"
+    },
+    "speakers/npc.warrens_fence/lines/0": {
+      "en": "Scrap, servos, rust from the Drain. I buy what the Exchange won't touch, at prices the Exchange would.",
+      "es": "Chatarra, servos, óxido del Drain. Compro lo que el Exchange no toca, a los precios que pagaría el Exchange."
+    },
+    "speakers/npc.warrens_fence/lines/1": {
+      "en": "Hard rounds, a little dearer than upstairs. You're paying for the stairs.",
+      "es": "Balas endurecidas, un poco más caras que arriba. Estás pagando la escalera."
+    },
+    "speakers/npc.warrens_fence/lines/2": {
+      "en": "Relics? Lumen stone? Not here, friend. Those have owners upstairs, and owners have guns.",
+      "es": "¿Reliquias? ¿Lumenita? Acá no, amigo. Esas tienen dueños arriba, y los dueños tienen armas."
+    },
+    "speakers/npc.warrens_fence/lines/3": {
+      "en": "The seep at the back of the Drain sweats ferrous rock. Bring me a sample, I'll pay what the tinker pays.",
+      "es": "La filtración del fondo del Drain suda roca ferrosa. Traeme una muestra y te pago lo que paga el tinker."
+    },
+    "speakers/npc.warrens_fence/lines/4": {
+      "en": "Everything has a price. Mine's just closer to the floor.",
+      "es": "Todo tiene precio. El mío nomás está más cerca del piso."
+    },
+    "speakers/npc.warrens_fence/name": {
+      "en": "KOBI  ·  THE FENCE",
+      "es": "KOBI  ·  EL REDUCIDOR"
+    },
+    "speakers/npc.warrens_medic/lines/0": {
+      "en": "Capsules. Twenty-eight. I don't ask how you got hurt and you don't ask where I got them.",
+      "es": "Cápsulas. Veintiocho. Yo no pregunto cómo te lastimaste y vos no preguntás de dónde las saqué."
+    },
+    "speakers/npc.warrens_medic/lines/1": {
+      "en": "Brood bites go bad fast. Patch them before you climb, not after.",
+      "es": "Las mordidas de Brood se infectan rápido. Curate antes de subir, no después."
+    },
+    "speakers/npc.warrens_medic/lines/2": {
+      "en": "Used to stitch train crews. Now it's whatever crawls out of the Drain. The crews complained more.",
+      "es": "Antes cosía a las tripulaciones de los trenes. Ahora, lo que sale arrastrándose del Drain. Las tripulaciones se quejaban más."
+    },
+    "speakers/npc.warrens_medic/lines/3": {
+      "en": "No beds, no promises. Capsules and a clean needle; that's the whole clinic.",
+      "es": "Sin camas, sin promesas. Cápsulas y una aguja limpia; esa es toda la clínica."
+    },
+    "speakers/npc.warrens_medic/name": {
+      "en": "DOC VELL  ·  MEDIC",
+      "es": "DOC VELL  ·  MÉDICO"
+    },
+    "speakers/npc.warrens_rooms_keeper/lines/0": {
+      "en": "Full. Always full. The ones who sleep down here don't give the bed back.",
+      "es": "Lleno. Siempre lleno. Los que duermen acá abajo no devuelven la cama."
+    },
+    "speakers/npc.warrens_rooms_keeper/lines/1": {
+      "en": "Every curtain's a room. Every room's somebody's whole life. Don't look behind them.",
+      "es": "Cada cortina es un cuarto. Cada cuarto es la vida entera de alguien. No mires detrás."
+    },
+    "speakers/npc.warrens_rooms_keeper/lines/2": {
+      "en": "Used to be the ticket hall's lost property office. Lost property's me now.",
+      "es": "Esto era la oficina de objetos perdidos. Ahora el objeto perdido soy yo."
+    },
+    "speakers/npc.warrens_rooms_keeper/lines/3": {
+      "en": "When something opens up I'll put a lamp out. Don't hold your breath; the air's thin enough.",
+      "es": "Cuando se libere algo pongo una lámpara afuera. No contengas la respiración; el aire ya es bastante finito."
+    },
+    "speakers/npc.warrens_rooms_keeper/name": {
+      "en": "MOTHER OSSA  ·  ROOMS",
+      "es": "MADRE OSSA  ·  CUARTOS"
+    }
+  }
+}

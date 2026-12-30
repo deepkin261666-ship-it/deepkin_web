@@ -25,7 +25,7 @@
       "id": "call_out",
       "objective": "Call the drillship on open ground outside the cities (the VDI survey clearing on Frontier Road, south of Dustline, is the nearest)",
       "goal": {"type": "call_out"},
-      "lines": "Leave by the Frontier Gate and walk south onto Frontier Road. VDI keeps a survey clearing off the bay by the Dustline gate, past the Castoff stair pit; the board marks it. Any open ground of a wild map counts, here or anywhere else, away from roads, settlements, gates, wrecks and stair pits. Use the Expedition Service there (double-click it, or put it on a hotkey). The ship lands thirteen metres ahead of you. Do not stand under it."
+      "lines": "Leave by the Frontier Gate and walk south onto Frontier Road. VDI keeps a survey clearing off the bay by the Dustline gate, past the Castoff stair pit; the board marks it. Any open ground of a wild map counts, here or anywhere else, away from roads, settlements, gates, wrecks and stair pits. Use the Expedition Service there ({double-click|double-tap} it, or put it on a hotkey). The ship lands thirteen metres ahead of you. Do not stand under it."
     },
     {
       "id": "report",

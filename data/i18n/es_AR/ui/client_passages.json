@@ -1,0 +1,16 @@
+{
+  "strings": {
+    "NEEDS %s": "NECESITA %s",
+    "DEADLY ZONE · YOU MAY LOSE YOUR GEAR": "ZONA MORTAL · PODÉS PERDER TU EQUIPO",
+    "LEVEL DOOR · LV %d+ · YOU ARE LEVEL %d": "PUERTA DE NIVEL · NV %d+ · SOS NIVEL %d",
+    "THE TUBE · YOU RIDE SEALED IN THE CAPSULE": "EL TUBO · VIAJÁS SELLADO EN LA CÁPSULA",
+    "ON THE BIKE · %s": "EN LA MOTO · %s",
+    "IT RIDES THROUGH WITH YOU": "PASA CON VOS",
+    "ON FOOT ONLY: STEP OFF FIRST": "SOLO A PIE: BAJATE PRIMERO",
+    "ENTER %s?": "¿ENTRAR A %s?",
+    "Passage: %s": "Paso: %s",
+    "Walking to the passage · move to stop": "Caminando al paso · movete para frenar",
+    "Autowalk off · the passage is out of reach": "Caminata automática cortada · el paso quedó fuera de alcance",
+    "ON FOOT": "A PIE"
+  }
+}

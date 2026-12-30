@@ -1,0 +1,57 @@
+{
+  "source": "data/entities/npcs/npc_lineworks_lamp_eye.json",
+  "strings": {
+    "abilities/beam/name": {
+      "en": "Beam",
+      "es": "Rayo"
+    },
+    "abilities/signal_glare/name": {
+      "en": "Signal Glare",
+      "es": "Encandilada de señal"
+    },
+    "display_name": {
+      "en": "Lamp Eye",
+      "es": "Ojo de farol"
+    },
+    "habitat": {
+      "en": "The Old Tunnels: hovering in the Running Tunnels",
+      "es": "The Old Tunnels: flotando en los Running Tunnels"
+    },
+    "lore": {
+      "en": "PROVISIONAL. A signal lamp DISPATCH taught to fly. It still shows red to anything on the line, and it does not let it pass.",
+      "es": "PROVISIONAL. Un farol de señales al que DISPATCH le enseñó a volar. Todavía le muestra rojo a todo lo que esté en la vía, y no lo deja pasar."
+    },
+    "rules/0": {
+      "en": "It keeps 5 to 9 m away and shoots along the line it faces: walls and pillars stop the beam.",
+      "es": "Se mantiene a 5–9 m y dispara por la línea hacia donde mira: las paredes y los pilares frenan el rayo."
+    },
+    "rules/1": {
+      "en": "When its lens fills red, a cone of glare blinds and slows you for 2 s: turn out of the cone.",
+      "es": "Cuando la lente se llena de rojo, un cono de luz te encandila y te frena 2 s: salite del cono."
+    },
+    "rules/2": {
+      "en": "Close the gap and it backs off; corner it.",
+      "es": "Acortá la distancia y retrocede; acorralalo."
+    },
+    "species": {
+      "en": "Lamp Eye",
+      "es": "Ojo de farol"
+    },
+    "verbs/0": {
+      "en": "HOVER",
+      "es": "SOBREVUELO"
+    },
+    "verbs/1": {
+      "en": "GLARE",
+      "es": "ENCANDILADA"
+    },
+    "verbs/2": {
+      "en": "BEAM",
+      "es": "RAYO"
+    },
+    "verbs/3": {
+      "en": "KEEP AWAY",
+      "es": "A RAYA"
+    }
+  }
+}

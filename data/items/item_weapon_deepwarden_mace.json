@@ -1,0 +1,24 @@
+{
+  "id": "item.weapon.deepwarden_mace",
+  "display_name": "Deepwarden Mace",
+  "equipment_slot": "primary_weapon",
+  "description": "A long flanged mace the Rootwardens' keepers carried into the Bloom; the flanges bite through shell and bark alike. Staggers and crushes. Tier IV (Deep): level 22, Blunt 35.",
+  "visual_id": "visual.weapon.deepwarden_mace",
+  "weapon_type": "melee",
+  "weapon_family": "skill.blunt",
+  "hands": 1,
+  "gear_tier": 4,
+  "requirements": {
+    "minimum_skills": {
+      "skill.blunt": 35
+    }
+  },
+  "properties": {
+    "base_damage": 37,
+    "attack_range": 2.3,
+    "attack_interval": 0.95,
+    "stagger_bonus": 0.1,
+    "armored_damage_bonus": 0.1
+  },
+  "weight": 4.0
+}

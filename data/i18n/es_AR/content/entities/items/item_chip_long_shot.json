@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_chip_long_shot.json",
+  "strings": {
+    "description": {
+      "en": "A La Deriva-pattern combat chip that slots behind the ear (MOD I). C: Long Shot. Always on: Trailblazer (+8% on a target you hit in the last 4 s). Swap it only out of combat.",
+      "es": "Un chip de combate de patrón La Deriva que va detrás de la oreja (MOD I). C: Tiro largo. Siempre activo: Pionero (+8% contra un objetivo al que le pegaste en los últimos 4 s). Cambialo solo fuera de combate."
+    },
+    "display_name": {
+      "en": "Power Chip · Long Shot",
+      "es": "Chip de poder · Tiro largo"
+    }
+  }
+}

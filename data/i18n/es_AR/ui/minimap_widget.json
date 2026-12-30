@@ -1,0 +1,19 @@
+{
+  "strings": {
+    "NO SIGNAL": "SIN SEÑAL",
+    "%d HOSTILE": "%d HOSTILES",
+    "WAYPOINT · OTHER ZONE": "DESTINO · OTRA ZONA",
+    "EXIT %s": "SALIDA %s",
+    "STEP %d/%d": "TRAMO %d/%d",
+    "WAYPOINT": "DESTINO",
+    "LOCKED %s": "BLOQUEADO %s",
+    "VIA %s": "POR %s",
+    "· NO SIGNAL": "· SIN SEÑAL",
+    "THE DEEP SURVEY · F2": "THE DEEP SURVEY · P2",
+    "THE DEEP SURVEY · F3": "THE DEEP SURVEY · P3",
+    "THE DEEP SURVEY": "THE DEEP SURVEY"
+  },
+  "ignore": [
+    "radar mask"
+  ]
+}

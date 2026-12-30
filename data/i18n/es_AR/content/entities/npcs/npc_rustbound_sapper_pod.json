@@ -1,0 +1,49 @@
+{
+  "source": "data/entities/npcs/npc_rustbound_sapper_pod.json",
+  "strings": {
+    "abilities/detonate/name": {
+      "en": "Detonate",
+      "es": "Detonación"
+    },
+    "display_name": {
+      "en": "Sapper Pod",
+      "es": "Módulo zapador"
+    },
+    "habitat": {
+      "en": "The Underworks under Excavation C-3: Bore Station (-1) and Bore Foot (-2), VDI's bore levels",
+      "es": "Las Underworks bajo Excavation C-3: la Estación del Pozo (-1) y el Pie del Pozo (-2), los niveles del pozo de VDI"
+    },
+    "lore": {
+      "en": "PROVISIONAL. A demolition charge on legs: VDI's bore crews walked Sapper Pods into a collapsed drift and blew it clear without sending anyone in. The work orders still say CLEAR OBSTRUCTION, and down here a person counts as one. It runs at you, plants its feet, and the red eye lights start to pulse.",
+      "es": "PROVISIONAL. Una carga de demolición con patas: las cuadrillas del pozo de VDI metían Módulos zapadores caminando en un socavón derrumbado y lo despejaban a la voladura sin mandar a nadie adentro. Las órdenes de trabajo todavía dicen DESPEJAR OBSTRUCCIÓN, y acá abajo una persona cuenta como una. Corre hacia vos, clava las patas y las luces rojas de los ojos empiezan a latir."
+    },
+    "rules/0": {
+      "en": "It runs straight at you, faster than you walk.",
+      "es": "Corre derecho hacia vos, más rápido de lo que caminás."
+    },
+    "rules/1": {
+      "en": "When it stops, its red eye lights pulse faster and faster and a red ring fills around it: get out of the ring before it is full.",
+      "es": "Cuando se para, las luces rojas de los ojos laten cada vez más rápido y se llena un anillo rojo alrededor: salite del anillo antes de que se llene."
+    },
+    "rules/2": {
+      "en": "It blows itself up: nothing to loot and no experience from a pod that detonates. Shoot it down before it reaches you and it pays like any kill.",
+      "es": "Se vuela solo: un módulo que detona no deja botín ni experiencia. Bajalo antes de que te llegue y paga como cualquier baja."
+    },
+    "species": {
+      "en": "Sapper Pod",
+      "es": "Módulo zapador"
+    },
+    "verbs/0": {
+      "en": "RUN",
+      "es": "CORRIDA"
+    },
+    "verbs/1": {
+      "en": "PLANT",
+      "es": "ANCLAJE"
+    },
+    "verbs/2": {
+      "en": "DETONATE",
+      "es": "DETONAR"
+    }
+  }
+}

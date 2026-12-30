@@ -1,0 +1,28 @@
+{
+  "strings": {
+    "[HOUSE] Hung on the wall. It stays yours.": "[HOUSE] Colgado en la pared. Sigue siendo tuyo.",
+    "[HOUSE] Taken down, back in your cargo.": "[HOUSE] Descolgado, de vuelta en tu carga.",
+    "E · USE TERMINAL  ·  261.6.66": "E · USAR TERMINAL  ·  261.6.66",
+    "261 TERMINAL · NOT INSTALLED (house agent, 5 000)": "TERMINAL 261 · SIN INSTALAR (agente de viviendas, 5 000)",
+    "E · TAKE DOWN  %s": "E · DESCOLGAR  %s",
+    "E · HANG AN ITEM  ·  %s": "E · COLGAR ALGO  ·  %s",
+    "E · LEAVE  ·  DUSTLINE": "E · SALIR  ·  DUSTLINE",
+    "E · RADIO": "E · RADIO",
+    "E · OLD TERMINAL": "E · TERMINAL VIEJA",
+    "261 TERMINAL\nNOT INSTALLED": "TERMINAL 261\nSIN INSTALAR",
+    "[HOUSE] No terminal yet. The house agent installs one for 5 000.": "[HOUSE] Todavía no hay terminal. El agente de viviendas te instala una por 5 000.",
+    "[HOUSE] Nothing in your cargo to hang up.": "[HOUSE] No tenés nada en la carga para colgar.",
+    "YOUR CARGO IS EMPTY.": "TU CARGA ESTÁ VACÍA.",
+    "HANG ON THE WALL  ·  it stays yours": "COLGAR EN LA PARED  ·  sigue siendo tuyo",
+    "✕  CLOSE": "✕  CERRAR",
+    "You don't own this house.": "Esta casa no es tuya.",
+    "There is no such slot.": "Ese lugar no existe.",
+    "Something already hangs there.": "Ahí ya hay algo colgado.",
+    "That cargo cell is empty.": "Esa celda de la carga está vacía.",
+    "Nothing hangs there.": "Ahí no hay nada colgado.",
+    "No room in your cargo for it.": "No te entra en la carga.",
+    "Step closer to the wall.": "Acercate a la pared.",
+    "Not saved. Nothing changed.": "No se guardó. No cambió nada.",
+    "Refused.": "Rechazado."
+  }
+}

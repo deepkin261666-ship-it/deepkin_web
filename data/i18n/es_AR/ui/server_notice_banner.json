@@ -1,0 +1,12 @@
+{
+  "strings": {
+    "SERVER RESTART IN %s": "REINICIO DEL SERVIDOR EN %s",
+    "RESTART CANCELLED": "REINICIO CANCELADO",
+    "DISCONNECTING": "DESCONECTANDO",
+    "NOTICE": "AVISO",
+    "SERVER MESSAGE": "MENSAJE DEL SERVIDOR",
+    "%d min": "%d min",
+    "[SERVER] Restart in %s: %s": "[SERVER] Reinicio en %s: %s",
+    "[SERVER] Restart cancelled (%s)": "[SERVER] Reinicio cancelado (%s)"
+  }
+}

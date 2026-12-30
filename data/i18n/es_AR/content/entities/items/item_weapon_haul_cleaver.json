@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_haul_cleaver.json",
+  "strings": {
+    "description": {
+      "en": "A broad haul-gang cleaver with a hooked spine, heavy enough to split cable and light enough to keep a shield up. Tier II (Field): level 8, Blades 10.",
+      "es": "Una cuchilla ancha de cuadrilla de acarreo con lomo en gancho, lo bastante pesada para partir cable y lo bastante liviana para mantener un escudo arriba. Tier II (Campo): nivel 8, Hojas 10."
+    },
+    "display_name": {
+      "en": "Haul Cleaver",
+      "es": "Cuchilla de acarreo"
+    }
+  }
+}

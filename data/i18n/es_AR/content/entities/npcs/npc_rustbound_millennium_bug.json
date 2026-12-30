@@ -1,0 +1,69 @@
+{
+  "source": "data/entities/npcs/npc_rustbound_millennium_bug.json",
+  "strings": {
+    "abilities/fault_surge/name": {
+      "en": "Fault Surge",
+      "es": "Descarga de falla"
+    },
+    "abilities/shear_jaws/name": {
+      "en": "Shear Jaws",
+      "es": "Fauces de cizalla"
+    },
+    "abilities/tunnel_strike/name": {
+      "en": "Tunnel Strike",
+      "es": "Golpe desde el túnel"
+    },
+    "display_name": {
+      "en": "Millennium Bug",
+      "es": "Bug del Milenio"
+    },
+    "habitat": {
+      "en": "VDI dig sites: the Deep Survey's second floor (The Dark Stratum) and the Salt Pit's floor",
+      "es": "Las obras de VDI: el segundo piso de la Prospección Profunda (The Dark Stratum) y el fondo del Salt Pit"
+    },
+    "lore": {
+      "en": "PROVISIONAL. A VDI survey borer: a segmented drill-worm that tunnels ahead of the dig crews and lights its own way with red lamps. Its work clock rolled over in the year two thousand and read the date as nineteen hundred, so every survey on its list is a century overdue and it will not stop for anything until they are done. The miners call them millennium bugs. Anything warm that stands on its survey line is rock to be cut.",
+      "es": "PROVISIONAL. Una perforadora de relevamiento de VDI: un gusano-taladro segmentado que cava por delante de las cuadrillas y se alumbra con sus propias lámparas rojas. Su reloj de trabajo dio la vuelta en el año dos mil y leyó la fecha como mil novecientos, así que cada relevamiento de su lista está un siglo atrasado y no va a parar por nada hasta terminarlos. Los mineros les dicen bugs del milenio. Cualquier cosa tibia parada en su línea de relevamiento es roca para cortar."
+    },
+    "rules/0": {
+      "en": "Step back from it and it digs: a red ring cracks open under your feet. Move before it fills; it comes up there.",
+      "es": "Si te alejás, cava: se abre un anillo rojo bajo tus pies. Movete antes de que se llene; sale ahí."
+    },
+    "rules/1": {
+      "en": "While it is under the rock your blows barely reach it: hit it when it comes up.",
+      "es": "Mientras está bajo la roca, tus golpes casi no le llegan: pegale cuando sale."
+    },
+    "rules/2": {
+      "en": "Close in, its head rears up and back before the shear jaws snap: a short red arc in front of it. Then it backs off to dig again.",
+      "es": "De cerca, la cabeza se levanta y se echa para atrás antes de que cierren las fauces de cizalla: un arco rojo corto adelante. Después retrocede para volver a cavar."
+    },
+    "rules/3": {
+      "en": "When its lamps stutter and a blue ring fills around it, step out: the surge jams your suit for a moment.",
+      "es": "Cuando las lámparas titilan y se llena un anillo azul alrededor, salite: la descarga te traba el traje un momento."
+    },
+    "species": {
+      "en": "Millennium Bug",
+      "es": "Bug del Milenio"
+    },
+    "verbs/0": {
+      "en": "TUNNEL",
+      "es": "TÚNEL"
+    },
+    "verbs/1": {
+      "en": "ERUPT",
+      "es": "ERUPCIÓN"
+    },
+    "verbs/2": {
+      "en": "SHEAR",
+      "es": "CIZALLA"
+    },
+    "verbs/3": {
+      "en": "SURGE",
+      "es": "DESCARGA"
+    },
+    "verbs/4": {
+      "en": "DIG AGAIN",
+      "es": "OTRA VEZ ABAJO"
+    }
+  }
+}

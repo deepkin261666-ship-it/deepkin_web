@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_leather_suit_jacket.json",
+  "strings": {
+    "description": {
+      "en": "Padded leather work jacket with a high collar. Light, warm, and enough to turn a scavenger's knife. Part of the Leather Suit.",
+      "es": "Campera de trabajo de cuero acolchada, de cuello alto. Liviana, abrigada, y alcanza para desviar el cuchillo de un carroñero. Parte del Traje de cuero."
+    },
+    "display_name": {
+      "en": "Leather Suit Jacket",
+      "es": "Campera del Traje de cuero"
+    }
+  }
+}

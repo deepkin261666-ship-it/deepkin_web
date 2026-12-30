@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_specimen_black_order_core.json",
+  "strings": {
+    "description": {
+      "en": "Magnetite so dense it bends a compass across the room. A tag wired to it reads PRIORITY BLACK. A geology specimen: logged in your catalogue when you find it; Vesko and Tamsin buy them.",
+      "es": "Magnetita tan densa que desvía una brújula desde la otra punta del cuarto. Una etiqueta atada con alambre dice PRIORIDAD NEGRA. Un espécimen geológico: queda registrado en tu catálogo cuando lo encontrás; Vesko y Tamsin los compran."
+    },
+    "display_name": {
+      "en": "Black Order Core",
+      "es": "Núcleo de Orden Negra"
+    }
+  }
+}

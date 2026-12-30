@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_relay_operator.json",
+  "strings": {
+    "description": {
+      "en": "A two-handed relay carbine for steady fire from mid range. It loads no rounds: every shot draws 1.2 energy from the worn battery cell, and hits 15% harder while the cell is above half (Overcharge).",
+      "es": "Una carabina de La Red de dos manos para fuego firme a media distancia. No carga balas: cada disparo consume 1.2 de energía de la celda de batería que llevás puesta, y pega 15% más fuerte mientras la celda está por encima de la mitad (Sobretensión)."
+    },
+    "display_name": {
+      "en": "Relay Carbine",
+      "es": "Carabina de La Red"
+    }
+  }
+}

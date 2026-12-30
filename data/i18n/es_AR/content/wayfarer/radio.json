@@ -1,0 +1,125 @@
+{
+  "source": "data/wayfarer/radio.json",
+  "strings": {
+    "bands/local/name": {
+      "en": "LOCAL",
+      "es": "LOCAL"
+    },
+    "stations/radio.caravan_chatter/lines/0": {
+      "en": "YARD-4: convoy two, say your position.",
+      "es": "YARD-4: convoy dos, den su posición."
+    },
+    "stations/radio.caravan_chatter/lines/1": {
+      "en": "CONVOY 2: wheel down at the salt flats. Again. Same wheel.",
+      "es": "CONVOY 2: rueda pinchada en los salares. Otra vez. La misma rueda."
+    },
+    "stations/radio.caravan_chatter/lines/2": {
+      "en": "YARD-4: copy. Nobody is coming before the dust settles. Sit on the cargo.",
+      "es": "YARD-4: recibido. No va nadie hasta que se asiente el polvo. Quédense arriba de la carga."
+    },
+    "stations/radio.caravan_chatter/lines/3": {
+      "en": "CONVOY 2: something is clicking under the trailer. Copy that?",
+      "es": "CONVOY 2: algo hace clic abajo del acoplado. ¿Copian?"
+    },
+    "stations/radio.caravan_chatter/lines/4": {
+      "en": "YARD-4: that's the axle. Or a Saltback. Either way, don't get out.",
+      "es": "YARD-4: es el eje. O un Escarabajo de sal. En cualquier caso, no se bajen."
+    },
+    "stations/radio.caravan_chatter/name": {
+      "en": "CARAVAN CH.4",
+      "es": "CARAVANA CAN.4"
+    },
+    "stations/radio.dustline_tannoy/lines/0": {
+      "en": "DUSTLINE TANNOY. Everything has a price. Haggling is free. Once.",
+      "es": "ALTOPARLANTE DE DUSTLINE. Todo tiene un precio. Regatear es gratis. Una vez."
+    },
+    "stations/radio.dustline_tannoy/lines/1": {
+      "en": "The caravan to the frontier leaves when it's full. Pay at the yard, not the driver.",
+      "es": "La caravana a la frontera sale cuando se llena. Se paga en el patio, no al chofer."
+    },
+    "stations/radio.dustline_tannoy/lines/2": {
+      "en": "Coins in your pocket are a gift to whoever finds you. The Exchange holds banked Metal.",
+      "es": "Las monedas en el bolsillo son un regalo para el que te encuentre. El Exchange guarda el Metal en el banco."
+    },
+    "stations/radio.dustline_tannoy/lines/3": {
+      "en": "Lost cargo is found cargo after one hour. City rule.",
+      "es": "Carga perdida es carga encontrada después de una hora. Regla de la ciudad."
+    },
+    "stations/radio.dustline_tannoy/name": {
+      "en": "DUSTLINE TANNOY",
+      "es": "ALTOPARLANTE DE DUSTLINE"
+    },
+    "stations/radio.outpost_pa/lines/0": {
+      "en": "SHAFT 3 PA, on the loop. Lift cycling. Keep clear of the gate.",
+      "es": "ALTOPARLANTE DEL POZO 3, en loop. Elevador en ciclo. Alejarse del portón."
+    },
+    "stations/radio.outpost_pa/lines/1": {
+      "en": "Drillers: log your metres before you log off. The Exchange counts, so should you.",
+      "es": "Perforadores: anoten sus metros antes de desconectarse. El Exchange cuenta, ustedes también deberían."
+    },
+    "stations/radio.outpost_pa/lines/2": {
+      "en": "The lift goes down for free. Coming back up is your problem.",
+      "es": "El elevador baja gratis. Volver a subir es problema suyo."
+    },
+    "stations/radio.outpost_pa/lines/3": {
+      "en": "Relay notice: the hum under the floor is logged. Do not report it again.",
+      "es": "Aviso de relés: el zumbido debajo del piso está registrado. No lo reporten de nuevo."
+    },
+    "stations/radio.outpost_pa/name": {
+      "en": "OUTPOST PA",
+      "es": "ALTOPARLANTE DEL OUTPOST"
+    },
+    "stations/radio.relay_test_tone/lines/0": {
+      "en": "RL9-ENVOY TEST. One kilohertz, two beeps, repeat.",
+      "es": "PRUEBA RL9-ENVOY. Un kilohertz, dos pitidos, se repite."
+    },
+    "stations/radio.relay_test_tone/lines/1": {
+      "en": "If you can read this, the RX-1 works and so do you.",
+      "es": "Si podés leer esto, el RX-1 anda y vos también."
+    },
+    "stations/radio.relay_test_tone/lines/2": {
+      "en": "Relay Nine is still listening. Somebody has to.",
+      "es": "Relay Nine sigue escuchando. Alguien tiene que hacerlo."
+    },
+    "stations/radio.relay_test_tone/name": {
+      "en": "RELAY TEST TONE",
+      "es": "TONO DE PRUEBA DEL RELÉ"
+    },
+    "stations/radio.rust_fm/lines/0": {
+      "en": "RUST FM, the only station that robs you back. Next song: the sound of your boots leaving.",
+      "es": "RUST FM, la única radio que te roba de vuelta. Próximo tema: el ruido de tus botas yéndose."
+    },
+    "stations/radio.rust_fm/lines/1": {
+      "en": "Shout-out to the Exchange guards. We counted you. All of you.",
+      "es": "Saludos a los guardias del Exchange. Los contamos. A todos."
+    },
+    "stations/radio.rust_fm/lines/2": {
+      "en": "Bounty board says there's a price on the Warlord. Warlord says the board is firewood.",
+      "es": "El tablero de recompensas dice que hay precio por el Warlord. El Warlord dice que el tablero es leña."
+    },
+    "stations/radio.rust_fm/lines/3": {
+      "en": "Today's weather: dust. Tomorrow's weather: also dust. Stay inside, scrapper.",
+      "es": "El clima de hoy: polvo. El clima de mañana: también polvo. Quedate adentro, chatarrero."
+    },
+    "stations/radio.rust_fm/name": {
+      "en": "RUST FM",
+      "es": "RUST FM"
+    },
+    "stations/radio.thirteen/lines/0": {
+      "en": "...thirteen. Three four zero. Zero four one seven. Thirteen.",
+      "es": "...trece. Tres cuatro cero. Cero cuatro uno siete. Trece."
+    },
+    "stations/radio.thirteen/lines/1": {
+      "en": "...thirteen. One four eight. Correction. One four nine.",
+      "es": "...trece. Uno cuatro ocho. Corrección. Uno cuatro nueve."
+    },
+    "stations/radio.thirteen/lines/2": {
+      "en": "...thirteen. Cage empty. Cage empty. Thirteen.",
+      "es": "...trece. Jaula vacía. Jaula vacía. Trece."
+    },
+    "stations/radio.thirteen/name": {
+      "en": "THIRTEEN",
+      "es": "TRECE"
+    }
+  }
+}

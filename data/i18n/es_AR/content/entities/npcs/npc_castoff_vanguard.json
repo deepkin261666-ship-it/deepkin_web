@@ -1,0 +1,61 @@
+{
+  "source": "data/entities/npcs/npc_castoff_vanguard.json",
+  "strings": {
+    "abilities/ground_slam/name": {
+      "en": "Ground Slam",
+      "es": "Golpe al piso"
+    },
+    "abilities/mace_sweep/name": {
+      "en": "Mace Sweep",
+      "es": "Barrido de maza"
+    },
+    "abilities/shoulder_charge/name": {
+      "en": "Shoulder Charge",
+      "es": "Arremetida de hombro"
+    },
+    "display_name": {
+      "en": "Castoff Vanguard",
+      "es": "Vanguardia Castoff"
+    },
+    "habitat": {
+      "en": "The Castoff hideout under Frontier Road east: floors three and four, guarding the Warlord's door.",
+      "es": "El escondite de los Castoffs bajo Frontier Road este: pisos tres y cuatro, custodiando la puerta del Warlord."
+    },
+    "lore": {
+      "en": "PROVISIONAL. Plate from the same deep crate as the troopers, worn by the ones who earned the Warlord's trust the hard way.",
+      "es": "PROVISIONAL. Placas del mismo cajón profundo que los soldados, que usan los que se ganaron la confianza del Warlord por las malas."
+    },
+    "rules/0": {
+      "en": "The hideout's door-breaker: from range he charges along a red lane, stopped by walls and by the first operator in it.",
+      "es": "El que tira puertas abajo en el escondite: a distancia arremete por un carril rojo, y lo frenan las paredes y el primer operador que se le cruce."
+    },
+    "rules/1": {
+      "en": "Up close he sweeps the mace in a wide arc and slams a red ring in front of him: get behind him between swings.",
+      "es": "De cerca barre con la maza un arco ancho y golpea un anillo rojo adelante: ponete atrás de él entre golpe y golpe."
+    },
+    "rules/2": {
+      "en": "Every blow leaves him standing still for a moment — that is when to hit back.",
+      "es": "Cada golpe lo deja quieto un momento: ahí es cuando le devolvés."
+    },
+    "species": {
+      "en": "Vanguard",
+      "es": "Vanguardia"
+    },
+    "verbs/0": {
+      "en": "CHARGE",
+      "es": "ARREMETIDA"
+    },
+    "verbs/1": {
+      "en": "SWEEP",
+      "es": "BARRIDO"
+    },
+    "verbs/2": {
+      "en": "SLAM",
+      "es": "GOLPAZO"
+    },
+    "verbs/3": {
+      "en": "HOLD THE LINE",
+      "es": "LÍNEA FIRME"
+    }
+  }
+}

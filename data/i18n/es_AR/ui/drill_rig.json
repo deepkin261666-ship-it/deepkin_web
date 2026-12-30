@@ -1,0 +1,9 @@
+{
+  "strings": {},
+  "ignore": [
+    "Debris",
+    "Dust",
+    "Exhaust",
+    "Sparks"
+  ]
+}

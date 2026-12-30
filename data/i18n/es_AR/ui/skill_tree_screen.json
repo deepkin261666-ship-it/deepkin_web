@@ -1,0 +1,16 @@
+{
+  "strings": {
+    "OPERATOR   ·   LEVEL %d   ·   EVERY HIT TRAINS ITS WEAPON FAMILY": "OPERADOR   ·   NIVEL %d   ·   CADA GOLPE ENTRENA SU FAMILIA DE ARMAS",
+    "RADIO": "RADIO",
+    "%d STATIONS LOGGED": "%d ESTACIONES REGISTRADAS",
+    "Tuning the RX module: find a carrier on the waterfall, hold the needle on it until the set locks. Every new station logged trains it.": "Sintonizar el módulo RX: buscá una portadora en la cascada y mantené la aguja encima hasta que el equipo enganche. Cada estación nueva registrada lo entrena.",
+    "NON-COMBAT · NEVER LOST ON DEATH": "NO ES DE COMBATE · NUNCA SE PIERDE AL MORIR",
+    "TAP A SKILL FOR DETAILS": "TOCÁ UNA HABILIDAD PARA VER DETALLES",
+    "CLICK A SKILL FOR DETAILS": "HACÉ CLIC EN UNA HABILIDAD PARA VER DETALLES",
+    "GEOLOGY": "GEOLOGÍA",
+    "%d SPECIMENS": "%d MUESTRAS",
+    "Reading rock at an assay bench: turn it under the lamp, strike where the grain crosses. Better splits, more concentrate, rarer specimens.": "Leer roca en un banco de ensayo: girala bajo la lámpara y pegá donde se cruza la veta. Mejores cortes, más concentrado, muestras más raras.",
+    "%d / %d XP   ·   %s": "%d / %d XP   ·   %s",
+    "%d / %d XP": "%d / %d XP"
+  }
+}

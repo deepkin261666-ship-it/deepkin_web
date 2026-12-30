@@ -2058,7 +2058,7 @@
       "level": -2,
       "tier": 3,
       "danger": "medium",
-      "status": "planned",
+      "status": "playable",
       "region": "region.forgotten_works",
       "cell": {
         "seed": [
@@ -2094,8 +2094,8 @@
         0.345
       ],
       "summary": {
-        "en": "A pre-collapse transit network under the west. Platforms, flooded tunnels and the Castoffs who live there.",
-        "es": "Una red de transporte de antes del colapso bajo el oeste. Andenes, túneles inundados y los Castoffs que viven ahí."
+        "en": "PROVISIONAL. Westgate Junction, the western hub of the old-world rail lines, 80 m down: the trains stopped before the Collapse, but the signals still blink and the tannoy still reads the timetable. A tube from the Shallows (level door 15) reaches the East Spur and the Signal Box, a safe room; Castoffs strip copper on Platform 4, Rippers hunt the Running Tunnels and the Flooded Cutting. The Roundhouse depot is closed, the West Line handcar has no service, and the incline to Ironhaven, the way to the Crags and an older door on the South Line are sealed.",
+        "es": "PROVISIONAL. Westgate Junction, el nudo oeste de las viejas líneas de tren, a 80 m de profundidad: los trenes pararon antes del Colapso, pero las señales siguen parpadeando y la megafonía sigue leyendo el horario. Un túnel desde las Shallows (puerta de nivel 15) llega al East Spur y a la Signal Box, un refugio seguro; los Castoffs arrancan cobre en el Andén 4 y los Rippers cazan en los túneles y en la trinchera inundada. El depósito Roundhouse está cerrado, el handcar de la West Line no tiene servicio, y la rampa a Ironhaven, el paso a los Crags y una puerta más antigua en la South Line están sellados."
       },
       "art_icon": true,
       "connections": [
@@ -2106,6 +2106,61 @@
       "label": [
         0.3,
         0.37
+      ],
+      "subtitle": {
+        "en": "Westgate Junction · hunting T3",
+        "es": "Westgate Junction · caza T3"
+      },
+      "size_m": [
+        120,
+        80
+      ],
+      "game": {
+        "file": "data/starting_region.json",
+        "zone_id": "zone.old_metro"
+      },
+      "map_frame": {
+        "origin": [
+          0.3,
+          0.345
+        ],
+        "metres_per_px": 0.6
+      },
+      "hunting": {
+        "tiers": [
+          2,
+          3
+        ],
+        "factions": [
+          "faction.castoffs",
+          "faction.lineworks"
+        ],
+        "spawn_groups": [
+          "spawn.old_tunnels_platform_camp",
+          "spawn.old_tunnels_platform_vanguard",
+          "spawn.old_tunnels_tunnel_linesmen",
+          "spawn.old_tunnels_tunnel_lamp_eyes",
+          "spawn.old_tunnels_cutting_rats_west",
+          "spawn.old_tunnels_cutting_rats_east"
+        ]
+      },
+      "footprint": [
+        [
+          0.2263,
+          0.2894
+        ],
+        [
+          0.3788,
+          0.2894
+        ],
+        [
+          0.3788,
+          0.4006
+        ],
+        [
+          0.2263,
+          0.4006
+        ]
       ]
     },
     {
@@ -3487,15 +3542,15 @@
       "ends": [
         {
           "zone": "zone.surface_scarp",
-          "exit": "SW CANYON · THE SALTPAN",
-          "edge": "SW",
+          "exit": "WEST TRAIL · THE SALTPAN",
+          "edge": "W",
           "edge_fixed": true,
           "transition": 127
         },
         {
           "zone": "zone.surface_saltpan",
-          "exit": "SOUTH CANYON · THE SCARP",
-          "edge": "S",
+          "exit": "NORTH-WEST TRAIL · THE SCARP",
+          "edge": "NW",
           "edge_fixed": true,
           "transition": 128
         }
@@ -3754,7 +3809,7 @@
     },
     {
       "id": "conn.fungal_floodlands",
-      "kind": "road",
+      "kind": "shaft",
       "status": "planned",
       "ends": [
         {
@@ -3775,7 +3830,7 @@
     },
     {
       "id": "conn.verdant_fungal",
-      "kind": "road",
+      "kind": "shaft",
       "status": "planned",
       "ends": [
         {
@@ -3943,7 +3998,7 @@
     },
     {
       "id": "conn.ironhaven_old_metro",
-      "kind": "road",
+      "kind": "shaft",
       "status": "planned",
       "ends": [
         {
@@ -3965,17 +4020,19 @@
     {
       "id": "conn.old_metro_shallows",
       "kind": "tunnel",
-      "status": "planned",
+      "status": "playable",
       "ends": [
         {
           "zone": "zone.old_metro",
           "exit": "EAST LINE · THE SHALLOWS",
-          "edge": "E"
+          "edge": "E",
+          "transition": 361
         },
         {
           "zone": "zone.shallows",
-          "exit": "WEST · OLD TUNNELS",
-          "edge": "W"
+          "exit": "WEST LINE · THE OLD TUNNELS",
+          "edge": "W",
+          "transition": 360
         }
       ],
       "exit_at": [
@@ -4006,7 +4063,7 @@
     },
     {
       "id": "conn.crags_old_metro",
-      "kind": "road",
+      "kind": "shaft",
       "status": "planned",
       "ends": [
         {
@@ -4181,7 +4238,7 @@
       "ends": [
         {
           "zone": "zone.surface_scarp",
-          "exit": "SOUTH-WEST TRAIL · EXCAVATION C-3",
+          "exit": "SW CANYON · EXCAVATION C-3",
           "edge": "SW",
           "transition": 400
         },

@@ -1,0 +1,24 @@
+{
+  "id": "item.weapon.vantage_marksman",
+  "display_name": "Vantage Marksman",
+  "equipment_slot": "primary_weapon",
+  "description": "The Company's survey marksman rifle: white housing, teal optics, a long barrel for the long shot. Tier III (Company): level 15, Precision 20.",
+  "visual_id": "visual.weapon.vantage_marksman",
+  "weapon_type": "ranged",
+  "weapon_family": "skill.precision",
+  "hands": 2,
+  "ammo_item_id": "item.ammunition.field_round",
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_skills": {
+      "skill.precision": 20
+    }
+  },
+  "properties": {
+    "base_damage": 48,
+    "attack_range": 15.0,
+    "attack_interval": 1.75,
+    "aim_width": 0.85
+  },
+  "weight": 5.0
+}

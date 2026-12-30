@@ -1,0 +1,41 @@
+{
+  "source": "data/quests/quest_warlord_contract.json",
+  "strings": {
+    "offer/accept": {
+      "en": "I'll take the paper.",
+      "es": "Me llevo el papel."
+    },
+    "offer/decline": {
+      "en": "Not today.",
+      "es": "Hoy no."
+    },
+    "offer/text": {
+      "en": "There's a paper on the board nobody's touched. The Castoffs under Frontier Road east answer to one man, the Warlord, four floors down. Somebody wants him gone and is paying 800 for it. You look like you've got nothing better to do.",
+      "es": "Hay un papel en el tablero que nadie tocó. Los Castoffs bajo Frontier Road este responden a un solo tipo, el Warlord, cuatro pisos abajo. Alguien lo quiere fuera del medio y paga 800 por eso. Tenés pinta de no tener nada mejor que hacer."
+    },
+    "steps/kill/lines": {
+      "en": "The way in is a stair pit south of Frontier Road east, past the wrecks. Four floors, every one meaner than the last; he holds the hall at the bottom. Kill him once, come back, and I'll see you paid.",
+      "es": "La entrada es un foso de escalera al sur de Frontier Road este, pasando la chatarra. Cuatro pisos, cada uno más jodido que el anterior; él tiene la sala del fondo. Matalo una vez, volvé, y me ocupo de que te paguen."
+    },
+    "steps/kill/objective": {
+      "en": "Kill the Warlord, floor 4 of the Castoff hideout",
+      "es": "Matá al Warlord, piso 4 del escondite de los Castoffs"
+    },
+    "steps/redeem/lines": {
+      "en": "Word got here before you did. The hideout's lost its head. Your employer doesn't pay in coin; nobody who hires through this board does. Crypto, on a drive. Plug it into the BANK app on any terminal, type INSERT DRIVE, and the network credits you. Don't lose it. A drive pays whoever slots it.",
+      "es": "La noticia llegó antes que vos. El escondite se quedó sin cabeza. Tu empleador no paga en monedas; nadie que contrata por este tablero lo hace. Cripto, en un pendrive. Enchufalo en la app BANK de cualquier terminal, escribí INSERT DRIVE y la red te acredita. No lo pierdas. Un pendrive le paga al que lo enchufa."
+    },
+    "steps/redeem/objective": {
+      "en": "Collect your payment from Lister at the contract board",
+      "es": "Cobrá tu pago con Lister en el tablero de contratos"
+    },
+    "steps/redeem/reply": {
+      "en": "Hand it over.",
+      "es": "Pasámelo."
+    },
+    "title": {
+      "en": "CUT THE HEAD OFF THE HIDEOUT",
+      "es": "CORTARLE LA CABEZA AL ESCONDITE"
+    }
+  }
+}

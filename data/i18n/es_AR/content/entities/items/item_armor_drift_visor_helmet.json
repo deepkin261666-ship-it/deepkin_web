@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_drift_visor_helmet.json",
+  "strings": {
+    "description": {
+      "en": "A long-range scout helmet with a gold heads-up visor, scuffed from a hundred surface runs. Tier III. Not issued yet.",
+      "es": "Un casco de explorador de largo alcance con visor dorado de HUD, rayado por cien salidas a la superficie. Tier III. Todavía no se entrega."
+    },
+    "display_name": {
+      "en": "Pathfinder Visor",
+      "es": "Visor de explorador"
+    }
+  }
+}

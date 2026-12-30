@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_keepsake_brannock_lantern_tag.json",
+  "strings": {
+    "description": {
+      "en": "A brass tag worn smooth, stamped SHAFT 3 · B. Old Brannock hung it on his lamp for thirty years and gives one to every newcomer who comes back up from their first shift. It does nothing. Nobody sells theirs.",
+      "es": "Una chapa de bronce gastada hasta quedar lisa, estampada SHAFT 3 · B. El viejo Brannock la tuvo colgada de su lámpara treinta años y le da una a cada recién llegado que vuelve a subir de su primer turno. No hace nada. Nadie vende la suya."
+    },
+    "display_name": {
+      "en": "Brannock's Lantern Tag",
+      "es": "Chapa del farol de Brannock"
+    }
+  }
+}

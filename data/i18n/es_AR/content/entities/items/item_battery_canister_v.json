@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_battery_canister_v.json",
+  "strings": {
+    "description": {
+      "en": "A high-density canister with a reinforced shell.",
+      "es": "Un cilindro de alta densidad con carcasa reforzada."
+    },
+    "display_name": {
+      "en": "Power Canister V",
+      "es": "Cilindro de energía V"
+    }
+  }
+}

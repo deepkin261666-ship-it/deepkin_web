@@ -1,0 +1,77 @@
+{
+  "source": "data/entities/npcs/npc_greater_dragon.json",
+  "strings": {
+    "abilities/bite/name": {
+      "en": "Crushing Bite",
+      "es": "Mordida aplastante"
+    },
+    "abilities/fire_bolt/name": {
+      "en": "Fire Bolt",
+      "es": "Saeta de fuego"
+    },
+    "abilities/fire_wave/name": {
+      "en": "Firestorm Breath",
+      "es": "Aliento de tormenta ígnea"
+    },
+    "abilities/heal/name": {
+      "en": "Lick Wounds",
+      "es": "Lamerse las heridas"
+    },
+    "display_name": {
+      "en": "Greater Dragon",
+      "es": "Gran Dragón"
+    },
+    "habitat": {
+      "en": "The Cinder Deep — the nest under the old aqueduct, beside the petrified egg",
+      "es": "The Cinder Deep: el nido bajo el viejo acueducto, al lado del huevo petrificado"
+    },
+    "lore": {
+      "en": "PROVISIONAL. The heavy four-legged wyrm that keeps the nest. It does not chase; it holds its ground and burns everything in front of it.",
+      "es": "PROVISIONAL. El wyrm pesado de cuatro patas que cuida el nido. No persigue; se planta y quema todo lo que tiene adelante."
+    },
+    "rules/0": {
+      "en": "It guards the nest and will not follow you far: pull it to the edge of its ground and it turns back.",
+      "es": "Cuida el nido y no te sigue lejos: llevalo al borde de su terreno y se vuelve."
+    },
+    "rules/1": {
+      "en": "Its breath covers a wide fan in front of it and hits hard: when it rears back, get to its flank or behind a pillar.",
+      "es": "Su aliento cubre un abanico ancho adelante y pega fuerte: cuando se echa para atrás, andá a su flanco o detrás de un pilar."
+    },
+    "rules/2": {
+      "en": "From range it hurls a heavy fire bolt along a glowing line — step off the line.",
+      "es": "A distancia larga una saeta de fuego pesada por una línea que brilla: salite de la línea."
+    },
+    "rules/3": {
+      "en": "Slow, tough and patient: it heals if you give it room, so keep a steady pressure on it.",
+      "es": "Lento, duro y paciente: si le das aire se cura, así que mantenele una presión pareja."
+    },
+    "species": {
+      "en": "Greater Dragon",
+      "es": "Gran Dragón"
+    },
+    "verbs/0": {
+      "en": "GUARD",
+      "es": "GUARDIA"
+    },
+    "verbs/1": {
+      "en": "MAUL",
+      "es": "ZARPAZO"
+    },
+    "verbs/2": {
+      "en": "BREATHE",
+      "es": "ALIENTO"
+    },
+    "verbs/3": {
+      "en": "SCORCH",
+      "es": "QUEMAZÓN"
+    },
+    "verbs/4": {
+      "en": "HOLD",
+      "es": "AGUANTE"
+    },
+    "verbs/5": {
+      "en": "LICK WOUNDS",
+      "es": "LAMER HERIDAS"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_relay_signal_helmet.json",
+  "strings": {
+    "description": {
+      "en": "A Relay field helm with a sealed visor and a red signal band; the mask carries the squad net. Tier III. Not issued yet.",
+      "es": "Un casco de campo de La Red con visor sellado y una banda roja de señal; la máscara lleva la red del escuadrón. Tier III. Todavía no se entrega."
+    },
+    "display_name": {
+      "en": "Signal Helm",
+      "es": "Casco de señales"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "source": "data/entities/npcs/npc_mutant_ripper.json",
+  "strings": {
+    "abilities/leap/name": {
+      "en": "Leap",
+      "es": "Salto"
+    },
+    "abilities/rend/name": {
+      "en": "Rend",
+      "es": "Desgarro"
+    },
+    "display_name": {
+      "en": "Ripper",
+      "es": "Destripador"
+    },
+    "habitat": {
+      "en": "The Saltpan — the west flats, with the zombine miners",
+      "es": "El Saltpan: los salares del oeste, con los mineros zombine"
+    },
+    "lore": {
+      "en": "PROVISIONAL. Its forearms grew into glowing bone blades. It leaps at whatever moves on the flats and tears at it.",
+      "es": "PROVISIONAL. Los antebrazos se le volvieron cuchillas de hueso que brillan. Salta sobre lo que se mueva en el salar y lo desgarra."
+    },
+    "rules/0": {
+      "en": "Keep your distance and it leaps along a red lane: step off it.",
+      "es": "Si mantenés la distancia, salta por un carril rojo: salite."
+    },
+    "rules/1": {
+      "en": "Close in, both blades rake across a wide red arc in front of it.",
+      "es": "De cerca, las dos cuchillas rastrillan un arco rojo ancho adelante."
+    },
+    "rules/2": {
+      "en": "It hunts: once it has you it follows far past its flats.",
+      "es": "Caza: una vez que te agarra, te sigue mucho más allá de su salar."
+    },
+    "species": {
+      "en": "Ripper",
+      "es": "Destripador"
+    },
+    "verbs/0": {
+      "en": "PROWL",
+      "es": "MERODEO"
+    },
+    "verbs/1": {
+      "en": "LEAP",
+      "es": "SALTO"
+    },
+    "verbs/2": {
+      "en": "REND",
+      "es": "DESGARRO"
+    },
+    "verbs/3": {
+      "en": "FOLLOW",
+      "es": "PERSECUCIÓN"
+    }
+  }
+}

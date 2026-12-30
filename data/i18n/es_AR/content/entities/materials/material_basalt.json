@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/materials/material_basalt.json",
+  "strings": {
+    "display_name": {
+      "en": "Basalt",
+      "es": "Basalto"
+    }
+  }
+}

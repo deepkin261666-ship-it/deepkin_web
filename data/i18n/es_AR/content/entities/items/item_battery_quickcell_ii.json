@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_battery_quickcell_ii.json",
+  "strings": {
+    "description": {
+      "en": "A fast-cycling cell: holds less, but recovers three times quicker on its own, keeps recovering in a fight and gives a bigger quick-charge.",
+      "es": "Una celda de ciclo rápido: guarda menos, pero se recupera sola tres veces más rápido, sigue recuperándose en combate y da una carga rápida más grande."
+    },
+    "display_name": {
+      "en": "Quickcell II",
+      "es": "Celda rápida II"
+    }
+  }
+}

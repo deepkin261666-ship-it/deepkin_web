@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_ammunition_synapse_surge.json",
+  "strings": {
+    "description": {
+      "en": "A charged dart for Synapse Carbines. Heals an ally it strikes; on an enemy hit it also mends every operator near you.",
+      "es": "Un dardo cargado para Carabinas sinápticas. Cura al aliado que golpea; si le pega a un enemigo, también cura a todos los operadores cerca tuyo."
+    },
+    "display_name": {
+      "en": "Synapse Surge",
+      "es": "Descarga sináptica"
+    }
+  }
+}

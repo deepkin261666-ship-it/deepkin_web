@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_drone_light.json",
+  "strings": {
+    "description": {
+      "en": "A palm-sized quad with a floodlamp under its belly. Deployed, it hovers over your shoulder and lights the ground around you for up to three minutes, drawing 0.25 energy a second from your worn cell. Press its key again to call it back. Relay Nine stock; Rask sells a few in Dustline.",
+      "es": "Un cuadricóptero del tamaño de una mano con un reflector en la panza. Desplegado, flota sobre tu hombro e ilumina el suelo a tu alrededor hasta tres minutos, y consume 0.25 de energía por segundo de la celda que llevás puesta. Apretá su tecla otra vez para que vuelva. Mercadería de Relay Nine; Rask vende algunos en Dustline."
+    },
+    "display_name": {
+      "en": "Firefly Light Drone",
+      "es": "Dron de luz Luciérnaga"
+    }
+  }
+}

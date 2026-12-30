@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_foundry_timber_saw.json",
+  "strings": {
+    "description": {
+      "en": "A two-handed felling chainsaw: fast, relentless cuts and the highest sustained damage a Blades user can carry. Thirsty: every cut burns 0.16 L of gas from the first gas can in your cargo that holds enough; a running chain bites at full Heat from the first cut. Out of gas it still swings, unpowered, as a dead-engine club (6 damage, burns nothing).",
+      "es": "Una motosierra de tala de dos manos: cortes rápidos e implacables y el mayor daño sostenido que puede llevar alguien de Hojas. Chupa mucho: cada corte quema 0.16 L de nafta del primer bidón de tu carga que tenga suficiente; una cadena en marcha muerde a pleno Calor desde el primer corte. Sin nafta igual se puede revolear, apagada, como un garrote de motor muerto (6 de daño, no quema nada)."
+    },
+    "display_name": {
+      "en": "Timber Saw",
+      "es": "Motosierra de tala"
+    }
+  }
+}

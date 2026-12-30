@@ -1,0 +1,37 @@
+{
+  "source": "data/wayfarer/files.json",
+  "strings": {
+    "files/file.answer/name": {
+      "en": "ANSWER.TXT",
+      "es": "RESPUESTA.TXT"
+    },
+    "files/file.answer/text": {
+      "en": "It finished the handshake once. I did not press anything. It printed my licence number, then a line I had not seen before: OPERATOR RETURNING.\nI have not been anywhere to return from.\nWiping the cache tonight. If you can read this, the wipe failed.\n— T.",
+      "es": "Una vez completó el handshake. Yo no apreté nada. Imprimió mi número de licencia, y después una línea que nunca había visto: OPERADOR REGRESANDO.\nYo no estuve en ningún lado de donde volver.\nEsta noche borro la caché. Si podés leer esto, el borrado falló.\n— T."
+    },
+    "files/file.cables/name": {
+      "en": "CABLES.TXT",
+      "es": "CABLES.TXT"
+    },
+    "files/file.cables/text": {
+      "en": "Shaft 3 lift. Counted the cables on the drum. Fourteen. Brannock says thirteen, always thirteen. Counted again on the way up. Thirteen.\nCell at 61. Took the Threshold east. The crawlers go quiet when this thing boots.\n— T.",
+      "es": "Elevador del Pozo 3. Conté los cables del tambor. Catorce. Brannock dice trece, siempre trece. Volví a contar subiendo. Trece.\nCelda en 61. Tomé el Threshold hacia el este. Los reptadores se callan cuando esta cosa arranca.\n— T."
+    },
+    "files/file.carrier/name": {
+      "en": "CARRIER.TXT",
+      "es": "PORTADORA.TXT"
+    },
+    "files/file.carrier/text": {
+      "en": "Below the Seal the bar moved. One bar. NET said CARRIER for four seconds, then NO CARRIER.\nLogged the depth: 340 M. Logged the time, but the clock says the same thing it always says.\nBrannock says the booths only reach the ring. This is not a booth.\n— T.",
+      "es": "Debajo del Sello la barra se movió. Una barra. NET dijo CARRIER durante cuatro segundos, después NO CARRIER.\nAnoté la profundidad: 340 M. Anoté la hora, pero el reloj dice lo mismo que dice siempre.\nBrannock dice que las cabinas solo llegan al anillo. Esto no es una cabina.\n— T."
+    },
+    "files/file.left/name": {
+      "en": "LEFT.TXT",
+      "es": "ME_FUI.TXT"
+    },
+    "files/file.left/text": {
+      "en": "Signed on with bench crew 3 at the contract site. Supervisor wants somebody to ride the bore cage down and look at the head. I said I would.\nLeaving the unit with Brannock in case.\nWhoever gets it: do not let it dial below 300 M.\nIf it ever says PROXIMITY LINK ESTABLISHED, walk away from whatever it found.\n— T. Ochoa",
+      "es": "Me anoté con la cuadrilla de bancada 3 en el sitio contratado. La supervisora quiere que alguien baje en la jaula del pozo a mirar el cabezal. Dije que iba yo.\nLe dejo la unidad a Brannock por las dudas.\nA quien le toque: no la dejes marcar por debajo de los 300 M.\nSi alguna vez dice ENLACE DE PROXIMIDAD ESTABLECIDO, alejate de lo que sea que haya encontrado.\n— T. Ochoa"
+    }
+  }
+}

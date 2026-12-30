@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_rivet_cannon.json",
+  "strings": {
+    "description": {
+      "en": "A one-handed pneumatic rivet driver with a long baffled barrel, rebuilt to throw hot rivets out to 9 m. The La Forja sidearm: a gun in one hand, a shield in the other. Tier II (Field): level 8, Firearms 10.",
+      "es": "Una remachadora neumática de una mano con un cañón largo con deflectores, rehecha para tirar remaches al rojo hasta 9 m. El arma corta de La Forja: un arma en una mano, un escudo en la otra. Tier II (Campo): nivel 8, Armas de fuego 10."
+    },
+    "display_name": {
+      "en": "Rivet Cannon",
+      "es": "Cañón Rivet"
+    }
+  }
+}

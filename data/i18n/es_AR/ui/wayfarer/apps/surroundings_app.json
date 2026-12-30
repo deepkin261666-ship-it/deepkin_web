@@ -1,0 +1,26 @@
+{
+  "strings": {
+    "FIELD NOTE": "NOTA DE CAMPO",
+    "[color=#%s]DANGER[/color] [color=#%s]%s %s[/color]%s · %s": "[color=#%s]PELIGRO[/color] [color=#%s]%s %s[/color]%s · %s",
+    " · HUNTING ": " · CAZA ",
+    "[color=#%s]DANGER[/color] UNKNOWN · %s": "[color=#%s]PELIGRO[/color] DESCONOCIDO · %s",
+    "[color=#%s]DEPTH [/color] %s": "[color=#%s]PROF. [/color] %s",
+    "OPEN PIT · %d M": "POZO ABIERTO · %d M",
+    "%d M BELOW SURFACE": "%d M BAJO LA SUPERFICIE",
+    "[color=#%s]AIR   [/color] %s": "[color=#%s]AIRE  [/color] %s",
+    "[color=#%s]TEMP  [/color] %s": "[color=#%s]TEMP. [/color] %s",
+    "[color=#%s]LIGHT [/color] %s": "[color=#%s]LUZ   [/color] %s",
+    "HOSTILES (%d M)": "HOSTILES (%d M)",
+    "  none in range": "  ninguno al alcance",
+    "HUNTING YOU": "TE ESTÁ CAZANDO",
+    "  +%d MORE": "  +%d MÁS",
+    "PEOPLE": "GENTE",
+    "  nobody in range": "  nadie al alcance",
+    " (CREW)": " (EQUIPO)",
+    "PASSAGES": "PASOS",
+    "  no passage logged": "  ningún paso registrado",
+    "FACILITIES": "INSTALACIONES",
+    "  none": "  nada",
+    "nearest": "el más cercano"
+  }
+}

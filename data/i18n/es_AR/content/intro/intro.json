@@ -1,0 +1,113 @@
+{
+  "source": "data/intro/intro.json",
+  "strings": {
+    "lower_thirds/en/frontier": {
+      "en": "FRONTIER ROAD · DUSTLINE AHEAD",
+      "es": "FRONTIER ROAD · DUSTLINE MÁS ADELANTE"
+    },
+    "lower_thirds/en/outpost": {
+      "en": "THE OUTPOST · CABLE-CAR DOCK",
+      "es": "THE OUTPOST · ANDÉN DEL TELEFÉRICO"
+    },
+    "lower_thirds/en/scarp": {
+      "en": "THE SCARP · THE OUTPOST LIES 60 m BELOW",
+      "es": "THE SCARP · EL OUTPOST ESTÁ 60 m MÁS ABAJO"
+    },
+    "radio/en/0/speaker": {
+      "en": "TOP STATION",
+      "es": "ESTACIÓN SUPERIOR"
+    },
+    "radio/en/0/text": {
+      "en": "Car four, off the top station. One passenger, no cargo.",
+      "es": "Cabina cuatro, saliendo de la estación superior. Un pasajero, sin carga."
+    },
+    "radio/en/1/speaker": {
+      "en": "BRANNOCK",
+      "es": "BRANNOCK"
+    },
+    "radio/en/1/text": {
+      "en": "Outpost. I hear you. Who've you sent me this time?",
+      "es": "Outpost. Te escucho. ¿A quién me mandaste esta vez?"
+    },
+    "radio/en/2/speaker": {
+      "en": "TOP STATION",
+      "es": "ESTACIÓN SUPERIOR"
+    },
+    "radio/en/2/text": {
+      "en": "New operator. Clean papers, empty hands.",
+      "es": "Operador nuevo. Papeles limpios, manos vacías."
+    },
+    "radio/en/3/speaker": {
+      "en": "BRANNOCK",
+      "es": "BRANNOCK"
+    },
+    "radio/en/3/text": {
+      "en": "They always come empty-handed. Bring them down slow, the sheave's been singing all week.",
+      "es": "Siempre llegan con las manos vacías. Bajalo despacio, que la roldana estuvo cantando toda la semana."
+    },
+    "radio/en/4/speaker": {
+      "en": "TOP STATION",
+      "es": "ESTACIÓN SUPERIOR"
+    },
+    "radio/en/4/text": {
+      "en": "Sixty metres to the dock. Braking at the lamp.",
+      "es": "Sesenta metros al andén. Frenamos en el farol."
+    },
+    "radio/en/5/text": {
+      "en": "[the car slams into the buffers]",
+      "es": "[la cabina se estrella contra los topes]"
+    },
+    "radio/en/6/speaker": {
+      "en": "BRANNOCK",
+      "es": "BRANNOCK"
+    },
+    "radio/en/6/text": {
+      "en": "...That's not slow.",
+      "es": "...Eso no es despacio."
+    },
+    "radio/en/7/speaker": {
+      "en": "BRANNOCK",
+      "es": "BRANNOCK"
+    },
+    "radio/en/7/text": {
+      "en": "Doors. Welcome to the Outpost, operator. Come find me by the crates.",
+      "es": "Puertas. Bienvenido al Outpost, operador. Buscame al lado de los cajones."
+    },
+    "terminal/en/0/text": {
+      "en": "> VDI FIELD ARCHIVE · PLAYBACK",
+      "es": "> ARCHIVO DE CAMPO VDI · REPRODUCCIÓN"
+    },
+    "terminal/en/2/text": {
+      "en": "THE NETWORK STOPS ANSWERING.",
+      "es": "LA RED DEJA DE RESPONDER."
+    },
+    "terminal/en/3/text": {
+      "en": "Archives go dark. Satellites go quiet.",
+      "es": "Los archivos se apagan. Los satélites se callan."
+    },
+    "terminal/en/4/text": {
+      "en": "The old net breaks into islands: scattered nodes, forgotten servers,",
+      "es": "La vieja red se parte en islas: nodos dispersos, servidores olvidados,"
+    },
+    "terminal/en/5/text": {
+      "en": "systems that still answer.",
+      "es": "sistemas que todavía responden."
+    },
+    "terminal/en/6/text": {
+      "en": "What is left of us goes down.",
+      "es": "Lo que queda de nosotros se va para abajo."
+    },
+    "terminal/en/7/text": {
+      "en": "2318. A hundred and seventy years later,",
+      "es": "2318. Ciento setenta años después,"
+    },
+    "terminal/en/8/text": {
+      "en": "something still answers on  ",
+      "es": "algo todavía responde en  "
+    },
+    "terminal/en/9/text": {
+      "en": "Nobody knows who is listening.",
+      "es": "Nadie sabe quién está escuchando."
+    }
+  }
+}

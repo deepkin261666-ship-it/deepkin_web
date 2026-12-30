@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/discoveries/discovery_relay_cache.json",
+  "strings": {
+    "display_name": {
+      "en": "Relay Cache",
+      "es": "Alijo de La Red"
+    }
+  }
+}

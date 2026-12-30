@@ -1,0 +1,61 @@
+{
+  "source": "data/entities/npcs/npc_mutant_tribal_bug.json",
+  "strings": {
+    "abilities/charge/name": {
+      "en": "Bug Charge",
+      "es": "Arremetida del bicho"
+    },
+    "abilities/crush/name": {
+      "en": "Mandible Crush",
+      "es": "Golpe de mandíbula"
+    },
+    "abilities/sweep/name": {
+      "en": "Club Sweep",
+      "es": "Barrido de garrote"
+    },
+    "display_name": {
+      "en": "Tribal Bug",
+      "es": "Bicho tribal"
+    },
+    "habitat": {
+      "en": "The Saltpan — among the hoodoos of the north-west hollow",
+      "es": "El Saltpan: entre las columnas de roca de la hondonada del noroeste"
+    },
+    "lore": {
+      "en": "PROVISIONAL. Something that walks upright, wears feathers and scrap, and carries a club made of another creature's jaw. The other mutants keep away from its hollow.",
+      "es": "PROVISIONAL. Algo que camina erguido, se viste con plumas y chatarra y lleva un garrote hecho con la mandíbula de otra criatura. Los demás mutantes no se acercan a su hondonada."
+    },
+    "rules/0": {
+      "en": "The strongest thing on the salt flats. It charges along a wide red lane — get out of it, never back away in a straight line.",
+      "es": "Lo más fuerte del salar. Arremete por un carril rojo ancho: salite, nunca retrocedas en línea recta."
+    },
+    "rules/1": {
+      "en": "Close in, the club sweeps a wide red arc; before the crush it raises the club and the ground glows red.",
+      "es": "De cerca, el garrote barre un arco rojo ancho; antes del aplastamiento levanta el garrote y el piso brilla en rojo."
+    },
+    "rules/2": {
+      "en": "It will follow you a long way out of its hollow, but not onto the road.",
+      "es": "Te sigue un buen trecho fuera de su hondonada, pero no hasta la ruta."
+    },
+    "species": {
+      "en": "Tribal Bug",
+      "es": "Bicho tribal"
+    },
+    "verbs/0": {
+      "en": "GUARD",
+      "es": "GUARDIA"
+    },
+    "verbs/1": {
+      "en": "CHARGE",
+      "es": "ARREMETIDA"
+    },
+    "verbs/2": {
+      "en": "SWEEP",
+      "es": "BARRIDO"
+    },
+    "verbs/3": {
+      "en": "CRUSH",
+      "es": "APLASTAMIENTO"
+    }
+  }
+}

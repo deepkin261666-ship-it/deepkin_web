@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_ammunition_spore_cartridge.json",
+  "strings": {
+    "description": {
+      "en": "A sealed spore charge for Spore Projectors. Hits lighter than a round, then poisons the target for a few seconds.",
+      "es": "Una carga sellada de esporas para Proyectores de esporas. Pega más suave que una bala y después envenena al objetivo unos segundos."
+    },
+    "display_name": {
+      "en": "Spore Cartridge",
+      "es": "Cartucho de esporas"
+    }
+  }
+}

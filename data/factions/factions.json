@@ -134,6 +134,23 @@
    "territory": "The Fungal Depths under the Sump's north-east sinkhole, 220 m down; it grows toward the Floodlands and Verdant Reach.",
    "visual": "Pale caps, brown-olive flesh, sickly yellow-green bioluminescence; spores drifting off every body.",
    "status": "active"
+  },
+  {
+   "id": "faction.lineworks",
+   "name": "The Lineworks",
+   "category": "mechanical",
+   "identity": "Old-world transit maintenance machines (pre-VDI)",
+   "traits": [
+    "still running the timetable",
+    "every living thing on the line is an obstruction",
+    "patrol on a beat",
+    "not VDI: enamel, brass and signal red"
+   ],
+   "communication": "DISPATCH, the old timetable machine at Westgate Junction, sends them out over the signal circuits; the tannoy reads their orders.",
+   "hierarchy": "Rail Rats (feral, tolerated) \u2192 Lamp Eyes and Linesmen \u2192 the Tunnel Weaver (planned) \u2192 the Dispatcher (planned)",
+   "territory": "The Old Tunnels, Westgate Junction, 80 m under the north-west: the Running Tunnels and the Flooded Cutting.",
+   "visual": "Line green and brass walkers, red signal lenses, sparking cutters; huge grease-black rats.",
+   "status": "active"
   }
  ]
 }

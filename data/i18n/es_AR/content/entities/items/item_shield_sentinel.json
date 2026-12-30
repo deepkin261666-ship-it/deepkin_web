@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_shield_sentinel.json",
+  "strings": {
+    "description": {
+      "en": "A tall ballistic shield with a view slit and a flash board, stencilled 261. Off hand only: pairs with any one-handed weapon; two-handed weapons cannot use it.",
+      "es": "Un escudo balístico alto con mirilla y panel de destello, con un 261 pintado con esténcil. Solo en la mano secundaria: va con cualquier arma de una mano; las armas de dos manos no lo pueden usar."
+    },
+    "display_name": {
+      "en": "Sentinel Shield",
+      "es": "Escudo centinela"
+    }
+  }
+}

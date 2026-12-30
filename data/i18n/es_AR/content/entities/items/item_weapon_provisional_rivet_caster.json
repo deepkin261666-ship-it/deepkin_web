@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_provisional_rivet_caster.json",
+  "strings": {
+    "description": {
+      "en": "A one-handed pneumatic rivet gun, a cross-civilization prototype. The only mid-range firearm light enough to keep a shield up: steady single shots out to 9 m.",
+      "es": "Una remachadora neumática de una mano, prototipo entre civilizaciones. La única arma de fuego de media distancia lo bastante liviana para mantener un escudo arriba: tiros simples y firmes hasta 9 m."
+    },
+    "display_name": {
+      "en": "Rivet Caster",
+      "es": "Lanzador Rivet"
+    }
+  }
+}

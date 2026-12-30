@@ -1,0 +1,109 @@
+{
+  "source": "data/ui/loading_lines.json",
+  "strings": {
+    "lines/en/0": {
+      "en": "Vantage Deep Industries. We go where the world ends.",
+      "es": "Vantage Deep Industries. Llegamos donde termina el mundo."
+    },
+    "lines/en/1": {
+      "en": "connect 261.6.66 — the bank still answers. Nobody asks who runs the line.",
+      "es": "connect 261.6.66 — el banco todavía responde. Nadie pregunta quién la maneja."
+    },
+    "lines/en/10": {
+      "en": "Castoff camp rule: nobody goes below the Threshold. Burrowborn don't bargain.",
+      "es": "Regla castoff: nadie baja del Threshold. Los Burrowborn no negocian."
+    },
+    "lines/en/11": {
+      "en": "Castoff hideout: nobody comes down who didn't pay at the barricade.",
+      "es": "Escondite castoff: nadie baja si no pagó en la barricada."
+    },
+    "lines/en/12": {
+      "en": "The Warlord's plate came out of a sealed VDI crate. He doesn't say whose shaft.",
+      "es": "La coraza del Warlord salió de un cajón sellado de VDI. No dice de qué pozo."
+    },
+    "lines/en/13": {
+      "en": "Rustbound units still receive instructions. Nobody has signed the log in years.",
+      "es": "Los Rustbound siguen recibiendo órdenes. Hace años que nadie firma el registro."
+    },
+    "lines/en/14": {
+      "en": "Pump Works 7. Crew on site: 0. Instruction received: CONTINUE.",
+      "es": "Pump Works 7. Personal en el sitio: 0. Instrucción recibida: CONTINUAR."
+    },
+    "lines/en/15": {
+      "en": "Blackout: the turrets go dark. The machines keep hunting by sensor.",
+      "es": "Apagón: las torretas se apagan. Las máquinas siguen cazando por sensor."
+    },
+    "lines/en/16": {
+      "en": "A Millennium Bug's clock read 2000 as 1900. Its survey is a century overdue.",
+      "es": "Un Millennium Bug leyó 2000 como 1900. Su relevamiento lleva un siglo de atraso."
+    },
+    "lines/en/17": {
+      "en": "Excavation C-3: blue light is VDI's grid. Orange is people squatting on it.",
+      "es": "Excavación C-3: la luz azul es la red de VDI. La naranja, gente colgada de ella."
+    },
+    "lines/en/18": {
+      "en": "Bore 1 turns thirty seconds in every hundred and fifty. Count it in your teeth.",
+      "es": "El Pozo 1 gira treinta segundos cada ciento cincuenta. Contalo con los dientes."
+    },
+    "lines/en/19": {
+      "en": "Roll call, day 94. Fourteen present. Ochoa is not one of them.",
+      "es": "Lista, día 94. Catorce presentes. Ochoa no es uno de ellos."
+    },
+    "lines/en/2": {
+      "en": "Banked Metal is safe from death. The coins in your pouch are not.",
+      "es": "El Metal del banco no se pierde al morir. Las monedas de tu bolsa, sí."
+    },
+    "lines/en/20": {
+      "en": "The Deep Survey: VDI's side-bore from Shaft 3 toward C-3. Its guards stayed.",
+      "es": "The Deep Survey: el ramal de VDI del Pozo 3 hacia C-3. Sus guardias se quedaron."
+    },
+    "lines/en/21": {
+      "en": "Priority BLACK isn't in the crew manual. Head office says the order is valid.",
+      "es": "Prioridad NEGRA no está en el manual. Casa central dice que la orden es válida."
+    },
+    "lines/en/22": {
+      "en": "Project LOW SUN: below 1,000 m, every rig answers to 261.6.66.",
+      "es": "Proyecto LOW SUN: debajo de los 1,000 m, todo equipo responde a 261.6.66."
+    },
+    "lines/en/23": {
+      "en": "The Salt Pit: rust-red terraces in white flats. The haul road takes you down.",
+      "es": "The Salt Pit: terrazas rojo óxido entre salares. El camino de acarreo te baja."
+    },
+    "lines/en/24": {
+      "en": "Lumenita glows on its own. Nobody has explained where the light comes from.",
+      "es": "La Lumenita brilla sola. Nadie explicó todavía de dónde sale la luz."
+    },
+    "lines/en/25": {
+      "en": "Document cases turn up where someone stopped writing. Read what they left.",
+      "es": "Los maletines aparecen donde alguien dejó de escribir. Leé lo que dejaron."
+    },
+    "lines/en/3": {
+      "en": "Traders take carried coins only. The Exchange won't pay for you.",
+      "es": "Los comerciantes solo aceptan monedas encima. El Exchange no paga por vos."
+    },
+    "lines/en/4": {
+      "en": "Dustline rule: everything has a price. The question is if you can afford it.",
+      "es": "Regla de Dustline: todo tiene precio. La cuestión es si te alcanza."
+    },
+    "lines/en/5": {
+      "en": "The Outpost keeps one way down: the lift. Every other hole someone else dug.",
+      "es": "El Outpost tiene una sola bajada: el elevador. Los otros agujeros los cavó otro."
+    },
+    "lines/en/6": {
+      "en": "Past the Threshold you bring your own light. Keep the lantern charged.",
+      "es": "Pasando el Threshold, la luz la ponés vos. Tené el farol cargado."
+    },
+    "lines/en/7": {
+      "en": "Someone at the fire swears the Floodlands ring church bells under the water.",
+      "es": "Uno en el fogón jura que en los Floodlands suenan campanas bajo el agua."
+    },
+    "lines/en/8": {
+      "en": "Burrowborn hunt by vibration and heat. Walk soft past the nests.",
+      "es": "Los Burrowborn cazan por vibración y calor. Pasá despacito al lado de los nidos."
+    },
+    "lines/en/9": {
+      "en": "When the shafts closed, the Castoffs were let go. Now they set the price.",
+      "es": "Al cerrar los pozos, largaron a los Castoffs. Ahora el precio lo ponen ellos."
+    }
+  }
+}

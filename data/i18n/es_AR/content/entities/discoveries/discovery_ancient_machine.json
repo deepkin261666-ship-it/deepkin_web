@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/discoveries/discovery_ancient_machine.json",
+  "strings": {
+    "display_name": {
+      "en": "Unidentified Ancient Machine",
+      "es": "Máquina antigua no identificada"
+    }
+  }
+}

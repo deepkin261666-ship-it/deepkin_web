@@ -1,0 +1,613 @@
+{
+  "source": "data/dialog/dustline_people.json",
+  "strings": {
+    "speakers/npc.dustline_alchemist/lines/0": {
+      "en": "Spores for the ones you want slow, darts for the friends you want standing. Same price either way: more than you hoped.",
+      "es": "Esporas para los que querés lentos, dardos para los amigos que querés de pie. El precio es el mismo: más del que esperabas."
+    },
+    "speakers/npc.dustline_alchemist/lines/1": {
+      "en": "Don't sniff the green ones. The green ones sniff back.",
+      "es": "No huelas los verdes. Los verdes te huelen a vos."
+    },
+    "speakers/npc.dustline_alchemist/lines/2": {
+      "en": "A Virulent Cartridge keeps working after you've stopped. That's what you're paying for.",
+      "es": "Un Cartucho virulento sigue laburando cuando vos ya paraste. Eso es lo que pagás."
+    },
+    "speakers/npc.dustline_alchemist/lines/3": {
+      "en": "The Surge stitches your crew up when you hit the thing hurting them. Aim is part of the medicine.",
+      "es": "La Descarga le cose las heridas a tu gente cuando le pegás a lo que los está lastimando. Apuntar es parte del remedio."
+    },
+    "speakers/npc.dustline_alchemist/lines/4": {
+      "en": "Bring me a dead cell and a shard of Lumenita. Thirty Metal and the light goes back in. Don't ask how.",
+      "es": "Traeme una celda muerta y una astilla de Lumenita. Treinta de Metal y la luz vuelve adentro. No preguntes cómo."
+    },
+    "speakers/npc.dustline_alchemist/lines/5": {
+      "en": "Bring me rock. I'll show you what it was hiding. Three Metal for the lamp and the chisel; the rock stays yours.",
+      "es": "Traeme piedra. Te muestro lo que escondía. Tres de Metal por la lámpara y el cincel; la piedra sigue siendo tuya."
+    },
+    "speakers/npc.dustline_alchemist/name": {
+      "en": "VESKO  ·  ALCHEMIST",
+      "es": "VESKO  ·  ALQUIMISTA"
+    },
+    "speakers/npc.dustline_alley_lounger/lines/0": {
+      "en": "This crate's taken. So's the shade. Everything here's taken, friend, that's how the Exchange likes it.",
+      "es": "Este cajón está ocupado. La sombra también. Acá todo está ocupado, amigo, así le gusta al Exchange."
+    },
+    "speakers/npc.dustline_alley_lounger/lines/1": {
+      "en": "Caravans come in, caravans go out. I just count them. Nobody pays me for it, so it's honest work.",
+      "es": "Las caravanas entran, las caravanas salen. Yo las cuento nomás. Nadie me paga, así que es laburo honesto."
+    },
+    "speakers/npc.dustline_alley_lounger/lines/2": {
+      "en": "Wall keeps the wind off and the guards away. Best rent in Dustline: none.",
+      "es": "El muro me para el viento y a los guardias. El mejor alquiler de Dustline: ninguno."
+    },
+    "speakers/npc.dustline_alley_lounger/lines/3": {
+      "en": "You want the yard? Round the stacks. You want trouble? Stand there a bit longer.",
+      "es": "¿Buscás el patio? Rodeá las pilas. ¿Buscás quilombo? Quedate ahí un ratito más."
+    },
+    "speakers/npc.dustline_alley_lounger/lines/4": {
+      "en": "Saw a man sell his own boots at the gate once. Walked back out barefoot, whistling. Everything has a price.",
+      "es": "Una vez vi a uno vender sus propias botas en el portón. Salió descalzo, silbando. Todo tiene precio."
+    },
+    "speakers/npc.dustline_alley_lounger/name": {
+      "en": "TOBE  ·  ALLEY REGULAR",
+      "es": "TOBE  ·  HABITUÉ DEL CALLEJÓN"
+    },
+    "speakers/npc.dustline_bike_dealer/lines/0": {
+      "en": "Two wheels or two wheels with boxes. Both cost more than walking. Walking costs more than you think.",
+      "es": "Dos ruedas, o dos ruedas con cajones. Las dos cuestan más que caminar. Caminar cuesta más de lo que pensás."
+    },
+    "speakers/npc.dustline_bike_dealer/lines/1": {
+      "en": "The cargo bike's slower and thirstier. It also brings home what you went out for.",
+      "es": "La moto de carga es más lenta y más sedienta. También trae a casa lo que saliste a buscar."
+    },
+    "speakers/npc.dustline_bike_dealer/lines/2": {
+      "en": "Ran dry out past the gate? My crane hauls it back. Thirty in the hundred of what it's worth, coins on the counter.",
+      "es": "¿Te quedaste seco pasando el portón? Mi grúa te la trae. El treinta por ciento de lo que vale, monedas sobre el mostrador."
+    },
+    "speakers/npc.dustline_bike_dealer/lines/3": {
+      "en": "I don't take the bank's word for anything. Coins, here, in my hand.",
+      "es": "No le creo nada al banco. Monedas, acá, en mi mano."
+    },
+    "speakers/npc.dustline_bike_dealer/lines/4": {
+      "en": "That one on the wall? First bike I ever fixed. It doesn't run. Neither did I, back then.",
+      "es": "¿Esa de la pared? La primera moto que arreglé. No anda. Yo tampoco andaba, en esa época."
+    },
+    "speakers/npc.dustline_bike_dealer/lines/5": {
+      "en": "Every bike I sell comes back on the hook sooner or later. I make money both ways.",
+      "es": "Toda moto que vendo vuelve colgada del gancho tarde o temprano. Gano por los dos lados."
+    },
+    "speakers/npc.dustline_bike_dealer/name": {
+      "en": "OKSANA  ·  BIKE SHOP",
+      "es": "OKSANA  ·  MOTOS"
+    },
+    "speakers/npc.dustline_board_keeper/lines/0": {
+      "en": "Hauls, bounties, escorts. Read the board, pick a paper, don't come back empty-handed.",
+      "es": "Cargas, recompensas, escoltas. Leé el tablón, agarrá un papel, no vuelvas con las manos vacías."
+    },
+    "speakers/npc.dustline_board_keeper/lines/1": {
+      "en": "Contracts pay in crypto, on a drive. Coin clinks; drives don't. The Exchange decides who's worth paying.",
+      "es": "Los contratos pagan en cripto, en un disco. Las monedas suenan; los discos no. El Exchange decide a quién vale la pena pagarle."
+    },
+    "speakers/npc.dustline_board_keeper/lines/2": {
+      "en": "Somebody wants a crate brought back from the Saltpan convoy. Somebody else wants it to stay lost.",
+      "es": "Alguien quiere que le traigan un cajón del convoy del Saltpan. Otro quiere que siga perdido."
+    },
+    "speakers/npc.dustline_board_keeper/lines/3": {
+      "en": "Bounty on the raiders by the salt works. Pays in coin, not in thanks.",
+      "es": "Recompensa por los saqueadores de la salinera. Paga en monedas, no en gracias."
+    },
+    "speakers/npc.dustline_board_keeper/lines/4": {
+      "en": "I don't write the jobs. I just pin them up and take a cut. Everyone takes a cut.",
+      "es": "Yo no escribo los trabajos. Los clavo en el tablón y me quedo con una tajada. Todos se quedan con una tajada."
+    },
+    "speakers/npc.dustline_board_keeper/name": {
+      "en": "LISTER  ·  CONTRACT BOARD",
+      "es": "LISTER  ·  TABLÓN DE CONTRATOS"
+    },
+    "speakers/npc.dustline_caravan_master/lines/0": {
+      "en": "Saltpan, the Scarp, back down to the Outpost. That's the only route I'd sell you a seat on today.",
+      "es": "El Saltpan, el Scarp y de vuelta abajo al Outpost. Es la única ruta en la que hoy te vendería un asiento."
+    },
+    "speakers/npc.dustline_caravan_master/lines/1": {
+      "en": "East Gate's open again. Somebody paid to dig the Floodlands road clear. Nobody says who, and nobody says why.",
+      "es": "La Puerta Este abrió de nuevo. Alguien pagó para despejar el camino a los Floodlands. Nadie dice quién, y nadie dice por qué."
+    },
+    "speakers/npc.dustline_caravan_master/lines/2": {
+      "en": "Escorts earn more than haulers and die more often. The board in the market has both kinds of work.",
+      "es": "Los escoltas ganan más que los cargadores y se mueren más seguido. En el tablón del mercado hay laburo de los dos."
+    },
+    "speakers/npc.dustline_caravan_master/lines/3": {
+      "en": "A caravan is a promise with wheels. Most of them break somewhere between here and the shaft.",
+      "es": "Una caravana es una promesa con ruedas. La mayoría se rompe en algún lado entre acá y el pozo."
+    },
+    "speakers/npc.dustline_caravan_master/lines/4": {
+      "en": "Every map on that board is wrong somewhere. Mine are wrong in fewer places. That's why they cost more.",
+      "es": "Todos los mapas de ese tablón están mal en algún lado. Los míos, en menos lados. Por eso salen más."
+    },
+    "speakers/npc.dustline_caravan_master/name": {
+      "en": "OLD TALLOW  ·  CARAVAN MASTER",
+      "es": "EL VIEJO TALLOW  ·  JEFE DE CARAVANA"
+    },
+    "speakers/npc.dustline_caravaneer/lines/0": {
+      "en": "Load, unload, load again. Tallow says we leave at dawn. He said that yesterday too.",
+      "es": "Cargar, descargar, cargar de nuevo. Tallow dice que salimos al amanecer. Ayer dijo lo mismo."
+    },
+    "speakers/npc.dustline_caravaneer/lines/1": {
+      "en": "You want a lift? Find your own wheels or pay for a seat. Nobody rides free in Dustline.",
+      "es": "¿Querés que te lleven? Conseguite tus ruedas o pagá un asiento. En Dustline nadie viaja de arriba."
+    },
+    "speakers/npc.dustline_caravaneer/lines/2": {
+      "en": "Heard the Sump's crawling again. We'll take the long way. Long way's still alive.",
+      "es": "Dicen que el Sump está lleno de bichos otra vez. Vamos por el camino largo. El camino largo sigue vivo."
+    },
+    "speakers/npc.dustline_caravaneer/lines/3": {
+      "en": "This crate is heavier than it says on the manifest. I don't ask. You shouldn't either.",
+      "es": "Este cajón pesa más de lo que dice el manifiesto. Yo no pregunto. Vos tampoco deberías."
+    },
+    "speakers/npc.dustline_caravaneer/name": {
+      "en": "PIKE  ·  CARAVANEER",
+      "es": "PIKE  ·  CARAVANERO"
+    },
+    "speakers/npc.dustline_east_guard/lines/0": {
+      "en": "Gate's open. The road runs out to the cliff and the doors at the end of it. Past those it's the Floodlands.",
+      "es": "La puerta está abierta. El camino llega hasta el acantilado y las puertas del final. Pasando esas, los Floodlands."
+    },
+    "speakers/npc.dustline_east_guard/lines/1": {
+      "en": "Past those doors it's water, mud and things that like both. Don't come back here wet and complaining.",
+      "es": "Pasando esas puertas hay agua, barro y cosas a las que les gustan los dos. No vuelvas mojado y quejándote."
+    },
+    "speakers/npc.dustline_east_guard/lines/2": {
+      "en": "Leaving's free. Coming back with something the Exchange wants, that costs. Everything has a price.",
+      "es": "Salir es gratis. Volver con algo que quiere el Exchange, eso se paga. Todo tiene precio."
+    },
+    "speakers/npc.dustline_east_guard/lines/3": {
+      "en": "Caravans bound east wait in the Yard. They've been waiting a while.",
+      "es": "Las caravanas que van al este esperan en el Patio. Hace rato que esperan."
+    },
+    "speakers/npc.dustline_east_guard/name": {
+      "en": "EAST GATE GUARD",
+      "es": "GUARDIA DE LA PUERTA ESTE"
+    },
+    "speakers/npc.dustline_exchange_clerk/lines/0": {
+      "en": "The terminal stores what you can't carry. Same depot as the Outpost booth — the network is the network.",
+      "es": "La terminal guarda lo que no podés cargar. Mismo depósito que la cabina del Outpost: la red es la red."
+    },
+    "speakers/npc.dustline_exchange_clerk/lines/1": {
+      "en": "Coin exchange opens when the vaults are counted. They are always being counted.",
+      "es": "El cambio de monedas abre cuando se terminen de contar las bóvedas. Siempre se están contando."
+    },
+    "speakers/npc.dustline_exchange_clerk/lines/2": {
+      "en": "The Exchange doesn't take sides. It takes deposits.",
+      "es": "El Exchange no toma partido. Toma depósitos."
+    },
+    "speakers/npc.dustline_exchange_clerk/lines/3": {
+      "en": "Your goods are safe with us. Your reasons are your own problem.",
+      "es": "Tus bienes están seguros con nosotros. Tus motivos son problema tuyo."
+    },
+    "speakers/npc.dustline_exchange_clerk/lines/4": {
+      "en": "Look up. The lantern on the tower never goes out. That's the only promise we make for free.",
+      "es": "Mirá arriba. El farol de la torre no se apaga nunca. Es la única promesa que hacemos gratis."
+    },
+    "speakers/npc.dustline_exchange_clerk/name": {
+      "en": "MS. ORREL  ·  EXCHANGE CLERK",
+      "es": "SRA. ORREL  ·  EMPLEADA DEL EXCHANGE"
+    },
+    "speakers/npc.dustline_gate_guard/lines/0": {
+      "en": "Walk in slow, hands where I can see them. Dustline's open to anyone who can pay for the privilege.",
+      "es": "Entrá despacio, con las manos donde las vea. Dustline está abierta para cualquiera que pueda pagarse el gusto."
+    },
+    "speakers/npc.dustline_gate_guard/lines/1": {
+      "en": "Entry's free today. Leaving costs what you owe. Remember that.",
+      "es": "Hoy entrar es gratis. Salir cuesta lo que debas. Acordate."
+    },
+    "speakers/npc.dustline_gate_guard/lines/2": {
+      "en": "Market's straight down Gate Road. If you get lost, look for the tower — the Exchange always knows where you are.",
+      "es": "El mercado está derecho por Gate Road. Si te perdés, buscá la torre: el Exchange siempre sabe dónde estás."
+    },
+    "speakers/npc.dustline_gate_guard/lines/3": {
+      "en": "We don't care who you were before the road. We care what you're carrying.",
+      "es": "No nos importa quién eras antes de la ruta. Nos importa qué traés encima."
+    },
+    "speakers/npc.dustline_gate_guard/lines/4": {
+      "en": "Raiders watch the last stretch of Frontier Road. If you made it this far, they let you. Ask yourself why.",
+      "es": "Los saqueadores vigilan el último tramo de Frontier Road. Si llegaste hasta acá, te dejaron. Preguntate por qué."
+    },
+    "speakers/npc.dustline_gate_guard/name": {
+      "en": "VOSS  ·  GATE GUARD",
+      "es": "VOSS  ·  GUARDIA DEL PORTÓN"
+    },
+    "speakers/npc.dustline_inspector/lines/0": {
+      "en": "Everything that comes through gets weighed. Everything that's weighed gets taxed.",
+      "es": "Todo lo que pasa se pesa. Todo lo que se pesa paga impuesto."
+    },
+    "speakers/npc.dustline_inspector/lines/1": {
+      "en": "Declare it or lose it. Your choice, but only one of those is cheap.",
+      "es": "Declaralo o perdelo. Vos elegís, pero solo una de las dos sale barata."
+    },
+    "speakers/npc.dustline_inspector/lines/2": {
+      "en": "Ore, scrap, relics, people. Don't look at me like that — I only write down what the scale says.",
+      "es": "Mineral, chatarra, reliquias, gente. No me mirés así: yo anoto lo que dice la balanza."
+    },
+    "speakers/npc.dustline_inspector/lines/3": {
+      "en": "That caravan's been 'about to leave' for three days. Somebody's waiting on a better price.",
+      "es": "Esa caravana está 'por salir' hace tres días. Alguien espera un precio mejor."
+    },
+    "speakers/npc.dustline_inspector/lines/4": {
+      "en": "Smuggling's a crime here. Getting caught smuggling is the expensive part.",
+      "es": "Contrabandear acá es delito. Lo caro es que te agarren."
+    },
+    "speakers/npc.dustline_inspector/name": {
+      "en": "MARGO  ·  CARGO INSPECTOR",
+      "es": "MARGO  ·  INSPECTORA DE CARGA"
+    },
+    "speakers/npc.dustline_outer_gate_guard/lines/0": {
+      "en": "Outer gate. You're between two walls now — the city's in front, the road's behind. Nobody lingers in here.",
+      "es": "Portón exterior. Ahora estás entre dos muros: la ciudad adelante, la ruta atrás. Acá nadie se queda."
+    },
+    "speakers/npc.dustline_outer_gate_guard/lines/1": {
+      "en": "The boom stays down. Tell me where you're headed and it goes up, same as for everyone.",
+      "es": "La barrera queda baja. Decime adónde vas y se levanta, igual que para todos."
+    },
+    "speakers/npc.dustline_outer_gate_guard/lines/2": {
+      "en": "Bikes go through like you do. Mind the caravan — that truck has been about to leave for a week.",
+      "es": "Las motos pasan como vos. Cuidado con la caravana: ese camión está por salir hace una semana."
+    },
+    "speakers/npc.dustline_outer_gate_guard/lines/3": {
+      "en": "The camp's through the gap in the west wall. Brenn keeps an eye on it. Don't make him use both.",
+      "es": "El campamento está pasando el hueco del muro oeste. Brenn lo tiene vigilado. No lo hagas usar los dos ojos."
+    },
+    "speakers/npc.dustline_outer_gate_guard/lines/4": {
+      "en": "Frontier Road runs west to the Saltpan. Fill up at GATE FUEL before you ride out; the next pump is a rumour.",
+      "es": "Frontier Road va al oeste, hasta el Saltpan. Cargá en GATE FUEL antes de salir; el próximo surtidor es un rumor."
+    },
+    "speakers/npc.dustline_outer_gate_guard/name": {
+      "en": "MARGO  ·  OUTER GATE",
+      "es": "MARGO  ·  PORTÓN EXTERIOR"
+    },
+    "speakers/npc.dustline_scrap_buyer/lines/0": {
+      "en": "Scrap by the kilo, any condition. Rust weighs the same as steel, which is why I love it.",
+      "es": "Chatarra por kilo, en cualquier estado. El óxido pesa lo mismo que el acero, por eso lo amo."
+    },
+    "speakers/npc.dustline_scrap_buyer/lines/1": {
+      "en": "Scales are honest. Mostly. Bring more and they get friendlier.",
+      "es": "La balanza es honesta. Casi siempre. Traé más y se pone más amigable."
+    },
+    "speakers/npc.dustline_scrap_buyer/lines/2": {
+      "en": "The convoy on the Saltpan is picked half clean. Half isn't all.",
+      "es": "Al convoy del Saltpan ya le sacaron la mitad. La mitad no es todo."
+    },
+    "speakers/npc.dustline_scrap_buyer/lines/3": {
+      "en": "I'll take components, plating, cable, anything with a bolt in it. Not bodies. Not anymore.",
+      "es": "Agarro componentes, chapas, cable, cualquier cosa con un bulón. Cuerpos no. Ya no."
+    },
+    "speakers/npc.dustline_scrap_buyer/lines/4": {
+      "en": "That crane over there pulled half this city out of the dirt. Now it pulls the other half apart.",
+      "es": "Esa grúa de allá sacó media ciudad de la tierra. Ahora desarma la otra mitad."
+    },
+    "speakers/npc.dustline_scrap_buyer/name": {
+      "en": "NELL  ·  SCRAP BUYER",
+      "es": "NELL  ·  COMPRA CHATARRA"
+    },
+    "speakers/npc.dustline_smith/lines/0": {
+      "en": "Forge is hot again. Bring me Mycel Thread from the Bloom, relic bits and Lumenita, and I'll make you something they don't sell.",
+      "es": "La fragua está caliente otra vez. Traeme Hilo de micelio del Bloom, pedazos de reliquia y Lumenita, y te hago algo que no se vende."
+    },
+    "speakers/npc.dustline_smith/lines/1": {
+      "en": "Bring me scrap and I'll make it something. Bring me coin and I'll make it something good.",
+      "es": "Traeme chatarra y te hago algo. Traeme monedas y te hago algo bueno."
+    },
+    "speakers/npc.dustline_smith/lines/2": {
+      "en": "That drill of yours is held together by luck. Luck's the one alloy I can't weld.",
+      "es": "Ese taladro tuyo se sostiene de pura suerte. La suerte es la única aleación que no puedo soldar."
+    },
+    "speakers/npc.dustline_smith/lines/3": {
+      "en": "Deep work costs deep parts. No shop in Dustline carries what comes off this anvil.",
+      "es": "El laburo de abajo pide piezas de abajo. Ningún negocio de Dustline tiene lo que sale de este yunque."
+    },
+    "speakers/npc.dustline_smith/lines/4": {
+      "en": "Everything breaks out here. My trade is making it break later.",
+      "es": "Acá afuera todo se rompe. Mi oficio es que se rompa más tarde."
+    },
+    "speakers/npc.dustline_smith/name": {
+      "en": "BRACK  ·  SMITH",
+      "es": "BRACK  ·  HERRERO"
+    },
+    "speakers/npc.dustline_stove_keeper/lines/0": {
+      "en": "Fire's free. The warm costs you a story. Bad ones are worth more.",
+      "es": "El fuego es gratis. El calorcito te cuesta una historia. Las malas valen más."
+    },
+    "speakers/npc.dustline_stove_keeper/lines/1": {
+      "en": "Burn scrap wood, burn old boots, burn the Exchange's notices. Burns the same.",
+      "es": "Quemá astillas, quemá botas viejas, quemá los avisos del Exchange. Arden igual."
+    },
+    "speakers/npc.dustline_stove_keeper/lines/2": {
+      "en": "Warrens are shut by order. Funny how the order never says until when.",
+      "es": "Los Warrens están cerrados por orden. Qué gracioso que la orden nunca dice hasta cuándo."
+    },
+    "speakers/npc.dustline_stove_keeper/lines/3": {
+      "en": "Don't stand downwind of the stove unless you like breathing what we cook.",
+      "es": "No te pares donde el viento te tira el humo de la estufa, salvo que te guste respirar lo que cocinamos."
+    },
+    "speakers/npc.dustline_stove_keeper/lines/4": {
+      "en": "Every night someone asks if I've seen their brother. Every night I say no. Most nights it's true.",
+      "es": "Todas las noches alguien me pregunta si vi a su hermano. Todas las noches digo que no. Casi siempre es verdad."
+    },
+    "speakers/npc.dustline_stove_keeper/name": {
+      "en": "MAREK  ·  STOVE KEEPER",
+      "es": "MAREK  ·  EL DE LA ESTUFA"
+    },
+    "speakers/npc.dustline_townsfolk_a/lines/0": {
+      "en": "First time in the city? You can tell by how often you look up.",
+      "es": "¿Primera vez en la ciudad? Se nota por lo seguido que mirás para arriba."
+    },
+    "speakers/npc.dustline_townsfolk_a/lines/1": {
+      "en": "The tower lamp's how you find your way home. Nobody here has a home, but it works anyway.",
+      "es": "Con el farol de la torre encontrás el camino a casa. Acá nadie tiene casa, pero igual funciona."
+    },
+    "speakers/npc.dustline_townsfolk_a/lines/2": {
+      "en": "Don't trust anyone selling maps of the Deep. Trust the ones selling rope.",
+      "es": "No le creas a nadie que venda mapas del Deep. Creele al que vende soga."
+    },
+    "speakers/npc.dustline_townsfolk_a/lines/3": {
+      "en": "I sold my boots last winter. Bought them back in spring. Same boots, twice the price.",
+      "es": "Vendí las botas el invierno pasado. Las recompré en primavera. Las mismas botas, al doble."
+    },
+    "speakers/npc.dustline_townsfolk_a/name": {
+      "en": "DUST-EATER",
+      "es": "COMEPOLVO"
+    },
+    "speakers/npc.dustline_townsfolk_b/lines/0": {
+      "en": "Can't stop, crate's due at the Exchange. Everything's due at the Exchange.",
+      "es": "No puedo parar, el cajón tiene que llegar al Exchange. Todo tiene que llegar al Exchange."
+    },
+    "speakers/npc.dustline_townsfolk_b/lines/1": {
+      "en": "Pay's bad, back's worse, but the market never runs out of things to carry.",
+      "es": "La paga es mala, la espalda peor, pero al mercado nunca le faltan cosas para cargar."
+    },
+    "speakers/npc.dustline_townsfolk_b/lines/2": {
+      "en": "You want something moved, I'm cheap. You want it moved quietly, I'm not.",
+      "es": "Si querés mover algo, soy barato. Si lo querés mover callado, no."
+    },
+    "speakers/npc.dustline_townsfolk_b/lines/3": {
+      "en": "Watch your pockets near the stalls. Not everyone sells with their hands out front.",
+      "es": "Cuidá los bolsillos cerca de los puestos. No todos venden con las manos a la vista."
+    },
+    "speakers/npc.dustline_townsfolk_b/name": {
+      "en": "PORTER",
+      "es": "CHANGARÍN"
+    },
+    "speakers/npc.dustline_trader_ammo/lines/0": {
+      "en": "Rounds, cells, charges. I don't sell guns — guns are opinions. I sell the arguments.",
+      "es": "Balas, celdas, cargas. Armas no vendo: las armas son opiniones. Yo vendo los argumentos."
+    },
+    "speakers/npc.dustline_trader_ammo/lines/1": {
+      "en": "Stock's thin till the next haul. Whatever you're shooting at, shoot it less.",
+      "es": "Hay poco stock hasta la próxima carga. Le estés tirando a lo que le estés tirando, tirale menos."
+    },
+    "speakers/npc.dustline_trader_ammo/lines/2": {
+      "en": "Count your shots on Frontier Road. Scavengers count theirs.",
+      "es": "Contá tus tiros en Frontier Road. Los carroñeros cuentan los suyos."
+    },
+    "speakers/npc.dustline_trader_ammo/lines/3": {
+      "en": "No credit. Credit is a bullet you hand back to someone who might not return it.",
+      "es": "No fío. Fiar es darle una bala a alguien que capaz no te la devuelve."
+    },
+    "speakers/npc.dustline_trader_ammo/lines/4": {
+      "en": "If you see a crate marked with a red stripe on the road, it's mine. Bring it back and we'll talk price.",
+      "es": "Si ves en la ruta un cajón con una franja roja, es mío. Traémelo y hablamos de precio."
+    },
+    "speakers/npc.dustline_trader_ammo/name": {
+      "en": "CASSO  ·  AMMUNITION",
+      "es": "CASSO  ·  MUNICIÓN"
+    },
+    "speakers/npc.dustline_trader_cells/lines/0": {
+      "en": "Capsules for the body, cells for the lamp. Both run out at the worst moment. That's why I'm in business.",
+      "es": "Cápsulas para el cuerpo, celdas para el farol. Las dos se acaban en el peor momento. Por eso tengo negocio."
+    },
+    "speakers/npc.dustline_trader_cells/lines/1": {
+      "en": "A new cell is two hundred and fifty. Vesko will fill a dead one for thirty and a shard of Lumenita. I know. Buy from me when you can't find the shard.",
+      "es": "Una celda nueva sale doscientos cincuenta. Vesko te llena una muerta por treinta y una astilla de Lumenita. Ya sé. Comprame cuando no encuentres la astilla."
+    },
+    "speakers/npc.dustline_trader_cells/lines/2": {
+      "en": "Six fresh cells a haul, no more. The caravans carry water first and light second.",
+      "es": "Seis celdas nuevas por carga, ni una más. Las caravanas traen primero agua y después luz."
+    },
+    "speakers/npc.dustline_trader_cells/lines/3": {
+      "en": "Crack a capsule against the skin, not the teeth. You'd be surprised.",
+      "es": "La cápsula se rompe contra la piel, no contra los dientes. Te sorprenderías."
+    },
+    "speakers/npc.dustline_trader_cells/lines/4": {
+      "en": "I don't buy back. Whatever you bring me has already been someone's last hope.",
+      "es": "No recompro. Lo que me traigas ya fue la última esperanza de alguien."
+    },
+    "speakers/npc.dustline_trader_cells/name": {
+      "en": "PELL  ·  CAPSULES & CELLS",
+      "es": "PELL  ·  CÁPSULAS Y CELDAS"
+    },
+    "speakers/npc.dustline_trader_food/lines/0": {
+      "en": "Empanadas, hot from the drum oven. Six Metal. Eat one and sit a while — it works slower than a capsule and costs a quarter.",
+      "es": "Empanadas, calentitas del horno de tambor. Seis de Metal. Comete una y sentate un rato: anda más lento que una cápsula y cuesta la cuarta parte."
+    },
+    "speakers/npc.dustline_trader_food/lines/1": {
+      "en": "Shelves fill up when the caravans come in. Come back with coin and I'll have something worth it.",
+      "es": "Los estantes se llenan cuando entran las caravanas. Volvé con monedas y algo que valga la pena voy a tener."
+    },
+    "speakers/npc.dustline_trader_food/lines/2": {
+      "en": "You came up from the Outpost? Then you've never eaten anything that grew in daylight. Neither have I.",
+      "es": "¿Subiste del Outpost? Entonces nunca comiste nada que haya crecido a la luz del día. Yo tampoco."
+    },
+    "speakers/npc.dustline_trader_food/lines/3": {
+      "en": "Haggle all you like, dear. I've been doing this longer than you've been breathing dust.",
+      "es": "Regateá todo lo que quieras, querido. Hago esto desde antes de que vos respiraras polvo."
+    },
+    "speakers/npc.dustline_trader_food/lines/4": {
+      "en": "One at a time. Your stomach doesn't care how much coin you carry.",
+      "es": "De a uno. A tu estómago no le importa cuántas monedas traés."
+    },
+    "speakers/npc.dustline_trader_food/lines/5": {
+      "en": "Everything has a price. Bread just happens to be one most people can afford.",
+      "es": "Todo tiene precio. El pan resulta ser uno que casi todos pueden pagar."
+    },
+    "speakers/npc.dustline_trader_food/name": {
+      "en": "AUNTIE RHEA  ·  FOOD & WATER",
+      "es": "TÍA RHEA  ·  COMIDA Y AGUA"
+    },
+    "speakers/npc.dustline_trader_general/lines/0": {
+      "en": "Lanterns and packs. Simple, Storm, Brass — the deeper you go, the more light you'll wish you'd bought.",
+      "es": "Faroles y mochilas. Simple, de tormenta, de bronce: cuanto más bajes, más luz vas a desear haber comprado."
+    },
+    "speakers/npc.dustline_trader_general/lines/1": {
+      "en": "A Storm Lantern keeps burning in the wet. A Brass throws wide. Both drink your cell faster than the cheap one.",
+      "es": "Un farol de tormenta sigue prendido en lo mojado. Uno de bronce alumbra ancho. Los dos te chupan la celda más rápido que el barato."
+    },
+    "speakers/npc.dustline_trader_general/lines/2": {
+      "en": "Bring me salvage, relics, ore — I'll name a number. You'll hate it. You'll take it.",
+      "es": "Traeme rezagos, reliquias, mineral: te digo un número. Lo vas a odiar. Lo vas a aceptar."
+    },
+    "speakers/npc.dustline_trader_general/lines/3": {
+      "en": "Scrap goes to Nell down the Row; she pays by weight. I pay by how badly someone else wants it.",
+      "es": "La chatarra va a lo de Nell, bajando por la Row; ella paga por peso. Yo pago según cuántas ganas tenga otro de tenerlo."
+    },
+    "speakers/npc.dustline_trader_general/lines/4": {
+      "en": "I buy them back too. For less. Margins are the whole religion.",
+      "es": "También los recompro. Por menos. El margen es toda la religión."
+    },
+    "speakers/npc.dustline_trader_general/lines/5": {
+      "en": "Everybody in Dustline is a trader. Some of us just admit it.",
+      "es": "En Dustline todos son comerciantes. Algunos lo admitimos."
+    },
+    "speakers/npc.dustline_trader_general/name": {
+      "en": "SAM  ·  BUYS ANYTHING",
+      "es": "SAM  ·  COMPRA DE TODO"
+    },
+    "speakers/npc.dustline_trader_meds/lines/0": {
+      "en": "Stims, gauze, filters for your lungs. Dust out here gets in deeper than any blade.",
+      "es": "Estimulantes, gasas, filtros para los pulmones. El polvo de acá se mete más hondo que cualquier cuchillo."
+    },
+    "speakers/npc.dustline_trader_meds/lines/1": {
+      "en": "I patch anyone who pays. Who they were fighting is none of my business.",
+      "es": "Remiendo a cualquiera que pague. Contra quién peleaba no es asunto mío."
+    },
+    "speakers/npc.dustline_trader_meds/lines/2": {
+      "en": "Supplies are short. If you find sealed medical crates below, I pay better than the Exchange.",
+      "es": "Faltan insumos. Si encontrás cajones médicos sellados allá abajo, te pago mejor que el Exchange."
+    },
+    "speakers/npc.dustline_trader_meds/lines/3": {
+      "en": "Don't tell me where it hurts. Tell me what you can spend.",
+      "es": "No me digas dónde te duele. Decime cuánto podés gastar."
+    },
+    "speakers/npc.dustline_trader_meds/lines/4": {
+      "en": "Half of what's sold as medicine in this town is chalk. Mine's only a quarter chalk.",
+      "es": "La mitad de lo que venden como remedio en este pueblo es tiza. Lo mío es tiza nomás en un cuarto."
+    },
+    "speakers/npc.dustline_trader_meds/name": {
+      "en": "DOC IVES  ·  MEDICAL",
+      "es": "DOC IVES  ·  MÉDICO"
+    },
+    "speakers/npc.dustline_warren_watch/lines/0": {
+      "en": "Stair's open. Exchange says it was always open. Don't ask me which order, there are a lot of them.",
+      "es": "La escalera está abierta. El Exchange dice que siempre estuvo abierta. No me preguntes cuál orden, hay un montón."
+    },
+    "speakers/npc.dustline_warren_watch/lines/1": {
+      "en": "Down there's the old station. Platform one. The trains stopped; the people didn't.",
+      "es": "Ahí abajo está la vieja estación. Andén uno. Los trenes pararon; la gente no."
+    },
+    "speakers/npc.dustline_warren_watch/lines/2": {
+      "en": "Cheap rooms, a fence or two, broth, a medic who doesn't ask. And rumours worth more than they cost.",
+      "es": "Cuartos baratos, un reducidor o dos, caldo, un médico que no pregunta. Y rumores que valen más de lo que cuestan."
+    },
+    "speakers/npc.dustline_warren_watch/lines/3": {
+      "en": "Gate at the back says THE DRAIN. It means it. Go armed or don't go.",
+      "es": "El portón del fondo dice THE DRAIN. Lo dice en serio. Andá armado o no vayas."
+    },
+    "speakers/npc.dustline_warren_watch/lines/4": {
+      "en": "Everything has a price. Down there, sometimes it's you.",
+      "es": "Todo tiene precio. Ahí abajo, a veces sos vos."
+    },
+    "speakers/npc.dustline_warren_watch/name": {
+      "en": "WARREN WATCH",
+      "es": "GUARDIA DE LOS WARRENS"
+    },
+    "speakers/npc.dustline_weapons_merchant/lines/0": {
+      "en": "Every first-tier piece on the frontier, cut, blunt or loaded. Pick one. Everything has a price. Mine's just higher.",
+      "es": "Todas las piezas de primer tier de la frontera: de filo, contundentes o cargadas. Elegí una. Todo tiene precio. El mío nomás es más alto."
+    },
+    "speakers/npc.dustline_weapons_merchant/lines/1": {
+      "en": "I sell weapons. I don't buy them back — I buy armour. Leather, plate, helmets. A dead man's jacket still keeps out the wind.",
+      "es": "Vendo armas. No las recompro: compro armaduras. Cuero, placas, cascos. La campera de un muerto igual para el viento."
+    },
+    "speakers/npc.dustline_weapons_merchant/lines/2": {
+      "en": "Twin Blades, fresh off the caravan. Two hands, two edges, no patience.",
+      "es": "Hojas gemelas, recién bajadas de la caravana. Dos manos, dos filos, cero paciencia."
+    },
+    "speakers/npc.dustline_weapons_merchant/lines/3": {
+      "en": "Don't touch the railgun. You can't afford to look at it twice.",
+      "es": "No toques el railgun. No te alcanza ni para mirarlo dos veces."
+    },
+    "speakers/npc.dustline_weapons_merchant/lines/4": {
+      "en": "Drones are still on the road behind me. When they land, you'll want to be first in line — and carrying coin.",
+      "es": "Los drones todavía vienen por la ruta, atrás mío. Cuando lleguen, vas a querer ser el primero de la fila. Y con monedas."
+    },
+    "speakers/npc.dustline_weapons_merchant/name": {
+      "en": "RASK  ·  WEAPONS MERCHANT",
+      "es": "RASK  ·  ARMERO"
+    },
+    "speakers/npc.dustline_weapons_merchant/services/0": {
+      "en": "weapons (Tier I)",
+      "es": "armas (Tier I)"
+    },
+    "speakers/npc.dustline_weapons_merchant/services/1": {
+      "en": "buys armour (Tier I)",
+      "es": "compra armaduras (Tier I)"
+    },
+    "speakers/npc.dustline_weapons_merchant/services/2": {
+      "en": "drones (not yet)",
+      "es": "drones (todavía no)"
+    },
+    "speakers/npc.frontier_caravan_guard/lines/0": {
+      "en": "Keep walking, friend. This load's spoken for.",
+      "es": "Seguí caminando, amigo. Esta carga ya tiene dueño."
+    },
+    "speakers/npc.frontier_caravan_guard/lines/1": {
+      "en": "We hold the road till dawn, then roll for Dustline. Want to tag along? Bring a rifle.",
+      "es": "Aguantamos la ruta hasta el amanecer y después salimos para Dustline. ¿Querés venir? Traé un rifle."
+    },
+    "speakers/npc.frontier_caravan_guard/lines/2": {
+      "en": "Castoffs hit the wrecks east of here yesterday. Three of them, maybe more.",
+      "es": "Ayer unos Castoffs atacaron los chasis al este de acá. Tres, capaz más."
+    },
+    "speakers/npc.frontier_caravan_guard/lines/3": {
+      "en": "Out here, everything's a trade. Even safe passage.",
+      "es": "Acá afuera todo es un trueque. Hasta pasar seguro."
+    },
+    "speakers/npc.frontier_caravan_guard/name": {
+      "en": "CARAVAN GUARD",
+      "es": "GUARDIA DE CARAVANA"
+    },
+    "speakers/npc.frontier_waystation_keeper/lines/0": {
+      "en": "Water's free at my fire. Shade too. News costs extra.",
+      "es": "En mi fogón el agua es gratis. La sombra también. Las noticias se cobran aparte."
+    },
+    "speakers/npc.frontier_waystation_keeper/lines/1": {
+      "en": "Dustline's past the wrecks, straight on. You'll see the wall before you see the city.",
+      "es": "Dustline queda pasando los chasis, derecho. Vas a ver el muro antes que la ciudad."
+    },
+    "speakers/npc.frontier_waystation_keeper/lines/2": {
+      "en": "Scavengers took the old convoy by the pylons. Go around, or go through quick.",
+      "es": "Los carroñeros se quedaron con el convoy viejo de las torres. Rodealo, o pasá rápido."
+    },
+    "speakers/npc.frontier_waystation_keeper/lines/3": {
+      "en": "Caravans stop here to wait out the heat. Some never get going again.",
+      "es": "Las caravanas paran acá a esperar que baje el calor. Algunas no arrancan nunca más."
+    },
+    "speakers/npc.frontier_waystation_keeper/lines/4": {
+      "en": "The relay pylons still hum at night. Nobody knows who's listening.",
+      "es": "Las torres de relay todavía zumban de noche. Nadie sabe quién escucha."
+    },
+    "speakers/npc.frontier_waystation_keeper/name": {
+      "en": "HARL  ·  WAYSTATION",
+      "es": "HARL  ·  PARADOR"
+    }
+  }
+}

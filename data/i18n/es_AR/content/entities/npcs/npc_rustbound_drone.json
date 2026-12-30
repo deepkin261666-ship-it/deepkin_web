@@ -1,0 +1,53 @@
+{
+  "source": "data/entities/npcs/npc_rustbound_drone.json",
+  "strings": {
+    "abilities/burst/name": {
+      "en": "Burst",
+      "es": "Ráfaga"
+    },
+    "display_name": {
+      "en": "War Drone",
+      "es": "Dron de guerra"
+    },
+    "habitat": {
+      "en": "The Sump (around the drowned pump station) and the Pump Works floor 2",
+      "es": "El Sump (alrededor de la estación de bombeo ahogada) y el piso 2 de las Pump Works"
+    },
+    "lore": {
+      "en": "A gun drone on a patrol loop its controller stopped updating years ago. It keeps its distance and fires bursts. Provisional lore.",
+      "es": "Un dron artillado en una ruta de patrulla que su controlador dejó de actualizar hace años. Mantiene la distancia y tira ráfagas. Lore provisional."
+    },
+    "rules/0": {
+      "en": "It hangs back and fires a burst along a glowing line: step off the line or put a wall between you.",
+      "es": "Se queda atrás y tira una ráfaga por una línea que brilla: salite de la línea o poné una pared en el medio."
+    },
+    "rules/1": {
+      "en": "It needs a clear line to shoot: pillars and crates block it.",
+      "es": "Necesita línea libre para tirar: los pilares y los cajones lo tapan."
+    },
+    "rules/2": {
+      "en": "Fragile: close the distance and it goes down fast.",
+      "es": "Frágil: acortá la distancia y cae rápido."
+    },
+    "species": {
+      "en": "War Drone",
+      "es": "Dron de guerra"
+    },
+    "verbs/0": {
+      "en": "HOVER",
+      "es": "SOBREVUELO"
+    },
+    "verbs/1": {
+      "en": "KEEP DISTANCE",
+      "es": "DISTANCIA"
+    },
+    "verbs/2": {
+      "en": "BURST",
+      "es": "RÁFAGA"
+    },
+    "verbs/3": {
+      "en": "PATROL",
+      "es": "PATRULLA"
+    }
+  }
+}

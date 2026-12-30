@@ -1,0 +1,57 @@
+{
+  "source": "data/entities/npcs/npc_mutant_zombine.json",
+  "strings": {
+    "abilities/grab/name": {
+      "en": "Grab",
+      "es": "Agarre"
+    },
+    "abilities/pick/name": {
+      "en": "Pick Swing",
+      "es": "Revoleo de pico"
+    },
+    "display_name": {
+      "en": "Zombine Miner",
+      "es": "Minero Zombine"
+    },
+    "habitat": {
+      "en": "The Saltpan — the west flats, away from the road",
+      "es": "El Saltpan: los salares del oeste, lejos de la ruta"
+    },
+    "lore": {
+      "en": "PROVISIONAL. A VDI shift that went down a shaft and came back up. The helmet lamp still works; the man under it does not. It never lets go of the pick.",
+      "es": "PROVISIONAL. Un turno de VDI que bajó por un pozo y volvió a subir. La lámpara del casco todavía anda; el hombre de abajo, no. Nunca suelta el pico."
+    },
+    "rules/0": {
+      "en": "Slow, but it never stops following: it remembers where you went.",
+      "es": "Lento, pero nunca deja de seguirte: se acuerda adónde fuiste."
+    },
+    "rules/1": {
+      "en": "It reaches out before it grabs — the red arc — and the grab hurts. Step back out of reach.",
+      "es": "Estira los brazos antes de agarrarte (el arco rojo), y el agarre duele. Retrocedé fuera de su alcance."
+    },
+    "rules/2": {
+      "en": "The pick comes down in a red ring: don't stand in it.",
+      "es": "El pico baja en un anillo rojo: no te quedes adentro."
+    },
+    "species": {
+      "en": "Zombine Miner",
+      "es": "Minero Zombine"
+    },
+    "verbs/0": {
+      "en": "SHAMBLE",
+      "es": "TAMBALEO"
+    },
+    "verbs/1": {
+      "en": "GRAB",
+      "es": "AGARRE"
+    },
+    "verbs/2": {
+      "en": "SWING",
+      "es": "REVOLEO"
+    },
+    "verbs/3": {
+      "en": "FOLLOW",
+      "es": "PERSECUCIÓN"
+    }
+  }
+}

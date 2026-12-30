@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_concentrate_ilmenite.json",
+  "strings": {
+    "description": {
+      "en": "Ilmenite split clean of its host rock: dense black grains with a hot copper glint. The richest concentrate on the bench. Vesko, Mama Zuri and Fuse buy it.",
+      "es": "Ilmenita separada limpia de su roca madre: granos negros y densos con un brillo cobrizo caliente. El concentrado más rico del banco. Lo compran Vesko, Mama Zuri y Fuse."
+    },
+    "display_name": {
+      "en": "Cinder Concentrate",
+      "es": "Concentrado de brasa"
+    }
+  }
+}

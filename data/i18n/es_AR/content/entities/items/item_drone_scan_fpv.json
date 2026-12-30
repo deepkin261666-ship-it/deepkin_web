@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_drone_scan_fpv.json",
+  "strings": {
+    "description": {
+      "en": "A quick racing-frame quad refitted with a survey sensor. Launch it and stand still at its laptop: you fly it with your movement keys and the camera follows it up to 40 m away, while its radar (24 m around it) marks terrain, ore and hostiles for you and your party. Moving or getting hit drops the link and it flies home. Draws 0.45 energy a second from your worn cell, two minutes a flight. Needs Tech 3. Relay Nine stock; Rask sells it in Dustline.",
+      "es": "Un cuadricóptero ágil con armazón de carreras, reacondicionado con un sensor de relevamiento. Lanzalo y quedate quieto en su laptop: lo volás con las teclas de movimiento y la cámara lo sigue hasta 40 m, mientras su radar (24 m a su alrededor) te marca terreno, mineral y hostiles a vos y a tu grupo. Si te movés o te pegan se corta el enlace y vuelve solo. Consume 0.45 de energía por segundo de la celda que llevás puesta, dos minutos por vuelo. Requiere Tecnología 3. Mercadería de Relay Nine; Rask lo vende en Dustline."
+    },
+    "display_name": {
+      "en": "Wren Scan Drone",
+      "es": "Dron de escaneo Ratona"
+    }
+  }
+}

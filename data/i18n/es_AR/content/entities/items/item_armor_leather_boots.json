@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_leather_boots.json",
+  "strings": {
+    "description": {
+      "en": "Steel-toed leather work boots, resoled more times than anyone remembers.",
+      "es": "Botas de trabajo de cuero con puntera de acero, con más suelas cambiadas de las que alguien se acuerda."
+    },
+    "display_name": {
+      "en": "Leather Boots",
+      "es": "Botas de cuero"
+    }
+  }
+}

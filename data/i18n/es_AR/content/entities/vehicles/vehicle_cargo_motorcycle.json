@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/vehicles/vehicle_cargo_motorcycle.json",
+  "strings": {
+    "display_name": {
+      "en": "Cargo Motorcycle",
+      "es": "Moto de carga"
+    }
+  }
+}

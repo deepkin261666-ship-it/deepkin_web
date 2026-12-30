@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_food_empanada.json",
+  "strings": {
+    "description": {
+      "en": "A baked half-moon of dough around spiced meat, still warm from Auntie Rhea's oven. Eat it to restore 60 health over 20 seconds; one meal at a time. Nobody asks what the meat was.",
+      "es": "Una media luna de masa al horno rellena de carne condimentada, todavía tibia del horno de la tía Rhea. Comela para recuperar 60 de vida en 20 segundos; de a una comida por vez. Nadie pregunta de qué era la carne."
+    },
+    "display_name": {
+      "en": "Empanada",
+      "es": "Empanada"
+    }
+  }
+}

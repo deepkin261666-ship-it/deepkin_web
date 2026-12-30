@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_hydraulic_shell_iv.json",
+  "strings": {
+    "description": {
+      "en": "A high-tier industrial shell with reinforced impact and environmental protection.",
+      "es": "Un armazón industrial de tier alto, con protección reforzada contra impactos y contra el entorno."
+    },
+    "display_name": {
+      "en": "Hydraulic Load-Bearing Shell IV",
+      "es": "Armazón hidráulico de carga IV"
+    }
+  }
+}

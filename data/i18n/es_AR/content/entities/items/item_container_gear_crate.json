@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_container_gear_crate.json",
+  "strings": {
+    "description": {
+      "en": "A newcomer's whole kit in one crate: a backpack, the Leather Suit, boots and a helmet, a Scrapblade, an Aether Spark Revolver and 60 Field Rounds for it, a lantern, three battery cells (wear one; the spares trickle-charge it while you are out of a fight), the settlement drill and two health capsules. What's inside is yours alone, once.",
+      "es": "Todo el equipo de un recién llegado en un cajón: una mochila, el Traje de cuero, botas y casco, una Hoja de chatarra, un Revólver Chispa Aether con 60 Balas de campaña, un farol, tres celdas de batería (usá una; las de repuesto la van cargando de a poco mientras estás fuera de combate), el taladro del asentamiento y dos cápsulas de salud. Lo de adentro es solo tuyo, una sola vez."
+    },
+    "display_name": {
+      "en": "Starter Crate",
+      "es": "Cajón inicial"
+    }
+  }
+}

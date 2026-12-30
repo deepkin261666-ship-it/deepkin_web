@@ -1,0 +1,12 @@
+{
+  "strings": {
+    "0 m · OPEN SKY": "0 m · CIELO ABIERTO",
+    "OPEN PIT · %d m": "TAJO ABIERTO · %d m",
+    "▼ DESCENDING": "▼ BAJANDO",
+    "▲ ASCENDING": "▲ SUBIENDO",
+    "BELOW SURFACE": "BAJO LA SUPERFICIE",
+    "SURFACE": "SUPERFICIE",
+    "%d m DOWN": "%d m ABAJO",
+    "DEPTH UNKNOWN": "PROFUNDIDAD DESCONOCIDA"
+  }
+}

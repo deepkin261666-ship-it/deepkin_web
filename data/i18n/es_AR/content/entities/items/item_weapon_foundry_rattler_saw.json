@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_foundry_rattler_saw.json",
+  "strings": {
+    "description": {
+      "en": "A one-handed junk chainsaw, taped and wired together from scrap. Light enough to keep a shield up. Runs on gas: every cut burns 0.08 L from the first gas can in your cargo that holds enough; a running chain bites at full Heat from the first cut. Out of gas it still swings, unpowered, as a dead-engine club (5 damage, burns nothing).",
+      "es": "Una motosierra trucha de una mano, armada con chatarra, cinta y alambre. Lo bastante liviana para mantener un escudo arriba. Anda a nafta: cada corte quema 0.08 L del primer bidón de tu carga que tenga suficiente; una cadena en marcha muerde a pleno Calor desde el primer corte. Sin nafta igual se puede revolear, apagada, como un garrote de motor muerto (5 de daño, no quema nada)."
+    },
+    "display_name": {
+      "en": "Rattler Saw",
+      "es": "Motosierra Matraca"
+    }
+  }
+}

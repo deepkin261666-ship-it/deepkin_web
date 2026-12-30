@@ -1,0 +1,57 @@
+{
+  "source": "data/entities/npcs/npc_bloom_spore_drifter.json",
+  "strings": {
+    "abilities/spore_cloud/name": {
+      "en": "Spore Cloud",
+      "es": "Nube de esporas"
+    },
+    "display_name": {
+      "en": "Spore Drifter",
+      "es": "Errante de esporas"
+    },
+    "habitat": {
+      "en": "The Fungal Depths: floating over the Glowcap Hollow and the Rot Gallery",
+      "es": "Las Fungal Depths: flotando sobre el Glowcap Hollow y la Rot Gallery"
+    },
+    "lore": {
+      "en": "PROVISIONAL. A cap that let go of its stem. It drifts on the cave's warm breath and lashes with the threads it trails; when it swells, it is about to breathe out.",
+      "es": "PROVISIONAL. Un sombrero que se soltó del tallo. Va a la deriva en el aliento tibio de la cueva y azota con los hilos que arrastra; cuando se hincha, está por largar el aire."
+    },
+    "rules/0": {
+      "en": "When it swells a green ring fills around it: get out before it bursts. The spores burn (biological) and slow you.",
+      "es": "Cuando se hincha, se llena un anillo verde alrededor: salite antes de que reviente. Las esporas queman (daño biológico) y te frenan."
+    },
+    "rules/1": {
+      "en": "After a burst it drifts away for a moment: that is your opening, or its escape.",
+      "es": "Después de reventar se aleja a la deriva un momento: es tu oportunidad, o su escape."
+    },
+    "rules/2": {
+      "en": "Resistance protects against the spores; Armour does not.",
+      "es": "La Resistencia protege de las esporas; la Armadura no."
+    },
+    "species": {
+      "en": "Spore Drifter",
+      "es": "Errante de esporas"
+    },
+    "verbs/0": {
+      "en": "DRIFT",
+      "es": "DERIVA"
+    },
+    "verbs/1": {
+      "en": "SWELL",
+      "es": "HINCHAZÓN"
+    },
+    "verbs/2": {
+      "en": "POISON",
+      "es": "VENENO"
+    },
+    "verbs/3": {
+      "en": "SLOW",
+      "es": "LENTA"
+    },
+    "verbs/4": {
+      "en": "DRIFT AWAY",
+      "es": "A LA DERIVA"
+    }
+  }
+}

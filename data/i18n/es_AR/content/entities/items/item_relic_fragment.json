@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_relic_fragment.json",
+  "strings": {
+    "description": {
+      "en": "A legible fragment from the ancient machine's outer shell.",
+      "es": "Un fragmento legible del casco exterior de la máquina antigua."
+    },
+    "display_name": {
+      "en": "Relic Fragment",
+      "es": "Fragmento de reliquia"
+    }
+  }
+}

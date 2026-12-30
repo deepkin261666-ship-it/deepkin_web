@@ -1,0 +1,41 @@
+{
+  "source": "data/quests/quest_z_bounty_flats_patrol.json",
+  "strings": {
+    "offer/accept": {
+      "en": "Twelve mutants.",
+      "es": "Doce mutantes."
+    },
+    "offer/decline": {
+      "en": "Not today.",
+      "es": "Hoy no."
+    },
+    "offer/text": {
+      "en": "Standing paper, for the caravans. The Saltpan breeds mutants faster than the sun dries them: Broods, Zombines, Spitters, Rippers, and the same lot on the C-3 benches. Twelve of them, any mix, and I pay five hundred. Bring friends; anyone with you when one drops counts it. Same paper tomorrow.",
+      "es": "Papel fijo, por las caravanas. El Saltpan cría mutantes más rápido de lo que el sol los seca: Crías, Zombines, Escupidores, Destripadores, y la misma banda en las bancadas de C-3. Doce, mezclados como sea, y pago quinientos. Traé amigos; cuenta para todos los que estén con vos cuando cae uno. Mañana, el mismo papel."
+    },
+    "steps/cull/lines": {
+      "en": "The Saltpan flats, or the benches at Excavation C-3: same mutants, same appetite. Broods swarm, Zombines soak, Spitters lob acid and Rippers close fast. Twelve of them, any mix. The Tribal Bugs don't count; they're a different paper.",
+      "es": "Los salares del Saltpan, o las bancadas de la Excavación C-3: los mismos mutantes, el mismo apetito. Las Crías vienen en enjambre, los Zombines aguantan, los Escupidores tiran ácido y los Destripadores se te vienen encima rápido. Doce, mezclados como sea. Los Bichos tribales no cuentan; son otro papel."
+    },
+    "steps/cull/objective": {
+      "en": "Kill Saltpan mutants (Brood, Zombine, Acid Spitter, Ripper) on the flats or the C-3 benches",
+      "es": "Matá mutantes del Saltpan (Cría, Zombine, Escupidor ácido, Destripador) en los salares o en las bancadas de C-3"
+    },
+    "steps/redeem/lines": {
+      "en": "Twelve. Tallow's carts will roll tomorrow. Five hundred on a drive, as promised. Drink some water before you go; it's free.",
+      "es": "Doce. Los carros de Tallow salen mañana. Quinientos en un pendrive, como te prometí. Tomá un poco de agua antes de irte; es gratis."
+    },
+    "steps/redeem/objective": {
+      "en": "Collect the bounty from Harl at the Frontier Road waystation",
+      "es": "Cobrá la recompensa con Harl en la posta de Frontier Road"
+    },
+    "steps/redeem/reply": {
+      "en": "Pay up.",
+      "es": "Pagá."
+    },
+    "title": {
+      "en": "FLATS PATROL",
+      "es": "PATRULLA DE LOS SALARES"
+    }
+  }
+}

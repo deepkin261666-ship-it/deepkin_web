@@ -1,0 +1,1265 @@
+{
+  "source": "data/starting_region.json",
+  "strings": {
+    "elevators/elevator.bore_cage/floors/0/label": {
+      "en": "THE RIG · BORE 1",
+      "es": "LA PLATAFORMA · POZO 1"
+    },
+    "elevators/elevator.bore_cage/floors/1/label": {
+      "en": "BORE STATION · -1",
+      "es": "ESTACIÓN DEL POZO · -1"
+    },
+    "elevators/elevator.bore_cage/floors/2/label": {
+      "en": "BORE FOOT · -2",
+      "es": "PIE DEL POZO · -2"
+    },
+    "elevators/elevator.bore_cage/label": {
+      "en": "BORE CAGE",
+      "es": "JAULA DEL POZO"
+    },
+    "elevators/elevator.shaft3/floors/0/label": {
+      "en": "THE SCARP · SHAFT 3 HEAD",
+      "es": "THE SCARP · BOCA DEL POZO 3"
+    },
+    "elevators/elevator.shaft3/floors/1/label": {
+      "en": "THE OUTPOST",
+      "es": "THE OUTPOST"
+    },
+    "elevators/elevator.shaft3/floors/2/label": {
+      "en": "THE THRESHOLD",
+      "es": "THE THRESHOLD"
+    },
+    "elevators/elevator.shaft3/label": {
+      "en": "SHAFT 3 ELEVATOR",
+      "es": "ELEVADOR DEL POZO 3"
+    },
+    "entities/45/sealed_label": {
+      "en": "SEALED · THE BORE 1 GUARD IS STILL ACTIVE",
+      "es": "SELLADO · LA GUARDIA DEL POZO 1 SIGUE ACTIVA"
+    },
+    "floors/zone.c3_bore_foot/name": {
+      "en": "C-3 Bore Foot",
+      "es": "C-3 Bore Foot"
+    },
+    "floors/zone.c3_bore_station/name": {
+      "en": "C-3 Bore Station",
+      "es": "C-3 Bore Station"
+    },
+    "floors/zone.c3_bore_station/npcs/npc.underworks_vdi_android/dialog/nodes/cage/options/0/0": {
+      "en": "You too, Unit 14.",
+      "es": "Vos también, Unidad 14."
+    },
+    "floors/zone.c3_bore_station/npcs/npc.underworks_vdi_android/dialog/nodes/cage/text": {
+      "en": "BORE CAGE STOPS: RIG, LEVEL 0. BORE STATION, LEVEL MINUS 1. BORE FOOT, LEVEL MINUS 2. LOWER STOPS ARE SEALED PENDING SURVEY. THE SURVEY TEAM DID NOT RETURN. HAVE A PRODUCTIVE SHIFT.",
+      "es": "PARADAS DE LA JAULA DEL POZO: PERFORADORA, NIVEL 0. ESTACIÓN DEL POZO, NIVEL MENOS 1. PIE DEL POZO, NIVEL MENOS 2. LAS PARADAS INFERIORES ESTÁN SELLADAS HASTA EL RELEVAMIENTO. EL EQUIPO DE RELEVAMIENTO NO VOLVIÓ. QUE TENGA UN TURNO PRODUCTIVO."
+    },
+    "floors/zone.c3_bore_station/npcs/npc.underworks_vdi_android/dialog/nodes/hello/options/0/0": {
+      "en": "What happened here?",
+      "es": "¿Qué pasó acá?"
+    },
+    "floors/zone.c3_bore_station/npcs/npc.underworks_vdi_android/dialog/nodes/hello/options/1/0": {
+      "en": "Why do the machines attack?",
+      "es": "¿Por qué atacan las máquinas?"
+    },
+    "floors/zone.c3_bore_station/npcs/npc.underworks_vdi_android/dialog/nodes/hello/options/2/0": {
+      "en": "Where does the cage go?",
+      "es": "¿Adónde va la jaula?"
+    },
+    "floors/zone.c3_bore_station/npcs/npc.underworks_vdi_android/dialog/nodes/hello/options/3/0": {
+      "en": "Walk away.",
+      "es": "Irse."
+    },
+    "floors/zone.c3_bore_station/npcs/npc.underworks_vdi_android/dialog/nodes/hello/text": {
+      "en": "GOOD MORNING, OPERATOR. SHIFT 9,214,551 IS IN PROGRESS. PLEASE PRESENT YOUR VDI BADGE. ... BADGE NOT FOUND. GOOD MORNING, OPERATOR.",
+      "es": "BUEN DÍA, OPERADOR. TURNO 9,214,551 EN CURSO. POR FAVOR, PRESENTE SU CREDENCIAL VDI. ... CREDENCIAL NO ENCONTRADA. BUEN DÍA, OPERADOR."
+    },
+    "floors/zone.c3_bore_station/npcs/npc.underworks_vdi_android/dialog/nodes/log/options/0/0": {
+      "en": "Why do the machines attack?",
+      "es": "¿Por qué atacan las máquinas?"
+    },
+    "floors/zone.c3_bore_station/npcs/npc.underworks_vdi_android/dialog/nodes/log/options/1/0": {
+      "en": "Walk away.",
+      "es": "Irse."
+    },
+    "floors/zone.c3_bore_station/npcs/npc.underworks_vdi_android/dialog/nodes/log/text": {
+      "en": "LOG, DAY 1: BORE 1 REACHES 140 M. HAUL LEVEL OPEN. LOG, DAY 412: WATER INGRESS, SALT SIDE. LOG, DAY 413: EVACUATION ORDER, MANAGEMENT ONLY. LOG, DAY 414: SHIFT CONTINUES. LOG, DAY 414: SHIFT CONTINUES. LOG, DAY 414...",
+      "es": "REGISTRO, DÍA 1: EL POZO 1 LLEGA A 140 M. NIVEL DE ACARREO ABIERTO. REGISTRO, DÍA 412: INGRESO DE AGUA, LADO SAL. REGISTRO, DÍA 413: ORDEN DE EVACUACIÓN, SOLO GERENCIA. REGISTRO, DÍA 414: EL TURNO CONTINÚA. REGISTRO, DÍA 414: EL TURNO CONTINÚA. REGISTRO, DÍA 414..."
+    },
+    "floors/zone.c3_bore_station/npcs/npc.underworks_vdi_android/dialog/nodes/orders/options/0/0": {
+      "en": "Where does the cage go?",
+      "es": "¿Adónde va la jaula?"
+    },
+    "floors/zone.c3_bore_station/npcs/npc.underworks_vdi_android/dialog/nodes/orders/options/1/0": {
+      "en": "Walk away.",
+      "es": "Irse."
+    },
+    "floors/zone.c3_bore_station/npcs/npc.underworks_vdi_android/dialog/nodes/orders/text": {
+      "en": "STANDING ORDER 7: PERSONNEL WITHOUT BADGES ARE TRESPASSERS. STANDING ORDER 7 HAS NOT BEEN CANCELLED. THIS UNIT'S WEAPON MOUNT IS DAMAGED, SO IT CANNOT COMPLY. THIS UNIT IS GRATEFUL.",
+      "es": "ORDEN PERMANENTE 7: EL PERSONAL SIN CREDENCIAL ES INTRUSO. LA ORDEN PERMANENTE 7 NO FUE CANCELADA. EL SOPORTE DE ARMA DE ESTA UNIDAD ESTÁ DAÑADO, POR LO QUE NO PUEDE CUMPLIR. ESTA UNIDAD ESTÁ AGRADECIDA."
+    },
+    "floors/zone.c3_bore_station/npcs/npc.underworks_vdi_android/name": {
+      "en": "VDI LINE ANDROID  ·  UNIT 14 (DAMAGED)",
+      "es": "ANDROIDE DE LÍNEA VDI  ·  UNIDAD 14 (DAÑADA)"
+    },
+    "floors/zone.c3_site/name": {
+      "en": "Excavation C-3",
+      "es": "Excavación C-3"
+    },
+    "floors/zone.c3_site_lower/name": {
+      "en": "Excavation C-3 · Lower Benches",
+      "es": "Excavación C-3 · Bancadas inferiores"
+    },
+    "floors/zone.c3_site_rig/name": {
+      "en": "Excavation C-3 · The Rig",
+      "es": "Excavación C-3 · La Plataforma"
+    },
+    "floors/zone.c3_site_upper/name": {
+      "en": "Excavation C-3 · Upper Benches",
+      "es": "Excavación C-3 · Bancadas superiores"
+    },
+    "floors/zone.castoff_hideout_f1/name": {
+      "en": "Castoff Hideout · The Yard",
+      "es": "Escondite Castoff · El Patio"
+    },
+    "floors/zone.castoff_hideout_f2/name": {
+      "en": "Castoff Hideout · The Works",
+      "es": "Escondite Castoff · El Taller"
+    },
+    "floors/zone.castoff_hideout_f3/name": {
+      "en": "Castoff Hideout · The Barracks",
+      "es": "Escondite Castoff · Las Barracas"
+    },
+    "floors/zone.castoff_hideout_f4/name": {
+      "en": "Castoff Hideout · The Warlord's Hall",
+      "es": "Escondite Castoff · La Sala del Warlord"
+    },
+    "floors/zone.dragon_lair/name": {
+      "en": "The Cinder Deep",
+      "es": "The Cinder Deep"
+    },
+    "floors/zone.dustline/fuel_stations/charge.dustline.caravan_yard/name": {
+      "en": "YARD CHARGE",
+      "es": "CARGA DEL PATIO"
+    },
+    "floors/zone.dustline/name": {
+      "en": "Dustline",
+      "es": "Dustline"
+    },
+    "floors/zone.dustline_house/name": {
+      "en": "Container Apartment",
+      "es": "Departamento contenedor"
+    },
+    "floors/zone.excavation_c3/name": {
+      "en": "The Deep Survey",
+      "es": "The Deep Survey"
+    },
+    "floors/zone.excavation_c3/signs/0/text": {
+      "en": "THE DEEP SURVEY\nauthorised personnel",
+      "es": "LA PROSPECCIÓN PROFUNDA\npersonal autorizado"
+    },
+    "floors/zone.excavation_c3/signs/1/text": {
+      "en": "ORE FACE\nDRILL  F  (hold)",
+      "es": "FRENTE DE MINERAL\nTALADRO  F  (mantené)"
+    },
+    "floors/zone.excavation_c3/signs/2/text": {
+      "en": "DEEP SEAL\nbasalt · drill to breach",
+      "es": "SELLO PROFUNDO\nbasalto · perforá para abrir"
+    },
+    "floors/zone.floodlands/name": {
+      "en": "The Floodlands",
+      "es": "The Floodlands"
+    },
+    "floors/zone.floodlands_cellar/name": {
+      "en": "The Drowned Cellar",
+      "es": "The Drowned Cellar"
+    },
+    "floors/zone.frontier_road_east/fuel_stations/fuel.frontier_road.gate_station/name": {
+      "en": "GATE FUEL",
+      "es": "NAFTA DE LA PUERTA"
+    },
+    "floors/zone.frontier_road_east/signs/0/text": {
+      "en": "VDI SURVEY CLEARING\nopen ground · drillship call-outs",
+      "es": "CLARO DE RELEVAMIENTO DE VDI\nterreno abierto · llamadas de nave perforadora"
+    },
+    "floors/zone.fungal_depths/name": {
+      "en": "The Fungal Depths",
+      "es": "The Fungal Depths"
+    },
+    "floors/zone.haul_level_140/name": {
+      "en": "Haul Level 140",
+      "es": "Haul Level 140"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_doc_amari/dialog/nodes/advice/options/0/0": {
+      "en": "What armour should I wear down here?",
+      "es": "¿Qué armadura me conviene acá abajo?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_doc_amari/dialog/nodes/advice/options/1/0": {
+      "en": "What about the Hollow Men?",
+      "es": "¿Y los Hollow Men?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_doc_amari/dialog/nodes/advice/options/2/0": {
+      "en": "Later.",
+      "es": "Después."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_doc_amari/dialog/nodes/advice/text": {
+      "en": "The Burrowborn spit brine and the deep things spit worse. Acid is biological damage, so Resistance takes the edge off it and plating doesn't. When you see green on the ground, that's where it's going to land. Step off the line. Don't try to outrun it along the line.",
+      "es": "Los Burrowborn escupen salmuera y las cosas de más abajo escupen algo peor. El ácido es daño biológico, así que la Resistencia lo amortigua y el blindaje no. Cuando ves verde en el piso, ahí es donde va a caer. Salite de la línea. No trates de ganarle corriendo por la línea."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_doc_amari/dialog/nodes/armour/options/0/0": {
+      "en": "What about the Hollow Men?",
+      "es": "¿Y los Hollow Men?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_doc_amari/dialog/nodes/armour/options/1/0": {
+      "en": "Later.",
+      "es": "Después."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_doc_amari/dialog/nodes/armour/text": {
+      "en": "Salt Pit side, wear something with Resistance: the brine burns. C-3 side it's rifles, rams and charges, so it's plain physical damage and plating's what you want. If you only own one suit, pick a side and stick to it.",
+      "es": "Del lado del Salt Pit, ponete algo con Resistencia: la salmuera quema. Del lado de C-3 son rifles, embestidas y cargas, o sea daño físico liso, y lo que querés es blindaje. Si tenés un solo traje, elegí un lado y no te muevas de ahí."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_doc_amari/dialog/nodes/heal/options/0/0": {
+      "en": "Thanks, Doc.",
+      "es": "Gracias, Doc."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_doc_amari/dialog/nodes/heal/text": {
+      "en": "I'm out of sutures and down to my last bottle of anything worth drinking. What I can give you is a health capsule, at a price. Buy a few. You'll be glad of them on the far side of the haul tunnel.",
+      "es": "Me quedé sin suturas y voy por la última botella de algo que valga la pena tomar. Lo que te puedo dar es una cápsula de salud, con su precio. Comprate unas cuantas. Del otro lado del túnel de acarreo me lo vas a agradecer."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_doc_amari/dialog/nodes/hello/options/0/0": {
+      "en": "Give me the advice.",
+      "es": "Dame el consejo."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_doc_amari/dialog/nodes/hello/options/1/0": {
+      "en": "What armour should I wear down here?",
+      "es": "¿Qué armadura me conviene acá abajo?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_doc_amari/dialog/nodes/hello/options/2/0": {
+      "en": "Can you heal me?",
+      "es": "¿Me podés curar?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_doc_amari/dialog/nodes/hello/options/3/0": {
+      "en": "Later.",
+      "es": "Después."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_doc_amari/dialog/nodes/hello/text": {
+      "en": "Sit, if you're bleeding. Stand, if you're not. I sell capsules and I give advice for free. Most people only want the capsules. The advice would have saved them the capsules.",
+      "es": "Sentate, si estás sangrando. Quedate parado, si no. Vendo cápsulas y doy consejos gratis. Casi todos quieren nomás las cápsulas. Con el consejo se hubieran ahorrado las cápsulas."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_doc_amari/dialog/nodes/hollow/options/0/0": {
+      "en": "Can you heal me?",
+      "es": "¿Me podés curar?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_doc_amari/dialog/nodes/hollow/options/1/0": {
+      "en": "Thanks, Doc.",
+      "es": "Gracias, Doc."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_doc_amari/dialog/nodes/hollow/text": {
+      "en": "Their blades open you up wide. Fighting one isn't the problem. Three of them at once is, because they lunge from five metres. If one goes down low, that's the lunge coming. Step sideways, not back.",
+      "es": "Sus cuchillas te abren de par en par. Pelear con uno no es el problema. Con tres a la vez sí, porque se tiran desde cinco metros. Si uno se agacha, viene la estocada. Correte de costado, no para atrás."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_doc_amari/name": {
+      "en": "DOC AMARI  ·  FIELD MEDIC",
+      "es": "DOC AMARI  ·  MÉDICA DE CAMPO"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_fuse/dialog/nodes/bank/options/0/0": {
+      "en": "What do you buy?",
+      "es": "¿Qué comprás?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_fuse/dialog/nodes/bank/options/1/0": {
+      "en": "Later.",
+      "es": "Después."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_fuse/dialog/nodes/bank/text": {
+      "en": "There's a VDI data line in the tunnel roof that still reaches the surface. I spliced it. Don't tell the Exchange how. They know, and they let me, because a shop down here makes them money on everything you can't carry back up.",
+      "es": "En el techo del túnel hay una línea de datos de VDI que todavía llega a la superficie. Le hice un empalme. No le cuentes al Exchange cómo. Saben, y me dejan, porque un negocio acá abajo les hace ganar plata con todo lo que no podés subir cargando."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_fuse/dialog/nodes/buy/options/0/0": {
+      "en": "Why 'Fuse'?",
+      "es": "¿Por qué 'Fuse'?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_fuse/dialog/nodes/buy/options/1/0": {
+      "en": "Later.",
+      "es": "Después."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_fuse/dialog/nodes/buy/text": {
+      "en": "Ore, servo cores, anything off a Rustbound that still clicks. Grub teeth I can't sell, so keep those. I sell batteries and charges dear. Everything costs what it took to carry it down nine hundred steps.",
+      "es": "Mineral, núcleos de servo, cualquier cosa de un Rustbound que todavía haga clic. Dientes de larva no los puedo vender, así que guardátelos. Baterías y cargas las vendo caras. Todo cuesta lo que costó bajarlo por novecientos escalones."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_fuse/dialog/nodes/hello/options/0/0": {
+      "en": "How is a shop down here on the bank?",
+      "es": "¿Cómo hace un negocio acá abajo para estar en el banco?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_fuse/dialog/nodes/hello/options/1/0": {
+      "en": "What do you buy?",
+      "es": "¿Qué comprás?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_fuse/dialog/nodes/hello/options/2/0": {
+      "en": "Why 'Fuse'?",
+      "es": "¿Por qué 'Fuse'?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_fuse/dialog/nodes/hello/options/3/0": {
+      "en": "Later.",
+      "es": "Después."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_fuse/dialog/nodes/hello/text": {
+      "en": "Cells, rounds, food, gas. Underground prices, because the nearest shop is a long way up. No coin on you? Fine. I'm wired into the Dustline bank, so you pay from your account and I pay into it.",
+      "es": "Celdas, balas, comida, nafta. Precios de subsuelo, porque el negocio más cercano queda muy arriba. ¿No tenés monedas encima? Está bien. Estoy enchufada al banco de Dustline, así que pagás desde tu cuenta y yo te pago a la cuenta."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_fuse/dialog/nodes/name/options/0/0": {
+      "en": "What's a Sapper Pod?",
+      "es": "¿Qué es un Módulo zapador?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_fuse/dialog/nodes/name/options/1/0": {
+      "en": "Later.",
+      "es": "Después."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_fuse/dialog/nodes/name/text": {
+      "en": "First week down here I stopped a Sapper Pod with a pair of wire cutters. Cut the wrong wire, it'd have taken the station with it. I cut the right one. Ilsa started calling me Fuse and it stuck. My real name's on a VDI payroll somewhere. Let it stay there.",
+      "es": "La primera semana acá abajo frené un Módulo zapador con una pinza. Si cortaba el cable equivocado, se llevaba la estación puesta. Corté el bueno. Ilsa empezó a decirme Fuse y quedó. Mi nombre de verdad está en alguna planilla de sueldos de VDI. Que se quede ahí."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_fuse/dialog/nodes/sapper/options/0/0": {
+      "en": "Good to know.",
+      "es": "Bueno saberlo."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_fuse/dialog/nodes/sapper/text": {
+      "en": "Bore Station's walking charges. Little pods on stubby legs, red eyes. When the eyes start flickering fast, it's about to blow, so you get out of the ring, not into it. Shoot it before it reaches you and it pays like anything else. If it blows itself up, all you get is the noise.",
+      "es": "Las cargas caminantes de la Estación del Pozo. Módulos chiquitos con patitas cortas y ojos rojos. Cuando los ojos empiezan a titilar rápido, está por volar, así que salí del anillo, no te metas. Bajalo antes de que te llegue y paga como cualquier otro. Si vuela solo, lo único que te llevás es el ruido."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_fuse/name": {
+      "en": "FUSE  ·  QUARTERMASTER",
+      "es": "FUSE  ·  INTENDENTE"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/alone/options/0/0": {
+      "en": "Who else is down here?",
+      "es": "¿Quién más hay acá abajo?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/alone/options/1/0": {
+      "en": "Later.",
+      "es": "Después."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/alone/text": {
+      "en": "Some nights the pumps change pitch and I think it's someone calling my name. Then I oil bearing four and it stops. You learn which noises are machines. The other noises, you learn not to answer.",
+      "es": "Algunas noches las bombas cambian de tono y me parece que alguien me llama por mi nombre. Entonces le pongo aceite al rodamiento cuatro y se calla. Aprendés qué ruidos son máquinas. A los otros ruidos aprendés a no contestarles."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/haulers/options/0/0": {
+      "en": "Who else is down here?",
+      "es": "¿Quién más hay acá abajo?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/haulers/options/1/0": {
+      "en": "Later.",
+      "es": "Después."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/haulers/text": {
+      "en": "Some walked out. Some stayed in the east barracks to wait for the cage. Sixty years of brine and dark later, they're still waiting, only they don't look like men any more. If a thin grey one with blades for arms calls you by a name, don't turn round.",
+      "es": "Algunos se fueron caminando. Otros se quedaron en las barracas del este a esperar la jaula. Sesenta años de salmuera y oscuridad después, siguen esperando, nomás que ya no parecen hombres. Si uno flaco y gris, con cuchillas por brazos, te llama por un nombre, no te des vuelta."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/hello/options/0/0": {
+      "en": "What is this place?",
+      "es": "¿Qué es este lugar?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/hello/options/1/0": {
+      "en": "Why keep the pumps going?",
+      "es": "¿Para qué mantener las bombas andando?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/hello/options/2/0": {
+      "en": "Where did VDI go?",
+      "es": "¿Adónde se fue VDI?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/hello/options/3/0": {
+      "en": "Who else is down here?",
+      "es": "¿Quién más hay acá abajo?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/hello/options/4/0": {
+      "en": "Later.",
+      "es": "Después."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/hello/text": {
+      "en": "Mind the grating, it sings when you step on it. Welcome to Pump Station 9. The only dry room for a kilometre in either direction, and it's dry because I keep it dry.",
+      "es": "Cuidado con la rejilla, canta cuando la pisás. Bienvenido a la Estación de Bombeo 9. El único cuarto seco en un kilómetro a la redonda, y está seco porque yo lo mantengo seco."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/people/options/0/0": {
+      "en": "Thanks, Ilsa.",
+      "es": "Gracias, Ilsa."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/people/text": {
+      "en": "Fuse sells what she drags in and buys what you drag in. Doc Amari patches you up and lectures you about acid. Old Tamsin by the survey table knows every floor down here better than VDI's own maps. Ask her before you go hunting.",
+      "es": "Fuse vende lo que ella arrastra hasta acá y compra lo que arrastrás vos. La Doc Amari te remienda y te da un sermón sobre el ácido. La vieja Tamsin, la de la mesa de relevamiento, conoce cada piso de acá abajo mejor que los mapas de VDI. Preguntale antes de salir a cazar."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/pumps/options/0/0": {
+      "en": "Doesn't it ever get to you?",
+      "es": "¿Nunca te pesa?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/pumps/options/1/0": {
+      "en": "Where did VDI go?",
+      "es": "¿Adónde se fue VDI?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/pumps/options/2/0": {
+      "en": "Later.",
+      "es": "Después."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/pumps/text": {
+      "en": "The Salt Pit side sits under a lake of brine. Stop the pumps and the Haul Level floods to the roof in three days, and everything in the Old Workings comes swimming through here looking for air. So I don't stop them.",
+      "es": "El lado del Salt Pit está bajo un lago de salmuera. Parás las bombas y en tres días el Nivel de Acarreo se inunda hasta el techo, y todo lo que hay en las Old Workings viene nadando por acá buscando aire. Así que no las paro."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/station/options/0/0": {
+      "en": "Why keep the pumps going?",
+      "es": "¿Para qué mantener las bombas andando?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/station/options/1/0": {
+      "en": "Where did VDI go?",
+      "es": "¿Adónde se fue VDI?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/station/options/2/0": {
+      "en": "Later.",
+      "es": "Después."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/station/text": {
+      "en": "Haul Level 140. VDI cut it to run ore from the bore under C-3 across to the salt workings, and salt back the other way. Eleven pump stations on the line once. Nine is the one that still turns.",
+      "es": "Nivel de Acarreo 140. VDI lo abrió para llevar mineral desde el pozo bajo C-3 hasta las galerías de sal, y sal para el otro lado. Antes había once estaciones de bombeo en la línea. La Nueve es la que todavía gira."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/vdi/options/0/0": {
+      "en": "What happened to the haulers?",
+      "es": "¿Qué pasó con los acarreadores?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/vdi/options/1/0": {
+      "en": "Who else is down here?",
+      "es": "¿Quién más hay acá abajo?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/vdi/options/2/0": {
+      "en": "Later.",
+      "es": "Después."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/dialog/nodes/vdi/text": {
+      "en": "Left on a Tuesday. Whistle went, the bore cage went up full, and it never came back down. They took the payroll and the good drills and left the machines running on whatever orders were in them. The Rustbound are still working that shift.",
+      "es": "Se fueron un martes. Sonó la sirena, la jaula del pozo subió llena y nunca más bajó. Se llevaron la plata de los sueldos y los taladros buenos, y dejaron las máquinas andando con las órdenes que tuvieran adentro. Los Rustbound todavía están cumpliendo ese turno."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_ilsa/name": {
+      "en": "ILSA VARGA  ·  PUMP KEEPER",
+      "es": "ILSA VARGA  ·  BOMBERA"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/bore_foot/options/0/0": {
+      "en": "The shortcut?",
+      "es": "¿El atajo?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/bore_foot/options/1/0": {
+      "en": "Another floor.",
+      "es": "Otro piso."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/bore_foot/text": {
+      "en": "Bore Foot is the cage's old terminus. Picket Walkers stand at the back of the long hall and don't move. They don't have to, the rifle reaches twenty metres. When the red line is drawn on you, get behind something solid or step off it. Kill the Crawlers in front first, or they pin you in the line.",
+      "es": "El Pie del Pozo es la vieja terminal de la jaula. Los Caminantes de guardia se paran al fondo del salón largo y no se mueven. No les hace falta: el rifle llega a veinte metros. Cuando te marcan con la línea roja, ponete atrás de algo sólido o salite de ella. Matá primero a los Reptadores de adelante, o te clavan en la línea."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/bore_foot_hint/options/0/0": {
+      "en": "Another floor.",
+      "es": "Otro piso."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/bore_foot_hint/options/1/0": {
+      "en": "Thanks.",
+      "es": "Gracias."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/bore_foot_hint/text": {
+      "en": "The same linemen's crawl goes down here too, cage foot to the stairs. If you're coming back up with your pack full, take it and leave the hall alone.",
+      "es": "El mismo conducto de los guardalíneas baja acá también, del pie de la jaula a las escaleras. Si volvés para arriba con la mochila llena, agarralo y dejá el salón en paz."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/bore_station/options/0/0": {
+      "en": "The shortcut?",
+      "es": "¿El atajo?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/bore_station/options/1/0": {
+      "en": "Another floor.",
+      "es": "Otro piso."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/bore_station/text": {
+      "en": "Bore Station is the first stop down from C-3's rig, VDI's maintenance deck. Haul Crawlers ram down a straight lane, so step out of it and hit them while they stand there. Line Androids shoot in pairs, two shots, the second where you went. Sapper Pods blow up. Blunt weapons crack Rustbound plating.",
+      "es": "La Estación del Pozo es la primera parada bajando desde la perforadora de C-3, la cubierta de mantenimiento de VDI. Los Reptadores de acarreo embisten por un carril derecho, así que salite y pegales mientras se quedan ahí parados. Los Androides de línea tiran de a dos, dos tiros, el segundo adonde te moviste. Los Módulos zapadores explotan. Las armas contundentes rajan el blindaje de los Rustbound."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/bore_station_hint/options/0/0": {
+      "en": "Another floor.",
+      "es": "Otro piso."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/bore_station_hint/options/1/0": {
+      "en": "Thanks.",
+      "es": "Gracias."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/bore_station_hint/text": {
+      "en": "From the cage landing a cable crawl runs straight down the west wall to the stair room. VDI's linemen used it to skip the workshop. Robots don't use it. Too narrow for them.",
+      "es": "Desde el rellano de la jaula, un conducto de cables baja derecho por la pared oeste hasta el cuarto de la escalera. Los guardalíneas de VDI lo usaban para saltearse el taller. Los robots no lo usan. Es muy angosto para ellos."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/core_bench/options/0/0": {
+      "en": "The ones that hum?",
+      "es": "¿Las que zumban?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/core_bench/options/1/0": {
+      "en": "Another floor.",
+      "es": "Otro piso."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/core_bench/options/2/0": {
+      "en": "Thanks.",
+      "es": "Gracias."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/core_bench/text": {
+      "en": "A surveyor assays cores, so that steel top by my table is a core bench. Four Metal for the lamp and the chisel and it's yours to use; the rock stays yours. Turn it until the grain winks, strike where the lines cross. Concentrate goes to Fuse. Anything pretty that falls out of a geode, I'll buy. Except the ones that hum.",
+      "es": "Un agrimensor analiza testigos de roca, así que esa tapa de acero al lado de mi mesa es una mesa de testigos. Cuatro de Metal por la lámpara y el cincel y es tuya para usar; la piedra sigue siendo tuya. Girala hasta que el grano haga un guiño, pegá donde se cruzan las líneas. El concentrado va para Fuse. Cualquier cosa linda que salga de una geoda, te la compro. Menos las que zumban."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/core_bench_hum/options/0/0": {
+      "en": "Another floor.",
+      "es": "Otro piso."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/core_bench_hum/options/1/0": {
+      "en": "Thanks.",
+      "es": "Gracias."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/core_bench_hum/text": {
+      "en": "Lumenita needles. A Cold Choir, the old crews called it. Hums at the edge of hearing, all night, in a room this quiet. I sold mine to the Alchemist and slept for the first time in a month.",
+      "es": "Agujas de Lumenita. Un Coro Frío, le decían las cuadrillas viejas. Zumba en el borde de lo que se oye, toda la noche, en un cuarto así de callado. Le vendí la mía al Alquimista y dormí por primera vez en un mes."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/deeper/options/0/0": {
+      "en": "Another floor.",
+      "es": "Otro piso."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/deeper/options/1/0": {
+      "en": "Thanks.",
+      "es": "Gracias."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/deeper/text": {
+      "en": "There's a furnace deck under the Bore Foot and spider caves under Haul East. Below those, things I won't name in front of Ilsa. Nobody's mapped them since VDI left, and I'm too old to go and look. When the stairs down open, come back and ask me again.",
+      "es": "Hay una cubierta de hornos bajo el Pie del Pozo y cuevas de arañas bajo Haul East. Más abajo, cosas que no voy a nombrar delante de Ilsa. Nadie las mapeó desde que se fue VDI, y yo estoy muy vieja para ir a mirar. Cuando abran las escaleras para abajo, volvé y preguntame de nuevo."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/haul_east/options/0/0": {
+      "en": "The shortcut?",
+      "es": "¿El atajo?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/haul_east/options/1/0": {
+      "en": "Another floor.",
+      "es": "Otro piso."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/haul_east/text": {
+      "en": "Haul East is where the haulers lived, and where some of them still do. Hollow Men in the dock and the barracks, Brutes in the ore bunkers. Brutes charge, so get out of the lane. Then they slam the ground round themselves, so don't stay close after you dodge. The east nests are full of grubs again.",
+      "es": "En Haul East vivían los acarreadores, y algunos todavía viven. Hollow Men en el muelle y en las barracas, Brutos en las tolvas de mineral. Los Brutos embisten, así que salite del carril. Después golpean el piso alrededor, así que no te quedes cerca después de esquivar. Los nidos del este están llenos de larvas otra vez."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/haul_east_hint/options/0/0": {
+      "en": "Another floor.",
+      "es": "Otro piso."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/haul_east_hint/options/1/0": {
+      "en": "Thanks.",
+      "es": "Gracias."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/haul_east_hint/text": {
+      "en": "There's an old brine lift behind the rail yard, a capsule now, that runs back up to the Old Workings. One way only. It's quicker than the stairs if your cargo's full and your nerve isn't.",
+      "es": "Detrás del patio de vías hay un viejo elevador de salmuera, ahora una cápsula, que sube de vuelta a las Old Workings. Solo de ida. Es más rápido que las escaleras si tenés la carga llena y los nervios no."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/haul_level/options/0/0": {
+      "en": "Another floor.",
+      "es": "Otro piso."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/haul_level/options/1/0": {
+      "en": "Thanks.",
+      "es": "Gracias."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/haul_level/text": {
+      "en": "This is Haul Level 140. West of the station it's Rustbound country, Crawlers and Pods along the sidings. East of us the Hollow Men come down from their barracks and the grubs come in with the floodwater. The old drainage drifts make loops round the sidings, so you can hunt one and come back by the other.",
+      "es": "Esto es el Nivel de Acarreo 140. Al oeste de la estación es tierra de Rustbound, Reptadores y Módulos a lo largo de los apartaderos. Al este, los Hollow Men bajan de sus barracas y las larvas entran con el agua de la inundación. Los viejos socavones de drenaje dan la vuelta alrededor de los apartaderos, así que podés cazar por uno y volver por el otro."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/hello/options/0/0": {
+      "en": "The Old Workings.",
+      "es": "Las Old Workings."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/hello/options/1/0": {
+      "en": "Haul East.",
+      "es": "Haul East."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/hello/options/2/0": {
+      "en": "The Bore Station.",
+      "es": "La Estación del Pozo."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/hello/options/3/0": {
+      "en": "The Bore Foot.",
+      "es": "El Pie del Pozo."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/hello/options/4/0": {
+      "en": "This tunnel.",
+      "es": "Este túnel."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/hello/options/5/0": {
+      "en": "What's deeper?",
+      "es": "¿Qué hay más abajo?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/hello/options/6/0": {
+      "en": "About the core bench.",
+      "es": "Sobre la mesa de testigos."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/hello/options/7/0": {
+      "en": "Later.",
+      "es": "Después."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/hello/text": {
+      "en": "Forty years with a survey staff. I mapped every level under this pit before VDI decided maps were a liability. Pick a floor and I'll tell you what lives there, what kills it, and one thing about the floor nobody else will tell you.",
+      "es": "Cuarenta años con una mira de agrimensor. Mapeé cada nivel bajo este pozo antes de que VDI decidiera que los mapas eran un riesgo. Elegí un piso y te digo qué vive ahí, qué lo mata y una cosa del piso que nadie más te va a decir."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/lair/options/0/0": {
+      "en": "The shortcut?",
+      "es": "¿El atajo?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/lair/options/1/0": {
+      "en": "Another floor.",
+      "es": "Otro piso."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/lair/text": {
+      "en": "North-east gallery, past the pillars. Grubs nest there. Now and then the whole floor heaves and the Pit Wyrm comes up to feed. Lister pays for its head. When it dives, keep moving, and hit it when it comes up, because that's when it can't hide.",
+      "es": "La galería del noreste, pasando los pilares. Ahí anidan las Larvas. Cada tanto el piso entero se levanta y el Pit Wyrm sube a comer. Lister paga por su cabeza. Cuando se sumerge, no te quedes quieto, y pegale cuando sale, porque ahí no se puede esconder."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/workings/options/0/0": {
+      "en": "And the lair?",
+      "es": "¿Y la guarida?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/workings/options/1/0": {
+      "en": "The shortcut?",
+      "es": "¿El atajo?"
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/workings/options/2/0": {
+      "en": "Another floor.",
+      "es": "Otro piso."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/workings/text": {
+      "en": "Old Workings, behind ADIT 1 on the Salt Pit floor. Salt galleries half under brine. Brine Grubs come up out of the water in packs, and Saltback Beetles hunt in threes and spray salt that slows your legs. Anything that hits hard and fast does well there. Don't stand in the wet when the ground starts cracking, because a Grub is coming up under you.",
+      "es": "Las Old Workings, detrás del ADIT 1, en el fondo del Salt Pit. Galerías de sal medio bajo salmuera. Las Larvas de salmuera salen del agua en manada, y los Escarabajos de sal cazan de a tres y escupen sal que te pone pesadas las piernas. Ahí rinde todo lo que pega fuerte y rápido. No te quedes en lo mojado cuando el piso se empieza a rajar, porque viene una Larva subiendo debajo tuyo."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/workings_hint/options/0/0": {
+      "en": "Another floor.",
+      "es": "Otro piso."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/workings_hint/options/1/0": {
+      "en": "Thanks.",
+      "es": "Gracias."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/dialog/nodes/workings_hint/text": {
+      "en": "When the miners got tired of the stairs they cut a crack through the salt behind the pillar gallery, going north. It's dark, it's narrow, and at the end there's something that goes straight up to the Saltpan. Feel for the draught.",
+      "es": "Cuando los mineros se hartaron de las escaleras, abrieron una grieta en la sal detrás de la galería de los pilares, hacia el norte. Es oscura, es angosta, y al final hay algo que sube derecho al Saltpan. Buscá la corriente de aire."
+    },
+    "floors/zone.haul_level_140/npcs/npc.underworks_tamsin/name": {
+      "en": "OLD TAMSIN  ·  SURVEYOR",
+      "es": "LA VIEJA TAMSIN  ·  AGRIMENSORA"
+    },
+    "floors/zone.old_metro/name": {
+      "en": "The Old Tunnels",
+      "es": "The Old Tunnels"
+    },
+    "floors/zone.outpost/arrival_hint": {
+      "en": "Talk to old Brannock",
+      "es": "Hablá con el viejo Brannock"
+    },
+    "floors/zone.outpost/name": {
+      "en": "The Outpost",
+      "es": "The Outpost"
+    },
+    "floors/zone.outpost/npcs/npc.miner_guide/dialog/nodes/below/options/0/0": {
+      "en": "I'll go.",
+      "es": "Voy."
+    },
+    "floors/zone.outpost/npcs/npc.miner_guide/dialog/nodes/below/text": {
+      "en": "The Threshold first. Past that... ore, scavengers, and things that dig back. Stay in the light.",
+      "es": "Primero el Threshold. Más allá... mineral, carroñeros, y cosas que cavan de vuelta. Quedate en la luz."
+    },
+    "floors/zone.outpost/npcs/npc.miner_guide/dialog/nodes/first/options/0/0": {
+      "en": "What's down there?",
+      "es": "¿Qué hay allá abajo?"
+    },
+    "floors/zone.outpost/npcs/npc.miner_guide/dialog/nodes/first/options/1/0": {
+      "en": "Thanks.",
+      "es": "Gracias."
+    },
+    "floors/zone.outpost/npcs/npc.miner_guide/dialog/nodes/first/text": {
+      "en": "Grab a drill. Grab a weapon. The starter crate on the pallet by the landing holds your whole kit — it's yours, once. The flat case beside it has a power chip. Then take the lift down.",
+      "es": "Agarrá un taladro. Agarrá un arma. El cajón de inicio en el pallet junto al descanso tiene todo tu equipo — es tuyo, una sola vez. El estuche chato de al lado tiene un chip de poder. Después bajá en el elevador."
+    },
+    "floors/zone.outpost/npcs/npc.miner_guide/dialog/nodes/hello/options/0/0": {
+      "en": "What is this place?",
+      "es": "¿Qué es este lugar?"
+    },
+    "floors/zone.outpost/npcs/npc.miner_guide/dialog/nodes/hello/options/1/0": {
+      "en": "What do I do first?",
+      "es": "¿Qué hago primero?"
+    },
+    "floors/zone.outpost/npcs/npc.miner_guide/dialog/nodes/hello/options/2/0": {
+      "en": "What's down there?",
+      "es": "¿Qué hay allá abajo?"
+    },
+    "floors/zone.outpost/npcs/npc.miner_guide/dialog/nodes/hello/options/3/0": {
+      "en": "Later.",
+      "es": "Después."
+    },
+    "floors/zone.outpost/npcs/npc.miner_guide/dialog/nodes/hello/text": {
+      "en": "New here? Didn't think so. Fresh boots, clean hands.",
+      "es": "¿Nuevo? Ya me parecía. Botas nuevas, manos limpias."
+    },
+    "floors/zone.outpost/npcs/npc.miner_guide/dialog/nodes/outpost/options/0/0": {
+      "en": "What do I do first?",
+      "es": "¿Qué hago primero?"
+    },
+    "floors/zone.outpost/npcs/npc.miner_guide/dialog/nodes/outpost/options/1/0": {
+      "en": "Later.",
+      "es": "Después."
+    },
+    "floors/zone.outpost/npcs/npc.miner_guide/dialog/nodes/outpost/text": {
+      "en": "The Outpost. We dig, we trade, we keep the lights on. Everything we need comes from below.",
+      "es": "El Outpost. Cavamos, comerciamos, mantenemos las luces prendidas. Todo lo que necesitamos viene de abajo."
+    },
+    "floors/zone.outpost/npcs/npc.miner_guide/name": {
+      "en": "OLD BRANNOCK  ·  SHAFT MINER",
+      "es": "EL VIEJO BRANNOCK  ·  MINERO DE POZO"
+    },
+    "floors/zone.outpost/npcs/npc.outpost_miner_north/dialog/nodes/line/options/0/0": {
+      "en": "Keep at it.",
+      "es": "Dale nomás."
+    },
+    "floors/zone.outpost/npcs/npc.outpost_miner_north/dialog/nodes/line/text": {
+      "en": "North face gives iron if you're patient. I'm not. The drill is.",
+      "es": "La cara norte da hierro si tenés paciencia. Yo no tengo. El taladro sí."
+    },
+    "floors/zone.outpost/npcs/npc.outpost_miner_north/name": {
+      "en": "HALE  ·  MINER",
+      "es": "HALE  ·  MINERO"
+    },
+    "floors/zone.outpost/npcs/npc.outpost_miner_northwest/dialog/nodes/line/options/0/0": {
+      "en": "Right.",
+      "es": "Claro."
+    },
+    "floors/zone.outpost/npcs/npc.outpost_miner_northwest/dialog/nodes/line/text": {
+      "en": "Every metre of this wall is somebody's pay. Mostly the Exchange's.",
+      "es": "Cada metro de esta pared es el sueldo de alguien. Más que nada, del Exchange."
+    },
+    "floors/zone.outpost/npcs/npc.outpost_miner_northwest/name": {
+      "en": "DOSS  ·  MINER",
+      "es": "DOSS  ·  MINERO"
+    },
+    "floors/zone.outpost/npcs/npc.outpost_miner_south/dialog/nodes/line/options/0/0": {
+      "en": "Noted.",
+      "es": "Anotado."
+    },
+    "floors/zone.outpost/npcs/npc.outpost_miner_south/dialog/nodes/line/text": {
+      "en": "Fresh boots, huh. Lamp on before the Threshold, or you'll come back up in a bag.",
+      "es": "Botas nuevas, eh. Prendé el farol antes del Threshold, o volvés para arriba en una bolsa."
+    },
+    "floors/zone.outpost/npcs/npc.outpost_miner_south/name": {
+      "en": "RUNE  ·  MINER",
+      "es": "RUNE  ·  MINERO"
+    },
+    "floors/zone.outpost/npcs/npc.outpost_miner_southwest/dialog/nodes/line/options/0/0": {
+      "en": "I won't.",
+      "es": "No te pregunto."
+    },
+    "floors/zone.outpost/npcs/npc.outpost_miner_southwest/dialog/nodes/line/text": {
+      "en": "Hear that hum under the hammer? That's not the rock. Don't ask me what it is.",
+      "es": "¿Escuchás ese zumbido debajo del martillo? No es la roca. No me preguntes qué es."
+    },
+    "floors/zone.outpost/npcs/npc.outpost_miner_southwest/name": {
+      "en": "KITO  ·  MINER",
+      "es": "KITO  ·  MINERO"
+    },
+    "floors/zone.outpost/signs/0/text": {
+      "en": "THE OUTPOST\nwhat we need comes from below",
+      "es": "THE OUTPOST\nlo que necesitamos viene de abajo"
+    },
+    "floors/zone.outpost/signs/1/text": {
+      "en": "NEWCOMER CRATES\nyour kit, once",
+      "es": "CAJONES DE RECIÉN LLEGADO\ntu equipo, una sola vez"
+    },
+    "floors/zone.outpost/signs/2/text": {
+      "en": "CONTROL",
+      "es": "CONTROL"
+    },
+    "floors/zone.outpost/signs/3/text": {
+      "en": "CARGO YARD",
+      "es": "PATIO DE CARGA"
+    },
+    "floors/zone.robot_hideout_f1/name": {
+      "en": "The Pump Works · Intake Hall",
+      "es": "The Pump Works · Salón de toma"
+    },
+    "floors/zone.robot_hideout_f2/name": {
+      "en": "The Pump Works · Relay Gallery",
+      "es": "The Pump Works · Galería de relés"
+    },
+    "floors/zone.robot_hideout_f3/name": {
+      "en": "The Pump Works · Assembly Line",
+      "es": "The Pump Works · Línea de montaje"
+    },
+    "floors/zone.robot_hideout_f4/name": {
+      "en": "The Pump Works · Switchyard",
+      "es": "The Pump Works · Playa de interruptores"
+    },
+    "floors/zone.salt_pit/name": {
+      "en": "The Salt Pit",
+      "es": "The Salt Pit"
+    },
+    "floors/zone.salt_pit_floor/name": {
+      "en": "The Salt Pit · Pit Floor",
+      "es": "The Salt Pit · Fondo"
+    },
+    "floors/zone.salt_pit_haul_east/name": {
+      "en": "Salt Pit · Haul East",
+      "es": "Salt Pit · Haul East"
+    },
+    "floors/zone.salt_pit_old_workings/name": {
+      "en": "Salt Pit · The Old Workings",
+      "es": "Salt Pit · The Old Workings"
+    },
+    "floors/zone.salt_pit_old_workings/npcs/npc.underworks_hermit/dialog/nodes/cage/options/0/0": {
+      "en": "Keep it, Brannigan.",
+      "es": "Guardala, Brannigan."
+    },
+    "floors/zone.salt_pit_old_workings/npcs/npc.underworks_hermit/dialog/nodes/cage/text": {
+      "en": "VDI's cage. They said they'd send it back down for shift B. I've kept my token for sixty years.",
+      "es": "La jaula de VDI. Dijeron que la iban a mandar de vuelta para el turno B. Hace sesenta años que guardo mi ficha."
+    },
+    "floors/zone.salt_pit_old_workings/npcs/npc.underworks_hermit/dialog/nodes/hello/options/0/0": {
+      "en": "Who are you?",
+      "es": "¿Quién sos?"
+    },
+    "floors/zone.salt_pit_old_workings/npcs/npc.underworks_hermit/dialog/nodes/hello/options/1/0": {
+      "en": "What's listening?",
+      "es": "¿Qué es lo que escucha?"
+    },
+    "floors/zone.salt_pit_old_workings/npcs/npc.underworks_hermit/dialog/nodes/hello/options/2/0": {
+      "en": "Which cage?",
+      "es": "¿Qué jaula?"
+    },
+    "floors/zone.salt_pit_old_workings/npcs/npc.underworks_hermit/dialog/nodes/hello/text": {
+      "en": "Shh. Shh. It's listening. The salt listens. You walk heavy, like a hauler. Are you a hauler? The cage isn't coming. I told them. I told them all.",
+      "es": "Shh. Shh. Está escuchando. La sal escucha. Pisás pesado, como un acarreador. ¿Sos acarreador? La jaula no viene. Les dije. Les dije a todos."
+    },
+    "floors/zone.salt_pit_old_workings/npcs/npc.underworks_hermit/dialog/nodes/who/options/0/0": {
+      "en": "The big one?",
+      "es": "¿La grande?"
+    },
+    "floors/zone.salt_pit_old_workings/npcs/npc.underworks_hermit/dialog/nodes/who/text": {
+      "en": "Brannigan. Tally clerk, shift B. I counted the carts. Eleven thousand four hundred and six carts of salt and then the water came and I stopped counting carts and started counting the things in the water. I'm up to nine. Nine of the big one. It comes back.",
+      "es": "Brannigan. Contador de vagonetas, turno B. Yo contaba las vagonetas. Once mil cuatrocientas seis vagonetas de sal y después vino el agua y dejé de contar vagonetas y empecé a contar las cosas del agua. Voy por nueve. Nueve veces la grande. Vuelve."
+    },
+    "floors/zone.salt_pit_old_workings/npcs/npc.underworks_hermit/dialog/nodes/wyrm/options/0/0": {
+      "en": "Which cage?",
+      "es": "¿Qué jaula?"
+    },
+    "floors/zone.salt_pit_old_workings/npcs/npc.underworks_hermit/dialog/nodes/wyrm/text": {
+      "en": "It sleeps under the north-east gallery where the grubs nest. They're its children, I think, or its teeth. When it wakes, the brine shivers all over the floor and you'll feel it in your boots. Then you run, or you fight, and I don't care which so long as you aren't near me.",
+      "es": "Duerme bajo la galería del noreste, donde anidan las larvas. Son sus hijos, me parece, o sus dientes. Cuando se despierta, la salmuera tiembla por todo el piso y lo vas a sentir en las botas. Entonces corrés, o peleás, y me da igual cuál mientras no estés cerca mío."
+    },
+    "floors/zone.salt_pit_old_workings/npcs/npc.underworks_hermit/name": {
+      "en": "THE HERMIT OF ADIT 1",
+      "es": "EL ERMITAÑO DEL ADIT 1"
+    },
+    "floors/zone.salt_pit_terraces/name": {
+      "en": "The Salt Pit · Terraces",
+      "es": "The Salt Pit · Terrazas"
+    },
+    "floors/zone.shallows/name": {
+      "en": "The Shallows",
+      "es": "The Shallows"
+    },
+    "floors/zone.shallows/signs/0/text": {
+      "en": "RETURN  ·  follow the amber lamps\nback to The Threshold",
+      "es": "VOLVER  ·  seguí las luces ámbar\nde vuelta a The Threshold"
+    },
+    "floors/zone.shallows/signs/1/text": {
+      "en": "DRILL  F  (hold)\nore seam · ferrous samples",
+      "es": "TALADRO  F  (mantené)\nveta de mineral · muestras ferrosas"
+    },
+    "floors/zone.shallows/signs/2/text": {
+      "en": "SCAVENGERS\nhold RMB to aim  ·  LMB to fire",
+      "es": "CARROÑEROS\nmantené RMB para apuntar  ·  LMB para disparar"
+    },
+    "floors/zone.shallows/signs/3/text": {
+      "en": "THE KEYSTONE",
+      "es": "LA PIEDRA CLAVE"
+    },
+    "floors/zone.surface_saltpan/name": {
+      "en": "The Saltpan",
+      "es": "The Saltpan"
+    },
+    "floors/zone.surface_saltpan/signs/0/text": {
+      "en": "THE SALTPAN\nthe convoy never reached the shaft",
+      "es": "THE SALTPAN\nel convoy nunca llegó al pozo"
+    },
+    "floors/zone.surface_saltpan/signs/1/text": {
+      "en": "SALT WORKS",
+      "es": "SALINAS"
+    },
+    "floors/zone.surface_saltpan/signs/2/text": {
+      "en": "SURFACE DIG  C-7\nmagnetite seam · drill it",
+      "es": "EXCAVACIÓN DE SUPERFICIE  C-7\nveta de magnetita · perforala"
+    },
+    "floors/zone.surface_saltpan/signs/3/text": {
+      "en": "EAST · FRONTIER ROAD\nto Dustline",
+      "es": "ESTE · FRONTIER ROAD\na Dustline"
+    },
+    "floors/zone.surface_scarp/name": {
+      "en": "The Scarp",
+      "es": "The Scarp"
+    },
+    "floors/zone.surface_scarp/signs/0/text": {
+      "en": "THE SCARP\nopen sky · edges lead on",
+      "es": "THE SCARP\ncielo abierto · los bordes llevan más lejos"
+    },
+    "floors/zone.surface_scarp/signs/1/text": {
+      "en": "SCAVENGER CAMP",
+      "es": "CAMPAMENTO DE CARROÑEROS"
+    },
+    "floors/zone.the_sump/name": {
+      "en": "The Sump",
+      "es": "The Sump"
+    },
+    "floors/zone.threshold/name": {
+      "en": "The Threshold",
+      "es": "The Threshold"
+    },
+    "floors/zone.threshold/signs/0/text": {
+      "en": "MOVE\nW A S D",
+      "es": "MOVETE\nW A S D"
+    },
+    "floors/zone.threshold/signs/1/text": {
+      "en": "LOADOUT  I\ndrag gear onto a slot to equip\nLANTERN  T  ·  DASH  Q",
+      "es": "EQUIPO  I\narrastrá el equipo a una ranura para equiparlo\nFAROL  T  ·  DASH  Q"
+    },
+    "floors/zone.threshold/signs/2/text": {
+      "en": "SHAFT 3 ELEVATOR  ·  G\nscarp · outpost · threshold",
+      "es": "ELEVADOR DEL POZO 3  ·  G\nscarp · outpost · threshold"
+    },
+    "spawn_groups/spawn.underworks_old_workings_wyrm_lair/rare/announce": {
+      "en": "The brine heaves across the Old Workings. Something huge is coming up in the north-east lair.",
+      "es": "La salmuera se agita en todas las Old Workings. Algo enorme está subiendo en la guarida del noreste."
+    },
+    "transitions/0/label": {
+      "en": "THE SHALLOWS",
+      "es": "THE SHALLOWS"
+    },
+    "transitions/1/label": {
+      "en": "RETURN · THE THRESHOLD",
+      "es": "VOLVER · THE THRESHOLD"
+    },
+    "transitions/10/label": {
+      "en": "STAIRS UP · FRONTIER ROAD",
+      "es": "ESCALERA ARRIBA · FRONTIER ROAD"
+    },
+    "transitions/11/label": {
+      "en": "STAIRS DOWN · FLOOR 3",
+      "es": "ESCALERA ABAJO · PISO 3"
+    },
+    "transitions/12/label": {
+      "en": "STAIRS UP · FLOOR 2",
+      "es": "ESCALERA ARRIBA · PISO 2"
+    },
+    "transitions/13/label": {
+      "en": "DEEP SURVEY SHAFT · FLOOR 2",
+      "es": "POZO DEL DEEP SURVEY · PISO 2"
+    },
+    "transitions/14/label": {
+      "en": "TUBE · DEEP SURVEY FLOOR 1",
+      "es": "TUBO · DEEP SURVEY PISO 1"
+    },
+    "transitions/15/label": {
+      "en": "EXTRACTION TUBE · DEEP SURVEY FLOOR 1",
+      "es": "TUBO DE EXTRACCIÓN · DEEP SURVEY PISO 1"
+    },
+    "transitions/16/label": {
+      "en": "STAIRS DOWN · CASTOFF HIDEOUT",
+      "es": "ESCALERA ABAJO · ESCONDITE DE LOS CASTOFFS"
+    },
+    "transitions/17/label": {
+      "en": "STAIRS UP · FRONTIER ROAD",
+      "es": "ESCALERA ARRIBA · FRONTIER ROAD"
+    },
+    "transitions/18/label": {
+      "en": "TUBE · FRONTIER ROAD",
+      "es": "TUBO · FRONTIER ROAD"
+    },
+    "transitions/19/label": {
+      "en": "STAIRS DOWN · FLOOR 2",
+      "es": "ESCALERA ABAJO · PISO 2"
+    },
+    "transitions/2/label": {
+      "en": "THE DEEP SURVEY",
+      "es": "THE DEEP SURVEY"
+    },
+    "transitions/20/label": {
+      "en": "STAIRS UP · FLOOR 1",
+      "es": "ESCALERA ARRIBA · PISO 1"
+    },
+    "transitions/21/label": {
+      "en": "STAIRS DOWN · FLOOR 3",
+      "es": "ESCALERA ABAJO · PISO 3"
+    },
+    "transitions/22/label": {
+      "en": "STAIRS UP · FLOOR 2",
+      "es": "ESCALERA ARRIBA · PISO 2"
+    },
+    "transitions/23/label": {
+      "en": "STAIRS DOWN · FLOOR 4",
+      "es": "ESCALERA ABAJO · PISO 4"
+    },
+    "transitions/24/label": {
+      "en": "STAIRS UP · FLOOR 3",
+      "es": "ESCALERA ARRIBA · PISO 3"
+    },
+    "transitions/25/label": {
+      "en": "NORTH-WEST · THE SUMP",
+      "es": "NOROESTE · THE SUMP"
+    },
+    "transitions/26/label": {
+      "en": "SOUTH-EAST · FRONTIER ROAD",
+      "es": "SURESTE · FRONTIER ROAD"
+    },
+    "transitions/27/label": {
+      "en": "STAIRS DOWN · THE PUMP WORKS",
+      "es": "ESCALERA ABAJO · THE PUMP WORKS"
+    },
+    "transitions/28/label": {
+      "en": "STAIRS UP · THE SUMP",
+      "es": "ESCALERA ARRIBA · THE SUMP"
+    },
+    "transitions/29/label": {
+      "en": "STAIRS DOWN · FLOOR 2",
+      "es": "ESCALERA ABAJO · PISO 2"
+    },
+    "transitions/3/label": {
+      "en": "RETURN · THE SHALLOWS",
+      "es": "VOLVER · THE SHALLOWS"
+    },
+    "transitions/30/label": {
+      "en": "STAIRS UP · FLOOR 1",
+      "es": "ESCALERA ARRIBA · PISO 1"
+    },
+    "transitions/31/label": {
+      "en": "STAIRS DOWN · FLOOR 3",
+      "es": "ESCALERA ABAJO · PISO 3"
+    },
+    "transitions/32/label": {
+      "en": "STAIRS UP · FLOOR 2",
+      "es": "ESCALERA ARRIBA · PISO 2"
+    },
+    "transitions/33/label": {
+      "en": "STAIRS DOWN · FLOOR 4",
+      "es": "ESCALERA ABAJO · PISO 4"
+    },
+    "transitions/34/label": {
+      "en": "STAIRS UP · FLOOR 3",
+      "es": "ESCALERA ARRIBA · PISO 3"
+    },
+    "transitions/35/label": {
+      "en": "EAST · FRONTIER ROAD",
+      "es": "ESTE · FRONTIER ROAD"
+    },
+    "transitions/36/label": {
+      "en": "WEST · THE SALTPAN",
+      "es": "OESTE · THE SALTPAN"
+    },
+    "transitions/37/label": {
+      "en": "DUSTLINE GATE",
+      "es": "PUERTA DE DUSTLINE"
+    },
+    "transitions/38/label": {
+      "en": "FRONTIER ROAD · WEST",
+      "es": "FRONTIER ROAD · OESTE"
+    },
+    "transitions/39/label": {
+      "en": "UNIT 7 · HOME",
+      "es": "UNIDAD 7 · CASA"
+    },
+    "transitions/4/label": {
+      "en": "THE THRESHOLD",
+      "es": "THE THRESHOLD"
+    },
+    "transitions/40/label": {
+      "en": "EXIT · DUSTLINE",
+      "es": "SALIDA · DUSTLINE"
+    },
+    "transitions/41/label": {
+      "en": "EAST GATE · THE FLOODLANDS",
+      "es": "PUERTA ESTE · THE FLOODLANDS"
+    },
+    "transitions/42/label": {
+      "en": "WEST · DUSTLINE",
+      "es": "OESTE · DUSTLINE"
+    },
+    "transitions/43/label": {
+      "en": "STAIRS DOWN · THE DROWNED CELLAR",
+      "es": "ESCALERA ABAJO · THE DROWNED CELLAR"
+    },
+    "transitions/44/label": {
+      "en": "STAIRS UP · THE FLOODLANDS",
+      "es": "ESCALERA ARRIBA · THE FLOODLANDS"
+    },
+    "transitions/45/label": {
+      "en": "SOUTH · THE SALT PIT",
+      "es": "SUR · THE SALT PIT"
+    },
+    "transitions/46/label": {
+      "en": "NORTH · THE SALTPAN",
+      "es": "NORTE · THE SALTPAN"
+    },
+    "transitions/47/label": {
+      "en": "SOUTH · THE SALT PIT",
+      "es": "SUR · THE SALT PIT"
+    },
+    "transitions/48/label": {
+      "en": "NORTH · FRONTIER ROAD",
+      "es": "NORTE · FRONTIER ROAD"
+    },
+    "transitions/49/label": {
+      "en": "HAUL ROAD · DOWN TO THE TERRACES",
+      "es": "CAMINO DE ACARREO · BAJA A LAS TERRAZAS"
+    },
+    "transitions/5/label": {
+      "en": "NE CANYON · THE SALTPAN",
+      "es": "CAÑÓN NE · THE SALTPAN"
+    },
+    "transitions/50/label": {
+      "en": "HAUL ROAD · UP TO THE RIM",
+      "es": "CAMINO DE ACARREO · SUBE AL BORDE"
+    },
+    "transitions/51/label": {
+      "en": "HAUL ROAD · DOWN TO THE PIT FLOOR",
+      "es": "CAMINO DE ACARREO · BAJA AL FONDO"
+    },
+    "transitions/52/label": {
+      "en": "HAUL ROAD · UP TO THE TERRACES",
+      "es": "CAMINO DE ACARREO · SUBE A LAS TERRAZAS"
+    },
+    "transitions/53/label": {
+      "en": "SW CANYON · EXCAVATION C-3",
+      "es": "CAÑÓN SO · EXCAVACIÓN C-3"
+    },
+    "transitions/54/label": {
+      "en": "NORTH · THE SCARP",
+      "es": "NORTE · THE SCARP"
+    },
+    "transitions/55/label": {
+      "en": "WEST · EXCAVATION C-3",
+      "es": "OESTE · EXCAVACIÓN C-3"
+    },
+    "transitions/56/label": {
+      "en": "EAST · THE SALT PIT",
+      "es": "ESTE · THE SALT PIT"
+    },
+    "transitions/57/label": {
+      "en": "HAUL ROAD · DOWN TO THE UPPER BENCHES",
+      "es": "CAMINO DE ACARREO · BAJA A LAS BANCADAS SUPERIORES"
+    },
+    "transitions/58/label": {
+      "en": "HAUL ROAD · UP TO THE RIM",
+      "es": "CAMINO DE ACARREO · SUBE AL BORDE"
+    },
+    "transitions/59/label": {
+      "en": "HAUL ROAD · DOWN TO THE LOWER BENCHES",
+      "es": "CAMINO DE ACARREO · BAJA A LAS BANCADAS INFERIORES"
+    },
+    "transitions/6/label": {
+      "en": "WEST CANYON · THE SCARP",
+      "es": "CAÑÓN OESTE · THE SCARP"
+    },
+    "transitions/60/label": {
+      "en": "HAUL ROAD · UP TO THE UPPER BENCHES",
+      "es": "CAMINO DE ACARREO · SUBE A LAS BANCADAS SUPERIORES"
+    },
+    "transitions/61/label": {
+      "en": "HAUL ROAD · DOWN TO THE RIG",
+      "es": "CAMINO DE ACARREO · BAJA A LA PLATAFORMA"
+    },
+    "transitions/62/label": {
+      "en": "HAUL ROAD · UP TO THE LOWER BENCHES",
+      "es": "CAMINO DE ACARREO · SUBE A LAS BANCADAS INFERIORES"
+    },
+    "transitions/63/label": {
+      "en": "ADIT 1 · THE OLD WORKINGS",
+      "es": "ADIT 1 · THE OLD WORKINGS"
+    },
+    "transitions/64/label": {
+      "en": "STAIRS UP · THE SALT PIT",
+      "es": "ESCALERA ARRIBA · THE SALT PIT"
+    },
+    "transitions/65/label": {
+      "en": "STAIRS DOWN · HAUL EAST",
+      "es": "ESCALERA ABAJO · HAUL EAST"
+    },
+    "transitions/66/label": {
+      "en": "TUBE · THE SALTPAN",
+      "es": "TUBO · THE SALTPAN"
+    },
+    "transitions/67/label": {
+      "en": "STAIRS UP · THE OLD WORKINGS",
+      "es": "ESCALERA ARRIBA · THE OLD WORKINGS"
+    },
+    "transitions/68/label": {
+      "en": "HAUL LEVEL 140",
+      "es": "HAUL LEVEL 140"
+    },
+    "transitions/69/label": {
+      "en": "BRINE LIFT · THE OLD WORKINGS",
+      "es": "ELEVADOR DE SALMUERA · THE OLD WORKINGS"
+    },
+    "transitions/7/label": {
+      "en": "WEST TRAIL · THE SALTPAN",
+      "es": "SENDERO OESTE · THE SALTPAN"
+    },
+    "transitions/70/label": {
+      "en": "THE BORE FOOT",
+      "es": "THE BORE FOOT"
+    },
+    "transitions/71/label": {
+      "en": "HAUL EAST",
+      "es": "HAUL EAST"
+    },
+    "transitions/72/label": {
+      "en": "STAIRS DOWN · THE BORE FOOT",
+      "es": "ESCALERA ABAJO · THE BORE FOOT"
+    },
+    "transitions/73/label": {
+      "en": "STAIRS UP · THE BORE STATION",
+      "es": "ESCALERA ARRIBA · THE BORE STATION"
+    },
+    "transitions/74/label": {
+      "en": "HAUL LEVEL 140",
+      "es": "HAUL LEVEL 140"
+    },
+    "transitions/75/label": {
+      "en": "NORTH-EAST TRAIL · THE SUMP",
+      "es": "SENDERO NORESTE · THE SUMP"
+    },
+    "transitions/76/label": {
+      "en": "WEST TRAIL · THE SCARP",
+      "es": "SENDERO OESTE · THE SCARP"
+    },
+    "transitions/77/label": {
+      "en": "STAIRS DOWN · THE LOWER WARRENS",
+      "es": "ESCALERA ABAJO · THE LOWER WARRENS"
+    },
+    "transitions/78/label": {
+      "en": "STAIRS UP · DUSTLINE",
+      "es": "ESCALERA ARRIBA · DUSTLINE"
+    },
+    "transitions/79/label": {
+      "en": "STAIRS DOWN · THE FUNGAL DEPTHS",
+      "es": "ESCALERA ABAJO · THE FUNGAL DEPTHS"
+    },
+    "transitions/8/label": {
+      "en": "NORTH-WEST TRAIL · THE SCARP",
+      "es": "SENDERO NOROESTE · THE SCARP"
+    },
+    "transitions/80/label": {
+      "en": "STAIRS UP · THE SUMP",
+      "es": "ESCALERA ARRIBA · THE SUMP"
+    },
+    "transitions/81/label": {
+      "en": "WEST LINE · THE OLD TUNNELS",
+      "es": "LÍNEA OESTE · THE OLD TUNNELS"
+    },
+    "transitions/82/label": {
+      "en": "EAST LINE · THE SHALLOWS",
+      "es": "LÍNEA ESTE · THE SHALLOWS"
+    },
+    "transitions/9/label": {
+      "en": "STAIRS DOWN · THE CINDER DEEP",
+      "es": "ESCALERA ABAJO · THE CINDER DEEP"
+    }
+  }
+}

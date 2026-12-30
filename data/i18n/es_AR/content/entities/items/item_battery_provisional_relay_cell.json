@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_battery_provisional_relay_cell.json",
+  "strings": {
+    "description": {
+      "en": "A compact cell that supplies a fixed reserve to carried equipment.",
+      "es": "Una celda compacta que le da una reserva fija al equipo que llevás."
+    },
+    "display_name": {
+      "en": "Battery Cell I",
+      "es": "Celda de batería I"
+    }
+  }
+}

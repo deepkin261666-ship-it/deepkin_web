@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_battery_canister_vi.json",
+  "strings": {
+    "description": {
+      "en": "The best sealed canister the Deepkin can still make.",
+      "es": "El mejor cilindro sellado que los Deepkin todavía pueden fabricar."
+    },
+    "display_name": {
+      "en": "Power Canister VI",
+      "es": "Cilindro de energía VI"
+    }
+  }
+}

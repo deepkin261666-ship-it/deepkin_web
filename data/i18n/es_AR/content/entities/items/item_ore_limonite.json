@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_ore_limonite.json",
+  "strings": {
+    "description": {
+      "en": "Soft ochre iron ore that seeps from wet strata. Crumbles under the drill; the bread-and-butter of every Deepkin forge.",
+      "es": "Mineral de hierro ocre y blando que rezuma de los estratos húmedos. Se desmorona bajo el taladro; el pan de cada día de toda forja Deepkin."
+    },
+    "display_name": {
+      "en": "Bog Limonite",
+      "es": "Limonita de pantano"
+    }
+  }
+}

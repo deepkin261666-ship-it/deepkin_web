@@ -41,6 +41,17 @@
 			0.32,
 			0.1
 		],
-		"lean_degrees": 20.0
+		"lean_degrees": 20.0,
+		"lean": {
+			"kind": "bike",
+			"max_roll_degrees": 28.0,
+			"a_ref": 18.0,
+			"frequency_hz": 3.0,
+			"damping": 0.7,
+			"rider_extra": 0.3,
+			"dive_degrees": 2.5,
+			"squat_degrees": 1.5,
+			"kickstand_degrees": 6.0
+		}
 	}
 }

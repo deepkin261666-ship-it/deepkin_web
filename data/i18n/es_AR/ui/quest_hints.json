@@ -1,0 +1,28 @@
+{
+  "strings": {
+    "✓ GPS set. Now the lift UP: pick THE SCARP on its panel, not the floors below.": "✓ GPS marcado. Ahora el elevador ARRIBA: elegí THE SCARP en su panel, no los pisos de abajo.",
+    "In your pack, hold an item › ACTIONS › its key. Then tap a weapon on the quickbar to swap.": "En la mochila, mantené un ítem › ACCIONES › su tecla. Después tocá un arma en la barra rápida para cambiar.",
+    "In your pack, right-click an item › ASSIGN TO HOTKEY › its key. Then press %s to swap.": "En la mochila, clic derecho en un ítem › ASIGNAR A TECLA › su tecla. Después apretá %s para cambiar.",
+    "Tap BAG (top right) to open your pack.": "Tocá CARGA (arriba a la derecha) para abrir la mochila.",
+    "Press I to open your pack.": "Apretá I para abrir la mochila.",
+    "On the car: tap PASSAGE › THE THRESHOLD › GO.": "En la jaula: tocá PASO › THE THRESHOLD › IR.",
+    "On the car: G › THE THRESHOLD › Enter.": "En la jaula: G › THE THRESHOLD › Enter.",
+    "Tap MAP › MAP › WORLD › Dustline › MARK WHOLE ZONE.": "Tocá MAPA › MAPA › MUNDO › Dustline › MARCAR TODA LA ZONA.",
+    "M › MAP › WORLD › click Dustline › MARK WHOLE ZONE.": "M › MAPA › MUNDO › clic en Dustline › MARCAR TODA LA ZONA.",
+    "At the chalk mark, hold DRILL (bottom right) till it breaks.": "En la marca de tiza, mantené TALADRO (abajo a la derecha) hasta que rompa.",
+    "At the chalk mark, hold F till it breaks.": "En la marca de tiza, mantené F hasta que rompa.",
+    "If you die: your backpack and all in it stay behind · −%d%% XP.": "Si morís: la mochila y todo lo que tiene quedan atrás · −%d%% XP.",
+    "[ TOUCH ]  Open your pack (BAG, top right). Hold an item until its card opens, tap ACTIONS, then the key the list under your quest names. Close the pack: the quickbar at the bottom swaps weapons with one tap.": "[ TÁCTIL ]  Abrí la mochila (CARGA, arriba a la derecha). Mantené un ítem hasta que se abra su ficha, tocá ACCIONES y después la tecla que dice la lista bajo tu misión. Cerrá la mochila: la barra rápida de abajo cambia de arma con un toque.",
+    "[ KEYS ]  Open your pack (I). Right-click an item and pick the key the list under your quest names. Close the pack and press %s to swap weapons.": "[ TECLAS ]  Abrí la mochila (I). Clic derecho en un ítem y elegí la tecla que dice la lista bajo tu misión. Cerrá la mochila y apretá %s para cambiar de arma.",
+    "[ TOUCH ]  BAG, top right, opens your pack. Tap a piece twice to put it on. The lantern lights with the small LIGHT button in the bottom-right corner.": "[ TÁCTIL ]  CARGA, arriba a la derecha, abre la mochila. Tocá dos veces cada pieza para ponértela. El farol se prende con el botoncito LUZ de la esquina de abajo a la derecha.",
+    "[ KEYS ]  I opens your pack. Double-click a piece to put it on. T lights the lantern.": "[ TECLAS ]  I abre la mochila. Doble clic en una pieza para ponértela. T prende el farol.",
+    "[ TOUCH ]  Stand on the car and tap PASSAGE (bottom right). Tap THE THRESHOLD, then GO.": "[ TÁCTIL ]  Parate en la jaula y tocá PASO (abajo a la derecha). Tocá THE THRESHOLD y después IR.",
+    "[ KEYS ]  Stand on the car and press G. Pick THE THRESHOLD (W / S or a click), then Enter or GO.": "[ TECLAS ]  Parate en la jaula y apretá G. Elegí THE THRESHOLD (W / S o un clic) y después Enter o IR.",
+    "[ TOUCH ]  Tap MAP (top right) for the tablet. Open MAP, then WORLD, tap Dustline and MARK WHOLE ZONE. The amber arrow on your radar leads the way.": "[ TÁCTIL ]  Tocá MAPA (arriba a la derecha) para la tableta. Abrí MAPA, después MUNDO, tocá Dustline y MARCAR TODA LA ZONA. La flecha ámbar del radar te lleva.",
+    "[ KEYS ]  M opens the tablet. Open MAP, then WORLD, click Dustline and MARK WHOLE ZONE. The amber arrow on your radar leads the way.": "[ TECLAS ]  M abre la tableta. Abrí MAPA, después MUNDO, clic en Dustline y MARCAR TODA LA ZONA. La flecha ámbar del radar te lleva.",
+    "[ TOUCH ]  Walk up to the chalk mark: the round button over ATTACK turns into DRILL. Hold it till the face breaks.": "[ TÁCTIL ]  Acercate a la marca de tiza: el botón redondo sobre ATACAR se vuelve TALADRO. Mantenelo hasta que rompa el frente.",
+    "[ KEYS ]  Walk up to the chalk mark and hold F till the face breaks.": "[ TECLAS ]  Acercate a la marca de tiza y mantené F hasta que rompa el frente.",
+    "[ IF YOU DIE ]  Your backpack and everything in it stay behind, sometimes one piece you wear too, and you lose %d%% of your XP. Battery, drill and chip stay with you. Your remains wait %d minutes where you fell: go back for them.": "[ SI MORÍS ]  La mochila y todo lo que tiene quedan atrás, a veces también una pieza que llevás puesta, y perdés el %d%% de tu XP. Batería, taladro y chip se quedan con vos. Tus restos esperan %d minutos donde caíste: volvé a buscarlos.",
+    "%s or %s": "%s o %s"
+  }
+}

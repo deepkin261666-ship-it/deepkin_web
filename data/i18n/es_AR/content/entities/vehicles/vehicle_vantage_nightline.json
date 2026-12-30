@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/vehicles/vehicle_vantage_nightline.json",
+  "strings": {
+    "display_name": {
+      "en": "Vantage Nightline",
+      "es": "Vantage Nightline"
+    }
+  }
+}

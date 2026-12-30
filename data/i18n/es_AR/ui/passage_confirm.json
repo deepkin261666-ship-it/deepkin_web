@@ -1,0 +1,8 @@
+{
+  "strings": {
+    "GO": "IR",
+    "GO  [G / ENTER]": "IR  [G / ENTER]",
+    "STAY": "QUEDARSE",
+    "STAY  [ESC]": "QUEDARSE  [ESC]"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "strings": {
+    "light on": "luz prendida",
+    "%s per shot · %d shot left": "%s por tiro · queda %d tiro",
+    "%s per shot · %d shots left": "%s por tiro · quedan %d tiros",
+    "Natural trickle": "Goteo natural",
+    "in combat (fast cell)": "en combate (celda rápida)",
+    "no spare cells": "sin celdas de repuesto",
+    "paused in combat": "en pausa en combate",
+    "from cargo cell %d": "desde la celda %d de la carga",
+    "worn cell full": "celda puesta llena",
+    "Spare cells ×%d": "Celdas de repuesto ×%d",
+    "ENERGY FLOWS": "FLUJOS DE ENERGÍA",
+    "nothing drawing or charging": "nada consume ni carga",
+    "−%s/s  ·  %s LEFT": "−%s/s  ·  QUEDAN %s",
+    "CHARGING  ·  FULL IN %s": "CARGANDO  ·  LLENA EN %s",
+    "%d SHOTS": "%d TIROS",
+    "+%s/s  ·  %d SHOTS": "+%s/s  ·  %d TIROS",
+    "+%s/s  ·  NATURAL TRICKLE": "+%s/s  ·  GOTEO NATURAL",
+    "+%s/s  ·  FROM %d SPARE": "+%s/s  ·  DE %d REPUESTO",
+    "+%s/s  ·  FROM %d SPARES": "+%s/s  ·  DE %d REPUESTOS",
+    "REGEN PAUSED · COMBAT": "RECARGA EN PAUSA · COMBATE"
+  }
+}

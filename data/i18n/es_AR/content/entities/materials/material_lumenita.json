@@ -1,0 +1,9 @@
+{
+  "source": "data/entities/materials/material_lumenita.json",
+  "strings": {
+    "display_name": {
+      "en": "Lumenita Cluster",
+      "es": "Cúmulo de Lumenita"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_drone_kamikaze.json",
+  "strings": {
+    "description": {
+      "en": "A single-use FPV quad with a shaped charge strapped under it. Launch it and stand still at its tablet: you fly it in first person (movement keys; up to 45 m away) until it hits something or you detonate it (Space or its key again). The blast hurts every hostile within 3.5 m (45 at the centre, less at the edge; elites and bosses shrug off most of it). The drone is spent. Draws 0.8 energy a second while it flies, 40 seconds at most. Relay Nine stock; Rask sells it in Dustline.",
+      "es": "Un cuadricóptero FPV de un solo uso con una carga hueca atada abajo. Lanzalo y quedate quieto en su tablet: lo volás en primera persona (teclas de movimiento; hasta 45 m) hasta que choca con algo o lo detonás (Space o su tecla otra vez). La explosión lastima a todo hostil a menos de 3.5 m (45 en el centro, menos en el borde; los élites y los jefes se bancan casi todo). El dron se gasta. Consume 0.8 de energía por segundo mientras vuela, 40 segundos como máximo. Mercadería de Relay Nine; Rask lo vende en Dustline."
+    },
+    "display_name": {
+      "en": "Hornet Strike Drone",
+      "es": "Dron de ataque Avispón"
+    }
+  }
+}

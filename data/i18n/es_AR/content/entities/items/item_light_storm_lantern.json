@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_light_storm_lantern.json",
+  "strings": {
+    "description": {
+      "en": "A sealed right-angle field lamp in olive drab that keeps burning in wet tunnels. Sold by Sam, Dustline's trader.",
+      "es": "Una lámpara de campaña sellada en ángulo recto, verde oliva, que sigue prendida en los túneles mojados. La vende Sam, el comerciante de Dustline."
+    },
+    "display_name": {
+      "en": "Storm Lantern",
+      "es": "Farol de tormenta"
+    }
+  }
+}
