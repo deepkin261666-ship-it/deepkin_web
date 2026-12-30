@@ -3,6 +3,7 @@
 
     python3 build.py           # genera en/ es/ index.html
     python3 build.py --sync    # antes copia data/entities del repo del juego (../deepkin)
+    python3 build.py --sync --commit <id>   # copia los datos de ese commit (git archive; el repo del juego no se toca)
 
 Los numeros de operadores y armas usan las mismas formulas que el servidor
 (shared/gameplay/rpg_rules.gd, weapon_skills.gd, combat_skills.gd, power_chips.gd del juego).
@@ -1952,11 +1953,16 @@ SYNC_FILES = {
     "data/loot/weapon_mods.json": "loot/weapon_mods.json",
     "data/loot/improved_weapons.json": "loot/improved_weapons.json",
     "shared/gameplay/drill_system.gd": "rules/drill_system.gd",
+    # The leather set's bonus (2026-12-30, the drops report): it was missing from the sync.
+    "data/loot/leather_set.json": "loot/leather_set.json",
 }
 # Tiendas, casas y plantillas de excavacion (Fases 3-7, 2026-10-23): los lee el wiki (comercio, casas, excavaciones).
 SYNC_DIRS = {"data/world/sets": "world/sets", "data/dialog": "dialog", "data/quests": "quests",
              "data/shops": "shops", "data/houses": "houses", "data/excavation": "excavation",
-             "data/geology": "geology"}
+             "data/geology": "geology",
+             # The game's translations (2026-12-30): Spanish names, dialogue, quest text and roles come from these overlays
+             # (src/overlay.py), never from hand-written copies. locales.json holds the languages and version titles.
+             "data/i18n": "i18n"}
 # Constantes sueltas de archivos grandes del juego: (archivo, nombre) -> se guardan en data/rules/constants.json.
 SYNC_CONSTANTS = [
     ("server/server_world.gd", "SCRAP_COMPONENT_ID"), ("server/server_world.gd", "COIN_ITEM_ID"),
@@ -1992,6 +1998,93 @@ SYNC_CONSTANTS = [
 # Creatures the game repo already defines for content that is not released yet (file names in data/entities/npcs). The
 # sync leaves them out so no wiki page, bestiary row or faction list shows them. Empty since the Underworks Stage 1 shipped.
 UNRELEASED_NPCS = set()
+SYNC_COMMIT = None
+
+
+SYNC_STAMP = os.path.join(ROOT, "data", "sync.json")
+
+
+def synced_sources():
+    """(game path, site path) of every file the sync copies, for the stamp and the drift check."""
+    pairs = []
+    for sub in SYNC_ENTITIES:
+        base = os.path.join(GAME_REPO, "data", "entities", sub)
+        for f in glob.glob(os.path.join(base, "**", "*"), recursive=True):
+            if os.path.isfile(f):
+                rel = os.path.relpath(f, base)
+                if sub == "npcs" and rel in UNRELEASED_NPCS:
+                    continue
+                pairs.append((os.path.relpath(f, GAME_REPO), os.path.join("data", sub, rel)))
+    for a, b in SYNC_FILES.items():
+        pairs.append((a, os.path.join("data", b)))
+    for a, b in SYNC_DIRS.items():
+        base = os.path.join(GAME_REPO, a)
+        for f in glob.glob(os.path.join(base, "**", "*"), recursive=True):
+            if os.path.isfile(f) and not f.endswith((".pyc", ".import")) and "__pycache__" not in f:
+                rel = os.path.relpath(f, base)
+                pairs.append((os.path.relpath(f, GAME_REPO), os.path.join("data", b, rel)))
+    return sorted(pairs)
+
+
+def blob_hash(path):
+    """Git's blob id of a file (sha1 of "blob <size>\\0" + bytes), to compare a synced copy with the game's commit."""
+    import hashlib
+    try:
+        data = open(path, "rb").read()
+    except OSError:
+        return None
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def check_drift():
+    """Warn when the game's data changed since the last sync (2026-12-30, the drops report). Compares the synced copies
+    with the files of the game repo's HEAD commit (git blob ids, so other people's uncommitted edits do not count).
+    Never fails the build: the site is synced from a release commit on purpose and may trail HEAD."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "-C", GAME_REPO, "ls-tree", "-r", "HEAD"], check=True, capture_output=True,
+                             text=True).stdout
+        head = subprocess.run(["git", "-C", GAME_REPO, "rev-parse", "--short", "HEAD"], check=True, capture_output=True,
+                              text=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return
+    blobs = {}
+    for line in out.splitlines():
+        meta, path = line.split("\t", 1)
+        blobs[path] = meta.split()[2]
+    try:
+        stamp = json.load(open(SYNC_STAMP))
+    except (OSError, ValueError):
+        stamp = {}
+    changed, added = [], []
+    for game_path, site_path in synced_sources():
+        if game_path not in blobs:
+            continue
+        ours = blob_hash(os.path.join(ROOT, site_path))
+        if ours is None:
+            added.append(game_path)
+        elif ours != blobs[game_path]:
+            changed.append(game_path)
+    if changed or added:
+        print(f"WARNING: game data changed since the last sync (synced from {stamp.get('commit', 'an unknown commit')}"
+              f" on {stamp.get('date', '?')}; game HEAD is {head}): {len(changed)} changed, {len(added)} new file(s).")
+        for p in (changed + added)[:12]:
+            print("  -", p)
+        if len(changed) + len(added) > 12:
+            print(f"  … and {len(changed) + len(added) - 12} more.")
+        print("  If that commit is released: python3 build.py --sync --commit <id>")
+
+
+def export_commit(commit):
+    """Copies one game commit into a scratch folder with git archive (the game repo and its working tree are untouched)."""
+    import subprocess
+    import tempfile
+    out = tempfile.mkdtemp(prefix="dk_sync_")
+    arch = subprocess.run(["git", "-C", GAME_REPO, "archive", commit], check=True, capture_output=True).stdout
+    subprocess.run(["tar", "-x", "-C", out], input=arch, check=True)
+    full = subprocess.run(["git", "-C", GAME_REPO, "rev-parse", "--short", commit], check=True, capture_output=True,
+                          text=True).stdout.strip()
+    return out, full
 
 
 def sync():
@@ -2029,7 +2122,12 @@ def sync():
     icons = os.path.join(GAME_REPO, "docs", "items", "icons")
     for f in glob.glob(os.path.join(icons, "*.png")):
         shutil.copy(f, os.path.join(ROOT, "assets", "img", "icons"))
-    print("synced from", GAME_REPO)
+    import datetime
+    stamp = {"commit": SYNC_COMMIT or "working tree", "date": datetime.date.today().isoformat()}
+    with open(SYNC_STAMP, "w") as fh:
+        json.dump(stamp, fh, indent=1)
+        fh.write("\n")
+    print("synced from", GAME_REPO, f"({stamp['commit']})")
 
 
 def manifest(lang):
@@ -2049,10 +2147,21 @@ def manifest(lang):
 
 
 def main():
+    global GAME_REPO, SYNC_COMMIT
     if "--sync" in sys.argv:
-        sync()
-        global ITEMS, NPCS, MATS, FACTIONS
+        if "--commit" in sys.argv:
+            game = GAME_REPO
+            GAME_REPO, SYNC_COMMIT = export_commit(sys.argv[sys.argv.index("--commit") + 1])
+            try:
+                sync()
+            finally:
+                shutil.rmtree(GAME_REPO, ignore_errors=True)
+                GAME_REPO = game
+        else:
+            sync()
+        global ITEMS, NPCS, MATS, FACTIONS, WEAPONS
         ITEMS, NPCS, MATS, FACTIONS = load()
+        WEAPONS = [i for i in ITEMS.values() if i.get("equipment_slot") == "primary_weapon"]
     ATLAS_SIZES.update(AT.write_all())
     builders = {"index": page_index, "story": page_story, "operators": page_operators, "items": page_items,
                 "resources": page_resources, "bestiary": page_bestiary, "world": page_world, "manual": page_manual, "news": page_news}
@@ -2080,6 +2189,7 @@ def main():
         print(f"data gaps ({len(WK.GAPS)}):")
         for g in WK.GAPS:
             print("  -", g)
+    check_drift()
     print(f"built {len(builders) * len(LANGS)} pages · {len(WEAPONS)} weapons · {len(ITEMS)} items · {len(NPCS)} creatures")
 
 
