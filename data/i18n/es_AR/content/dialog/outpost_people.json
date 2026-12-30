@@ -11,7 +11,7 @@
     },
     "speakers/npc.outpost_driller_east/lines/2": {
       "en": "Somebody swore they saw Lumenita glowing past the Shallows. Blue, like a lamp left on. Nobody's brought any back yet.",
-      "es": "Uno juró que vio Lumenita brillando pasando las Shallows. Azul, como una lámpara que alguien se olvidó prendida. Nadie trajo nada todavía."
+      "es": "Uno juró que vio Lumenita brillando pasando los Shallows. Azul, como una lámpara que alguien se olvidó prendida. Nadie trajo nada todavía."
     },
     "speakers/npc.outpost_driller_east/lines/3": {
       "en": "The Threshold's the only floor with honest light. Past it you bring your own.",
@@ -83,7 +83,7 @@
     },
     "speakers/npc.outpost_hauler/lines/1": {
       "en": "Burrowborn don't see you. They feel you. Walk soft in the Shallows and you might pass a nest without waking it.",
-      "es": "Los Burrowborn no te ven. Te sienten. Pisá suave en las Shallows y capaz que pasás al lado de un nido sin despertarlo."
+      "es": "Los Burrowborn no te ven. Te sienten. Pisá suave en los Shallows y capaz que pasás al lado de un nido sin despertarlo."
     },
     "speakers/npc.outpost_hauler/lines/2": {
       "en": "Hit one Burrowborn and the rock carries it. The rest come running from every tunnel near.",

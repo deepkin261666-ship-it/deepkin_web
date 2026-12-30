@@ -5,6 +5,7 @@
 import glob
 import html
 import sys
+import places as PL
 import json
 import math
 import os
@@ -2472,7 +2473,8 @@ def _build_lang(page, lang, MX):
         extra = ('<script defer src="../../assets/js/wiki.js"></script>' if slug == "experience" else
                  '<script defer src="../../assets/js/skills.js"></script>' if slug == "skills" else "")
         with open(os.path.join(ROOT, lang, "wiki", slug + ".html"), "w") as fh:
-            fh.write(page(lang, "wiki/" + slug, title, body, desc=desc, extra_head=extra, body_class="wiki-page"))
+            html_ = page(lang, "wiki/" + slug, title, body, desc=desc, extra_head=extra, body_class="wiki-page")
+            fh.write(PL.prose(html_) if lang == "es" else html_)
     with open(os.path.join(ROOT, lang, "wiki", "search.js"), "w") as fh:
         fh.write(search_index(lang))
     import routes as RT

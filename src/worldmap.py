@@ -57,7 +57,7 @@ LEVEL_NAME = {0: L("Surface", "Superficie"), **{lv: L(f"Level {lv}".replace("-",
 # Nombre en la pagina de cada elevador de varias paradas (el dato del juego trae solo el rotulo en ingles).
 # Sala con nombre dentro de un mapa (el rotulo la nombra debajo del mapa).
 STATION = {"zone.haul_level_140": L("Pump Station 9", "Estación de Bombeo 9")}
-ELEVATOR_NAME = {"elevator.shaft3": L("Shaft 3 elevator", "Elevador del Pozo 3"), "elevator.bore_cage": L("Bore Cage", "Jaula del Pozo")}
+ELEVATOR_NAME = {"elevator.shaft3": L("Shaft 3 elevator", "Elevador del Shaft 3"), "elevator.bore_cage": L("Bore Cage", "Jaula del Pozo")}
 
 
 def level_depths(data):
@@ -97,7 +97,7 @@ T = {
     "back_map": L("Back to the continent", "Volver al continente"),
     "journey": L("Your first journey", "Tu primer viaje"),
     "journey_lead": L("Six maps from the Outpost to the first city. It starts underground on level −1 and climbs to the surface at Shaft 3; the highlighted line on each level is this route.",
-                      "Seis mapas del Outpost a la primera ciudad. Empieza bajo tierra, en el nivel −1, y sube a la superficie por el Pozo 3; la línea resaltada en cada nivel es esta ruta."),
+                      "Seis mapas del Outpost a la primera ciudad. Empieza bajo tierra, en el nivel −1, y sube a la superficie por el Shaft 3; la línea resaltada en cada nivel es esta ruta."),
     "step": L("Step", "Paso"), "minutes": L("first time {a}–{b} min · then {c}–{d} min", "la primera vez {a}–{b} min · después {c}–{d} min"),
     "legend": L("Legend", "Referencias"), "kinds": L("Places", "Lugares"), "biomes": L("Biomes", "Biomas"),
     "lines": L("Routes & borders", "Rutas y bordes"), "passages": L("Levels & passages", "Niveles y pasajes"),
@@ -173,7 +173,7 @@ SITE_COLOR = {"shop": "#e2c88f", "bike": "#6fb3ac", "vdi": "#d39a4b", "house": "
 # Geometria de presentacion de esta pagina (coordenadas 0..1 del arte): punto de cada pasaje vertical cuando el dato
 # no lo fija (sin exit_at y sin apilado directo), desvios de tuneles del mismo nivel y radios de camara (px) de los
 # mapas apilados. El dato del juego no cambia por esto.
-# El elevador del Pozo 3 (2026-10-13) toma el punto del crater de Shaft 3 en el arte, el de la vieja escalera Threshold-Scarp.
+# El elevador del Shaft 3 (2026-10-13) toma el punto del crater de Shaft 3 en el arte, el de la vieja escalera Threshold-Scarp.
 # Punto del pozo del elevador Shaft 3: el castillete pintado en la Scarp (el dato no trae punto para un elevador). Ningun
 # otro pasaje se fija aca (2026-10-24): todos salen del dato (exit_at, marcador apilado), igual en cada nivel que unen.
 VLINK_AT = {"elevator.shaft3": (0.468, 0.392)}
@@ -1236,7 +1236,7 @@ def journey_html(data, lang):
         if prev_lv is not None and lv != prev_lv:
             # Cambio de nivel entre dos pasos: la fila cambia la capa del mapa y enfoca el paso siguiente.
             up = lv > prev_lv
-            txt = (L_(L("Up to the surface · Shaft 3", "Sube a la superficie · Pozo 3"), lang) if lv == 0 and up
+            txt = (L_(L("Up to the surface · Shaft 3", "Sube a la superficie · Shaft 3"), lang) if lv == 0 and up
                    else (L_(T["up_to"], lang) if up else L_(T["down_to"], lang)).format(n=lv))
             items += f'<li class="jsw"><button type="button" data-goto="{z["id"]}" data-switch="{lv}"><span class="jsw-a">{"↑" if up else "↓"}</span><span>{e(txt)}</span></button></li>'
         prev_lv = lv

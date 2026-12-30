@@ -74,7 +74,7 @@ RELEASES = [
                 "media": ("shot", "shots/world_floodlands"),
                 "title": L("A road and real water", "Un camino y agua de verdad"),
                 "text": L("A trail now joins the Scarp and the Sump, under a rope bridge. The Floodlands' lagoons are open water, with lit stilt camps and an island hamlet across them. The Outpost, the Threshold, the Shallows, the Castoff Hideout and the Pump Works got lamps, belts and pipes, and stair pits got kerbs and railings.",
-                          "Un sendero ahora une el Scarp con el Sump, bajo un puente colgante. Las lagunas de los Floodlands son agua abierta, con campamentos sobre pilotes iluminados y un caserío en una isla del otro lado. El Outpost, The Threshold, The Shallows, el escondite Castoff y The Pump Works tienen lámparas, cintas y caños, y los pozos de escalera tienen cordón y baranda."),
+                          "Un sendero ahora une el Scarp con el Sump, bajo un puente colgante. Las lagunas de los Floodlands son agua abierta, con campamentos sobre pilotes iluminados y un caserío en una isla del otro lado. El Outpost, The Threshold, The Shallows, el Castoff Hideout y The Pump Works tienen lámparas, cintas y caños, y los pozos de escalera tienen cordón y baranda."),
                 "link": ("world.html#map", L("World map", "Mapa del mundo")),
             },
             {

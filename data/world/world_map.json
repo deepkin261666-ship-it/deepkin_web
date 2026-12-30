@@ -113,7 +113,7 @@
       "id": "region.abyss",
       "name": {
         "en": "The Abyss",
-        "es": "El Abismo"
+        "es": "The Abyss"
       }
     }
   ],
@@ -416,7 +416,7 @@
       },
       "summary": {
         "en": "The first cavern below the Outpost, at the foot of Shaft 3: lit, quiet, painted with instructions. The elevator goes back up; the tunnel east leads to the Shallows.",
-        "es": "La primera caverna bajo el Outpost, al pie del Pozo 3: iluminada, tranquila, con instrucciones pintadas. El elevador vuelve a subir; el túnel al este lleva a The Shallows."
+        "es": "La primera caverna bajo el Outpost, al pie del Shaft 3: iluminada, tranquila, con instrucciones pintadas. El elevador vuelve a subir; el túnel al este lleva a los Shallows."
       },
       "size_m": [
         32,
@@ -547,7 +547,7 @@
       ],
       "summary": {
         "en": "VDI's old survey workings east of the Shallows, held by ex-VDI site guards. Floor one is open; drilling through the Deep Seal at its east end opens the survey shaft down to floors two and three.",
-        "es": "Las viejas galerías de relevamiento de VDI al este de The Shallows, custodiadas por ex guardias de VDI. El piso uno está abierto; perforar el Deep Seal en su extremo este abre el pozo de relevamiento hacia los pisos dos y tres."
+        "es": "Las viejas galerías de relevamiento de VDI al este de los Shallows, custodiadas por ex guardias de VDI. El piso uno está abierto; perforar el Deep Seal en su extremo este abre el pozo de relevamiento hacia los pisos dos y tres."
       },
       "subtitle": {
         "en": "3 floors",
@@ -607,7 +607,7 @@
       },
       "summary": {
         "en": "Below the Deep Seal: The Dark Stratum, a basalt cavern 340 m down. The shaft's lift cage (back to floor one) stands at the shaft foot; down-screen of it the abandoned Survey Camp 4 (tents, crates, a dead generator, one lantern left on). The stratum hall beyond has a thermal vent in a side niche, a soft-rock seam to drill, a scavenger and ferrous samples; a rail drift runs east to the stair pit down to floor three.",
-        "es": "Debajo del Deep Seal: The Dark Stratum, una caverna de basalto a 340 m. La jaula del ascensor (vuelta al piso uno) está al pie del pozo; al lado, el Campamento de Relevamiento 4 abandonado (carpas, cajones, un generador muerto, un farol que quedó prendido). La sala del estrato tiene un respiradero térmico en un nicho, una veta de roca blanda para perforar, un carroñero y muestras ferrosas; un socavón con rieles lleva al este, a la escalera que baja al piso tres."
+        "es": "Debajo del Deep Seal: The Dark Stratum, una caverna de basalto a 340 m. La jaula del ascensor (vuelta al piso uno) está en la base del pozo; al lado, el Campamento de Relevamiento 4 abandonado (carpas, cajones, un generador muerto, un farol que quedó prendido). La sala del estrato tiene un respiradero térmico en un nicho, una veta de roca blanda para perforar, un carroñero y muestras ferrosas; un socavón con rieles lleva al este, a la escalera que baja al piso tres."
       },
       "subtitle": {
         "en": "The Dark Stratum",
@@ -663,7 +663,7 @@
       },
       "summary": {
         "en": "The bottom of the old survey: The Relic Chamber, 520 m down. From the foot of the stairs (up to floor two) the rock turns into old cut stone; past a fallen colonnade stands the Relic Vault, its front wall collapsed: the relic relay on its dais, the relic fragment on a pedestal, the survey team's last document case, a scavenger at the door. The extraction lift takes you straight up to the Deep Survey's floor one; the west drift toward the Abyss is collapsed and sealed.",
-        "es": "El fondo del viejo relevamiento: The Relic Chamber, a 520 m. Desde el pie de la escalera (sube al piso dos) la roca se vuelve piedra tallada antigua; pasando una columnata caída está la Bóveda de la Reliquia, con el frente derrumbado: el relé de reliquias en su estrado, el fragmento de reliquia sobre un pedestal, el último maletín de documentos del equipo de relevamiento y un carroñero en la puerta. El ascensor de extracción sube directo al piso uno de The Deep Survey; el socavón oeste hacia el Abismo está derrumbado y sellado."
+        "es": "El fondo del viejo relevamiento: The Relic Chamber, a 520 m. Desde el pie de la escalera (sube al piso dos) la roca se vuelve piedra tallada antigua; pasando una columnata caída está la Bóveda de la Reliquia, con el frente derrumbado: el relé de reliquias en su estrado, el fragmento de reliquia sobre un pedestal, el último maletín de documentos del equipo de relevamiento y un carroñero en la puerta. El ascensor de extracción sube directo al piso uno del Deep Survey; el socavón oeste hacia el Abyss está derrumbado y sellado."
       },
       "subtitle": {
         "en": "The Relic Chamber",
@@ -870,7 +870,7 @@
       ],
       "summary": {
         "en": "Open sky over the Outpost: a basin of cracked mud and hoodoos with a scavenger camp. The shaft in its crater drops to The Threshold; a trail north-east leads to the Sump's wetland.",
-        "es": "Cielo abierto sobre el Outpost: una cuenca de barro agrietado y columnas de roca con un campamento de carroñeros. El pozo de su cráter baja a The Threshold; un sendero al noreste lleva al humedal de The Sump."
+        "es": "Cielo abierto sobre el Outpost: una cuenca de barro agrietado y columnas de roca con un campamento de carroñeros. El pozo de su cráter baja al Threshold; un sendero al noreste lleva al humedal del Sump."
       },
       "size_m": [
         96,
@@ -1499,7 +1499,7 @@
       ],
       "summary": {
         "en": "PROVISIONAL. A drained reservoir gone back to marsh north of Frontier Road: dry cracked banks to the west, peat and reeds in the middle, standing water and half-sunk wrecks to the east. War drones circle a drowned VDI pump station whose open hatch leads down into the Pump Works. A trail off the dry west bank climbs to the Scarp.",
-        "es": "PROVISIONAL. Un embalse drenado que volvió a ser pantano al norte de Frontier Road: orillas secas y agrietadas al oeste, turba y juncos en el medio, agua estancada y restos semihundidos al este. Drones de guerra rondan una estación de bombeo de VDI inundada cuya escotilla abierta baja a la Pump Works. Un sendero desde la orilla seca del oeste sube a The Scarp."
+        "es": "PROVISIONAL. Un embalse drenado que volvió a ser pantano al norte de Frontier Road: orillas secas y agrietadas al oeste, turba y juncos en el medio, agua estancada y restos semihundidos al este. Drones de guerra rondan una estación de bombeo de VDI inundada cuya escotilla abierta baja a la Pump Works. Un sendero desde la orilla seca del oeste sube al Scarp."
       },
       "subtitle": {
         "en": "Wetland · robot hideout below",
@@ -2095,7 +2095,7 @@
       ],
       "summary": {
         "en": "PROVISIONAL. Westgate Junction, the western hub of the old-world rail lines, 80 m down: the trains stopped before the Collapse, but the signals still blink and the tannoy still reads the timetable. A tube from the Shallows (level door 15) reaches the East Spur and the Signal Box, a safe room; Castoffs strip copper on Platform 4, Rippers hunt the Running Tunnels and the Flooded Cutting. The Roundhouse depot is closed, the West Line handcar has no service, and the incline to Ironhaven, the way to the Crags and an older door on the South Line are sealed.",
-        "es": "PROVISIONAL. Westgate Junction, el nudo oeste de las viejas líneas de tren, a 80 m de profundidad: los trenes pararon antes del Colapso, pero las señales siguen parpadeando y la megafonía sigue leyendo el horario. Un túnel desde las Shallows (puerta de nivel 15) llega al East Spur y a la Signal Box, un refugio seguro; los Castoffs arrancan cobre en el Andén 4 y los Rippers cazan en los túneles y en la trinchera inundada. El depósito Roundhouse está cerrado, el handcar de la West Line no tiene servicio, y la rampa a Ironhaven, el paso a los Crags y una puerta más antigua en la South Line están sellados."
+        "es": "PROVISIONAL. Westgate Junction, el nudo oeste de las viejas líneas de tren, a 80 m de profundidad: los trenes pararon antes del Colapso, pero las señales siguen parpadeando y la megafonía sigue leyendo el horario. Un túnel desde los Shallows (puerta de nivel 15) llega al East Spur y a la Signal Box, un refugio seguro; los Castoffs arrancan cobre en el Andén 4 y los Rippers cazan en los túneles y en la trinchera inundada. El depósito Roundhouse está cerrado, el handcar de la West Line no tiene servicio, y la rampa a Ironhaven, el paso a los Crags y una puerta más antigua en la South Line están sellados."
       },
       "art_icon": true,
       "connections": [
@@ -2429,7 +2429,7 @@
       ],
       "summary": {
         "en": "PROVISIONAL. The first tier-4 hunting ground, 220 m under the Sump: a sinkhole in the Sump's north-east corner drops into a dark mycelium cave lit by its own glowing caps. The Bloom lives here: Cap Crawler swarms and Spore Drifters in the Glowcap Hollow, the Sporebound spitting from the Rot Gallery, the Rootwarden at the crossing and the Fungal Golem in the Heart of the Bloom. Floor 2 (the Rot Queen) is grown shut. The roads toward Verdant Reach and the Floodlands are planned.",
-        "es": "PROVISIONAL. El primer coto de caza de tier 4, a 220 m bajo el Sump: una dolina en la esquina noreste del Sump baja a una cueva oscura de micelio iluminada por sus propios hongos. Aquí vive el Bloom: enjambres de Cap Crawlers y Spore Drifters en el Glowcap Hollow, los Sporebound escupiendo desde la Rot Gallery, el Rootwarden en el cruce y el Fungal Golem en el Corazón del Bloom. El piso 2 (la Rot Queen) está cerrado por raíces. Los caminos a Verdant Reach y las Floodlands están planeados."
+        "es": "PROVISIONAL. El primer coto de caza de tier 4, a 220 m bajo el Sump: una dolina en la esquina noreste del Sump baja a una cueva oscura de micelio iluminada por sus propios hongos. Aquí vive el Bloom: enjambres de Cap Crawlers y Spore Drifters en el Glowcap Hollow, los Sporebound escupiendo desde la Rot Gallery, el Rootwarden en el cruce y el Fungal Golem en el Corazón del Bloom. El piso 2 (la Rot Queen) está cerrado por raíces. Los caminos a Verdant Reach y los Floodlands están planeados."
       },
       "connections": [
         "conn.sump_fungal",
@@ -2538,7 +2538,7 @@
       ],
       "summary": {
         "en": "PROVISIONAL. The drowned east past Dustline's East Gate: a causeway through standing water, a half-sunk church, a dead quay and its crane, old gateways that lead underground. One of them, the Drowned Cellar, is a Burrowborn nest; the others are sealed. Two Sluice Maws, rooted VDI flood intakes, guard the quay and the south marsh.",
-        "es": "PROVISIONAL. El este ahogado pasando la Puerta Este de Dustline: una calzada entre agua estancada, una iglesia medio hundida, un muelle muerto con su grúa y portales viejos que bajan bajo tierra. Uno de ellos, el Sótano Ahogado, es un nido de Burrowborn; los otros están sellados. Dos Fauces de Esclusa, tomas de agua de VDI ancladas, guardan el muelle y el pantano del sur."
+        "es": "PROVISIONAL. El este ahogado pasando la Puerta Este de Dustline: una calzada entre agua estancada, una iglesia medio hundida, un muelle muerto con su grúa y portales viejos que bajan bajo tierra. Uno de ellos, el Drowned Cellar, es un nido de Burrowborn; los otros están sellados. Dos Fauces de Esclusa, tomas de agua de VDI ancladas, guardan el muelle y el pantano del sur."
       },
       "art_icon": true,
       "connections": [
@@ -2766,7 +2766,7 @@
       ],
       "summary": {
         "en": "PROVISIONAL. An old open-cast salt and ore pit in the white flats south of Frontier Road: terraces of rust-red rock, a haul road down to the floor 30 m below, wrecked trucks and a machine graveyard, Castoff salvage crews, Rustbound robots still working the crusher. ADIT 1 on the floor is open again: its stairs lead down into the flooded Old Workings.",
-        "es": "PROVISIONAL. Una vieja cantera a cielo abierto de sal y mineral en los salares blancos al sur de Frontier Road: terrazas de roca rojiza, un camino de acarreo hasta el fondo 30 m más abajo, camiones destrozados y un cementerio de máquinas, cuadrillas de chatarreros Castoff, robots Rustbound que siguen trabajando la trituradora. El ADIT 1 del fondo volvió a abrirse: sus escaleras bajan a las Old Workings inundadas."
+        "es": "PROVISIONAL. Una vieja cantera a cielo abierto de sal y mineral en los salares blancos al sur de Frontier Road: terrazas de roca rojiza, un camino de acarreo hasta el fondo 30 m más abajo, camiones destrozados y un cementerio de máquinas, cuadrillas de chatarreros Castoff, robots Rustbound que siguen trabajando la trituradora. El ADIT 1 del fondo volvió a abrirse: sus escaleras bajan a los Old Workings inundados."
       },
       "subtitle": {
         "en": "Open-cast pit · 3 levels",
@@ -2924,7 +2924,7 @@
       },
       "summary": {
         "en": "PROVISIONAL. The haulers' side of the -2 level: the loading dock, the barracks, the ore bunkers and the rail yard, held by the Hollow Men who once worked them and the Brutes; the drying room is a brood nest again. A tunnel west joins Haul Level 140; a one-way brine lift climbs to the Old Workings.",
-        "es": "PROVISIONAL. El lado de los acarreadores del nivel -2: el muelle de carga, las barracas, las tolvas de mineral y el patio de vías, en manos de los Hollow Men que antes trabajaban ahí y de los Brutes; el secadero volvió a ser un nido. Un túnel al oeste une con Haul Level 140; un elevador de salmuera de una sola vía sube a las Old Workings."
+        "es": "PROVISIONAL. El lado de los acarreadores del nivel -2: el muelle de carga, las barracas, las tolvas de mineral y el patio de vías, en manos de los Hollow Men que antes trabajaban ahí y de los Brutes; el secadero volvió a ser un nido. Un túnel al oeste une con Haul Level 140; un elevador de salmuera de una sola vía sube a los Old Workings."
       },
       "subtitle": {
         "en": "The haulers' level",
@@ -3097,7 +3097,7 @@
       },
       "summary": {
         "en": "PROVISIONAL. The first stop of the Bore Cage under C-3's rig: VDI's maintenance deck, still worked by its machines. Haul Crawlers ram, Line Androids shoot in pairs and Sapper Pods blow themselves up. A broken android in the east nook still talks; stairs and the cage go down to the Bore Foot.",
-        "es": "PROVISIONAL. La primera parada de la Jaula del Pozo bajo el equipo de C-3: la cubierta de mantenimiento de VDI, todavía trabajada por sus máquinas. Los Haul Crawlers embisten, los Line Androids disparan de a dos y los Sapper Pods se hacen volar. Un androide roto en el rincón del este todavía habla; la escalera y la jaula bajan a la Bore Foot."
+        "es": "PROVISIONAL. La primera parada de la Jaula del Pozo bajo el equipo de C-3: la cubierta de mantenimiento de VDI, todavía trabajada por sus máquinas. Los Haul Crawlers embisten, los Line Androids disparan de a dos y los Sapper Pods se hacen volar. Un androide roto en el rincón del este todavía habla; la escalera y la jaula bajan al Bore Foot."
       },
       "subtitle": {
         "en": "VDI's maintenance deck",
@@ -4713,7 +4713,7 @@
       },
       "summary": {
         "en": "From the Outpost to Dustline: down the Shaft 3 elevator, back up to open sky, and along Frontier Road to the first city.",
-        "es": "Del Outpost a Dustline: bajar en el elevador, subir al cielo abierto y seguir Frontier Road hasta la primera ciudad."
+        "es": "Del Outpost a Dustline: bajar en el elevador del Shaft 3, subir al cielo abierto y seguir Frontier Road hasta la primera ciudad."
       },
       "zones": [
         "zone.outpost",
@@ -4745,14 +4745,14 @@
           "zone": "zone.outpost",
           "text": {
             "en": "Open the newcomer crates, hear Old Brannock out, and ride the Shaft 3 elevator down.",
-            "es": "Abrí los cajones de recién llegado, escuchá al viejo Brannock y bajá en el elevador del Pozo 3."
+            "es": "Abrí los cajones de recién llegado, escuchá al viejo Brannock y bajá en el elevador del Shaft 3."
           }
         },
         {
           "zone": "zone.threshold",
           "text": {
             "en": "Painted signs teach movement, loadout, lantern and dash. The Shaft 3 elevator climbs to open sky.",
-            "es": "Los carteles pintados enseñan movimiento, inventario, linterna y dash. El elevador del Pozo 3 sube al cielo abierto."
+            "es": "Los carteles pintados enseñan movimiento, inventario, linterna y dash. El elevador del Shaft 3 sube al cielo abierto."
           }
         },
         {
@@ -4773,7 +4773,7 @@
           "zone": "zone.frontier_road_east",
           "text": {
             "en": "A long dry valley with Dustline on the horizon. The Sump's edge to the north is an optional hunting detour.",
-            "es": "Un valle seco y largo con Dustline en el horizonte. El borde de The Sump, al norte, es un desvío de caza opcional."
+            "es": "Un valle seco y largo con Dustline en el horizonte. El borde del Sump, al norte, es un desvío de caza opcional."
           }
         },
         {

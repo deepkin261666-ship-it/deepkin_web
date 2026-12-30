@@ -3,7 +3,7 @@
   "strings": {
     "description": {
       "en": "The last bore report from Bore 1's control cab on the floor of Excavation C-3, kept in the cab's cache. Provisional lore.",
-      "es": "El último informe de perforación de la cabina de control del Pozo 1, en el fondo de la Excavación C-3, guardado en el alijo de la cabina. Lore provisional."
+      "es": "El último informe de perforación de la cabina de control del Pozo 1, en el fondo de Excavation C-3, guardado en el alijo de la cabina. Lore provisional."
     },
     "display_name": {
       "en": "VDI Bore Report · Bore 1",

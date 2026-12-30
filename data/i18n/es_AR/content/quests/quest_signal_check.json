@@ -11,7 +11,7 @@
     },
     "offer/text": {
       "en": "You've got the map tablet now, which means you're carrying one of my relays. Do me a favour: walk it. Up the Shaft 3 lift to the Scarp, then out across to the Saltpan. Your map pings my console from every zone it enters, and I need to know the relays up top still hear us. Then come back and tell me what you saw. No fighting required. Probably.",
-      "es": "Ya tenés la tablet del mapa, o sea que llevás uno de mis relés. Haceme un favor: paseálo. Subí por el elevador del Pozo 3 al Scarp, y después cruzá hasta el Saltpan. Tu mapa le hace ping a mi consola desde cada zona en la que entra, y necesito saber si los relés de arriba todavía nos escuchan. Después volvé y contame qué viste. No hace falta pelear. Creo."
+      "es": "Ya tenés la tablet del mapa, o sea que llevás uno de mis relés. Haceme un favor: paseálo. Subí por el elevador del Shaft 3 al Scarp, y después cruzá hasta el Saltpan. Tu mapa le hace ping a mi consola desde cada zona en la que entra, y necesito saber si los relés de arriba todavía nos escuchan. Después volvé y contame qué viste. No hace falta pelear. Creo."
     },
     "steps/report/lines": {
       "en": "Both pings came through clean. The relays on top still hear us, which is more than I hoped. Thanks. Half these machines were here before the Outpost was; it's good to know which ones still answer.",
@@ -35,11 +35,11 @@
     },
     "steps/scarp/lines": {
       "en": "Through the Threshold to the Shaft 3 lift and up into the daylight. That's the Scarp. Pinging... got you. Clear signal. Keep going.",
-      "es": "Pasá el Threshold hasta el elevador del Pozo 3 y subí a la luz del día. Eso es el Scarp. Haciendo ping... te tengo. Señal limpia. Seguí."
+      "es": "Pasá el Threshold hasta el elevador del Shaft 3 y subí a la luz del día. Eso es el Scarp. Haciendo ping... te tengo. Señal limpia. Seguí."
     },
     "steps/scarp/objective": {
       "en": "Reach the Scarp, up the Shaft 3 lift",
-      "es": "Llegá al Scarp, subiendo por el elevador del Pozo 3"
+      "es": "Llegá al Scarp, subiendo por el elevador del Shaft 3"
     },
     "title": {
       "en": "SIGNAL CHECK",

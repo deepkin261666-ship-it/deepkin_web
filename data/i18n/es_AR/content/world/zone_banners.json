@@ -7,7 +7,7 @@
     },
     "zones/zone.c3_bore_foot/subtitle": {
       "en": "EXCAVATION C-3 · -2 · 140 M DOWN",
-      "es": "EXCAVACIÓN C-3 · -2 · 140 M ABAJO"
+      "es": "EXCAVATION C-3 · -2 · 140 M ABAJO"
     },
     "zones/zone.c3_bore_foot/title": {
       "en": "BORE FOOT",
@@ -19,7 +19,7 @@
     },
     "zones/zone.c3_bore_station/subtitle": {
       "en": "EXCAVATION C-3 · -1 · 100 M DOWN",
-      "es": "EXCAVACIÓN C-3 · -1 · 100 M ABAJO"
+      "es": "EXCAVATION C-3 · -1 · 100 M ABAJO"
     },
     "zones/zone.c3_bore_station/title": {
       "en": "BORE STATION",
@@ -35,7 +35,7 @@
     },
     "zones/zone.c3_site/title": {
       "en": "EXCAVATION C-3",
-      "es": "EXCAVACIÓN C-3"
+      "es": "EXCAVATION C-3"
     },
     "zones/zone.c3_site_lower/objective": {
       "en": "BORERS NORTH-WEST · CONVEYOR HEAD NORTH-EAST · SPIRAL 3 DOWN TO THE RIG WEST",
@@ -47,7 +47,7 @@
     },
     "zones/zone.c3_site_lower/title": {
       "en": "EXCAVATION C-3 · LOWER BENCHES",
-      "es": "EXCAVACIÓN C-3 · BANCADAS INFERIORES"
+      "es": "EXCAVATION C-3 · BANCADAS INFERIORES"
     },
     "zones/zone.c3_site_rig/objective": {
       "en": "BORE 1 AT THE CENTRE · CLEAR THE PLATFORM WHEN IT TURNS · BREAKER 3 ON THE RIM CUTS THE POWER",
@@ -59,7 +59,7 @@
     },
     "zones/zone.c3_site_rig/title": {
       "en": "EXCAVATION C-3 · THE RIG",
-      "es": "EXCAVACIÓN C-3 · LA PLATAFORMA"
+      "es": "EXCAVATION C-3 · LA PLATAFORMA"
     },
     "zones/zone.c3_site_upper/objective": {
       "en": "SHIFT CAMP 3 NORTH-WEST · THE CONVOY WEST · SPIRAL 2 DOWN EAST",
@@ -71,7 +71,7 @@
     },
     "zones/zone.c3_site_upper/title": {
       "en": "EXCAVATION C-3 · UPPER BENCHES",
-      "es": "EXCAVACIÓN C-3 · BANCADAS SUPERIORES"
+      "es": "EXCAVATION C-3 · BANCADAS SUPERIORES"
     },
     "zones/zone.castoff_hideout_f1/objective": {
       "en": "LOOKOUTS ON THE BARRICADE · STAIRS DOWN AT THE FAR END",
@@ -83,7 +83,7 @@
     },
     "zones/zone.castoff_hideout_f1/title": {
       "en": "CASTOFF HIDEOUT",
-      "es": "ESCONDITE DE LOS CASTOFFS"
+      "es": "CASTOFF HIDEOUT"
     },
     "zones/zone.castoff_hideout_f2/objective": {
       "en": "GUNNERS HOLD THE SCRAP HALL · STAIRS DOWN PAST IT",
@@ -95,7 +95,7 @@
     },
     "zones/zone.castoff_hideout_f2/title": {
       "en": "CASTOFF HIDEOUT",
-      "es": "ESCONDITE DE LOS CASTOFFS"
+      "es": "CASTOFF HIDEOUT"
     },
     "zones/zone.castoff_hideout_f3/objective": {
       "en": "TROOPERS LOB CHARGES · MIND THE RED RINGS",
@@ -107,7 +107,7 @@
     },
     "zones/zone.castoff_hideout_f3/title": {
       "en": "CASTOFF HIDEOUT",
-      "es": "ESCONDITE DE LOS CASTOFFS"
+      "es": "CASTOFF HIDEOUT"
     },
     "zones/zone.castoff_hideout_f4/objective": {
       "en": "CUT THE HEAD OFF THE HIDEOUT · HIS STRONGBOX OPENS ONCE FOR YOU",
@@ -115,7 +115,7 @@
     },
     "zones/zone.castoff_hideout_f4/subtitle": {
       "en": "CASTOFF HIDEOUT · FLOOR 4",
-      "es": "ESCONDITE DE LOS CASTOFFS · PISO 4"
+      "es": "CASTOFF HIDEOUT · PISO 4"
     },
     "zones/zone.castoff_hideout_f4/title": {
       "en": "THE WARLORD'S HALL",
@@ -255,7 +255,7 @@
     },
     "zones/zone.fungal_depths/objective": {
       "en": "HUNT T4 · THE FUNGAL GOLEM WAITS IN THE HEART · STAIRS UP TO THE SUMP",
-      "es": "CAZA T4 · EL GÓLEM FÚNGICO ESPERA EN EL CORAZÓN · ESCALERA ARRIBA A THE SUMP"
+      "es": "CAZA T4 · EL GÓLEM FÚNGICO ESPERA EN EL CORAZÓN · ESCALERA ARRIBA AL SUMP"
     },
     "zones/zone.fungal_depths/subtitle": {
       "en": "220 M DOWN · FLOOR 1 · THE BLOOM",
@@ -279,7 +279,7 @@
     },
     "zones/zone.old_metro/objective": {
       "en": "HUNT T3 · CASTOFFS ON PLATFORM 4 · THE SIGNAL BOX IS SAFE · EAST LINE BACK TO THE SHALLOWS",
-      "es": "CAZA T3 · CASTOFFS EN EL ANDÉN 4 · LA CABINA DE SEÑALES ES SEGURA · LÍNEA ESTE DE VUELTA A THE SHALLOWS"
+      "es": "CAZA T3 · CASTOFFS EN EL ANDÉN 4 · LA CABINA DE SEÑALES ES SEGURA · LÍNEA ESTE DE VUELTA A LOS SHALLOWS"
     },
     "zones/zone.old_metro/subtitle": {
       "en": "80 M DOWN · WESTGATE JUNCTION",
@@ -291,7 +291,7 @@
     },
     "zones/zone.outpost/objective": {
       "en": "THE SHAFT 3 ELEVATOR GOES DOWN · WHAT LIES BELOW",
-      "es": "EL ELEVADOR DEL POZO 3 BAJA · LO QUE HAY ABAJO"
+      "es": "EL ELEVADOR DEL SHAFT 3 BAJA · LO QUE HAY ABAJO"
     },
     "zones/zone.outpost/subtitle": {
       "en": "SETTLEMENT",
@@ -319,7 +319,7 @@
     },
     "zones/zone.robot_hideout_f1/subtitle": {
       "en": "INTAKE HALL · FLOOR 1",
-      "es": "SALÓN DE TOMA · PISO 1"
+      "es": "INTAKE HALL · PISO 1"
     },
     "zones/zone.robot_hideout_f1/title": {
       "en": "THE PUMP WORKS",
@@ -331,7 +331,7 @@
     },
     "zones/zone.robot_hideout_f2/subtitle": {
       "en": "RELAY GALLERY · FLOOR 2",
-      "es": "GALERÍA DE RELÉS · PISO 2"
+      "es": "RELAY GALLERY · PISO 2"
     },
     "zones/zone.robot_hideout_f2/title": {
       "en": "THE PUMP WORKS",
@@ -343,7 +343,7 @@
     },
     "zones/zone.robot_hideout_f3/subtitle": {
       "en": "ASSEMBLY LINE · FLOOR 3",
-      "es": "LÍNEA DE MONTAJE · PISO 3"
+      "es": "ASSEMBLY LINE · PISO 3"
     },
     "zones/zone.robot_hideout_f3/title": {
       "en": "THE PUMP WORKS",
@@ -355,7 +355,7 @@
     },
     "zones/zone.robot_hideout_f4/subtitle": {
       "en": "SWITCHYARD · FLOOR 4",
-      "es": "PLAYA DE INTERRUPTORES · PISO 4"
+      "es": "SWITCHYARD · PISO 4"
     },
     "zones/zone.robot_hideout_f4/title": {
       "en": "THE PUMP WORKS",
@@ -447,7 +447,7 @@
     },
     "zones/zone.surface_scarp/objective": {
       "en": "OPEN SKY · SCAVENGER CAMP · SHAFT 3 ELEVATOR",
-      "es": "CIELO ABIERTO · CAMPAMENTO DE CARROÑEROS · ELEVADOR DEL POZO 3"
+      "es": "CIELO ABIERTO · CAMPAMENTO DE CARROÑEROS · ELEVADOR DEL SHAFT 3"
     },
     "zones/zone.surface_scarp/subtitle": {
       "en": "SURFACE",

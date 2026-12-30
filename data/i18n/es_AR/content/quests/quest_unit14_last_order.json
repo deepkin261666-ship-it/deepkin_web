@@ -11,19 +11,19 @@
     },
     "offer/text": {
       "en": "OPERATOR. THIS UNIT HAS A STANDING ORDER IT CANNOT COMPLETE. ORDER 7/3/2: HOLD THE CAGE FOR SURVEY TEAM 3. THIS UNIT'S MEMORY IS DAMAGED. A COPY OF ITS ORDER CACHE WAS LEFT IN A CASE AT THE BORE FOOT, LEVEL MINUS 2, BESIDE THE CAGE. PLEASE RETRIEVE IT AND READ IT. THEN TELL THIS UNIT WHAT IT SAYS. THIS UNIT WOULD BE GRATEFUL.",
-      "es": "OPERADOR. ESTA UNIDAD TIENE UNA ORDEN EN PIE QUE NO PUEDE COMPLETAR. ORDEN 7/3/2: MANTENER LA JAULA PARA EL EQUIPO DE PROSPECCIÓN 3. LA MEMORIA DE ESTA UNIDAD ESTÁ DAÑADA. UNA COPIA DE SU CACHÉ DE ÓRDENES QUEDÓ EN UN ESTUCHE EN EL PIE DEL POZO, NIVEL MENOS 2, AL LADO DE LA JAULA. POR FAVOR, RECUPÉRELA Y LÉALA. DESPUÉS DÍGALE A ESTA UNIDAD QUÉ DICE. ESTA UNIDAD ESTARÍA AGRADECIDA."
+      "es": "OPERADOR. ESTA UNIDAD TIENE UNA ORDEN EN PIE QUE NO PUEDE COMPLETAR. ORDEN 7/3/2: MANTENER LA JAULA PARA EL EQUIPO DE PROSPECCIÓN 3. LA MEMORIA DE ESTA UNIDAD ESTÁ DAÑADA. UNA COPIA DE SU CACHÉ DE ÓRDENES QUEDÓ EN UN ESTUCHE EN EL BORE FOOT, NIVEL MENOS 2, AL LADO DE LA JAULA. POR FAVOR, RECUPÉRELA Y LÉALA. DESPUÉS DÍGALE A ESTA UNIDAD QUÉ DICE. ESTA UNIDAD ESTARÍA AGRADECIDA."
     },
     "steps/memory/lines": {
       "en": "BORE CAGE, DOWN ONE STOP, TO THE BORE FOOT. THE CASE IS BESIDE THE CAGE, NEAR THE CREW CRATES. THE BORE FOOT IS NOT SAFE FOR PERSONNEL WITHOUT BADGES. NO PERSONNEL HAVE BADGES. PLEASE TAKE CARE.",
-      "es": "JAULA DEL POZO, UNA PARADA ABAJO, HASTA EL PIE DEL POZO. EL ESTUCHE ESTÁ AL LADO DE LA JAULA, CERCA DE LOS CAJONES DE LA CUADRILLA. EL PIE DEL POZO NO ES SEGURO PARA PERSONAL SIN CREDENCIAL. NINGÚN PERSONAL TIENE CREDENCIAL. POR FAVOR, TENGA CUIDADO."
+      "es": "JAULA DEL POZO, UNA PARADA ABAJO, HASTA EL BORE FOOT. EL ESTUCHE ESTÁ AL LADO DE LA JAULA, CERCA DE LOS CAJONES DE LA CUADRILLA. EL BORE FOOT NO ES SEGURO PARA PERSONAL SIN CREDENCIAL. NINGÚN PERSONAL TIENE CREDENCIAL. POR FAVOR, TENGA CUIDADO."
     },
     "steps/memory/objective": {
       "en": "Find Unit 14's memory case at the C-3 Bore Foot and read it",
-      "es": "Encontrá el estuche de memoria de la Unidad 14 en el Pie del Pozo de C-3 y leelo"
+      "es": "Encontrá el estuche de memoria de la Unidad 14 en el C-3 Bore Foot y leelo"
     },
     "steps/report/lines": {
       "en": "Survey Team 3. That file's been open since before my grandmother signed on. A line android kept the order for a hundred years? Hm. The company pays out on closed files, so here: the team's completion bonus, on a drive. And the Deep Survey shaft behind the basalt seal in C-3's east tunnel: if Team 3 went that way, the company would like to know what they found. Officially, it wouldn't.",
-      "es": "Equipo de Prospección 3. Ese expediente está abierto desde antes de que mi abuela firmara. ¿Un androide de línea cumplió la orden cien años? Mm. La empresa paga los expedientes cerrados, así que tomá: el bono de finalización del equipo, en un pendrive. Y el pozo de la Prospección Profunda, detrás del sello de basalto en el túnel este de C-3: si el Equipo 3 se fue por ahí, a la empresa le gustaría saber qué encontraron. Oficialmente, no."
+      "es": "Equipo de Prospección 3. Ese expediente está abierto desde antes de que mi abuela firmara. ¿Un androide de línea cumplió la orden cien años? Mm. La empresa paga los expedientes cerrados, así que tomá: el bono de finalización del equipo, en un pendrive. Y el pozo del Deep Survey, detrás del sello de basalto en el túnel este de C-3: si el Equipo 3 se fue por ahí, a la empresa le gustaría saber qué encontraron. Oficialmente, no."
     },
     "steps/report/objective": {
       "en": "Report Survey Team 3 to the VDI agent in Dustline",
@@ -39,7 +39,7 @@
     },
     "steps/return/objective": {
       "en": "Tell Unit 14 at the C-3 Bore Station what its memory says",
-      "es": "Contale a la Unidad 14, en la Estación del Pozo de C-3, qué dice su memoria"
+      "es": "Contale a la Unidad 14, en la C-3 Bore Station, qué dice su memoria"
     },
     "steps/return/reply": {
       "en": "They knocked, Unit 14.",

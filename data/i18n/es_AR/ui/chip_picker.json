@@ -21,8 +21,8 @@
     "Every third hit you take braces you (35% less damage) and allies within 5 m (20% less) for 2 s.": "Cada tercer golpe que recibís te afirma (35% menos de daño) y a los aliados a 5 m (20% menos) por 2 s.",
     "Hitting a target you hit in the last 4 s deals 8% more damage.": "Pegarle a un blanco que golpeaste en los últimos 4 s hace 8% más de daño.",
     "Out of combat you regenerate 2 health every 2 s.": "Fuera de combate recuperás 2 de vida cada 2 s.",
-    "Overload also gives allies within 8 m +5 energy and takes 2 s off their Dash.": "Sobrecarga también les da +5 de energía a los aliados a 8 m y les baja 2 s al Esquive.",
-    "Dash": "Esquive",
+    "Overload also gives allies within 8 m +5 energy and takes 2 s off their Dash.": "Sobrecarga también les da +5 de energía a los aliados a 8 m y les baja 2 s al Dash.",
+    "Dash": "Dash",
     "Bastion": "Bastión",
     "Bloom": "Floración",
     "Overload": "Sobrecarga",
@@ -30,7 +30,7 @@
     "Burst a few metres in the direction you are moving (or facing).": "Salís disparado unos metros hacia donde te movés (o mirás).",
     "Provoke nearby enemies onto you and take 30% less damage for 4 s (slower while braced).": "Provocás a los enemigos cercanos y recibís 30% menos de daño por 4 s (más lento mientras te afirmás).",
     "Heal yourself and nearby allies over 6 s (with a Spores weapon: poison nearby enemies instead).": "Te curás vos y los aliados cercanos durante 6 s (con un arma de Esporas: envenenás a los enemigos cercanos).",
-    "Your next hit within 3 s deals triple damage, and your next Dash is ready at once.": "Tu próximo golpe en 3 s hace el triple de daño, y tu próximo Esquive queda listo al toque.",
+    "Your next hit within 3 s deals triple damage, and your next Dash is ready at once.": "Tu próximo golpe en 3 s hace el triple de daño, y tu próximo Dash queda listo al toque.",
     "Your next shot within 4 s deals x2.5 damage with 50% more range.": "Tu próximo tiro en 4 s hace x2.5 de daño con 50% más de alcance."
   }
 }

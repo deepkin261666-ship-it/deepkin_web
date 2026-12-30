@@ -19,7 +19,7 @@
     },
     "habitat": {
       "en": "The Shallows — the east chamber at the end of the cave, guarding the way down to the Deep Survey",
-      "es": "Las Shallows: la cámara este al final de la cueva, custodiando la bajada a la Prospección Profunda"
+      "es": "Los Shallows: la cámara este al final de la cueva, custodiando la bajada al Deep Survey"
     },
     "lore": {
       "en": "A Crawler that never stopped growing. Its hide has mineralised into plates; the green glands still glow under them.",
@@ -27,7 +27,7 @@
     },
     "rules/0": {
       "en": "The end of the Shallows belongs to it: it waits in the east chamber in front of the way down to the Deep Survey.",
-      "es": "El final de las Shallows es suyo: espera en la cámara este, frente a la bajada a la Prospección Profunda."
+      "es": "El final de los Shallows es suyo: espera en la cámara este, frente a la bajada al Deep Survey."
     },
     "rules/1": {
       "en": "Keep your distance and it charges: a red lane lights up in front of it — step off the lane.",

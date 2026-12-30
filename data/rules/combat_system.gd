@@ -376,6 +376,11 @@ func find_aim_target(source_entity_id: int, aim: Vector2, weapon_definition_id: 
 				best_id = candidate.state.entity_id
 	return best_id
 
+## A combo finisher's recovery (2026-12-30, ComboRules): the attacker's next attack waits `seconds` longer.
+func delay_next_attack(source_entity_id: int, seconds: float) -> void:
+	if seconds > 0.0 and _last_attack_time.has(source_entity_id):
+		_last_attack_time[source_entity_id] = float(_last_attack_time[source_entity_id]) + seconds
+
 func clear_cooldown(source_entity_id: int) -> void:
 	_last_attack_time.erase(source_entity_id)
 

@@ -32,6 +32,7 @@ import lore as LO  # noqa: E402
 import news as NEWS  # noqa: E402
 import operators as OP  # noqa: E402
 import overlay as OV  # noqa: E402
+import places as PL  # noqa: E402
 from wiki_i18n import MOB_ES, MOB_SHOTS  # noqa: E402
 from wiki_es_p8 import ITEM_ES_P8, MOB_ES_P8  # noqa: E402
 
@@ -2223,6 +2224,8 @@ def main():
                     html_ = fn(lang)
             else:
                 html_ = fn(lang)
+            if lang == "es":
+                html_ = PL.prose(html_)  # place names stay English, with the Spanish article (2026-12-30)
             with open(os.path.join(ROOT, lang, slug + ".html"), "w") as fh:
                 fh.write(html_)
         for old in OLD_PAGES:
@@ -2247,6 +2250,7 @@ def main():
     check_drift()
     import writing
     writing.report()
+    PL.check()
     print(f"built {len(builders) * len(LANGS)} pages · {len(WEAPONS)} weapons · {len(ITEMS)} items · {len(NPCS)} creatures")
 
 

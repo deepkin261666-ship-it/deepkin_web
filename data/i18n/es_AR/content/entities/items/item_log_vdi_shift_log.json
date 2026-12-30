@@ -3,11 +3,11 @@
   "strings": {
     "description": {
       "en": "A Vantage Deep Industries field tablet, still holding a foreman's night-shift notes from Shaft 3. Provisional lore.",
-      "es": "Una tablet de campo de Vantage Deep Industries que todavía guarda las notas del turno noche de un capataz del Pozo 3. Lore provisional."
+      "es": "Una tablet de campo de Vantage Deep Industries que todavía guarda las notas del turno noche de un capataz del Shaft 3. Lore provisional."
     },
     "display_name": {
       "en": "VDI Shift Log · Shaft 3",
-      "es": "Registro de turno VDI · Pozo 3"
+      "es": "Registro de turno VDI · Shaft 3"
     },
     "log/text": {
       "en": "Foreman R. Achával, night rotation.\n\nDay 211. Drill head 4 at 1,180 m. Core samples come up warm. Geology says that's wrong. Geology can come down and say it here.\n\nDay 214. Head 4 stopped on its own at 02:10. Nobody on the console. Restarted it; it stopped again at 02:10 the next night. Logged as a fault.\n\nDay 219. The rig took an order I didn't give: depth 1,400, bearing straight down, priority BLACK. There is no priority BLACK in our manual. Head office says the order is valid. Head office would not say who sent it.\n\nDay 220. The crew wants hazard pay. Head office says everything has a price, and that ours has been paid.\n\nDay 221. We go where the world ends. I used to like that line.",
@@ -15,7 +15,7 @@
     },
     "log/title": {
       "en": "VANTAGE DEEP INDUSTRIES · SHAFT 3 · SHIFT LOG",
-      "es": "VANTAGE DEEP INDUSTRIES · POZO 3 · REGISTRO DE TURNO"
+      "es": "VANTAGE DEEP INDUSTRIES · SHAFT 3 · REGISTRO DE TURNO"
     }
   }
 }
