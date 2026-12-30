@@ -120,7 +120,9 @@
 
   // Aparicion al hacer scroll.
   var reveals = $$(".reveal");
-  if ("IntersectionObserver" in window && !reduced) {
+  // Wiki pages never fade in while scrolling (companion plan, 2026-12-30): content is there at once.
+  var noReveal = document.body.classList.contains("wiki-page");
+  if ("IntersectionObserver" in window && !reduced && !noReveal) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }

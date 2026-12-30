@@ -7,6 +7,7 @@ import json
 import os
 
 import combat_math as CM
+import overlay as OV
 import wiki as K
 import wiki_mech as MX
 from i18n import FAMILIES, L
@@ -74,7 +75,7 @@ T = {
     "cap": L("One improvement adds at most {one} to a weapon's power and two at most about {two}. The next weapon tier is about +{next}, so an improved weapon goes at most halfway to the next tier. A lucky drop still beats the plain weapon in the shop.",
              "Una mejora le suma como mucho {one} al poder de un arma y dos, como mucho, cerca de {two}. El siguiente rango de armas es cerca de +{next}, así que un arma mejorada llega como mucho a mitad de camino del rango siguiente. Igual, un drop con suerte le gana al arma común de la tienda."),
     "cap_econ": L("Efficient, Frugal and Light save energy, rounds, gas or weight, not time: they do not count towards that limit.",
-                  "Efficient, Frugal y Light ahorran energía, balas, nafta o peso, no tiempo: no cuentan para ese límite."),
+                  "Eficiente, Frugal y Liviano ahorran energía, balas, nafta o peso, no tiempo: no cuentan para ese límite."),
     "look_t": L("How to spot one", "Cómo reconocerla"),
     "look": L([
         "Its name: the first improvement puts a word before it, the second a word after it ({ex}).",
@@ -89,7 +90,7 @@ T = {
     ]),
     "bleed_t": L("Bleed, and machines", "Sangrado y máquinas"),
     "bleed": L("Bleed hurts once a second for {s} s. A new hit refreshes it; it never stacks. It runs next to poison, so a target can bleed and be poisoned at once. Rustbound creatures are machines and never bleed, so a Serrated weapon is a choice of hunting ground.",
-               "El sangrado lastima una vez por segundo durante {s} s. Un golpe nuevo lo renueva; nunca se acumula. Corre junto al veneno, así que un blanco puede sangrar y estar envenenado a la vez. Las criaturas Rustbound son máquinas y nunca sangran: un arma Serrated es una elección de terreno de caza."),
+               "El sangrado lastima una vez por segundo durante {s} s. Un golpe nuevo lo renueva; nunca se acumula. Corre junto al veneno, así que un blanco puede sangrar y estar envenenado a la vez. Las criaturas Rustbound son máquinas y nunca sangran: un arma Dentada es una elección de terreno de caza."),
     "sell_t": L("Selling", "Venderla"),
     "sell": L("A trader pays ×{one} its normal price for a weapon with one improvement and ×{two} for two, if that trader buys the weapon at all. SELL and SELL ALL never take an improved weapon: each one is its own row in the trade window, and its SELL asks first (“It has 2 improvements. This can't be undone.”) with KEEP or SELL. There is no buy-back.",
               "Un comerciante paga ×{one} su precio normal por un arma con una mejora y ×{two} por una con dos, si es que compra esa arma. SELL y SELL ALL nunca se llevan un arma mejorada: cada una es su propia fila en la ventana de comercio y su SELL pregunta antes («It has 2 improvements. This can't be undone.») con KEEP o SELL. No se puede recomprar."),
@@ -150,12 +151,14 @@ def htier(tier):
     return f'<span class="htier">T{tier}</span>'
 
 
-LABEL_ES = {"mod.damage": "Daño", "mod.speed": "Velocidad", "mod.reach": "Alcance", "mod.bleed": "Sangrado", "mod.breaching": "Rompeblindaje",
-            "mod.efficient": "Eficiencia", "mod.virulent": "Virulencia", "mod.staggering": "Desestabilizar", "mod.frugal": "Ahorro", "mod.light": "Liviana"}
-
-
 def label(m, lang):
-    return LABEL_ES.get(m["id"], m.get("label", m["id"])) if lang == "es" else m.get("label", m["id"])
+    """The improvement's label in lang: the game's own Spanish (data/i18n overlay of weapon_mods.json, 2026-12-30)."""
+    return OV.tr(m.get("label", m["id"]), lang)
+
+
+def word(m, key, lang):
+    """Its name word ("prefix" / "suffix") in lang, from the game's overlay."""
+    return OV.tr(m.get(key, ""), lang)
 
 
 def mods():
@@ -412,7 +415,7 @@ def sec_mods(lang):
     rows = []
     for m in mods():
         cnt = sum(1 for w in ws if allowed(w, m))
-        rows.append([f'<b>{e(label(m, lang))}</b>', f'{e(m.get("prefix", ""))} … / … {e(m.get("suffix", ""))}', e(effect(m, lang)), who_can(m, lang),
+        rows.append([f'<b>{e(label(m, lang))}</b>', f'{e(word(m, "prefix", lang))} … / … {e(word(m, "suffix", lang))}', e(effect(m, lang)), who_can(m, lang),
                      e(tt("n_weapon", lang) if cnt == 1 else tt("n_weapons", lang, n=n(cnt, lang)))])
     head = [(tt("c_mod", lang), "text"), (tt("c_words", lang), "text"), (tt("c_effect", lang), "text"), (tt("c_on", lang), "text"), (tt("c_count", lang), "text")]
     return sec("improvements", tt("mods_t", lang), f'<p>{e(tt("mods_lead", lang))}</p>' + table(head, rows, sortable=False, cls="wrap-cells", keys=(1, 2, 3)))
@@ -423,13 +426,14 @@ def caps():
     return one, (1 + one) ** 2 - 1
 
 
-def example_name():
-    """'Serrated Strata Katana of Reach': the best tier weapon that can roll Bleed, first word Bleed, second Reach."""
+def example_name(lang="en"):
+    """'Serrated Strata Katana of Reach': the best tier weapon that can roll Bleed, first word Bleed, second Reach
+    (WeaponMods.display_name: prefix, name, suffix; in Spanish with the overlay's words)."""
     ws = [w for w in weapons() if allowed(w, mod("mod.bleed"))]
     w = max(ws, key=lambda w: (w.get("gear_tier", 1) or 1, w["display_name"])) if ws else None
     if not w:
         return ""
-    return f'{mod("mod.bleed").get("prefix", "")} {w["display_name"]} {mod("mod.reach").get("suffix", "")}'
+    return f'{word(mod("mod.bleed"), "prefix", lang)} {w["display_name"]} {word(mod("mod.reach"), "suffix", lang)}'
 
 
 def sec_cap(lang):
@@ -439,7 +443,7 @@ def sec_cap(lang):
 
 
 def sec_look(lang):
-    return sec("look", tt("look_t", lang), ul([e(x.format(ex=example_name())) for x in T["look"][lang]]))
+    return sec("look", tt("look_t", lang), ul([e(x.format(ex=example_name(lang))) for x in T["look"][lang]]))
 
 
 def sec_bleed(lang):
@@ -473,7 +477,7 @@ def sec_weapons(lang):
     rows = []
     for w in weapons():
         rows.append([lk(w["id"]), e(FAMILIES[w["weapon_family"]][lang]), n(w.get("gear_tier", 1) or 1, lang),
-                     ", ".join(e(m.get("prefix", "")) for m in pool(w)) or "—"])
+                     ", ".join(e(word(m, "prefix", lang)) for m in pool(w)) or "—"])
     head = [(tt("c_weapon", lang), "text"), (tt("c_skill", lang), "text"), (tt("c_wtier", lang), "num"), (tt("c_pool", lang), "text")]
     return sec("weapons", tt("weapons_t", lang), f'<p>{e(tt("weapons_lead", lang))}</p>' + table(head, rows, cls="wrap-cells", keys=(1, 2, 3)))
 
@@ -494,7 +498,7 @@ def page(lang):
 def skills_section(lang):
     """The short section on the Skills & powers page."""
     one, two = caps()
-    ex = ", ".join(f'{m.get("prefix", "")} = {label(m, lang).lower()}' for m in mods()[:4])
+    ex = ", ".join(f'{word(m, "prefix", lang)} = {label(m, lang).lower()}' for m in mods()[:4])
     return sec("improved", tt("sk_t", lang), f'<p>{tt("sk", lang, t=htier(min_tier()), ex=e(ex), two="+" + pc1(two, lang))}</p>'
                f'<p class="wk-sub"><a href="improved-weapons.html">{e(tt("sk_more", lang))}</a></p>')
 

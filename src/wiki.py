@@ -28,6 +28,12 @@ FACTION_ES.update(FACTION_ES_P8)
 QUEST_ES.update(QUEST_ES_P8)
 
 
+def quest_title(q):
+    """English quest titles are title-cased (SALT IN THE WOUND -> Salt In The Wound); Spanish ones sentence-cased."""
+    import overlay as OV
+    return OV.sentence(q["title"]) if q.get("_tr_title") else q["title"].title()
+
+
 def role_name(r, lang):
     return ROLES[r][lang] if r in ROLES else (r or "—").title()
 
@@ -222,6 +228,7 @@ def person_place(p):
 class Ent:
     def __init__(self, kind, cid, name, url, sort=None):
         self.kind, self.id, self.name, self.url, self.sort = kind, cid, name, url, sort
+        self.name_en = name  # never swapped: the English subtitle and search alias on Spanish pages
 
 
 REG = {}
@@ -247,7 +254,7 @@ for _f in FACTIONS.values():
 for _m in MATS.values():
     reg("material", _m["id"], _m["display_name"], S.material(_m["id"]))
 for _q in QUESTS:
-    reg("quest", _q["id"], _q["title"].title(), S.quest(_q["id"]))
+    reg("quest", _q["id"], quest_title(_q), S.quest(_q["id"]))
 for _v in VEHICLES:  # 2026-12-26: a page per bike
     reg("vehicle", _v["id"], _v["display_name"], S.vehicle(_v["id"]))
 _urls = [e.url for e in REG.values()]
@@ -328,6 +335,25 @@ def _aliases():
 ALIASES = _aliases()
 _ALIAS_URL = dict(ALIASES)
 _ALIAS_RE = re.compile(r"(?<![\w\-])(" + "|".join(re.escape(a) for a, _ in ALIASES) + r")(?![\w\-])")
+_ALIAS_EN = (_ALIAS_URL, _ALIAS_RE)
+
+
+def use_aliases(lang):
+    """Auto-links in lang: the Spanish pass also links the game's Spanish names (2026-12-30), longest first."""
+    global _ALIAS_URL, _ALIAS_RE
+    if lang != "es":
+        _ALIAS_URL, _ALIAS_RE = _ALIAS_EN
+        return
+    pairs = dict(ALIASES)
+    for en in REG.values():
+        if en.kind in ("vehicle",) or en.name == en.name_en or len(en.name) < 4:
+            continue
+        pairs.setdefault(en.name, en.url)
+        if en.kind == "mob":
+            pairs.setdefault(en.name + "s", en.url)
+    keys = sorted(pairs, key=lambda a: -len(a))
+    _ALIAS_URL = pairs
+    _ALIAS_RE = re.compile(r"(?<![\w\-])(" + "|".join(re.escape(a) for a in keys) + r")(?![\w\-])")
 
 
 def rel(url, here="wiki/"):
@@ -580,22 +606,32 @@ def article(lang, trail, kicker, title, lead, box, body, toc=None, head=None):
     toc_html = ""
     if toc:
         toc_html = '<nav class="wk-toc" aria-label="' + e(t("contents", lang)) + '">' + "".join(f'<a href="#{a}">{e(l)}</a>' for a, l in toc) + "</nav>"
-    lead_html = f'<p class="lead">{lead}</p>' if lead else ""
+    lead_html = (lead if lead.startswith("<ul") else f'<p class="lead">{lead}</p>') if lead else ""
     if head:
         # Pagina con cabecera de datos (2026-12-26): arte, chips y cifras arriba; el indice es una fila de pestañas pegajosa.
         figs = f'<dl class="wh-figs">{head["figs"]}</dl>' if head["figs"] else ""
         chips = f'<p class="wh-chips">{head["chips"]}</p>' if head["chips"] else ""
         return f"""<div class="wrap wk wk-stat">
 {crumbs(lang, trail)}
-<header class="wk-head wk-hero"><div class="wh-art">{head["art"]}</div><div class="wh-main"><p class="kicker">{kicker}</p><h1>{e(title)}</h1>{lead_html}{chips}{figs}</div></header>
+<header class="wk-head wk-hero"><div class="wh-art">{head["art"]}</div><div class="wh-main"><p class="kicker">{kicker}</p><h1>{e(title)}</h1>{en_sub(title, lang)}{lead_html}{chips}{figs}</div></header>
 {toc_html}
 <div class="wk-grid{' no-box' if not box else ''}">{box}<div class="wk-body">{body}</div></div>
 </div>"""
     return f"""<div class="wrap wk">
 {crumbs(lang, trail)}
-<header class="wk-head"><p class="kicker">{kicker}</p><h1>{e(title)}</h1>{lead_html}</header>
+<header class="wk-head"><p class="kicker">{kicker}</p><h1>{e(title)}</h1>{en_sub(title, lang)}{lead_html}</header>
 <div class="wk-grid{' no-box' if not box else ''}">{box}<div class="wk-body">{toc_html}{body}</div></div>
 </div>"""
+
+
+def en_sub(title, lang):
+    """On a Spanish page, the game's English name in small under the title (players of both versions find it)."""
+    if lang != "es":
+        return ""
+    for en in REG.values():
+        if en.name == title and en.name_en != title:
+            return f'<p class="wk-en" lang="en">{e(en.name_en)}</p>'
+    return ""
 
 
 def secs_toc(body):
@@ -625,6 +661,8 @@ def chip_chip(cid, lang):
 
 def item_desc(it, lang):
     if lang == "es":
+        if it.get("_tr_description"):
+            return it["description"]  # the game's own Spanish (overlay)
         return ITEM_ES.get(it["id"]) or it.get("description") or ITEM_EN_FALLBACK.get(it["id"], "")
     return it.get("description") or ITEM_EN_FALLBACK.get(it["id"], "")
 
@@ -647,6 +685,9 @@ def mob_text(m, key, lang):
             return re.sub(r",\s*docs/[\w./-]+\)", ")", v) if isinstance(v, str) else v
         old = MOB_TXT.get(m["id"], {}).get(key)
         return old["en"] if old else ([] if key == "rules" else "")
+    if m.get("_tr_" + key):
+        v = m[key]  # the game's own Spanish (overlay)
+        return re.sub(r",\s*docs/[\w./-]+\)", ")", v) if isinstance(v, str) else v
     v = MOB_ES.get(m["id"], {}).get(key)
     if v:
         return v
@@ -904,7 +945,8 @@ def item_page(it, lang):
     body += seealso(lang, same + extra + MX.item_mech_links(it, lang))
     trail = [(t("items", lang), "items.html"), (CATS[cat][lang], f"items.html#cat-{cat}"), (it["display_name"], None)]
     kicker = e(CATS[cat][lang]) + (" · " + e(SLOTS[slot][lang]) if slot in SLOTS else "") + tag_status(it.get("planned"), lang)
-    return article(lang, trail, kicker, it["display_name"], "", box, body, [("details", t("details", lang))] + secs_toc(body),
+    import answers as AN
+    return article(lang, trail, kicker, it["display_name"], AN.item_answer(it, lang), box, body, [("details", t("details", lang))] + secs_toc(body),
                    head=hero(art, item_chips(it, lang), item_figs(it, lang)))
 
 
@@ -1348,7 +1390,8 @@ def mob_page(m, lang):
              e(f'{n(m["attack_damage"], lang)} / {secs(m["attack_cooldown"], lang)}')),
             (t("threat", lang), n(m["threat"], lang), e(f'{n(m.get("xp", G.RPG.get("XP_PER_NPC_KILL", 35)), lang)} XP')) if m.get("threat")
             else (t("xp", lang), n(m.get("xp", G.RPG.get("XP_PER_NPC_KILL", 35)), lang), "")]
-    return article(lang, [(t("creatures", lang), "creatures.html"), (m["display_name"], None)], kicker, m["display_name"], "", box, body,
+    import answers as AN
+    return article(lang, [(t("creatures", lang), "creatures.html"), (m["display_name"], None)], kicker, m["display_name"], AN.mob_answer(m, lang), box, body,
                    [("details", t("details", lang))] + secs_toc(body), head=hero(img(mid, "wk-icon"), [c for c in chips if c], figs))
 
 
@@ -1886,7 +1929,7 @@ def quest_page(q, lang):
         rows.insert(-1, (t("repeats", lang), t("every_h", lang, h=n(round(q["repeatable"].get("cooldown_seconds", 0) / 3600, 1), lang))))
     if giver is None:
         gap(f"{q['id']} giver {q.get('giver')} is not placed anywhere.")
-    box = infobox(q["title"].title(), f'<span class="wk-icon wk-ph">!</span>', rows)
+    box = infobox(quest_title(q), f'<span class="wk-icon wk-ph">!</span>', rows)
     off = q.get("offer", {})
     body = sec("offer", t("offer", lang), (f'<p class="wk-sub">{e(t("lines_note", lang))}</p>' if lang == "es" else "")
                + f'<blockquote class="wk-quote">{L_(off.get("text", ""))}</blockquote>'
@@ -1916,7 +1959,7 @@ def quest_page(q, lang):
     more = [f'<a href="assay.html">{e(t("m_assay", lang))}</a>'] if any(st.get("goal", {}).get("type") == "assay" for st in q["steps"]) else []
     more += [f'<a href="radio.html">{e(t("m_radio", lang))}</a>'] if any(st.get("goal", {}).get("type") == "tune" for st in q["steps"]) else []
     body += seealso(lang, [lk(q.get("giver"))] + first + more + [f'<a href="quests.html">{e(t("quests", lang))}</a>'])
-    return article(lang, [(t("quests", lang), "quests.html"), (q["title"].title(), None)], e(t("quest", lang)), q["title"].title(), "", box, body, secs_toc(body))
+    return article(lang, [(t("quests", lang), "quests.html"), (quest_title(q), None)], e(t("quest", lang)), quest_title(q), "", box, body, secs_toc(body))
 
 
 def quests_index(lang):
@@ -2266,43 +2309,108 @@ def build(page):
     import hunting  # noqa: F401  2026-12-28: registra la pagina de lugares de caza (MECH, W, MX.BUILDERS)
     count = 0
     for lang in ("en", "es"):
-        CUR_LANG[0] = lang
-        os.makedirs(os.path.join(ROOT, lang, "wiki"), exist_ok=True)
-        out = {}
-        out["index"] = (t("wiki_title", lang), wiki_index(lang), t("wiki_lead", lang, n=len(REG)))
-        out["items"] = (t("items", lang), items_index(lang), None)
-        out["creatures"] = (t("creatures", lang), creatures_index(lang), None)
-        out["people"] = (t("people", lang), people_index(lang), None)
-        out["zones"] = (t("zones", lang), zones_index(lang), None)
-        out["quests"] = (t("quests", lang), quests_index(lang), None)
-        out["geology"] = (t("geology", lang), geology_index(lang), None)
-        for it in ITEMS.values():
-            out[S.item(it["id"])[5:-5]] = (it["display_name"], item_page(it, lang), item_desc(it, lang)[:160] or None)
-        for m in MOBS.values():
-            out[S.mob(m["id"])[5:-5]] = (m["display_name"], mob_page(m, lang), None)
-        for f in FACTIONS.values():
-            out[S.faction(f["id"])[5:-5]] = (f["name"], faction_page(f, lang), None)
-        for p in PEOPLE.values():
-            out[S.person(p["id"])[5:-5]] = (p["name"], person_page(p, lang), None)
-        for z in WORLD["zones"]:
-            out[S.zone(z["id"])[5:-5]] = (z["name"], zone_page(z, lang), z["summary"][lang][:160])
-        for m in MATS.values():
-            out[S.material(m["id"])[5:-5]] = (m["display_name"], material_page(m, lang), None)
-        for q in QUESTS:
-            out[S.quest(q["id"])[5:-5]] = (q["title"].title(), quest_page(q, lang), None)
-        for v in VEHICLES:
-            out[S.vehicle(v["id"])[5:-5]] = (v["display_name"], MX.vehicle_page(v, lang), None)
-        builders = {"experience": page_experience, "death": page_death, "skills": page_skills, "operators": page_operators,
-                    "currency": page_currency, "fuel": page_fuel, "computers": page_computers}
-        builders.update(MX.BUILDERS)  # vehiculos, grupo, drones, casas, excavaciones, contratos, comercio, comida, registros, municion, baterias
-        for k, fn in builders.items():
-            out[k] = (t(MECH[k], lang), fn(lang), None)
-        for slug, (title, body, desc) in out.items():
-            extra = ('<script defer src="../../assets/js/wiki.js"></script>' if slug == "experience" else
-                     '<script defer src="../../assets/js/skills.js"></script>' if slug == "skills" else "")
-            with open(os.path.join(ROOT, lang, "wiki", slug + ".html"), "w") as fh:
-                fh.write(page(lang, "wiki/" + slug, title, body, desc=desc, extra_head=extra, body_class="wiki-page"))
-        with open(os.path.join(ROOT, lang, "wiki", "search.js"), "w") as fh:
-            fh.write(search_index(lang))
-        count = len(out)
+        if lang == "es":
+            import overlay as OV
+            with OV.spanish(prepare_es):
+                use_aliases("es")
+                count = _build_lang(page, lang, MX)
+                use_aliases("en")
+        else:
+            count = _build_lang(page, lang, MX)
     return count
+
+
+def prepare_es(sw):
+    """The Spanish pass (2026-12-30): game text from the game's overlays (src/overlay.py), swapped into the shared data."""
+    for it in ALL_ITEMS.values():
+        sw.field(it, "display_name")
+        sw.field(it, "description")
+        if isinstance(it.get("log"), dict):
+            sw.tree(it["log"])
+    for m in MOBS.values():
+        for k in ("display_name", "lore", "habitat", "species", "rules"):
+            sw.field(m, k)
+        for ab in m.get("abilities", []):
+            sw.field(ab, "name")
+        if isinstance(m.get("boss"), dict):
+            sw.field(m["boss"], "title")
+    for x in list(MATS.values()) + list(VEHICLES):
+        sw.field(x, "display_name")
+        sw.field(x, "description")
+    for f in FACTIONS.values():
+        for k, v in list(f.items()):
+            if k != "id" and isinstance(v, (str, list)):
+                sw.field(f, k)
+    for q in QUESTS:
+        sw.field(q, "title")
+        sw.tree(q.get("offer") or {})
+        sw.tree(q.get("steps") or [])
+    for p in PEOPLE.values():
+        raw = p.get("raw_name") or ""
+        import overlay as OV
+        if OV.es(raw):
+            name, role = split_name(OV.es(raw))
+            sw.put(p, "role", role or p.get("role", ""))
+            sw.put(p, "_tr_role", True)
+        sw.field(p, "lines")
+        if isinstance(p.get("dialog"), dict):
+            sw.tree(p["dialog"])
+    for sid, sp in SPEAKERS.items():
+        sw.field(sp, "lines")
+    names = {}
+    for it in ALL_ITEMS.values():
+        names[it["id"]] = it["display_name"]
+    for m in MOBS.values():
+        names[m["id"]] = m["display_name"]
+    for x in list(MATS.values()) + list(VEHICLES):
+        names[x["id"]] = x["display_name"]
+    for f in FACTIONS.values():
+        names[f["id"]] = f["name"]
+    for q in QUESTS:
+        names[q["id"]] = quest_title(q)
+    for cid, en in REG.items():
+        if cid in names and names[cid] != en.name:
+            sw.put(en, "name", names[cid])
+
+
+def _build_lang(page, lang, MX):
+    CUR_LANG[0] = lang
+    os.makedirs(os.path.join(ROOT, lang, "wiki"), exist_ok=True)
+    out = {}
+    out["index"] = (t("wiki_title", lang), wiki_index(lang), t("wiki_lead", lang, n=len(REG)))
+    out["items"] = (t("items", lang), items_index(lang), None)
+    out["creatures"] = (t("creatures", lang), creatures_index(lang), None)
+    out["people"] = (t("people", lang), people_index(lang), None)
+    out["zones"] = (t("zones", lang), zones_index(lang), None)
+    out["quests"] = (t("quests", lang), quests_index(lang), None)
+    out["geology"] = (t("geology", lang), geology_index(lang), None)
+    for it in ITEMS.values():
+        out[S.item(it["id"])[5:-5]] = (it["display_name"], item_page(it, lang), item_desc(it, lang)[:160] or None)
+    for m in MOBS.values():
+        out[S.mob(m["id"])[5:-5]] = (m["display_name"], mob_page(m, lang), None)
+    for f in FACTIONS.values():
+        out[S.faction(f["id"])[5:-5]] = (f["name"], faction_page(f, lang), None)
+    for p in PEOPLE.values():
+        out[S.person(p["id"])[5:-5]] = (p["name"], person_page(p, lang), None)
+    for z in WORLD["zones"]:
+        out[S.zone(z["id"])[5:-5]] = (z["name"], zone_page(z, lang), z["summary"][lang][:160])
+    for m in MATS.values():
+        out[S.material(m["id"])[5:-5]] = (m["display_name"], material_page(m, lang), None)
+    for q in QUESTS:
+        out[S.quest(q["id"])[5:-5]] = (quest_title(q), quest_page(q, lang), None)
+    for v in VEHICLES:
+        out[S.vehicle(v["id"])[5:-5]] = (v["display_name"], MX.vehicle_page(v, lang), None)
+    builders = {"experience": page_experience, "death": page_death, "skills": page_skills, "operators": page_operators,
+                "currency": page_currency, "fuel": page_fuel, "computers": page_computers}
+    builders.update(MX.BUILDERS)  # vehiculos, grupo, drones, casas, excavaciones, contratos, comercio, comida, registros, municion, baterias
+    for k, fn in builders.items():
+        out[k] = (t(MECH[k], lang), fn(lang), None)
+    for slug, (title, body, desc) in out.items():
+        extra = ('<script defer src="../../assets/js/wiki.js"></script>' if slug == "experience" else
+                 '<script defer src="../../assets/js/skills.js"></script>' if slug == "skills" else "")
+        with open(os.path.join(ROOT, lang, "wiki", slug + ".html"), "w") as fh:
+            fh.write(page(lang, "wiki/" + slug, title, body, desc=desc, extra_head=extra, body_class="wiki-page"))
+    with open(os.path.join(ROOT, lang, "wiki", "search.js"), "w") as fh:
+        fh.write(search_index(lang))
+    return len(out)
+

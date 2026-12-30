@@ -31,6 +31,7 @@ import atlas as AT  # noqa: E402
 import lore as LO  # noqa: E402
 import news as NEWS  # noqa: E402
 import operators as OP  # noqa: E402
+import overlay as OV  # noqa: E402
 from wiki_i18n import MOB_ES, MOB_SHOTS  # noqa: E402
 from wiki_es_p8 import ITEM_ES_P8, MOB_ES_P8  # noqa: E402
 
@@ -91,9 +92,13 @@ ROLE_ES.update({k: v["es"] for k, v in _ROLES.items() if k not in ROLE_ES})
 
 
 def merge_mob_texts():
-    """Lore, habitat y reglas del bestiario: ingles desde data/npcs, español desde wiki_i18n.MOB_ES (2026-10-10)."""
+    """Lore, habitat y reglas del bestiario: ingles desde data/npcs; español desde los overlays del juego (2026-12-30),
+    si no desde wiki_i18n.MOB_ES (2026-10-10)."""
     for n in NPCS:
         es = MOB_ES.get(n["id"])
+        if n.get("lore") and OV.es(n["lore"]) and OV.es(n.get("habitat", "")):
+            es = {"lore": OV.es(n["lore"]).replace("PROVISIONAL. ", ""), "habitat": OV.es(n["habitat"]),
+                  "rules": [OV.es(r) or r for r in n.get("rules", [])]}
         if not es or not n.get("lore"):
             continue
         M = MOBS.setdefault(n["id"], {})
@@ -135,6 +140,8 @@ def num(v, lang, digits=None):
 
 def item_desc(item, lang):
     if lang == "es":
+        if item.get("_tr_description"):
+            return item["description"]  # the game's own Spanish (overlay, 2026-12-30)
         return ITEM_ES.get(item["id"], item.get("description", ""))
     return item.get("description") or ITEM_EN_FALLBACK.get(item["id"], "")
 
@@ -1409,7 +1416,7 @@ def page_resources(lang):
     mx = max(m["durability"] / m["drill_effectiveness"] for m in mats)
     mrows = ""
     for m in mats:
-        name = MATERIAL_NAMES_ES.get(m["id"], m["display_name"]) if lang == "es" else m["display_name"]
+        name = m["display_name"] if lang == "en" or m.get("_tr_display_name") else MATERIAL_NAMES_ES.get(m["id"], m["display_name"])
         effort = m["durability"] / m["drill_effectiveness"]
         mrows += (f'<tr><td>{e(name)}</td><td class="n">{num(m["hardness"], lang)}</td><td class="n">{m["durability"]}</td>'
                   f'<td class="n">{round(m["drill_effectiveness"] * 100)}%</td><td class="effort">{bar(effort, mx)}<b>{num(effort, lang, 0)}</b></td></tr>')
@@ -1535,6 +1542,7 @@ def page_bestiary(lang):
     rust = of("faction.rustbound")
     wyrms = of("faction.wyrms")
     bloom = of("faction.bloom")
+    lineworks = of("faction.lineworks")
     # Capturas de los dragones en The Cinder Deep (2026-10-10): reposo y aviso de la ola de fuego.
     wyrm_shots = '<div class="wyrm-shots">' + "".join(
         f'<figure><a href="../assets/img/{b}.webp"><img src="../assets/img/{b}_800.webp" srcset="../assets/img/{b}_800.webp 800w, ../assets/img/{b}.webp 1600w" '
@@ -1558,6 +1566,9 @@ def page_bestiary(lang):
                + (section_title("bloom", "Faction" if lang == "en" else "Facción", fac["faction.bloom"]["name"],
                                 "Under the Sump's sinkhole, one fungus wears many bodies." if lang == "en" else "Bajo el sumidero del Sump, un solo hongo usa muchos cuerpos.")
                   + f'<div class="mobs">{bloom}</div>' if bloom else "")
+               + (section_title("lineworks", "Faction" if lang == "en" else "Facción", fac["faction.lineworks"]["name"],
+                                "In the Old Tunnels, the rail line still keeps its own staff." if lang == "en" else "En los Old Tunnels, la línea de trenes todavía tiene su propio personal.")
+                  + f'<div class="mobs">{lineworks}</div>' if lineworks else "")
                + section_title("wyrms", "Faction" if lang == "en" else "Facción", "The Wyrms",
                                "Below Frontier Road east, something keeps a nest." if lang == "en" else "Bajo Frontier Road este, algo cuida un nido.")
                + wyrm_shots
@@ -1566,7 +1577,7 @@ def page_bestiary(lang):
                                "Operators come back with stories. Some of them are true." if lang == "en" else "Los operadores vuelven con historias. Algunas son ciertas.")
                + f'<div class="rumours">{rumours}</div>')
     entries = [("burrowborn", "Burrowborn"), ("humans", "People" if lang == "en" else "Gente"), ("mutants", "Mutants" if lang == "en" else "Mutantes"),
-               ("rustbound", "Rustbound")] + ([("bloom", "The Bloom")] if bloom else []) + [("wyrms", "Wyrms"),
+               ("rustbound", "Rustbound")] + ([("bloom", "The Bloom")] if bloom else []) + ([("lineworks", "Lineworks")] if lineworks else []) + [("wyrms", "Wyrms"),
                ("rumours", "Rumours" if lang == "en" else "Rumores")]
     body = wiki_header(lang, "Bestiary" if lang == "en" else "Bestiario", "What hunts below" if lang == "en" else "Lo que caza abajo",
                        "Know what you are fighting before it knows you are there." if lang == "en" else "Conocé contra qué peleás antes de que sepa que estás ahí.",
@@ -2130,6 +2141,23 @@ def sync():
     print("synced from", GAME_REPO, f"({stamp['commit']})")
 
 
+def prepare_es(sw):
+    """Spanish pass of the main pages: the game's overlay names and descriptions in the shared data (src/overlay.py)."""
+    for it in ITEMS.values():
+        sw.field(it, "display_name")
+        sw.field(it, "description")
+    for m in NPCS:
+        for k in ("display_name", "species"):
+            sw.field(m, k)
+        for ab in m.get("abilities", []):
+            sw.field(ab, "name")
+    for m in MATS:
+        sw.field(m, "display_name")
+        sw.field(m, "description")
+    for f in FACTIONS:
+        sw.field(f, "name")
+
+
 def manifest(lang):
     """Manifiesto de app web por idioma (2026-12-26): "Agregar a inicio" abre el sitio a pantalla completa con el icono de DEEPKIN."""
     en = lang == "en"
@@ -2168,8 +2196,13 @@ def main():
     for lang in LANGS:
         os.makedirs(os.path.join(ROOT, lang), exist_ok=True)
         for slug, fn in builders.items():
+            if lang == "es":
+                with OV.spanish(prepare_es):  # the game's Spanish names and descriptions (2026-12-30)
+                    html_ = fn(lang)
+            else:
+                html_ = fn(lang)
             with open(os.path.join(ROOT, lang, slug + ".html"), "w") as fh:
-                fh.write(fn(lang))
+                fh.write(html_)
         for old in OLD_PAGES:
             with open(os.path.join(ROOT, lang, old + ".html"), "w") as fh:
                 fh.write(redirect_page(lang, old))

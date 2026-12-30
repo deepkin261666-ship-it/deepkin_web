@@ -53,6 +53,14 @@ TEXT_KEYS = {"display_name", "description", "lore", "habitat", "species", "rules
              "traits", "summary", "role"}
 
 
+_MISSING = object()
+
+
+def sentence(text):
+    """'SAL EN LA HERIDA' -> 'Sal en la herida' (Spanish titles are not title-cased)."""
+    return text[:1].upper() + text[1:].lower() if text.isupper() else text
+
+
 class Swap:
     """Swaps display text in shared data dicts to Spanish and back. The site's page builders read the same dicts in
     both languages, so the Spanish pass sees Spanish names everywhere without touching each call site."""
@@ -61,8 +69,13 @@ class Swap:
         self.undo = []
 
     def put(self, obj, key, value):
-        self.undo.append((obj, key, obj[key]))
-        obj[key] = value
+        """obj[key] = value (a dict, or an object's attribute), undone by restore()."""
+        if isinstance(obj, dict):
+            self.undo.append((obj, key, obj.get(key, _MISSING)))
+            obj[key] = value
+        else:
+            self.undo.append((obj, key, getattr(obj, key, _MISSING)))
+            setattr(obj, key, value)
 
     def field(self, obj, key):
         """Translate obj[key] (a string or a list of strings) if the overlay has it. Returns True if it changed."""
@@ -71,11 +84,13 @@ class Swap:
             s = es(v)
             if s and s != v:
                 self.put(obj, key, s)
+                self.put(obj, "_tr_" + key, True)
                 return True
         elif isinstance(v, list) and v and all(isinstance(x, str) for x in v):
             new = [es(x) or x for x in v]
             if new != v:
                 self.put(obj, key, new)
+                self.put(obj, "_tr_" + key, True)
                 return True
         return False
 
@@ -97,7 +112,15 @@ class Swap:
 
     def restore(self):
         for obj, key, old in reversed(self.undo):
-            obj[key] = old
+            if isinstance(obj, dict):
+                if old is _MISSING:
+                    obj.pop(key, None)
+                else:
+                    obj[key] = old
+            elif old is _MISSING:
+                delattr(obj, key)
+            else:
+                setattr(obj, key, old)
         self.undo = []
 
 

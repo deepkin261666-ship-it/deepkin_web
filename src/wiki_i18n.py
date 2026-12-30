@@ -373,7 +373,7 @@ W = {
     "unplaced": L("Has lines in the game's data but is not placed in any zone yet.", "Tiene líneas en los datos del juego pero todavía no está en ninguna zona."),
     "unplaced_t": L("Not placed yet", "Sin ubicar"),
     "what_they_say": L("What they say", "Lo que dice"),
-    "lines_note": L("One random line each time you press E (never the same twice in a row).", "Una línea al azar cada vez que apretás E (nunca la misma dos veces seguidas). Se muestran en inglés, como en el juego."),
+    "lines_note": L("One random line each time you press E (never the same twice in a row).", "Una línea al azar cada vez que apretás E (nunca la misma dos veces seguidas)."),
     "conversation": L("Conversation", "Conversación"), "ends": L("(ends the talk)", "(termina la charla)"), "start": L("first", "inicio"),
     "reward_xp": L("{xp} XP reward", "recompensa de {xp} XP"), "services": L("Services", "Servicios"),
     "services_note": L("Trading at every stall (SELL ALL included), the contract board, the bank and the depot work today; repair, crafting, caravan departures and lodging are not in the game yet: the people point at them without promising mechanics.",
