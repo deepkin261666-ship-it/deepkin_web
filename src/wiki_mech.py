@@ -40,6 +40,31 @@ def shop_rows_for(item_id):
     return out
 
 
+def cost_items_of(npc, item_id):
+    """The materials a good takes besides Metal (Brack's forge, ShopCatalog.cost_items): [{item, quantity}]."""
+    for g in SHOPS.get(npc, {}).get("goods", []):
+        if g["item"] == item_id:
+            return g.get("cost_items") or []
+    return []
+
+
+def materials(cost, lang):
+    """'12 × Mycel Thread, 2 × Relic Fragment' with links."""
+    return ", ".join(f'{n(c.get("quantity", 1), lang)} × {lk(c["item"])}' for c in cost)
+
+
+def buy_cell(npc, item_id, b, lang):
+    """The buy price, plus the materials a forge good takes."""
+    cost = cost_items_of(npc, item_id)
+    return price(b, lang) + (f'<br><small>+ {materials(cost, lang)}</small>' if cost and b is not None else "")
+
+
+def forged_with(material_id):
+    """[(npc, good)] of every forge good that takes this material."""
+    return [(npc, g) for npc, sh in SHOPS.items() for g in sh.get("goods", [])
+            if any(c["item"] == material_id for c in g.get("cost_items") or [])]
+
+
 def price(v, lang):
     return ("$" + n(v, lang)) if v is not None else "—"
 
@@ -199,8 +224,8 @@ TX = {
                   "Las armas a distancia de Tecnología no cargan balas: cada disparo saca {c} de energía de tu celda puesta. Si no alcanza para un disparo, el gatillo se rechaza (NO CHARGE). Una celda sola de {cap} de energía tiene {s} disparos; los golpes entrenan Tecnología. El indicador de energía cuenta el fuego sostenido como un consumo."),
     "shots_cell": L("Shots per cell", "Disparos por celda"), "per_shot": L("Energy per shot", "Energía por disparo"),
     "exec_t": L("Short Blades: executions", "Hojas cortas: ejecuciones"),
-    "exec_p": L("Any Short Blades hit (Twin Blades, Relay Knife) on a humanoid creature at or below {p} of its health finishes it: the hit deals at least its remaining health and plays an execution. The server decides it; dragons, Burrowborn and other non-humanoids are never executed.",
-                "Cualquier golpe de Hojas cortas (Twin Blades, Relay Knife) a una criatura humanoide con {p} de vida o menos la remata: el golpe hace por lo menos la vida que le queda y se ve una ejecución. Lo decide el servidor; los dragones, los Burrowborn y otros no humanoides nunca se ejecutan."),
+    "exec_p": L("Any Short Blades hit ({ws}) on a humanoid creature at or below {p} of its health finishes it: the hit deals at least its remaining health and plays an execution. The server decides it; dragons, Burrowborn and other non-humanoids are never executed.",
+                "Cualquier golpe de Hojas cortas ({ws}) a una criatura humanoide con {p} de vida o menos la remata: el golpe hace por lo menos la vida que le queda y se ve una ejecución. Lo decide el servidor; los dragones, los Burrowborn y otros no humanoides nunca se ejecutan."),
     # baterias
     "bat_lead": L("Your battery is your energy pool: lights, drones, energy weapons, Dash and chip powers all draw from the cell you wear. How big the pool is depends on your level and the cell.",
                   "Tu batería es tu reserva de energía: las luces, los drones, las armas de energía, el Dash y los poderes de los chips sacan de la celda que llevás puesta. Qué tan grande es depende de tu nivel y de la celda."),
@@ -691,8 +716,8 @@ def shop_services(npc, sh, lang):
     return out
 
 
-def goods_table(sh, lang):
-    rows = [[ilink(g["item"]), price(g.get("buy"), lang), price(g.get("sell"), lang),
+def goods_table(sh, lang, npc=None):
+    rows = [[ilink(g["item"]), buy_cell(npc, g["item"], g.get("buy"), lang), price(g.get("sell"), lang),
              n(g["stock"], lang) if g.get("stock") else (e(t("mx_unlimited", lang)) if g.get("buy") is not None else "—")] for g in sh.get("goods", [])]
     if not rows:
         return ""
@@ -706,7 +731,7 @@ def page_trading(lang):
         p = PEOPLE.get(npc, {})
         role = f' <small>{e(p.get("role", ""))}</small>' if p.get("role") else ""
         svc = shop_services(npc, sh, lang)
-        inner = goods_table(sh, lang) + (ul(svc) if svc else "")
+        inner = goods_table(sh, lang, npc) + (ul(svc) if svc else "")
         if not sh.get("goods") and not svc:
             inner = f'<p>{e(t("tr_no_goods", lang))}</p>'
         blocks += f'<article class="wk-skill" id="{e(npc.split(".")[-1].replace("_", "-"))}"><h3>{lk(npc)}{role}</h3><p class="wk-sub">{where(npc, lang)}</p>{inner}</article>'
@@ -724,7 +749,7 @@ def page_trading(lang):
 
 def item_trade_section(it, lang):
     """Seccion "Lo compran y venden" de la ficha de un objeto."""
-    rows = [[lk(npc), where(npc, lang), price(b, lang), price(s, lang), n(st, lang) if st else ("—" if b is None else e(t("mx_unlimited", lang)))]
+    rows = [[lk(npc), where(npc, lang), buy_cell(npc, it["id"], b, lang), price(s, lang), n(st, lang) if st else ("—" if b is None else e(t("mx_unlimited", lang)))]
             for npc, b, s, st in shop_rows_for(it["id"])]
     if not rows:
         return ""
@@ -738,7 +763,7 @@ def person_trade_section(p, lang):
     if not sh:
         return ""
     svc = shop_services(p["id"], sh, lang)
-    return sec("trades", t("mx_trades", lang), goods_table(sh, lang) + (ul(svc) if svc else "") + f'<p class="wk-sub">{mlink("trading", lang)}</p>')
+    return sec("trades", t("mx_trades", lang), goods_table(sh, lang, p["id"]) + (ul(svc) if svc else "") + f'<p class="wk-sub">{mlink("trading", lang)}</p>')
 
 
 def item_mech_links(it, lang):
@@ -857,17 +882,23 @@ def page_ammo(lang):
                     + table([(t("ammo_weapons", lang), "text"), (t("per_shot", lang), "num"), (t("shots_cell", lang), "num"), (t("damage", lang), "num"),
                              (t("interval", lang), "num")], erows, sortable=False) + f'<p class="wk-sub">{mlink("batteries", lang)}</p>')
     blades = [w for w in ITEMS.values() if w.get("weapon_family") == "skill.blades" and not w.get("planned")]
-    body += sec("executions", t("exec_t", lang), f'<p>{e(t("exec_p", lang, p=pct(C("EXECUTE_HEALTH_RATIO", 0.25), lang)))}</p>'
+    body += sec("executions", t("exec_t", lang), f'<p>{e(t("exec_p", lang, p=pct(C("EXECUTE_HEALTH_RATIO", 0.25), lang), ws=short_blades()))}</p>'
                 + '<p class="wk-see">' + " · ".join(lk(w["id"]) for w in blades) + "</p>")
     sellers = sorted({npc for a in ITEMS.values() if item_cat(a["id"]) == "ammunition" for npc, b, _s, _st in shop_rows_for(a["id"]) if b is not None})
     body += seealso(lang, [lk(s) for s in sellers] + [mlink("trading", lang), f'<a href="skills.html">{e(t("m_skills", lang))}</a>', f'<a href="../items.html#ammunition">{e(t("gear", lang))}</a>'])
     return mech(lang, "ammunition", "ammo_lead", body)
 
 
+def short_blades():
+    """The Short Blades weapons, from the data (2026-12-30: the list was hand-written and missed three)."""
+    return ", ".join(sorted(i["display_name"] for i in ITEMS.values() if i.get("weapon_family") == "skill.blades"
+                            and i.get("equipment_slot") == "primary_weapon" and not i.get("planned")))
+
+
 def execution_section(it, lang):
     if it.get("weapon_family") != "skill.blades":
         return ""
-    return sec("executions", t("exec_t", lang), f'<p>{e(t("exec_p", lang, p=pct(C("EXECUTE_HEALTH_RATIO", 0.25), lang)))}</p>')
+    return sec("executions", t("exec_t", lang), f'<p>{e(t("exec_p", lang, p=pct(C("EXECUTE_HEALTH_RATIO", 0.25), lang), ws=short_blades()))}</p>')
 
 
 # --- Baterias ------------------------------------------------------------------------------------------------------

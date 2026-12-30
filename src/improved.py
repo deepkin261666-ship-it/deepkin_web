@@ -111,6 +111,17 @@ T = {
     "sk_t": L("Improved weapons", "Armas mejoradas"),
     "sk": L("Weapons that drop from hunting tier {t}+ creatures can come with one or two improvements ({ex}). At most {two} more power with two, halfway to the next tier: a better copy of a weapon you already use, not a new tier.",
             "Las armas que sueltan las criaturas de rango de caza {t}+ pueden venir con una o dos mejoras ({ex}). Como mucho {two} más de poder con dos, a mitad de camino del rango siguiente: una copia mejor de un arma que ya usás, no un rango nuevo."),
+    "one_in": L("1 in {n}", "1 de cada {n}"),
+    "c_per_kill": L("Improved weapon per kill", "Arma mejorada por baja"),
+    "per_kill_note": L("Chance per kill that counts of at least one improved weapon: its own weapon loot can come out improved, plus the salvage roll.",
+                       "Chance, por baja que cuenta, de al menos un arma mejorada: su propio botín de armas puede salir mejorado, más la tirada de rescate."),
+    "mob_line": L('Improved weapon: about <b>{p}</b> per kill that counts (<a href="{url}">how</a>).',
+                  'Arma mejorada: cerca de <b>{p}</b> por baja que cuenta (<a href="{url}">cómo</a>).'),
+    "w_line": L('Improved copy, chance per kill: {best} (<a href="{url}">how</a>).', 'Copia mejorada, chance por baja: {best} (<a href="{url}">cómo</a>).'),
+    "w_more": L("+{n} more creatures at lower odds.", "+{n} criaturas más, con menos chance."),
+    "w_none": L('No creature drops it improved today; look in the deep VDI caches (<a href="{url}">how</a>).',
+                'Ninguna criatura la suelta mejorada hoy; buscala en los cofres profundos de VDI (<a href="{url}">cómo</a>).'),
+    "c_normals": L("Every other creature of tier {t}+", "Cualquier otra criatura de rango {t}+"),
     "sk_more": L("Odds, the ten improvements and prices", "Chances, las diez mejoras y precios"),
 }
 # Prefixed in the shared string table so no key collides with another page's.
@@ -218,6 +229,109 @@ def weapon_loot(m):
     return [x for x in m.get("loot", []) if ITEMS.get(x.get("item", ""), {}).get("weapon_type")]
 
 
+# --- Chance per kill (2026-12-30, the drops report): the same rolls as ImprovedDrops -----------------------------------
+def weapons_of_tier(tier):
+    """ImprovedDrops.weapons_of_tier: every droppable weapon of a gear tier (not planned, can roll an improvement)."""
+    return sorted(w["id"] for w in ITEMS.values() if w["id"].startswith("item.weapon.") and not w.get("planned")
+                  and (w.get("gear_tier") or 1) == tier and pool(w))
+
+
+def tier_at_most(tier):
+    for c in range(max(1, min(tier, 10)), 0, -1):
+        if weapons_of_tier(c):
+            return c
+    return 1
+
+
+def salvage_odds(m):
+    """{weapon id: chance that a salvage roll gives it}, given that the roll hits (tier, one lower, faction lean)."""
+    tier = tier_at_most(m.get("hunt_tier") or 1)
+    low = DROPS.get("salvage_lower_tier_chance", 0.3) if tier > 1 else 0.0
+    out = {}
+    for t_, share in ((tier, 1 - low), (tier_at_most(tier - 1) if tier > 1 else None, low)):
+        if not t_ or share <= 0:
+            continue
+        ws = weapons_of_tier(t_)
+        fav = DROPS.get("faction_families", {}).get(m.get("faction"), [])
+        lean = DROPS.get("faction_weight", 2.0)
+        wt = {w: (lean if ITEMS[w].get("weapon_family") in fav else 1.0) for w in ws}
+        tot = sum(wt.values()) or 1
+        for w, x in wt.items():
+            out[w] = out.get(w, 0) + share * x / tot
+    return out
+
+
+def odds_weapon(m, wid, src=None):
+    """Chance per eligible kill that m gives an improved copy of wid (its own loot roll, then the salvage roll)."""
+    src = source_of(m) if src is None else src
+    if not src:
+        return 0.0
+    imp = DROPS.get("improved_chance", {}).get(src, 0)
+    keep = 1.0
+    for x in weapon_loot(m):
+        if x["item"] == wid and pool(ITEMS[wid]):
+            keep *= 1 - float(x.get("chance", 1.0)) * imp
+    sal = DROPS.get("salvage_chance", {}).get(src, 0)
+    keep *= 1 - sal * salvage_odds(m).get(wid, 0)
+    return 1 - keep
+
+
+def odds_any(m, src=None):
+    """Chance per eligible kill of at least one improved weapon: 1 - (1 - salvage) x prod(1 - drop x improved)."""
+    src = source_of(m) if src is None else src
+    if not src:
+        return 0.0
+    imp = DROPS.get("improved_chance", {}).get(src, 0)
+    keep = 1 - DROPS.get("salvage_chance", {}).get(src, 0)
+    for x in weapon_loot(m):
+        if pool(ITEMS[x["item"]]):
+            keep *= 1 - float(x.get("chance", 1.0)) * imp
+    return 1 - keep
+
+
+def per_kill(v, lang):
+    """'4.3 %' plus '1 in 23' for small odds."""
+    s = pc1(v, lang) if v >= 0.01 else pc(v, lang)
+    if 0 < v < 0.2:
+        s += " · " + tt("one_in", lang, n=n(round(1 / v), lang))
+    return s
+
+
+def mob_line(m, lang):
+    """One line for a creature page: its chance per kill of an improved weapon (or why it has none)."""
+    if m["id"] in PRIVATE_MOBS:
+        return ""
+    src = source_of(m)
+    if not src:
+        return ""
+    return tt("mob_line", lang, p=per_kill(odds_any(m), lang), url="improved-weapons.html")
+
+
+def weapon_sources(wid):
+    """[(chance per kill, mob)] of every public creature that can give an improved wid, best first."""
+    out = []
+    for m in MOBS.values():
+        if m["id"] in PRIVATE_MOBS:
+            continue
+        v = odds_weapon(m, wid)
+        if v > 0:
+            out.append((v, m))
+    out.sort(key=lambda x: (-x[0], x[1]["display_name"]))
+    return out
+
+
+def weapon_line(w, lang, top=4):
+    """For a weapon page: the best creatures for an improved copy, with the chance per kill."""
+    if not w.get("weapon_type") or not pool(w):
+        return ""
+    src = weapon_sources(w["id"])
+    if not src:
+        return tt("w_none", lang, url="improved-weapons.html")
+    best = ", ".join(f'{lk(m["id"])} {e(per_kill(v, lang))}' for v, m in src[:top])
+    more = len(src) - top
+    return tt("w_line", lang, best=best, url="improved-weapons.html") + (" " + e(tt("w_more", lang, n=n(more, lang))) if more > 0 else "")
+
+
 def sec_who(lang):
     imp, sal = DROPS.get("improved_chance", {}), DROPS.get("salvage_chance", {})
     two = two_share()
@@ -252,14 +366,19 @@ def sec_where(lang):
         if src not in ("elite", "boss", "rare") or m["id"] in PRIVATE_MOBS:
             continue
         wl = weapon_loot(m)
-        loot = ", ".join(lk(x["item"]) for x in wl) or e(tt("none", lang))
-        rows.append((m.get("hunt_tier", 0), src, m.get("display_name", m["id"]),
-                     [lk(m["id"]), e(tt("rank_" + src, lang)), htier(m["hunt_tier"]), loot]))
-    order = {"rare": 0, "boss": 1, "elite": 2}
-    rows.sort(key=lambda r: (-r[0], order[r[1]], r[2]))
-    head = [(tt("c_creature", lang), "text"), (tt("c_rank", lang), "text"), (tt("c_tier", lang), "text"), (tt("c_weapon_loot", lang), "text")]
+        loot = ", ".join(f'{lk(x["item"])} {e(pc(float(x.get("chance", 1.0)), lang))}' for x in wl) or e(tt("none", lang))
+        rows.append((odds_any(m), m.get("display_name", m["id"]),
+                     [lk(m["id"]), e(tt("rank_" + src, lang)), htier(m["hunt_tier"]), loot, f'<b>{e(per_kill(odds_any(m), lang))}</b>']))
+    rows.sort(key=lambda r: (-r[0], r[1]))
+    normal = DROPS.get("salvage_chance", {}).get("normal", 0)
+    if normal:
+        rows.append((0, "", [e(tt("c_normals", lang, t=min_tier())), e(tt("rank_normal", lang)), htier(min_tier()) + "+", e(tt("none", lang)),
+                             e(per_kill(normal, lang))]))
+    head = [(tt("c_creature", lang), "text"), (tt("c_rank", lang), "text"), (tt("c_tier", lang), "text"), (tt("c_weapon_loot", lang), "text"),
+            (tt("c_per_kill", lang), "text")]
     return sec("where", tt("where_t", lang), f'<p>{tt("where_lead", lang, t=htier(min_tier()))}</p>'
-               + table(head, [r[3] for r in rows], sortable=False, cls="wrap-cells", keys=(1, 2, 3)))
+               + table(head, [r[2] for r in rows], sortable=False, cls="wrap-cells", keys=(1, 3, 4))
+               + f'<p class="note">{e(tt("per_kill_note", lang))}</p>')
 
 
 # --- The improvements ------------------------------------------------------------------------------------------------

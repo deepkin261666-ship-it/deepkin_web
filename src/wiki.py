@@ -32,6 +32,7 @@ def role_name(r, lang):
     return ROLES[r][lang] if r in ROLES else (r or "—").title()
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CUR_LANG = ["en"]  # the language being built (wiki.build sets it): lk() names sub-floors in it
 GAPS = []  # huecos de datos encontrados al generar (se informan al final del build)
 
 
@@ -433,7 +434,7 @@ def _derive():
             tiers = (int(entry.get("min_tier", 1)), entry.get("max_tier"))
             for iid in entry.get("one_of") or [entry["item"]]:
                 found.setdefault(iid, []).append(("cache", tpl.get("id", ""), float(entry.get("chance", 1.0)),
-                                                  tiers + (("one_of",) if entry.get("one_of") else ())))
+                                                  tiers + (("one_of", len(entry["one_of"])) if entry.get("one_of") else ())))
     # Geologia (2026-12-25): geodas al perforar (por material), lo que sale de un banco de ensayo y premios de misiones.
     for m in MATS.values():
         g = m.get("geode")
@@ -490,8 +491,24 @@ def pct(v, lang, d=0):
     return n(v * 100, lang, d) + "%"
 
 
+SUB_FLOORS = WM.sub_floors(WORLD)  # C-3's benches and Rig, the Salt Pit's terraces and floor: each counts as its map
+
+
+def sub_floor_name(cid, lang="en"):
+    """'Excavation C-3 · The Rig' from the floor's banner (2026-12-30: the Pelter's spawn table showed a raw id)."""
+    title = (BANNERS.get(cid) or {}).get("title", "")
+    if not title:
+        return ZONES.get(SUB_FLOORS.get(cid), {}).get("name", cid)
+    import overlay as OV
+    title = OV.tr(title, lang)
+    return " · ".join(" ".join(w if any(c.isdigit() for c in w) or w in ("VDI",) else w.capitalize() for w in part.split())
+                      for part in title.split("·")).replace("  ", " ").strip()
+
+
 def lk(cid, lang=None, label=None, here="wiki/"):
     en = REG.get(cid)
+    if not en and cid in SUB_FLOORS and SUB_FLOORS[cid] in REG:
+        return f'<a href="{rel(REG[SUB_FLOORS[cid]].url, here)}">{e(label or sub_floor_name(cid, lang or CUR_LANG[0]))}</a>'
     if not en:
         # Objeto retirado que un comerciante todavia compra (Rask, 2026-10-27): su nombre, sin enlace ni id crudo.
         return e(label or ALL_ITEMS.get(cid, {}).get("display_name") or cid)
@@ -722,6 +739,10 @@ def item_page(it, lang):
                 rows.append((t("trait", lang), e(tr)))
             if CM.uses_fuel(it):
                 rows.append((t("feeds", lang), lk("item.fuel.gas_can") + f' <small>{e(t("per_cut_v", lang, v=n(p["fuel_per_attack"], lang)))}</small>'))
+                if p.get("unpowered_damage"):
+                    # Out of gas (game 0.13.2, ItemDefinition.unpowered_damage): it still swings as a club, softer and slower.
+                    rows.append((t("unpowered", lang), e(t("unpowered_v", lang, d=n(p["unpowered_damage"], lang),
+                                                          s=secs(p.get("unpowered_attack_interval", itv), lang)))))
             elif p.get("energy_per_shot"):
                 rows.append((t("feeds", lang), e(t("energy_shot_v", lang, v=n(p["energy_per_shot"], lang)))))
     if it.get("damage_type"):
@@ -807,6 +828,12 @@ def item_page(it, lang):
                   for mid, ch, a, b in sorted(drops, key=lambda x: -x[1])]
         body += sec("dropped-by", t("dropped_by", lang), table([(t("creature", lang), "text"), (t("chance", lang), "num"),
                                                                 (t("quantity", lang), "text"), (t("where", lang), "text")], rows_d))
+    # Copia mejorada: chance por baja (2026-12-30, the drops report)
+    if it.get("equipment_slot") == "primary_weapon" and it.get("weapon_type"):
+        import improved as IW
+        wl = IW.weapon_line(it, lang)
+        if wl:
+            body += sec("improved", t("iw_m_improved", lang) if "iw_m_improved" in W else "Improved", f'<p class="wk-answer">{wl}</p>')
     # Se encuentra en
     lis = []
     for kind, a, q, extra in FOUND.get(iid, []):
@@ -826,7 +853,7 @@ def item_page(it, lang):
             lis.append(t("drilled_in", lang, site=lk(extra), zone=lk(a), q=n(q, lang)))
         elif kind == "cache":
             lis.append(t("in_cache", lang, url="excavations.html#caches", tiers=cache_tiers(extra, lang), p=pct(q, lang))
-                       + (" " + e(t("one_random", lang)) if len(extra) > 2 else ""))
+                       + (" " + e(t("one_random", lang, n=n(extra[3], lang))) if len(extra) > 3 else ""))
         elif kind == "drill_geode":
             lis.append(t("geo_drill", lang, mat=lk(a), p=pct(q, lang)))
         elif kind == "bench":
@@ -1060,8 +1087,11 @@ def used_for(it, lang):
         out.append(t("conc_used", lang))
     elif cat == "specimen":
         out.append(t("spec_used", lang, url="assay.html#specimens"))
-    elif cat in ("ore", "mineral", "salvage"):
-        out.append(t("salvage_used", lang))
+    elif cat in ("ore", "mineral", "salvage", "material"):
+        import wiki_mech as MX
+        # Only when nothing uses or buys it (2026-12-30: "today it only weighs" sat above a $55 buyer and Brack's recipes).
+        if not MX.forged_with(iid) and not any(s_ for _n, _b, s_, _st in MX.shop_rows_for(iid)):
+            out.append(t("salvage_used", lang))
     if it.get("equipment_slot") == "secondary_weapon":
         out.append(t("shield_used", lang))
     for q in QUESTS:
@@ -1074,6 +1104,10 @@ def used_for(it, lang):
             if hit:
                 out.append(t("quest_step", lang, quest=lk(q["id"]), n=i + 1))
                 break
+    import wiki_mech as MX
+    for npc, g in MX.forged_with(iid):
+        q = next(c.get("quantity", 1) for c in g["cost_items"] if c["item"] == iid)
+        out.append(t("forged_into", lang, who=lk(npc), what=lk(g["item"]), q=n(q, lang), price=MX.price(g.get("buy"), lang)))
     if iid == G.DEATH.get("REMAINS_ITEM_ID"):
         out.append(t("remains_used", lang, cells=n(it["container"]["cells"], lang), mins=n(G.DEATH.get("CORPSE_DECAY_SECONDS", 1800) / 60, lang)))
     return out
@@ -1274,7 +1308,9 @@ def mob_page(m, lang):
     for entry in m.get("loot", []):
         q = entry.get("quantity", [1, 1])
         loot.append([f'{img(entry["item"], "wk-ticon", 40)}{lk(entry["item"])}', pct(entry.get("chance", 1), lang), rng(q[0], q[1], lang)])
-    body += sec("loot", t("loot", lang), f'<p>{e(t("loot_note", lang))}</p>' + table([(t("item", lang), "text"), (t("chance", lang), "num"), (t("quantity", lang), "text")], loot))
+    import improved as IW
+    iw = IW.mob_line(m, lang)
+    body += sec("loot", t("loot", lang), f'<p>{e(t("loot_note", lang))}</p>' + (f'<p class="wk-answer">{iw}</p>' if iw else "") + table([(t("item", lang), "text"), (t("chance", lang), "num"), (t("quantity", lang), "text")], loot))
     # Donde
     rows_w = []
     for zid, lst in ZONE_MOBS.items():
@@ -2230,6 +2266,7 @@ def build(page):
     import hunting  # noqa: F401  2026-12-28: registra la pagina de lugares de caza (MECH, W, MX.BUILDERS)
     count = 0
     for lang in ("en", "es"):
+        CUR_LANG[0] = lang
         os.makedirs(os.path.join(ROOT, lang, "wiki"), exist_ok=True)
         out = {}
         out["index"] = (t("wiki_title", lang), wiki_index(lang), t("wiki_lead", lang, n=len(REG)))
