@@ -707,3 +707,88 @@
   if ((always && always.checked) || once) openAll(true);
   paint();
 })();
+
+/* 3D item models, lazy (0.17.0). Item pages carry a .wk-3d panel (the icon plus a "3D" button). The model-viewer script
+   (about 1 MB) and the GLB load only when wanted: on a desktop when the panel scrolls into view (unless the browser asks
+   to save data), on a phone when the reader taps 3D, which opens the model in a sheet. Without JS the icon stays. */
+(function () {
+  "use strict";
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".wk-3d[data-glb]"));
+  if (!panels.length) return;
+  var es = document.documentElement.lang === "es";
+  var loading = null;
+  function lib(src) {
+    if (window.customElements && customElements.get("model-viewer")) return Promise.resolve();
+    if (!loading) loading = new Promise(function (ok, fail) {
+      var s = document.createElement("script");
+      s.type = "module"; s.src = src; s.onload = ok; s.onerror = fail;
+      document.head.appendChild(s);
+    }).then(function () { return customElements.whenDefined("model-viewer"); });
+    return loading;
+  }
+  function viewer(p) {
+    var mv = document.createElement("model-viewer");
+    mv.className = "wk-model";
+    mv.setAttribute("src", p.getAttribute("data-glb"));
+    if (p.getAttribute("data-poster")) mv.setAttribute("poster", p.getAttribute("data-poster"));
+    mv.setAttribute("alt", p.getAttribute("data-alt") || "");
+    ["camera-controls", "auto-rotate"].forEach(function (a) { mv.setAttribute(a, ""); });
+    var at = { "auto-rotate-delay": "0", "rotation-per-second": "24deg", "interaction-prompt": "none", "shadow-intensity": "0.7",
+      "exposure": "1.45", "environment-image": "neutral", "touch-action": "pan-y" };
+    Object.keys(at).forEach(function (k) { mv.setAttribute(k, at[k]); });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) mv.removeAttribute("auto-rotate");
+    return mv;
+  }
+  function inline(p) {
+    if (p.classList.contains("is-3d")) return;
+    p.classList.add("is-3d");
+    lib(p.getAttribute("data-src")).then(function () {
+      var mv = viewer(p);
+      mv.addEventListener("load", function () { p.classList.add("is-loaded"); });
+      p.appendChild(mv);
+    }).catch(function () { p.classList.remove("is-3d"); });
+  }
+  var sheet = null;
+  function open(p) {
+    if (!sheet) {
+      sheet = document.createElement("div");
+      sheet.className = "m3d-sheet";
+      sheet.setAttribute("role", "dialog");
+      sheet.setAttribute("aria-modal", "true");
+      sheet.innerHTML = '<div class="m3d-box"><p class="m3d-t"></p><div class="m3d-stage"></div><p class="m3d-hint"></p>' +
+        '<button type="button" class="m3d-x">' + (es ? "Cerrar" : "Close") + "</button></div>";
+      document.body.appendChild(sheet);
+      var close = function () { sheet.hidden = true; sheet.querySelector(".m3d-stage").innerHTML = ""; };
+      sheet.querySelector(".m3d-x").addEventListener("click", close);
+      sheet.addEventListener("click", function (ev) { if (ev.target === sheet) close(); });
+      document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !sheet.hidden) close(); });
+    }
+    sheet.querySelector(".m3d-t").textContent = p.getAttribute("data-alt") || "";
+    sheet.querySelector(".m3d-hint").textContent = es ? "Arrastrá para girarlo, pellizcá para acercar." : "Drag to turn it, pinch to zoom.";
+    var stage = sheet.querySelector(".m3d-stage");
+    stage.innerHTML = '<span class="m3d-wait">' + (es ? "Cargando el modelo…" : "Loading the model…") + "</span>";
+    sheet.hidden = false;
+    sheet.querySelector(".m3d-x").focus();
+    lib(p.getAttribute("data-src")).then(function () {
+      var mv = viewer(p);
+      mv.setAttribute("touch-action", "none");
+      stage.innerHTML = "";
+      stage.appendChild(mv);
+    }).catch(function () { stage.textContent = es ? "No se pudo cargar el modelo." : "The model could not load."; });
+  }
+  var phone = window.matchMedia("(max-width: 768px)");
+  var save = navigator.connection && navigator.connection.saveData;
+  panels.forEach(function (p) {
+    p.querySelector(".wk-3d-btn").addEventListener("click", function () {
+      if (phone.matches) open(p); else inline(p);
+    });
+  });
+  if (!save && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es_) {
+      es_.forEach(function (en) {
+        if (en.isIntersecting && !phone.matches) { io.unobserve(en.target); inline(en.target); }
+      });
+    }, { rootMargin: "120px" });
+    panels.forEach(function (p) { io.observe(p); });
+  }
+})();

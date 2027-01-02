@@ -1621,3 +1621,28 @@ details.wk-lore > summary small { font: 500 12.5px/1 var(--mono); letter-spacing
 .hs-quick .chip { min-height: 38px; background: rgba(11, 13, 12, .7); }
 @media (max-width: 768px) { .hs-box kbd { display: none; } }
 .search-chips .chip { background: transparent; color: var(--soft); border: 1px solid var(--line2); }
+
+/* ---------- 3D item models, lazy (0.17.0; site.js) ---------- */
+.wk-3d { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
+.ib-art .wk-3d { height: 240px; }
+.wk-3d > .wk-icon { grid-area: 1 / 1; }
+.wk-3d model-viewer.wk-model { grid-area: 1 / 1; display: block; width: 100%; height: 100%; --poster-color: transparent; position: relative; z-index: 2;
+  background: radial-gradient(ellipse at 50% 70%, rgba(54, 226, 232, .12), rgba(3, 6, 10, 0) 70%); }
+.wk-3d.is-loaded > .wk-icon { visibility: hidden; }
+.wk-3d-btn { position: absolute; right: 8px; bottom: 8px; z-index: 3; min-width: 44px; min-height: 32px; padding: 0 10px; border-radius: 999px;
+  border: 1px solid rgba(211, 154, 75, .6); background: rgba(11, 13, 12, .78); color: var(--amber); font: 600 12px/1 var(--mono); letter-spacing: .1em; cursor: pointer; }
+.wk-3d-btn:hover, .wk-3d-btn:focus-visible { background: var(--amber); color: #0b0d0c; }
+.wk-3d.is-3d .wk-3d-btn { display: none; }
+.m3d-sheet { position: fixed; inset: 0; z-index: 90; display: grid; align-items: end; background: rgba(0, 0, 0, .6); }
+.m3d-sheet[hidden] { display: none; }
+.m3d-box { background: var(--panel); border-top: 1px solid var(--line); border-radius: 14px 14px 0 0; padding: 14px 16px calc(14px + env(safe-area-inset-bottom)); }
+.m3d-t { margin: 0 0 6px; font: 600 18px/1.2 var(--display); letter-spacing: .06em; text-transform: uppercase; }
+.m3d-stage { height: min(62vh, 420px); display: grid; place-items: center; border-radius: 10px; background: var(--lit); }
+.m3d-stage model-viewer { width: 100%; height: 100%; --poster-color: transparent; }
+.m3d-wait { color: var(--muted); font: 500 13px var(--mono); }
+.m3d-hint { margin: 8px 0; color: var(--muted); font-size: 14px; }
+.m3d-x { width: 100%; min-height: 44px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 500 15px var(--sans); }
+@media (max-width: 768px) {
+  .wk-stat .wh-art .wk-3d-btn { right: 2px; bottom: 2px; min-width: 0; min-height: 26px; padding: 0 7px; font-size: 10.5px; }
+  .wk-stat .wh-art { overflow: visible; }
+}

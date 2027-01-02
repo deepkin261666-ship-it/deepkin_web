@@ -127,14 +127,15 @@ def has_model(content_id):
 
 
 def model_viewer(cid, name):
+    """3D item model, lazy (0.17.0): the icon is the picture until the model is wanted. site.js loads <model-viewer> (the
+    pinned script, only then) when the panel comes into view on a desktop, or when the reader taps "3D" on a phone (the
+    model opens in a sheet there). No JS: the icon stays."""
+    lang = CUR_LANG[0]
+    label = "Rotate in 3D" if lang == "en" else "Girar en 3D"
     poster = f"../../assets/img/icons/{cid}.png" if has_icon(cid) else ""
-    fallback = img(cid, "wk-icon")
-    return (f'<script type="module" src="{MODEL_VIEWER_SRC}"></script>'
-            f'<model-viewer class="wk-model" src="../../assets/models/{e(cid)}.glb"'
-            + (f' poster="{poster}"' if poster else "")
-            + f' alt="{e(name)}" loading="lazy" reveal="auto" camera-controls auto-rotate auto-rotate-delay="0"'
-            f' rotation-per-second="24deg" interaction-prompt="none" shadow-intensity="0.7" exposure="1.45"'
-            f' environment-image="neutral" touch-action="pan-y">{fallback}</model-viewer>')
+    return (f'<div class="wk-3d" data-glb="../../assets/models/{e(cid)}.glb" data-poster="{poster}" data-alt="{e(name)}"'
+            f' data-src="{MODEL_VIEWER_SRC}">{img(cid, "wk-icon")}'
+            f'<button type="button" class="wk-3d-btn" aria-label="{e(label)}: {e(name)}"><span>3D</span></button></div>')
 
 
 def item_cat(item_id):
