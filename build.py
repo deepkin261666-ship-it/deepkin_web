@@ -212,20 +212,29 @@ SVG_ICONS = {
     "t_items": '<rect x="4" y="7.5" width="16" height="12.5" rx="2"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5M4 12.5h16M10.5 12.5v2.5h3v-2.5"/>',
     "t_mobs": '<ellipse cx="12" cy="13.5" rx="4.8" ry="6.3"/><path d="M12 9v10.5M9.2 4.5l1.3 2.6M14.8 4.5l-1.3 2.6M7.2 11H3.8M7.2 15H4.3M16.8 11h3.4M16.8 15h2.9M8.3 18.6l-2.3 2M15.7 18.6l2.3 2"/>',
     "t_map": '<path d="M9 4.5 3.5 6.8v13l5.5-2.3 6 2.3 5.5-2.3v-13L15 6.8 9 4.5Z"/><path d="M9 4.5v13M15 6.8v13"/>',
+    # Guide (a signpost with two arms: the forks of the path) and Quests (a clipboard with ticks), 0.17.0
+    "t_guide": '<path d="M12 21V3"/><path d="M12 5h6.5l2 2.2-2 2.3H12"/><path d="M12 11.5H5.5l-2 2.2 2 2.3H12"/><path d="M9 21h6"/>',
+    "t_quests": '<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="m8.2 10 1.3 1.3 2.3-2.5M13.5 10.2H16M8.2 15.5l1.3 1.3 2.3-2.5M13.5 15.7H16"/>',
     "t_news": '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
     "back": '<path d="M15 4.5 7.5 12l7.5 7.5"/>',
 }
 
 # Pestañas del celular (2026-12-26): Inicio, Objetos, Criaturas, Mapa, Novedades. Cada pagina marca la suya.
-TABS = [("index", "index.html", "t_home", L("Home", "Inicio")), ("items", "items.html", "t_items", L("Items", "Objetos")),
-        ("mobs", "bestiary.html", "t_mobs", L("Creatures", "Criaturas")), ("map", "world.html#map", "t_map", L("Map", "Mapa")),
-        ("news", "news.html", "t_news", L("News", "Novedades"))]
+# 0.17.0: Guide and Quests join the bar; six tabs fit a 375 px phone, so News moved to the menu (the home page shows the
+# latest update) and the news page sits under Home.
+TABS = [("index", "index.html", "t_home", L("Home", "Inicio")), ("guide", "guide.html", "t_guide", L("Guide", "Guía")),
+        ("quests", "quests.html", "t_quests", L("Quests", "Misiones")), ("items", "items.html", "t_items", L("Items", "Objetos")),
+        ("mobs", "bestiary.html", "t_mobs", L("Creatures", "Criaturas")), ("map", "world.html#map", "t_map", L("Map", "Mapa"))]
 
 
 def tab_of(slug):
     # Operators (the page and its wiki twin) is a how-to-play page like the story and manual: it sits under Home.
-    if slug in ("index", "story", "operators", "manual", "wiki/operators"):
+    if slug in ("index", "story", "operators", "manual", "wiki/operators", "news"):
         return "index"
+    if slug == "guide":
+        return "guide"
+    if slug in ("quests", "wiki/quests") or slug.startswith("wiki/quest-"):
+        return "quests"
     # Bikes are gear you buy: the vehicles page and each bike's page (2026-12-26) sit under Items.
     if slug in ("items", "resources", "wiki/items", "wiki/geology", "wiki/vehicles") or slug.startswith(("wiki/item-", "wiki/material-", "wiki/vehicle-")):
         return "items"
@@ -233,7 +242,7 @@ def tab_of(slug):
         return "mobs"
     if slug in ("world", "wiki/zones") or slug.startswith("wiki/zone-"):
         return "map"
-    return "news" if slug == "news" else ""
+    return ""
 
 
 def tabbar(lang, slug, up):
@@ -248,6 +257,8 @@ def quicknav(lang, slug, up):
     cur = tab_of(slug)
     links = "".join(f'<a href="{up}{href}"{" aria-current=" + chr(34) + "page" + chr(34) if k == cur else ""}>{e(lab[lang])}</a>'
                     for k, href, _i, lab in TABS if k != "index")
+    ncur = ' aria-current="page"' if slug == "news" else ""
+    links += f'<a href="{up}news.html"{ncur}>{e(L("News", "Novedades")[lang])}</a>'
     wcur = ' aria-current="page"' if slug.startswith("wiki/") and not cur else ""
     return f'<nav class="quicknav" aria-label="{"Main sections" if lang == "en" else "Secciones principales"}">{links}<a href="{up}wiki/index.html"{wcur}>Wiki</a></nav>'
 
@@ -1379,6 +1390,20 @@ def page_items(lang):
     return page(lang, "items", "Items" if en else "Objetos", body)
 
 
+def page_quests(lang):
+    """Every quest with filters (0.17.0, src/quests_page.py)."""
+    _wk()
+    import quests_page as QP
+    return QP.page(lang, page, wiki_header)
+
+
+def page_guide(lang):
+    """How to grow: a branching path from the Outpost (0.17.0, src/guide.py)."""
+    _wk()
+    import guide as GU
+    return GU.page(lang, page, wiki_header)
+
+
 # Las paginas viejas redirigen: Arsenal y Equipo a su seccion en Objetos (las anclas por id de objeto se conservan) y, desde
 # la 0.10.0 (2026-12-26), Clases a Operadores (cada clase a su chip). (pagina destino, ancla por defecto, anclas viejas -> nuevas)
 OLD_PAGES = {
@@ -2234,11 +2259,16 @@ def main():
         importlib.reload(PL)
     ATLAS_SIZES.update(AT.write_all())
     builders = {"index": page_index, "story": page_story, "operators": page_operators, "items": page_items,
-                "resources": page_resources, "bestiary": page_bestiary, "world": page_world, "manual": page_manual, "news": page_news}
+                "resources": page_resources, "bestiary": page_bestiary, "world": page_world, "manual": page_manual, "news": page_news,
+                "quests": page_quests, "guide": page_guide}
     for lang in LANGS:
         os.makedirs(os.path.join(ROOT, lang), exist_ok=True)
         for slug, fn in builders.items():
-            if lang == "es":
+            if lang == "es" and slug in ("quests", "guide"):
+                WK, _MX = _wk()
+                with OV.spanish(WK.prepare_es):  # quest titles, people and places: the wiki's Spanish pass
+                    html_ = fn(lang)
+            elif lang == "es":
                 with OV.spanish(prepare_es):  # the game's Spanish names and descriptions (2026-12-30)
                     html_ = fn(lang)
             else:

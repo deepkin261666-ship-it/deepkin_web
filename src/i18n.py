@@ -8,6 +8,7 @@ def L(en, es):
 
 NAV = [
     ("index", L("Home", "Inicio")),
+    ("guide", L("Guide", "Guía")),  # 0.17.0: how to grow, a branching path (src/guide.py)
     ("story", L("Story", "Historia")),
     ("operators", L("Operators", "Operadores")),
     # Arsenal y Equipo unificados en una sola pagina de objetos con tablas (2026-10-24).
@@ -15,6 +16,7 @@ NAV = [
     ("resources", L("Resources", "Recursos")),
     ("bestiary", L("Bestiary", "Bestiario")),
     ("world", L("World", "Mundo")),
+    ("quests", L("Quests", "Misiones")),  # 0.17.0: every quest with filters (src/quests_page.py)
     ("wiki/vehicles", L("Vehicles", "Vehículos")),  # 2026-12-26: the bikes, each with its own page
     ("wiki/hunting-places", L("Hunting", "Caza")),  # 2026-12-28: hunting places (XP and money per place)
     ("manual", L("Field Manual", "Manual de campo")),

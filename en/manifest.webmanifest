@@ -32,6 +32,14 @@
  ],
  "shortcuts": [
   {
+   "name": "Guide",
+   "url": "guide.html"
+  },
+  {
+   "name": "Quests",
+   "url": "quests.html"
+  },
+  {
    "name": "Items",
    "url": "items.html"
   },
@@ -42,10 +50,6 @@
   {
    "name": "Map",
    "url": "world.html#map"
-  },
-  {
-   "name": "News",
-   "url": "news.html"
   }
  ]
 }

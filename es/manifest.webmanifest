@@ -32,6 +32,14 @@
  ],
  "shortcuts": [
   {
+   "name": "Guía",
+   "url": "guide.html"
+  },
+  {
+   "name": "Misiones",
+   "url": "quests.html"
+  },
+  {
    "name": "Objetos",
    "url": "items.html"
   },
@@ -42,10 +50,6 @@
   {
    "name": "Mapa",
    "url": "world.html#map"
-  },
-  {
-   "name": "Novedades",
-   "url": "news.html"
   }
  ]
 }
