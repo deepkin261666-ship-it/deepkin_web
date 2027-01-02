@@ -285,11 +285,21 @@ INTRO_HEAD = ('<script>try{if(!localStorage.getItem("dk-intro")&&!/[?&]nointro/.
               'document.documentElement.classList.add("dk-intro-on")}catch(e){}</script>\n')
 
 
+def logo_file(lang):
+    """The wordmark with its tagline: EN 'WHAT LIES BELOW', ES 'LO QUE YACE DEBAJO' (deepkin_logo_es.png: the game's
+    logo with the English tagline erased and the Spanish one drawn in its place, like the v4 teaser's end card)."""
+    return "deepkin_logo_es.png" if lang == "es" else "deepkin_logo.png"
+
+
+def logo_alt(lang):
+    return "DEEPKIN — Lo que yace debajo" if lang == "es" else "DEEPKIN — What lies below"
+
+
 def intro_html(lang):
     skip = "Skip ▸" if lang == "en" else "Saltar ▸"
     return (f'<div class="dk-intro" id="dk-intro" role="dialog" aria-label="DEEPKIN"><canvas class="dki-rain" aria-hidden="true"></canvas>'
             f'<div class="dki-bar" aria-hidden="true"><i></i></div><div class="dki-in"><pre class="dki-log" aria-hidden="true"></pre>'
-            f'<p class="dki-big" aria-live="polite"></p><img class="dki-logo" src="../assets/img/deepkin_logo.png" alt="DEEPKIN — What lies below" width="1356" height="559"></div>'
+            f'<p class="dki-big" aria-live="polite"></p><img class="dki-logo" src="../assets/img/{logo_file(lang)}" alt="{logo_alt(lang)}" width="1356" height="559"></div>'
             f'<button type="button" class="dki-skip">{skip}</button><div class="dki-scan" aria-hidden="true"></div></div>\n')
 
 
@@ -353,7 +363,7 @@ def page(lang, slug, title, body, desc=None, extra_head="", body_class="", alt=N
 </main>
 <footer class="foot">
   <div class="foot-in">
-    <div class="foot-brand"><img src="{up}../assets/img/deepkin_logo.png" alt="DEEPKIN — What lies below" width="220" height="91" loading="lazy"></div>
+    <div class="foot-brand"><img src="{up}../assets/img/{logo_file(lang)}" alt="{logo_alt(lang)}" width="220" height="91" loading="lazy"></div>
     <p>{u('footer_note', lang)}</p>
     <nav>{nav}</nav>
     <p class="signal">261.6.66</p>
@@ -428,21 +438,21 @@ def section_title(anchor, kicker, title, lead=""):
 # Home (0.17.0 redesign): a short hero, the latest update, then a scrollytelling descent (one big in-game picture and one
 # line per place, surface to Ironhaven's gate), a style picker into the guide, the arsenal with a 3D model, creatures,
 # captures and the call to play. Pictures: assets/img/home/ (frames of the v4 teaser and in-engine stills, webp).
-DESCENT = [
+DESCENT = [  # in depth order (the build also sorts by the map's depth_m, so the gauge only goes down)
     ("zone.salt_coast", "home/saltcoast", L("The surface", "La superficie"),
      L("Salt, wind and a dead sea. Nothing up here wants you alive.", "Sal, viento y un mar muerto. Acá arriba nada te quiere vivo.")),
-    ("zone.outpost", "home/outpost", L("The Outpost", "The Outpost"),
-     L("Every operator arrives here, with a crate of gear and a lift down.", "Todo operador llega acá, con un cajón de equipo y un elevador.")),
     ("zone.dustline", "home/dustline", L("Dustline", "Dustline"),
      L("The trading city. Sell what you found, take a contract, buy cover.", "La ciudad del comercio. Vendé lo que encontraste, tomá un contrato.")),
     ("zone.the_sump", "home/rootfall", L("The Sump", "The Sump"),
      L("A drowned reservoir. Machines and spores fight over the marsh.", "Un embalse ahogado. Máquinas y esporas se pelean el pantano.")),
-    ("zone.fungal_depths", "home/fungal", L("The Fungal Depths", "The Fungal Depths"),
-     L("Under the Sump, the Bloom glows. Go with friends.", "Debajo del Sump brilla el Bloom. Andá con amigos.")),
     ("zone.verdant_spillway_locks", "home/verdant_iris", L("Verdant Reach", "Verdant Reach"),
      L("Scientists behind a living gate. They want clean water first.", "Científicos detrás de una puerta viva. Primero piden agua limpia.")),
+    ("zone.outpost", "home/outpost", L("The Outpost", "The Outpost"),
+     L("The lift's end. Every operator starts here, with a crate of gear.", "Fin del elevador. Todo operador empieza acá, con un cajón de equipo.")),
     ("zone.ironhaven_gate_terraces", "home/ironhaven", L("Ironhaven's gate", "La puerta de Ironhaven"),
      L("A city of furnaces behind a sealed door. And more below.", "Una ciudad de hornos tras una puerta sellada. Y más abajo.")),
+    ("zone.fungal_depths", "home/fungal", L("The Fungal Depths", "The Fungal Depths"),
+     L("Deepest of all: under the Sump, the Bloom glows. Go with friends.", "Lo más hondo: debajo del Sump brilla el Bloom. Andá con amigos.")),
 ]
 HOME_STYLES = [("melee", "item.weapon.strata_katana", L("Melee", "Cuerpo a cuerpo"), L("Blades and hammers. No ammo.", "Hojas y martillos. Sin balas.")),
                ("firearms", "item.weapon.field_carbine", L("Firearms", "Armas de fuego"), L("Hit from range. Every shot costs.", "Pegá de lejos. Cada tiro cuesta.")),
@@ -459,10 +469,13 @@ def descent(lang):
     en = lang == "en"
     zones = {z["id"]: z for z in json.load(open(os.path.join(ROOT, "data", "world", "world_map.json")))["zones"]}
     steps = ""
-    for i, (zid, img, name, line) in enumerate(DESCENT):
-        d = zones.get(zid, {}).get("depth_m", 0) or 0
-        depth = f"−{d} m" if d else ("0 m · surface" if en else "0 m · superficie")
-        last = i == len(DESCENT) - 1
+    order = sorted(DESCENT, key=lambda st: zones.get(st[0], {}).get("depth_m", 0) or 0)  # stable: ties keep DESCENT order
+    for i, (zid, img, name, line) in enumerate(order):
+        z = zones.get(zid, {})
+        d, lv = z.get("depth_m", 0) or 0, z.get("level", 0) or 0
+        depth = (f"−{d} m · {'level' if en else 'nivel'} {str(lv).replace('-', '−')}" if d
+                 else ("Surface" if en else "Superficie"))
+        last = i == len(order) - 1
         steps += (f'<li class="dsc-step" data-i="{i}" data-img="../assets/img/{img}.webp" data-img-s="../assets/img/{img}_800.webp" data-depth="{e(depth)}">'
                   f'<figure class="dsc-own">{shot(img)}</figure>'
                   f'<div class="dsc-card"><p class="dsc-m">{e(depth)}</p><h2>{e(name[lang])}</h2><p>{e(line[lang])}</p>'
@@ -471,7 +484,7 @@ def descent(lang):
                   + '</div></li>')
     return (f'<section class="descent" id="descent" aria-label="{"The descent" if en else "El descenso"}">'
             f'<div class="dsc-stage" aria-hidden="true"><div class="dsc-imgs"></div><div class="dsc-shade"></div>'
-            f'<div class="dsc-gauge"><span class="dsc-line"><i></i></span><b class="dsc-val">0 m</b></div></div>'
+            f'<div class="dsc-gauge"><span class="dsc-line"><i></i></span><b class="dsc-val">{"Surface" if en else "Superficie"}</b></div></div>'
             f'<ol class="dsc-steps">{steps}</ol></section>')
 
 
@@ -510,7 +523,7 @@ def page_index(lang):
   <div class="hero-dark"></div>
   <div class="hero-in">
     <p class="kicker hero-kicker">{e(u('early', lang))}</p>
-    <h1 class="hero-logo"><img src="../assets/img/deepkin_logo.png" alt="DEEPKIN — What lies below" width="1356" height="559"></h1>
+    <h1 class="hero-logo"><img src="../assets/img/{logo_file(lang)}" alt="{logo_alt(lang)}" width="1356" height="559"></h1>
     <p class="hero-sub">{'A co-op action RPG under the ground. Dig, fight, trade, and decide when to come back.' if en else 'Un RPG de acción cooperativo bajo tierra. Cavá, peleá, comerciá y decidí cuándo volver.'}</p>
     {home_search(lang)}
     <div class="cta">
