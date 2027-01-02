@@ -1,0 +1,345 @@
+{
+  "source": "data/dialog/verdant_reach_people.json",
+  "strings": {
+    "speakers/npc.sump_bailer_pump/lines/0": {
+      "en": "Pump, rest, pump. The water doesn't care which.",
+      "es": "Bombear, descansar, bombear. Al agua le da igual."
+    },
+    "speakers/npc.sump_bailer_pump/lines/1": {
+      "en": "Chief says the water might run clean again. Chief says a lot of things.",
+      "es": "La jefa dice que el agua podría volver a correr limpia. La jefa dice muchas cosas."
+    },
+    "speakers/npc.sump_bailer_pump/lines/2": {
+      "en": "Once a night the Iris lights up green. You stop noticing. You never stop noticing.",
+      "es": "Una vez por noche el Iris se prende verde. Dejás de notarlo. Nunca dejás de notarlo."
+    },
+    "speakers/npc.sump_bailer_pump/lines/3": {
+      "en": "Mind the pump's belt. It took my glove. Nearly took the hand in it.",
+      "es": "Cuidado con la correa de la bomba. Se me llevó el guante. Casi se lleva la mano adentro."
+    },
+    "speakers/npc.sump_bailer_pump/name": {
+      "en": "BAILER",
+      "es": "BAILER"
+    },
+    "speakers/npc.sump_bailers_chief/lines/0": {
+      "en": "Forty years we've bailed this water by hand. Forty years they've watched us from behind the Iris.",
+      "es": "Cuarenta años sacando esta agua a mano. Cuarenta años mirándonos desde atrás del Iris."
+    },
+    "speakers/npc.sump_bailers_chief/lines/1": {
+      "en": "The intake valves stay shut while that Maw pumps poison. I'm not feeding the Bloom.",
+      "es": "Las válvulas de toma siguen cerradas mientras esa Fauce bombee veneno. No le voy a dar de comer al Bloom."
+    },
+    "speakers/npc.sump_bailers_chief/lines/2": {
+      "en": "Sit by the fire. Keep your boots dry. That's all the hospitality the Sump has.",
+      "es": "Sentate junto al fuego. Mantené las botas secas. Esa es toda la hospitalidad que tiene el Sumidero."
+    },
+    "speakers/npc.sump_bailers_chief/lines/3": {
+      "en": "The Faculty calls us 'the lower basin community'. We call them the neighbours upstairs.",
+      "es": "La Facultad nos llama 'la comunidad de la cuenca baja'. Nosotros les decimos los vecinos de arriba."
+    },
+    "speakers/npc.sump_bailers_chief/name": {
+      "en": "BAILERS' CHIEF",
+      "es": "JEFA DE LOS BAILERS"
+    },
+    "speakers/npc.verdant_bed_keeper/lines/0": {
+      "en": "These are experiments, not gardens. The gardens are experiments too, but we don't say so.",
+      "es": "Son experimentos, no jardines. Los jardines también son experimentos, pero no lo decimos."
+    },
+    "speakers/npc.verdant_bed_keeper/lines/1": {
+      "en": "Bed three is the control. Nobody gets jealous of the control.",
+      "es": "El cantero tres es el control. Nadie le tiene envidia al control."
+    },
+    "speakers/npc.verdant_bed_keeper/lines/2": {
+      "en": "Outside, the Thornwardens keep the wild. In here, I keep the labels.",
+      "es": "Afuera, los Guardaespinas cuidan lo salvaje. Acá adentro, yo cuido las etiquetas."
+    },
+    "speakers/npc.verdant_bed_keeper/lines/3": {
+      "en": "Don't feed the beds. Bed five bites.",
+      "es": "No les des de comer a los canteros. El cinco muerde."
+    },
+    "speakers/npc.verdant_bed_keeper/name": {
+      "en": "KEEPER OF THE TRIAL BEDS",
+      "es": "CUIDADOR DE LOS CANTEROS DE PRUEBA"
+    },
+    "speakers/npc.verdant_chair_sade/lines/0": {
+      "en": "Medicine kept in a vault is just a very expensive seed.",
+      "es": "Un remedio guardado en una bóveda es solo una semilla carísima."
+    },
+    "speakers/npc.verdant_chair_sade/lines/1": {
+      "en": "Vesko was my student. The best I had, and the loudest. Tell him the Infirmary still has his chair.",
+      "es": "Vesko fue mi alumno. El mejor que tuve, y el más ruidoso. Decile que la Enfermería todavía le guarda la silla."
+    },
+    "speakers/npc.verdant_chair_sade/lines/2": {
+      "en": "Chair Ferro wants the Vault closed. I want the bailers' children vaccinated. We vote on Tuesdays.",
+      "es": "La titular Ferro quiere la Bóveda cerrada. Yo quiero a los chicos de los achicadores vacunados. Votamos los martes."
+    },
+    "speakers/npc.verdant_chair_sade/lines/3": {
+      "en": "Of the wound moss, yes. It grew in a drain. Most good things do.",
+      "es": "Del musgo de herida, sí. Creció en un desagüe. Casi todo lo bueno crece ahí."
+    },
+    "speakers/npc.verdant_chair_sade/lines/4": {
+      "en": "Trade with Dustline and the Sump keeps us honest. A city that only talks to itself starts to agree with itself.",
+      "es": "Comerciar con Dustline y el Sumidero nos mantiene honestos. Una ciudad que solo habla consigo misma termina dándose la razón."
+    },
+    "speakers/npc.verdant_chair_sade/name": {
+      "en": "CHAIR SADE  ·  MEDICINE",
+      "es": "TITULAR SADE  ·  MEDICINA"
+    },
+    "speakers/npc.verdant_dispensary/lines/0": {
+      "en": "Capsules, darts, spore rounds. Chair Sade signs for every one that leaves this counter.",
+      "es": "Cápsulas, dardos, cartuchos de esporas. El titular Sade firma por cada uno que sale de este mostrador."
+    },
+    "speakers/npc.verdant_dispensary/lines/1": {
+      "en": "Wound moss is a Chair Sade discovery. He names it in every lecture. Every single lecture.",
+      "es": "El musgo de herida lo descubrió el titular Sade. Lo nombra en cada clase. En cada una."
+    },
+    "speakers/npc.verdant_dispensary/lines/2": {
+      "en": "If it bleeds, the Infirmary. If it glows, Containment. If it does both, run.",
+      "es": "Si sangra, a la Enfermería. Si brilla, a Contención. Si hace las dos cosas, corré."
+    },
+    "speakers/npc.verdant_dispensary/lines/3": {
+      "en": "Outsiders pay a little more. The Faculty calls it a research contribution.",
+      "es": "Los de afuera pagan un poco más. La Facultad lo llama contribución a la investigación."
+    },
+    "speakers/npc.verdant_dispensary/name": {
+      "en": "THE DISPENSARY  ·  INFIRMARY",
+      "es": "EL DISPENSARIO  ·  ENFERMERÍA"
+    },
+    "speakers/npc.verdant_dock_trader/lines/0": {
+      "en": "C0 stands here and no further. I've stood here six years. The view is tile.",
+      "es": "Los C0 se quedan acá y no pasan. Hace seis años que me quedo acá. La vista es azulejo."
+    },
+    "speakers/npc.verdant_dock_trader/lines/1": {
+      "en": "Salt and lamp oil in, sample vials out. The Faculty pays in Metal and lectures.",
+      "es": "Entra sal y aceite de lámpara, salen viales de muestra. La Facultad paga en Metal y en sermones."
+    },
+    "speakers/npc.verdant_dock_trader/lines/2": {
+      "en": "Dustline thinks they're saints in here. Dustline hasn't filled out their forms.",
+      "es": "En Dustline creen que acá adentro son santos. En Dustline no llenaron sus formularios."
+    },
+    "speakers/npc.verdant_dock_trader/lines/3": {
+      "en": "If the Iris ever opens for me, I'll walk in and ask for a chair. Any chair.",
+      "es": "Si el Iris alguna vez se abre para mí, entro y pido una silla. Cualquier silla."
+    },
+    "speakers/npc.verdant_dock_trader/name": {
+      "en": "DOCK TRADER  ·  QUARANTINE DOCK",
+      "es": "COMERCIANTE DEL MUELLE  ·  MUELLE DE CUARENTENA"
+    },
+    "speakers/npc.verdant_fellow_ines/lines/0": {
+      "en": "The Hearing on the Sealed Wing is adjourned. Again. The minutes are longer than the Hearing.",
+      "es": "La Audiencia sobre el Ala Sellada pasó a cuarto intermedio. Otra vez. El acta es más larga que la Audiencia."
+    },
+    "speakers/npc.verdant_fellow_ines/lines/1": {
+      "en": "Protocol 7: no culture crosses a threshold unlabelled. It was Chair Ondine's. It was a long week.",
+      "es": "Protocolo 7: ningún cultivo cruza un umbral sin etiqueta. Fue idea de la titular Ondine. Fue una semana larga."
+    },
+    "speakers/npc.verdant_fellow_ines/lines/2": {
+      "en": "I publish my first paper next year. Then I get my type specimen. I'm hoping for something with a nice name.",
+      "es": "El año que viene publico mi primer paper. Ahí me dan mi espécimen tipo. Espero que tenga un nombre lindo."
+    },
+    "speakers/npc.verdant_fellow_ines/lines/3": {
+      "en": "Research or Containment: everyone here picks a side eventually. The Dean picks the middle, every time.",
+      "es": "Investigación o Contención: acá todos eligen un bando tarde o temprano. La Decana elige el medio, siempre."
+    },
+    "speakers/npc.verdant_fellow_ines/name": {
+      "en": "FELLOW  ·  THE NOTICE COURT",
+      "es": "BECARIA  ·  EL PATIO DE AVISOS"
+    },
+    "speakers/npc.verdant_field_assayer/lines/0": {
+      "en": "A claim without a sample is a rumour with a title.",
+      "es": "Una afirmación sin muestra es un rumor con título."
+    },
+    "speakers/npc.verdant_field_assayer/lines/1": {
+      "en": "Bog Pearls form where the Bloom meets clean silt. Bring me three and I can date the leak.",
+      "es": "Las Perlas de pantano se forman donde el Bloom toca limo limpio. Traeme tres y te fecho la filtración."
+    },
+    "speakers/npc.verdant_field_assayer/lines/2": {
+      "en": "I was a Fellow once. Now I'm field staff. The view is better, the coffee is worse.",
+      "es": "Alguna vez fui Becario. Ahora soy personal de campo. La vista es mejor, el café es peor."
+    },
+    "speakers/npc.verdant_field_assayer/lines/3": {
+      "en": "Label everything. If you can't label it, don't touch it. If it touches you, label that.",
+      "es": "Etiquetá todo. Si no lo podés etiquetar, no lo toques. Si te toca a vos, etiquetá eso."
+    },
+    "speakers/npc.verdant_field_assayer/name": {
+      "en": "FIELD ASSAYER  ·  SEED STATION",
+      "es": "ENSAYADOR DE CAMPO  ·  ESTACIÓN DE SEMILLAS"
+    },
+    "speakers/npc.verdant_lift_warden/lines/0": {
+      "en": "The Root Lift runs to the Canopy Terraces. Floors two and three are closed by order of Containment.",
+      "es": "El Ascensor de Raíces va hasta las Terrazas del Dosel. Los pisos dos y tres están cerrados por orden de Contención."
+    },
+    "speakers/npc.verdant_lift_warden/lines/1": {
+      "en": "The roots glow when you pass. They are not watching you. Probably.",
+      "es": "Las raíces brillan cuando pasás. No te están mirando. Probablemente."
+    },
+    "speakers/npc.verdant_lift_warden/lines/2": {
+      "en": "Hands inside the cage. The shaft is lined with things that grow.",
+      "es": "Las manos adentro de la jaula. El pozo está forrado de cosas que crecen."
+    },
+    "speakers/npc.verdant_lift_warden/lines/3": {
+      "en": "F3 is the Sealed Wing. You don't want F3. Nobody wants F3.",
+      "es": "F3 es el Ala Sellada. No querés F3. Nadie quiere F3."
+    },
+    "speakers/npc.verdant_lift_warden/name": {
+      "en": "LIFT WARDEN  ·  THE ROOT LIFT",
+      "es": "GUARDIÁN DEL ASCENSOR  ·  EL ASCENSOR DE RAÍCES"
+    },
+    "speakers/npc.verdant_quarantine_clerk/lines/0": {
+      "en": "Stand on the plate. Breathe normally. If you can't, tell me now.",
+      "es": "Parate en la placa. Respirá normal. Si no podés, decímelo ahora."
+    },
+    "speakers/npc.verdant_quarantine_clerk/lines/1": {
+      "en": "Name, origin, cultures carried. Cultures carried is not a trick question.",
+      "es": "Nombre, origen, cultivos que traés. Lo de los cultivos no es una pregunta trampa."
+    },
+    "speakers/npc.verdant_quarantine_clerk/lines/2": {
+      "en": "The Registry of Entry has four thousand lines. Most of them are Faculty. Some of them are warnings.",
+      "es": "El Registro de Entrada tiene cuatro mil líneas. La mayoría son de la Facultad. Algunas son advertencias."
+    },
+    "speakers/npc.verdant_quarantine_clerk/lines/3": {
+      "en": "Lockers are for specimens, not lunch. I have had to write that down.",
+      "es": "Los casilleros son para especímenes, no para el almuerzo. Tuve que dejarlo por escrito."
+    },
+    "speakers/npc.verdant_quarantine_clerk/lines/4": {
+      "en": "Observe. Record. Contain. I do the second one. Professionally.",
+      "es": "Observar. Registrar. Contener. Yo hago lo segundo. Profesionalmente."
+    },
+    "speakers/npc.verdant_quarantine_clerk/name": {
+      "en": "QUARANTINE CLERK",
+      "es": "ESCRIBIENTE DE CUARENTENA"
+    },
+    "speakers/npc.verdant_registrar/lines/0": {
+      "en": "Welcome to Verdant Reach. Please do not touch anything that is labelled. Everything is labelled.",
+      "es": "Bienvenido a Verdant Reach. Por favor, no toques nada que tenga etiqueta. Todo tiene etiqueta."
+    },
+    "speakers/npc.verdant_registrar/lines/1": {
+      "en": "Your clearance is C1: the Terraces, the shops, the Deposit Window. The Dome waits for a Hearing.",
+      "es": "Tu habilitación es C1: las Terrazas, los negocios, la Ventanilla de Depósito. La Cúpula espera una Audiencia."
+    },
+    "speakers/npc.verdant_registrar/lines/2": {
+      "en": "We had a visitor last year. We still talk about it at meetings.",
+      "es": "El año pasado tuvimos un visitante. Todavía lo comentamos en las reuniones."
+    },
+    "speakers/npc.verdant_registrar/lines/3": {
+      "en": "The Notice Court posts everything the Faculty decides. Reading it is optional. Obeying it is not.",
+      "es": "El Patio de Avisos publica todo lo que decide la Facultad. Leerlo es opcional. Obedecerlo, no."
+    },
+    "speakers/npc.verdant_registrar/lines/4": {
+      "en": "Vesko's name is back in the register. In pencil. The Dean's pencil.",
+      "es": "El nombre de Vesko volvió al registro. En lápiz. El lápiz de la Decana."
+    },
+    "speakers/npc.verdant_registrar/name": {
+      "en": "REGISTRAR OF VISITORS",
+      "es": "REGISTRADORA DE VISITANTES"
+    },
+    "speakers/npc.verdant_sealer_captain/lines/0": {
+      "en": "Clearance first. Then the Iris. Then, maybe, you.",
+      "es": "Primero la autorización. Después el Iris. Después, quizás, vos."
+    },
+    "speakers/npc.verdant_sealer_captain/lines/1": {
+      "en": "Stay behind the yellow line. The line is not a suggestion. The line is Protocol 7.",
+      "es": "Quedate detrás de la línea amarilla. La línea no es una sugerencia. La línea es el Protocolo 7."
+    },
+    "speakers/npc.verdant_sealer_captain/lines/2": {
+      "en": "It opens on the hour. It breathes. It does not open for you.",
+      "es": "Se abre a cada hora. Respira. No se abre para vos."
+    },
+    "speakers/npc.verdant_sealer_captain/lines/3": {
+      "en": "The bailers want a share of the water. Everyone wants a share of the water. Nobody wants a share of the Bloom.",
+      "es": "Los bailers quieren una parte del agua. Todos quieren una parte del agua. Nadie quiere una parte del Bloom."
+    },
+    "speakers/npc.verdant_sealer_captain/lines/4": {
+      "en": "My mask stays on. Yours should too.",
+      "es": "Mi máscara se queda puesta. La tuya también debería."
+    },
+    "speakers/npc.verdant_sealer_captain/name": {
+      "en": "SEALER CAPTAIN  ·  THE IRIS",
+      "es": "CAPITANA DE LOS SELLADORES  ·  EL IRIS"
+    },
+    "speakers/npc.verdant_sealer_post/lines/0": {
+      "en": "Move along, visitor. The root bridge is closed by order of Containment.",
+      "es": "Circulá, visitante. El puente de raíces está cerrado por orden de Contención."
+    },
+    "speakers/npc.verdant_sealer_post/lines/1": {
+      "en": "The Great Dome sits in Hearing. Visitors wait.",
+      "es": "La Gran Cúpula está en Audiencia. Los visitantes esperan."
+    },
+    "speakers/npc.verdant_sealer_post/lines/2": {
+      "en": "Mask on in the Sealed Wing. Here it's optional. I keep mine on.",
+      "es": "En el Ala Sellada, con máscara. Acá es opcional. Yo me la dejo puesta."
+    },
+    "speakers/npc.verdant_sealer_post/lines/3": {
+      "en": "Observe. Record. Contain. I'm on the third one.",
+      "es": "Observar. Registrar. Contener. Yo estoy en la tercera."
+    },
+    "speakers/npc.verdant_sealer_post/name": {
+      "en": "SEALER  ·  TERRACE POST",
+      "es": "SELLADOR  ·  PUESTO DE LA TERRAZA"
+    },
+    "speakers/npc.verdant_specimen_buyer/lines/0": {
+      "en": "Pearls, ribbons, stones that sing. The Faculty buys what the deep grows, and pays better than an old alchemist.",
+      "es": "Perlas, cintas, piedras que cantan. La Facultad compra lo que crece en lo hondo, y paga mejor que un alquimista viejo."
+    },
+    "speakers/npc.verdant_specimen_buyer/lines/1": {
+      "en": "Every specimen gets a label, a number and a shelf. Some of them get a Hearing.",
+      "es": "Cada espécimen recibe una etiqueta, un número y un estante. Algunos reciben una Audiencia."
+    },
+    "speakers/npc.verdant_specimen_buyer/lines/2": {
+      "en": "Don't wash them. The dirt is data.",
+      "es": "No los laves. La tierra es información."
+    },
+    "speakers/npc.verdant_specimen_buyer/lines/3": {
+      "en": "Lattice fragments go straight to the Vault. Don't ask me what Chair Ferro does with them.",
+      "es": "Los fragmentos de celosía van directo a la Bóveda. No me preguntes qué hace con ellos la titular Ferro."
+    },
+    "speakers/npc.verdant_specimen_buyer/name": {
+      "en": "SPECIMEN EXCHANGE",
+      "es": "BOLSA DE ESPECÍMENES"
+    },
+    "speakers/npc.verdant_thornwarden/lines/0": {
+      "en": "Come back after dark. The eye-plants sleep. So do the cameras.",
+      "es": "Volvé cuando oscurezca. Las plantas-ojo duermen. Las cámaras también."
+    },
+    "speakers/npc.verdant_thornwarden/lines/1": {
+      "en": "We keep the Rootfall. The Sealers keep the door. Nobody keeps the Sealers.",
+      "es": "Nosotros cuidamos la Caída de Raíces. Los Selladores cuidan la puerta. A los Selladores no los cuida nadie."
+    },
+    "speakers/npc.verdant_thornwarden/lines/2": {
+      "en": "Don't step on the pale roots. They were a garden once, and they remember.",
+      "es": "No pises las raíces pálidas. Alguna vez fueron un jardín, y se acuerdan."
+    },
+    "speakers/npc.verdant_thornwarden/lines/3": {
+      "en": "Three springs, three gauges, one answer nobody upstairs wants to read.",
+      "es": "Tres manantiales, tres medidores, una respuesta que nadie arriba quiere leer."
+    },
+    "speakers/npc.verdant_thornwarden/name": {
+      "en": "THORNWARDEN  ·  SEED STATION",
+      "es": "GUARDAESPINAS  ·  ESTACIÓN DE SEMILLAS"
+    },
+    "speakers/npc.verdant_vault_clerk/lines/0": {
+      "en": "The seed vow: a tissue sample in the Vault. If you fall, the cutting regrows. Twice, then it's spent.",
+      "es": "El voto de semilla: una muestra de tejido en la Bóveda. Si caés, el esqueje vuelve a crecer. Dos veces, después se gasta."
+    },
+    "speakers/npc.verdant_vault_clerk/lines/1": {
+      "en": "Cleared visitors only. CLEAN WATER first, then we talk about your cells.",
+      "es": "Solo visitantes habilitados. Primero AGUA LIMPIA, después hablamos de tus células."
+    },
+    "speakers/npc.verdant_vault_clerk/lines/2": {
+      "en": "Chair Ferro holds the keys. I hold the forms.",
+      "es": "La titular Ferro tiene las llaves. Yo tengo los formularios."
+    },
+    "speakers/npc.verdant_vault_clerk/lines/3": {
+      "en": "It counts as one of your three covers. The Faculty does not do miracles, only records.",
+      "es": "Cuenta como una de tus tres coberturas. La Facultad no hace milagros, solo registros."
+    },
+    "speakers/npc.verdant_vault_clerk/lines/4": {
+      "en": "Nothing leaves the Vault. Except you, sometimes, on a good day.",
+      "es": "Nada sale de la Bóveda. Salvo vos, a veces, en un buen día."
+    },
+    "speakers/npc.verdant_vault_clerk/name": {
+      "en": "DEPOSIT WINDOW  ·  THE SEED VAULT",
+      "es": "VENTANILLA DE DEPÓSITO  ·  LA BÓVEDA DE SEMILLAS"
+    }
+  }
+}

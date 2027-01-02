@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/visual_pass_robot_hideout_f3.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "assembly · servo frames",
+      "es": "montaje · armazones servo"
+    },
+    "signs/0/text": {
+      "en": "LINE 1 · LINE 2",
+      "es": "LÍNEA 1 · LÍNEA 2"
+    }
+  }
+}

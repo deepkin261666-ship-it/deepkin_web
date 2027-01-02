@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/links_dustline_warrens.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "Dustline · Gate Road",
+      "es": "Dustline · Calle de la Puerta"
+    },
+    "signs/0/text": {
+      "en": "STAIRS UP",
+      "es": "ESCALERA ARRIBA"
+    }
+  }
+}

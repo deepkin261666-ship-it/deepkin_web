@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_deep_marksman.json",
+  "strings": {
+    "description": {
+      "en": "A gun-metal long rifle built for the deep galleries: one heavy round, a long wait, and whatever stood at the far end is down. Tier IV (Deep): level 22, Precision 35.",
+      "es": "Un rifle largo color pavón hecho para las galerías profundas: una bala pesada, una espera larga, y lo que estaba al fondo cae. Tier IV (Profundo): nivel 22, Precisión 35."
+    },
+    "display_name": {
+      "en": "Deep Marksman",
+      "es": "Tirador de las Profundidades"
+    }
+  }
+}

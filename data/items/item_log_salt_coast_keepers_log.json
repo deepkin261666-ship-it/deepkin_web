@@ -1,0 +1,15 @@
+{
+  "id": "item.log.salt_coast_keepers_log",
+  "display_name": "The Keeper's Last Log",
+  "description": "Loose pages from the Bitter Sea lighthouse's logbook, kicked under the keeper's bunk. Provisional lore.",
+  "visual_id": "visual.log.tablet",
+  "category": "log",
+  "log": {
+    "title": "THE BITTER SEA LIGHT · KEEPER'S LOG",
+    "text": "Day 1. No ships. Lamp lit at dusk, out at dawn. Wind west.\n\nDay 40. No ships for eleven years now. Lit the lamp anyway. The water is a long walk from the door these days.\n\nDay 112. VDI men came with a mast and a hut and a box that counts the sea. They said the light is a waste of oil. I said that is what lights are.\n\nDay 230. The mole is dry to the third bollard. Gulls nest in the hulls.\n\nDay 301. Oil for nine nights. Asked the wreckers for more. Maren sent two cans and a joke.\n\nDay 309. Men on the headland at night with rifles. Not wreckers. They want the tower for a lookout.\n\nDay 310. Lamp out. Leaving the log here. If you read this, the bulb is a Dustline make. The oil is not the hard part."
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.3
+}

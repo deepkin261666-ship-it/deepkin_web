@@ -1,0 +1,15 @@
+{
+  "id": "item.log.verdant_protocol_seven",
+  "display_name": "Protocol 7",
+  "description": "An enamel protocol plate's full text, in its Document Case at the Notice Court of the Canopy Terraces. Provisional lore.",
+  "visual_id": "visual.log.tablet",
+  "category": "log",
+  "log": {
+    "title": "PROTOCOL 7 · THRESHOLDS",
+    "text": "No culture crosses a threshold unlabelled.\n\n1. Every living sample carries its label: species, source, date, bearer.\n2. An unlabelled sample is treated as the Lab 9 strain until proven otherwise.\n3. Sealers may stop any bearer at any door.\n4. The Faculty thanks you for your patience.\n\nAdopted after the Lab 9 breach, on the motion of the Chair of Containment. Carried five to one. The sixth chair was already empty.\n\nObserve. Record. Contain."
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.1
+}

@@ -163,8 +163,14 @@ def step_zones(step, K):
             zs.append(zone_of(p["zone"]))
     elif gt == "enter_zone" and goal.get("target"):
         zs.append(zone_of(goal["target"]))
-    elif gt == "drill" and goal.get("zone"):
+    elif gt in ("drill", "reach") and goal.get("zone"):
         zs.append(zone_of(goal["zone"]))
+    elif gt == "any_of":
+        for o in goal.get("options", []):
+            zs += step_zones({"goal": o.get("goal", {})}, K)
+    hz = (step.get("highlight") or {}).get("zone")
+    if not zs and hz:
+        zs.append(zone_of(hz))
     hl = (step.get("highlight") or {}).get("npc")
     if not zs and hl in K.PEOPLE and K.PEOPLE[hl].get("zone"):
         zs.append(zone_of(K.PEOPLE[hl]["zone"]))

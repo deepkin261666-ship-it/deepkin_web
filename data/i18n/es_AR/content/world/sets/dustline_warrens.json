@@ -1,0 +1,113 @@
+{
+  "source": "data/world/sets/dustline_warrens.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "platform 1 · Dustline Central",
+      "es": "andén 1 · Dustline Central"
+    },
+    "signs/0/text": {
+      "en": "OLD CONCOURSE",
+      "es": "HALL VIEJO"
+    },
+    "signs/1/text": {
+      "en": "PLATFORM 1",
+      "es": "ANDÉN 1"
+    },
+    "signs/10/sub": {
+      "en": "Fungal Depths · Relay Nine · SEALED",
+      "es": "Profundidades Fúngicas · Relay Nine · SELLADO"
+    },
+    "signs/10/text": {
+      "en": "NORTH LINE",
+      "es": "LÍNEA NORTE"
+    },
+    "signs/11/sub": {
+      "en": "vermin below · hunting T2 · keep the gate shut",
+      "es": "alimañas abajo · caza T2 · mantené el portón cerrado"
+    },
+    "signs/12/sub": {
+      "en": "service hatch · SEALED",
+      "es": "escotilla de servicio · SELLADA"
+    },
+    "signs/12/text": {
+      "en": "UNDERGRID",
+      "es": "UNDERGRID"
+    },
+    "signs/13/sub": {
+      "en": "market · rooms · the Drain >",
+      "es": "mercado · piezas · el Desagüe >"
+    },
+    "signs/13/text": {
+      "en": "LOWER WARRENS",
+      "es": "MADRIGUERAS BAJAS"
+    },
+    "signs/14/sub": {
+      "en": "a blessing · coin in the bowl",
+      "es": "una bendición · moneda en el cuenco"
+    },
+    "signs/14/text": {
+      "en": "ASH SAINT",
+      "es": "SANTA DE LA CENIZA"
+    },
+    "signs/2/text": {
+      "en": "PLATFORM 1",
+      "es": "ANDÉN 1"
+    },
+    "signs/3/sub": {
+      "en": "north line · west line · cancelled",
+      "es": "línea norte · línea oeste · cancelado"
+    },
+    "signs/3/text": {
+      "en": "DEPARTURES",
+      "es": "SALIDAS"
+    },
+    "signs/4/sub": {
+      "en": "by the night · full",
+      "es": "por noche · completo"
+    },
+    "signs/4/text": {
+      "en": "ROOMS",
+      "es": "PIEZAS"
+    },
+    "signs/5/sub": {
+      "en": "buys what the Exchange won't",
+      "es": "compra lo que la Bolsa no"
+    },
+    "signs/5/text": {
+      "en": "THE FENCE",
+      "es": "EL REDUCIDOR"
+    },
+    "signs/6/sub": {
+      "en": "hot pies · cheap broth",
+      "es": "empanadas calientes · caldo barato"
+    },
+    "signs/6/text": {
+      "en": "BROTH",
+      "es": "CALDO"
+    },
+    "signs/7/sub": {
+      "en": "patched up · no questions",
+      "es": "te emparchamos · sin preguntas"
+    },
+    "signs/7/text": {
+      "en": "MEDIC",
+      "es": "MÉDICO"
+    },
+    "signs/8/sub": {
+      "en": "ears for hire",
+      "es": "orejas de alquiler"
+    },
+    "signs/8/text": {
+      "en": "RUMOURS",
+      "es": "RUMORES"
+    },
+    "signs/9/sub": {
+      "en": "handcar · Westgate Junction",
+      "es": "zorra · Westgate Junction"
+    },
+    "signs/9/text": {
+      "en": "WEST LINE",
+      "es": "LÍNEA OESTE"
+    }
+  }
+}

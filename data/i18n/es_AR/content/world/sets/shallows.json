@@ -1,0 +1,17 @@
+{
+  "source": "data/world/sets/shallows.json",
+  "strings": {
+    "signs/0/text": {
+      "en": "TO THE THRESHOLD",
+      "es": "AL UMBRAL"
+    },
+    "signs/1/text": {
+      "en": "TO THE DEEP SURVEY",
+      "es": "A LA PROSPECCIÓN PROFUNDA"
+    },
+    "signs/2/text": {
+      "en": "TO THE DEEP SURVEY",
+      "es": "A LA PROSPECCIÓN PROFUNDA"
+    }
+  }
+}

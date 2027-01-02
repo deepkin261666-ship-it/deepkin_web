@@ -1,0 +1,15 @@
+{
+  "id": "item.log.verdant_spillway_accord",
+  "display_name": "The Spillway Accord (torn copy)",
+  "description": "A sealed copy of the agreement between Verdant Reach and Relay Nine, torn across and left on the causeway plinth. Provisional lore.",
+  "visual_id": "visual.log.tablet",
+  "category": "log",
+  "log": {
+    "title": "THE SPILLWAY ACCORD · COPY 3 OF 3",
+    "text": "Between the Faculty of Verdant Reach and the Network of Relay Nine.\n\n1. Verdant lets clean water down the spillway to the lower basin, at the rate the gauges ask.\n2. Relay runs the sluice telemetry and keeps the lines live.\n3. The lower basin is held in common: the Faculty's Lower Plots, open to the bailers.\n4. Neither party sells the water.\n\nSigned for the Faculty: Y. Marrow, of the Reservoir algae.\nSigned for the Network: (the signature is torn away)\n\nWritten across it in red: BROKEN. PUMP WORKS 7 DREW THE BASIN DRY ON RELAY'S NUMBERS. THE IRIS IS SHUT. - Containment."
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.1
+}

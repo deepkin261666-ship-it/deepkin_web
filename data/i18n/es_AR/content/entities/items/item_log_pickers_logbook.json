@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_pickers_logbook.json",
+  "strings": {
+    "description": {
+      "en": "A glowcap pickers' tally book from the camp under the Sump sinkhole: weights, prices and, toward the end, fewer names each day. Provisional lore.",
+      "es": "El libro de cuentas de unos recolectores de hongos luminosos, del campamento bajo la dolina del Sumidero: pesos, precios y, hacia el final, cada día menos nombres. Lore provisional."
+    },
+    "display_name": {
+      "en": "The Pickers' Logbook",
+      "es": "El Libro de los Recolectores"
+    },
+    "log/text": {
+      "en": "WEEK 1\nCaps in: 31 kg. Dustline pays 4 a kilo for the bright ones. Rook says the Heart has the biggest. Nobody goes near the Heart.\n\nWEEK 3\nCaps in: 58 kg. Found a shaft behind the Heart, full of roots. Warm air coming up. Smells like bread gone bad.\n\nWEEK 4\nThe big one in the Heart stood up when Ama got close. Stood UP. We lost the cart. Nobody goes near the Heart.\n\nWEEK 6\nRook and Tesh went down the shaft. Roots are thinner on the far side, they said, and the caps down there glow violet. Violet sells for ten.\n\nWEEK 7\nRook and Tesh not back.\n\nWEEK 8\nAma went to look. Took the good lamp.\n\n(the last page, a different hand)\nThe roots closed again overnight. Like a hand. Whoever reads this: the shaft only opens for something that killed the big one. Don't.",
+      "es": "SEMANA 1\nSombreros: 31 kg. Dustline paga 4 el kilo por los brillantes. Rook dice que el Corazón tiene los más grandes. Nadie se acerca al Corazón.\n\nSEMANA 3\nSombreros: 58 kg. Encontramos un pozo detrás del Corazón, lleno de raíces. Sube aire tibio. Huele a pan pasado.\n\nSEMANA 4\nEl grande del Corazón se paró cuando Ama se acercó. Se PARÓ. Perdimos el carro. Nadie se acerca al Corazón.\n\nSEMANA 6\nRook y Tesh bajaron por el pozo. Del otro lado las raíces son más finas, dijeron, y los sombreros de ahí abajo brillan violeta. El violeta se vende a diez.\n\nSEMANA 7\nRook y Tesh no volvieron.\n\nSEMANA 8\nAma fue a buscarlos. Se llevó el farol bueno.\n\n(la última página, otra letra)\nLas raíces se volvieron a cerrar a la noche. Como una mano. Quien lea esto: el pozo solo se abre para algo que mató al grande. No bajes."
+    },
+    "log/title": {
+      "en": "GLOWCAP CREW · TALLY BOOK",
+      "es": "CUADRILLA DE HONGOS LUMINOSOS · LIBRO DE CUENTAS"
+    }
+  }
+}

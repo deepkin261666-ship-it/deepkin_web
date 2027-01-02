@@ -1,0 +1,101 @@
+{
+  "source": "data/world/sets/verdant_spillway_locks.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "the Iris · the Sump",
+      "es": "el Iris · el Sumidero"
+    },
+    "signs/0/text": {
+      "en": "THE PASS HATCH",
+      "es": "LA ESCOTILLA DE PASO"
+    },
+    "signs/1/sub": {
+      "en": "walk through · breathe out · do not stop",
+      "es": "cruzá · largá el aire · no te detengas"
+    },
+    "signs/1/text": {
+      "en": "DECON CASCADE",
+      "es": "CASCADA DE DESCONTAMINACIÓN"
+    },
+    "signs/10/sub": {
+      "en": "LOCKS · F1 CANOPY TERRACES · F2 GROW LABS · F3 SEALED WING",
+      "es": "ESCLUSAS · P1 TERRAZAS DEL DOSEL · P2 LABORATORIOS DE CULTIVO · P3 ALA SELLADA"
+    },
+    "signs/10/text": {
+      "en": "THE ROOT LIFT",
+      "es": "EL ASCENSOR DE RAÍCES"
+    },
+    "signs/11/sub": {
+      "en": "by order of the Chair of Containment",
+      "es": "por orden de la cátedra de Contención"
+    },
+    "signs/11/text": {
+      "en": "F2 · F3 CLOSED",
+      "es": "P2 · P3 CERRADOS"
+    },
+    "signs/2/sub": {
+      "en": "the Faculty",
+      "es": "la Facultad"
+    },
+    "signs/2/text": {
+      "en": "PROTOCOL 1 · OBSERVE",
+      "es": "PROTOCOLO 1 · OBSERVAR"
+    },
+    "signs/3/sub": {
+      "en": "the Faculty",
+      "es": "la Facultad"
+    },
+    "signs/3/text": {
+      "en": "PROTOCOL 7 · NO CULTURE UNLABELLED",
+      "es": "PROTOCOLO 7 · NINGÚN CULTIVO SIN ETIQUETA"
+    },
+    "signs/4/sub": {
+      "en": "the Faculty",
+      "es": "la Facultad"
+    },
+    "signs/4/text": {
+      "en": "PROTOCOL 12 · BREATHE NORMALLY",
+      "es": "PROTOCOLO 12 · RESPIRÁ NORMAL"
+    },
+    "signs/5/sub": {
+      "en": "Registry of Entry · Verdant Reach",
+      "es": "Registro de Entrada · Verdant Reach"
+    },
+    "signs/5/text": {
+      "en": "THE QUARANTINE HALL",
+      "es": "LA SALA DE CUARENTENA"
+    },
+    "signs/6/sub": {
+      "en": "stand on the plate · breathe normally",
+      "es": "parate en la placa · respirá normal"
+    },
+    "signs/6/text": {
+      "en": "SCANNER",
+      "es": "ESCÁNER"
+    },
+    "signs/7/sub": {
+      "en": "knowledge is kept · every living thing is recorded · nothing is released untested",
+      "es": "el conocimiento se guarda · todo ser vivo se registra · nada se libera sin probarse"
+    },
+    "signs/7/text": {
+      "en": "THE SEED CHARTER",
+      "es": "LA CARTA DE SEMILLAS"
+    },
+    "signs/8/sub": {
+      "en": "outsiders trade here · clearance C0",
+      "es": "los de afuera comercian acá · autorización C0"
+    },
+    "signs/8/text": {
+      "en": "QUARANTINE DOCK",
+      "es": "MUELLE DE CUARENTENA"
+    },
+    "signs/9/sub": {
+      "en": "below: the reservoir vault · the Canopy Terraces · the Great Dome",
+      "es": "abajo: la bóveda del embalse · las Terrazas del Dosel · la Gran Cúpula"
+    },
+    "signs/9/text": {
+      "en": "THE FLOODED GALLERIES",
+      "es": "LAS GALERÍAS INUNDADAS"
+    }
+  }
+}

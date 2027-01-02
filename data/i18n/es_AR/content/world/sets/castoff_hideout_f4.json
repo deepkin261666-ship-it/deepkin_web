@@ -1,0 +1,17 @@
+{
+  "source": "data/world/sets/castoff_hideout_f4.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "floor 3 · the barracks",
+      "es": "piso 3 · las barracas"
+    },
+    "signs/0/text": {
+      "en": "STAIRS UP",
+      "es": "ESCALERA ARRIBA"
+    },
+    "signs/1/sub": {
+      "en": "up · the surface",
+      "es": "arriba · la superficie"
+    }
+  }
+}

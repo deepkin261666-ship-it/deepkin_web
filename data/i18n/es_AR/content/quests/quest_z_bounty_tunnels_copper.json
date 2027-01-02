@@ -1,0 +1,33 @@
+{
+  "source": "data/quests/quest_z_bounty_tunnels_copper.json",
+  "strings": {
+    "offer/accept": {
+      "en": "I'll take the copper paper.",
+      "es": "Agarro el trabajo del cobre."
+    },
+    "offer/text": {
+      "en": "The forge pays for Catenary Copper and the copper comes out of the Old Tunnels, under the West Line. The Lineworks don't like sharing it: Linesmen walk the tubes, Rail Rats nest in the Cutting. Thin them out, ten of either, and the forge's kitty pays you a small drive. Anyone with you when one drops counts it. The kitty fills again every day.",
+      "es": "La forja paga el Cobre de catenaria y el cobre sale de los Túneles Viejos, debajo de la Línea Oeste. A los Lineworks no les gusta compartirlo: los Guardalíneas recorren los tubos, las Ratas de vía anidan en el Cutting. Ralealos, diez de cualquiera, y la caja de la forja te paga un drive chico. Cualquiera que esté con vos cuando cae uno lo cuenta. La caja se vuelve a llenar todos los días."
+    },
+    "steps/cull/lines": {
+      "en": "The Old Tunnels: down to the Shallows, the West Line tube, level fifteen or better. Linesmen on their beat in the tubes, Rail Rats in the Flooded Cutting. Ten. Party up if you like.",
+      "es": "Los Túneles Viejos: bajá a los Bajíos, el túnel de la Línea Oeste, nivel quince o más. Guardalíneas haciendo la ronda en los tubos, Ratas de vía en la Trinchera Inundada. Diez. Armá grupo si querés."
+    },
+    "steps/cull/objective": {
+      "en": "Kill Linesmen or Rail Rats in the Old Tunnels",
+      "es": "Matá Guardalíneas o Ratas de vía en los Túneles Viejos"
+    },
+    "steps/redeem/lines": {
+      "en": "Copper's flowing again. Small drive: BANK app, INSERT DRIVE. Come back tomorrow.",
+      "es": "El cobre vuelve a correr. Drive chico: app BANK, INSERT DRIVE. Volvé mañana."
+    },
+    "steps/redeem/objective": {
+      "en": "Collect the forge's kitty from Lister at the contract board",
+      "es": "Cobrale la caja de la forja a Lister en el tablero de contratos"
+    },
+    "title": {
+      "en": "COPPER THIEVES",
+      "es": "LADRONES DE COBRE"
+    }
+  }
+}

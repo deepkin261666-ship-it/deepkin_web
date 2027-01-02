@@ -1,0 +1,89 @@
+{
+  "source": "data/world/sets/c3_site.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "north road · Shaft 3 · the Outpost",
+      "es": "camino norte · el Pozo 3 · el Puesto"
+    },
+    "signs/1/sub": {
+      "en": "G · -1 bore station · -2 bore foot",
+      "es": "G · -1 estación del pozo · -2 pie del pozo"
+    },
+    "signs/10/sub": {
+      "en": "the old rock glows · VDI did not dig here",
+      "es": "la roca vieja brilla · VDI no cavó acá"
+    },
+    "signs/10/text": {
+      "en": "THE SEEP",
+      "es": "LA FILTRACIÓN"
+    },
+    "signs/11/sub": {
+      "en": "west · SITE BOUNDARY",
+      "es": "oeste · LÍMITE DEL SITIO"
+    },
+    "signs/11/text": {
+      "en": "ANCIENT RUINS",
+      "es": "RUINAS ANTIGUAS"
+    },
+    "signs/12/sub": {
+      "en": "SITE BOUNDARY · SEALED BY VDI",
+      "es": "LÍMITE DEL SITIO · SELLADO POR VDI"
+    },
+    "signs/12/text": {
+      "en": "NO ACCESS",
+      "es": "PROHIBIDO EL ACCESO"
+    },
+    "signs/2/sub": {
+      "en": "VDI · contract site 3",
+      "es": "VDI · sitio contratado 3"
+    },
+    "signs/3/sub": {
+      "en": "VANTAGE DEEP INDUSTRIES · CONTRACT SITE 3\nWE GO WHERE THE WORLD ENDS",
+      "es": "VANTAGE DEEP INDUSTRIES · SITIO CONTRATADO 3\nVAMOS ADONDE TERMINA EL MUNDO"
+    },
+    "signs/4/sub": {
+      "en": "castoff salvage · strangers shot",
+      "es": "chatarreo castoff · a los extraños se les tira"
+    },
+    "signs/4/text": {
+      "en": "RIM CAMP",
+      "es": "CAMPAMENTO DEL BORDE"
+    },
+    "signs/5/sub": {
+      "en": "down to the upper benches · bench 3 · machines have way",
+      "es": "baja a las bancadas superiores · bancada 3 · las máquinas tienen paso"
+    },
+    "signs/5/text": {
+      "en": "HAUL ROAD · SPIRAL 1",
+      "es": "CAMINO DE ACARREO · ESPIRAL 1"
+    },
+    "signs/6/sub": {
+      "en": "pit feeders 1-4 · THROW = the pit goes dark",
+      "es": "alimentadores del tajo 1-4 · BAJARLO = el tajo queda a oscuras"
+    },
+    "signs/6/text": {
+      "en": "BREAKER 3",
+      "es": "DISYUNTOR 3"
+    },
+    "signs/7/sub": {
+      "en": "VDI grid · 11 kV · still live",
+      "es": "red VDI · 11 kV · todavía con tensión"
+    },
+    "signs/7/text": {
+      "en": "SUBSTATION C3-R",
+      "es": "SUBESTACIÓN C3-R"
+    },
+    "signs/8/sub": {
+      "en": "haul road · 2 km · trucks have way",
+      "es": "camino de acarreo · 2 km · los camiones tienen paso"
+    },
+    "signs/9/sub": {
+      "en": "mind the edge · things climb out",
+      "es": "cuidado con el borde · hay cosas que trepan"
+    },
+    "signs/9/text": {
+      "en": "SOUTH LOOKOUT",
+      "es": "MIRADOR SUR"
+    }
+  }
+}

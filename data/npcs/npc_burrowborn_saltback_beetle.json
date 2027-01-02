@@ -123,6 +123,7 @@
     }
   ],
   "visual": {
+    "feel": {"overlap": [{"bone": "Head_03", "yaw": 8, "pitch": 5, "hz": 3.2, "damping": 0.4}], "tilt": {"length": 1.0, "width": 0.7}},
     "model": "res://assets/game/mobs/burrowborn/saltback_beetle.glb",
     "rig": "animated",
     "size": 1.5,

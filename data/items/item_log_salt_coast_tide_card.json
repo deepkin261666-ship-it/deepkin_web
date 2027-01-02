@@ -1,0 +1,15 @@
+{
+  "id": "item.log.salt_coast_tide_card",
+  "display_name": "VDI Tide Gauge Card TG-2",
+  "description": "A Vantage Deep Industries gauge card in a waxed sleeve, left in the recorder hut at tide gauge TG-2 on the Salt Coast. Provisional lore.",
+  "visual_id": "visual.log.tablet",
+  "category": "log",
+  "log": {
+    "title": "VDI · TIDE GAUGE TG-2 · THE BITTER SEA",
+    "text": "VANTAGE DEEP INDUSTRIES · HYDROGRAPHIC SURVEY · BITTER SEA SHEET\nGAUGE TG-2 · DATUM: THE SEA WALL, 1961\n\nMean water level below datum:\n1961  0.0 m\n1975  -4.1 m\n1990  -10.6 m\n2005  -16.9 m\nLast reading  -21.4 m\n\nLoss runs at about 1.8 m a year and is not slowing. Inflow from the north rivers is nil; the Salt Pit draws the rest down through the old workings.\n\nThe seabed under the shelf is the same salt and ore body as the Pit, unbroken. When the water is gone, we dig.\n\nRecommendation: keep the gauge running. Do not repair the lighthouse. No ships need it."
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.3
+}

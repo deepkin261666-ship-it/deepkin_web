@@ -39,7 +39,7 @@
     },
     "stations/radio.dustline_tannoy/lines/2": {
       "en": "Coins in your pocket are a gift to whoever finds you. The Exchange holds banked Metal.",
-      "es": "Las monedas en el bolsillo son un regalo para el que te encuentre. El Exchange guarda el Metal en el banco."
+      "es": "Las monedas en el bolsillo son un regalo para el que te encuentre. La Bolsa guarda el Metal en el banco."
     },
     "stations/radio.dustline_tannoy/lines/3": {
       "en": "Lost cargo is found cargo after one hour. City rule.",
@@ -51,11 +51,11 @@
     },
     "stations/radio.outpost_pa/lines/0": {
       "en": "SHAFT 3 PA, on the loop. Lift cycling. Keep clear of the gate.",
-      "es": "ALTOPARLANTE DEL SHAFT 3, en loop. Elevador en ciclo. Alejarse del portón."
+      "es": "ALTOPARLANTE DEL POZO 3, en loop. Elevador en ciclo. Alejarse del portón."
     },
     "stations/radio.outpost_pa/lines/1": {
       "en": "Drillers: log your metres before you log off. The Exchange counts, so should you.",
-      "es": "Perforadores: anoten sus metros antes de desconectarse. El Exchange cuenta, ustedes también deberían."
+      "es": "Perforadores: anoten sus metros antes de desconectarse. La Bolsa cuenta, ustedes también deberían."
     },
     "stations/radio.outpost_pa/lines/2": {
       "en": "The lift goes down for free. Coming back up is your problem.",
@@ -67,7 +67,7 @@
     },
     "stations/radio.outpost_pa/name": {
       "en": "OUTPOST PA",
-      "es": "ALTOPARLANTE DEL OUTPOST"
+      "es": "ALTOPARLANTE DEL PUESTO"
     },
     "stations/radio.relay_test_tone/lines/0": {
       "en": "RL9-ENVOY TEST. One kilohertz, two beeps, repeat.",
@@ -91,7 +91,7 @@
     },
     "stations/radio.rust_fm/lines/1": {
       "en": "Shout-out to the Exchange guards. We counted you. All of you.",
-      "es": "Saludos a los guardias del Exchange. Los contamos. A todos."
+      "es": "Saludos a los guardias de la Bolsa. Los contamos. A todos."
     },
     "stations/radio.rust_fm/lines/2": {
       "en": "Bounty board says there's a price on the Warlord. Warlord says the board is firewood.",

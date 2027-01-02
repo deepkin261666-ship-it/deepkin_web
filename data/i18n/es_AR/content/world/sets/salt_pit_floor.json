@@ -1,0 +1,29 @@
+{
+  "source": "data/world/sets/salt_pit_floor.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "OPEN · the old workings · stairs down",
+      "es": "ABIERTO · las Galerías Viejas · escalera abajo"
+    },
+    "signs/0/text": {
+      "en": "ADIT 1",
+      "es": "ADIT 1"
+    },
+    "signs/1/sub": {
+      "en": "^ up to the terraces",
+      "es": "^ sube a las terrazas"
+    },
+    "signs/1/text": {
+      "en": "HAUL ROAD",
+      "es": "CAMINO DE ACARREO"
+    },
+    "signs/2/sub": {
+      "en": "ore · salt · 2 carts left",
+      "es": "mineral · sal · quedan 2 vagonetas"
+    },
+    "signs/2/text": {
+      "en": "LOADING POINT",
+      "es": "PUNTO DE CARGA"
+    }
+  }
+}

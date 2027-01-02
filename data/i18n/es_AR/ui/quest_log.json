@@ -10,6 +10,9 @@
     "No quest in progress. Talk to the people in the settlements (E).": "No hay misiones en curso. Hablá con la gente de los asentamientos (E).",
     "COMPLETED": "CUMPLIDAS",
     "Nothing finished yet.": "Todavía no terminaste nada.",
-    "STEP %s": "PASO %s"
+    "STEP %s": "PASO %s",
+    "◆  TRACKED": "◆  SIGUIENDO",
+    "◇  TRACK": "◇  SEGUIR",
+    "◎  SET GPS": "◎  MARCAR GPS"
   }
 }

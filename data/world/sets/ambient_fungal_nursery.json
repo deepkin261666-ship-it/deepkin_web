@@ -1,0 +1,67 @@
+{
+ "comment": "Ambient life overlay for the Rot Nursery (tools/author_ambient_life.py, docs/design/AMBIENT_LIFE.md). Generated: edit the tool, not this file.",
+ "ambient": [
+  {
+   "k": "spores",
+   "p": [
+    -8.5,
+    0.2,
+    8.5
+   ],
+   "n": 22,
+   "radius": 7.0,
+   "rise": 3.4,
+   "period": 15,
+   "c": "c8a8ff"
+  },
+  {
+   "k": "spores",
+   "p": [
+    15.6,
+    0.2,
+    26.9
+   ],
+   "n": 12,
+   "radius": 4.0,
+   "rise": 2.8,
+   "period": 13,
+   "c": "c8a8ff"
+  },
+  {
+   "k": "spores",
+   "p": [
+    33.9,
+    0.2,
+    -39.6
+   ],
+   "n": 18,
+   "radius": 6.0,
+   "rise": 3.8,
+   "period": 16,
+   "c": "c8a8ff"
+  },
+  {
+   "k": "bats",
+   "p": [
+    -10.81,
+    6.0,
+    57.79
+   ],
+   "n": 4,
+   "radius": 2.4,
+   "lap": 3.2
+  },
+  {
+   "k": "bats",
+   "p": [
+    39.01,
+    6.4,
+    -34.49
+   ],
+   "n": 4,
+   "radius": 4.2,
+   "lap": 4.4
+  }
+ ],
+ "boxes": []
+}

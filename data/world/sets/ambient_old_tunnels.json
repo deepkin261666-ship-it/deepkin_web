@@ -1,0 +1,85 @@
+{
+ "comment": "Ambient life overlay for the Old Tunnels (tools/author_ambient_life.py, docs/design/AMBIENT_LIFE.md). Generated: edit the tool, not this file.",
+ "ambient": [
+  {
+   "k": "bats",
+   "p": [
+    10.55,
+    5.2,
+    27.45
+   ],
+   "n": 6,
+   "radius": 2.6,
+   "lap": 3.2
+  },
+  {
+   "k": "bats",
+   "p": [
+    21.0,
+    5.0,
+    19.6
+   ],
+   "n": 4,
+   "radius": 2.2,
+   "lap": 3.0
+  },
+  {
+   "k": "rats",
+   "p": [
+    33.67,
+    0.0,
+    -29.57
+   ],
+   "to": [
+    35.27,
+    0.0,
+    -32.34
+   ],
+   "n": 2,
+   "cycle": 10
+  },
+  {
+   "k": "rats",
+   "p": [
+    42.22,
+    0.0,
+    -34.1
+   ],
+   "to": [
+    45.0,
+    0.0,
+    -32.5
+   ],
+   "cycle": 12
+  },
+  {
+   "k": "rats",
+   "p": [
+    25.24,
+    0.0,
+    -31.77
+   ],
+   "to": [
+    28.01,
+    0.0,
+    -30.17
+   ],
+   "cycle": 11
+  },
+  {
+   "k": "rats",
+   "p": [
+    -26.52,
+    0.0,
+    -16.53
+   ],
+   "to": [
+    -23.74,
+    0.0,
+    -18.13
+   ],
+   "cycle": 9
+  }
+ ],
+ "boxes": []
+}

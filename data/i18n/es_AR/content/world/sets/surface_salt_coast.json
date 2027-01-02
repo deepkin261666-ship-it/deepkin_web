@@ -1,0 +1,125 @@
+{
+  "source": "data/world/sets/surface_salt_coast.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "north road · the white flats",
+      "es": "camino norte · los llanos blancos"
+    },
+    "signs/1/sub": {
+      "en": "wreckers' camp west · hunting T2-T3",
+      "es": "campamento de los raqueros al oeste · caza T2-T3"
+    },
+    "signs/1/text": {
+      "en": "THE SALT COAST",
+      "es": "LA COSTA DE SAL"
+    },
+    "signs/10/sub": {
+      "en": "soft mud · grubs burrow here",
+      "es": "barro blando · acá cavan las larvas"
+    },
+    "signs/10/text": {
+      "en": "TIDE FLATS",
+      "es": "MARISMAS"
+    },
+    "signs/11/sub": {
+      "en": "datum 1961 · now -21.4 m",
+      "es": "cota 1961 · ahora -21.4 m"
+    },
+    "signs/11/text": {
+      "en": "VDI · TIDE GAUGE TG-2",
+      "es": "VDI · MAREÓGRAFO TG-2"
+    },
+    "signs/12/sub": {
+      "en": "closed · no boats",
+      "es": "cerrada · no hay barcos"
+    },
+    "signs/12/text": {
+      "en": "HARBOUR OFFICE",
+      "es": "CAPITANÍA"
+    },
+    "signs/13/sub": {
+      "en": "the mole · keep off the end",
+      "es": "la escollera · no ir hasta la punta"
+    },
+    "signs/13/text": {
+      "en": "OLD HARBOUR",
+      "es": "PUERTO VIEJO"
+    },
+    "signs/14/sub": {
+      "en": "keeper: none · castoffs: keep out",
+      "es": "farero: ninguno · castoffs: no pasar"
+    },
+    "signs/14/text": {
+      "en": "THE LIGHTHOUSE",
+      "es": "EL FARO"
+    },
+    "signs/15/sub": {
+      "en": "shoreline benchmark",
+      "es": "mojón de costa"
+    },
+    "signs/15/text": {
+      "en": "VDI SURVEY · SC-04",
+      "es": "RELEVAMIENTO VDI · SC-04"
+    },
+    "signs/2/sub": {
+      "en": "shoreline benchmark",
+      "es": "mojón de costa"
+    },
+    "signs/2/text": {
+      "en": "VDI SURVEY · SC-01",
+      "es": "RELEVAMIENTO VDI · SC-01"
+    },
+    "signs/3/sub": {
+      "en": "camp 90 m · lighthouse 150 m",
+      "es": "campamento 90 m · faro 150 m"
+    },
+    "signs/3/text": {
+      "en": "SHORE ROAD",
+      "es": "CAMINO DE LA COSTA"
+    },
+    "signs/4/sub": {
+      "en": "the water was here",
+      "es": "el agua llegaba hasta acá"
+    },
+    "signs/4/text": {
+      "en": "SEA WALL · 1961",
+      "es": "MALECÓN · 1961"
+    },
+    "signs/5/sub": {
+      "en": "salvage bought & sold · water · no fighting in camp",
+      "es": "se compra y se vende chatarra · agua · nada de peleas en el campamento"
+    },
+    "signs/5/text": {
+      "en": "WRECKERS' CAMP",
+      "es": "CAMPAMENTO DE LOS RAQUEROS"
+    },
+    "signs/6/text": {
+      "en": "MALPAS II",
+      "es": "MALPAS II"
+    },
+    "signs/7/sub": {
+      "en": "copper · cable · engines",
+      "es": "cobre · cable · motores"
+    },
+    "signs/7/text": {
+      "en": "TALLY",
+      "es": "CUENTAS"
+    },
+    "signs/8/sub": {
+      "en": "bitter sea salt co. · closed",
+      "es": "salinera del Mar Amargo · cerrada"
+    },
+    "signs/8/text": {
+      "en": "SALTWORKS",
+      "es": "SALINAS"
+    },
+    "signs/9/sub": {
+      "en": "the fleet that waited for the water",
+      "es": "la flota que esperó al agua"
+    },
+    "signs/9/text": {
+      "en": "SHIP GRAVEYARD",
+      "es": "CEMENTERIO DE BARCOS"
+    }
+  }
+}

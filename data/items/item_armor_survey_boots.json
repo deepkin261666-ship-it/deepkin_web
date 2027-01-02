@@ -1,0 +1,16 @@
+{
+  "id": "item.armor.survey_boots",
+  "display_name": "Survey Boots",
+  "equipment_slot": "boots",
+  "description": "The Survey set's boots: steel caps painted VDI white. Medium armour. Tier III (Company): level 15.",
+  "visual_id": "visual.armor.survey_hardsuit",
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_level": 15
+  },
+  "properties": {
+    "armor_defense": 3,
+    "resistance_bonus": 1
+  },
+  "weight": 1.8
+}

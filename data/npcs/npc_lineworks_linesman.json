@@ -107,11 +107,12 @@
     }
   ],
   "visual": {
+    "feel": {"overlap": [{"bone": "Head", "yaw": -8, "pitch": 4, "hz": 2.4, "damping": 0.45}]},
     "model": "res://assets/game/mobs/lineworks/linesman.glb",
     "rig": "animated",
     "size": 2.6,
     "fit": "height",
-    "yaw": 0,
+    "yaw": 180,
     "clips": {
       "idle": {
         "animation": "Idle"
@@ -120,7 +121,8 @@
         "animation": "Walking",
         "from": 0.0,
         "to": 4.8,
-        "speed": 1.5
+        "speed": 1.5,
+        "stride_m": 2.58
       },
       "rear": {
         "animation": "Running",

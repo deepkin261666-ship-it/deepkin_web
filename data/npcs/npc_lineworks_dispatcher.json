@@ -1,0 +1,264 @@
+{
+  "id": "npc.lineworks_dispatcher",
+  "display_name": "Dispatcher",
+  "max_health": 2600,
+  "movement_speed": 2.5,
+  "detection_range": 18.0,
+  "attack_range": 2.8,
+  "attack_damage": 24,
+  "attack_cooldown": 1.6,
+  "faction": "faction.lineworks",
+  "species": "Dispatcher",
+  "role": "boss",
+  "archetype": "brute",
+  "tier": "boss",
+  "hunt_tier": 3,
+  "threat": 40,
+  "xp": 2400,
+  "coins": [
+    180,
+    360
+  ],
+  "body_radius": 1.3,
+  "habitat": "The Old Tunnels: the Roundhouse, on the turntable",
+  "lore": "PROVISIONAL. DISPATCH's last working body: a transit-security walker that still guards the timetable. Every living thing in the depot is an obstruction on the line, and the line must be cleared before the 06:40 to Ironhaven.",
+  "verbs": [
+    "GUARD",
+    "SWEEP",
+    "STOMP",
+    "FULL SPEED",
+    "TRAIN CALL"
+  ],
+  "rules": [
+    "It stands parked on the turntable, lamps off, until you come close; waking takes it a moment, and nothing hurts it until its lamps come on.",
+    "Up close it sweeps a wide red arc, or stamps: a red ring fills round its feet. A stamp that hits nobody leaves it stuck for two seconds, taking extra damage.",
+    "At range it runs at full speed down a red lane: step off. A run that ends in a buffer stop or a wall leaves it stuck for two seconds and taking half again as much damage.",
+    "Below 70 % its panels fly off and it calls Lamp Eyes, and it calls a train: red circles light up along a line toward you, then burst. Step off the line.",
+    "Below 35 % it overheats: faster, quicker to strike again, it runs twice in a row and leaves live, sparking rail where it stands."
+  ],
+  "perception": {
+    "aggro_radius": 12.0,
+    "memory_seconds": 10.0,
+    "call_radius": 0.0
+  },
+  "movement": {
+    "preferred_range": [
+      0.0,
+      2.4
+    ],
+    "leash_radius": 24.0,
+    "lure": "territorial",
+    "retreat_health": 0.0,
+    "retreat_seconds": 0.0
+  },
+  "abilities": [
+    {
+      "id": "train_call",
+      "name": "Train Call",
+      "shape": "barrage",
+      "damage": 28,
+      "windup": 1.9,
+      "radius": 1.9,
+      "ring": [
+        4.0,
+        7.5,
+        11.0,
+        14.5
+      ],
+      "angles": [
+        0.0
+      ],
+      "cooldown": 11.0,
+      "min_range": 3.0,
+      "trigger_range": 16.0,
+      "recovery": 0.8,
+      "below_health": 0.7
+    },
+    {
+      "id": "full_speed",
+      "name": "Full Speed",
+      "shape": "charge",
+      "damage": 30,
+      "windup": 1.0,
+      "range": 12.0,
+      "width": 2.4,
+      "cooldown": 9.0,
+      "min_range": 4.5,
+      "trigger_range": 12.0,
+      "los": true,
+      "recovery": 1.0,
+      "stagger": {
+        "seconds": 2.2,
+        "damage_scale": 1.5
+      },
+      "chain_below_health": 0.35,
+      "chain_gap": 0.45
+    },
+    {
+      "id": "signal_stomp",
+      "name": "Signal Stomp",
+      "damage": 30,
+      "windup": 1.1,
+      "radius": 4.2,
+      "reach": 0.0,
+      "cooldown": 9.0,
+      "trigger_range": 3.6,
+      "target": "position",
+      "recovery": 0.6
+    },
+    {
+      "id": "points_sweep",
+      "name": "Points Sweep",
+      "shape": "cone",
+      "damage": 24,
+      "windup": 0.7,
+      "radius": 4.0,
+      "half_angle": 75.0,
+      "cooldown": 5.5,
+      "trigger_range": 3.4,
+      "recovery": 0.5
+    }
+  ],
+  "visual": {
+    "model": "res://assets/game/mobs/lineworks/dispatcher.glb",
+    "size": 4.4,
+    "fit": "height",
+    "gait": "stomp",
+    "mouth": [
+      0.0,
+      3.9,
+      -0.6
+    ],
+    "yaw": 180,
+    "tint": "ffffff",
+    "metallic": 0.45,
+    "roughness": 0.5,
+    "gait_legs": {
+      "height": 0.3,
+      "stride": 0.3,
+      "lift": 0.12,
+      "pattern": "biped",
+      "cycle": 2.3
+    },
+    "parts": {
+      "model": "res://assets/game/mobs/lineworks/dispatcher_parts.glb",
+      "rig": "dispatcher",
+      "core": [
+        0.0,
+        3.35,
+        0.62
+      ],
+      "muzzles": [
+        [
+          0.53,
+          4.55,
+          0.35
+        ]
+      ]
+    }
+  },
+  "loot": [
+    {
+      "item": "item.material.catenary_copper",
+      "quantity": [
+        4,
+        6
+      ],
+      "chance": 1.0
+    },
+    {
+      "item": "item.component.servo_core",
+      "quantity": [
+        1,
+        2
+      ],
+      "chance": 0.6
+    },
+    {
+      "item": "item.relic_fragment",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.25
+    },
+    {
+      "item": "item.consumable.health_capsule",
+      "quantity": [
+        1,
+        2
+      ],
+      "chance": 0.5
+    },
+    {
+      "item": "item.weapon.vantage_autocarbine",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.05
+    },
+    {
+      "item": "item.weapon.vantage_marksman",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.05
+    },
+    {
+      "item": "item.weapon.vantage_poleaxe",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.04
+    }
+  ],
+  "boss": {
+    "title": "WESTGATE JUNCTION",
+    "dormant": true,
+    "intro_seconds": 2.4,
+    "death_seconds": 3.6,
+    "phases": [
+      {
+        "below_health": 0.7,
+        "transition_seconds": 1.4,
+        "summon": {
+          "content_id": "npc.lineworks_lamp_eye",
+          "count": 2,
+          "per_extra_player": 1.0,
+          "max_alive": 2,
+          "distance": 9.0
+        }
+      },
+      {
+        "below_health": 0.35,
+        "transition_seconds": 1.4,
+        "speed_scale": 1.25,
+        "cooldown_scale": 0.8,
+        "burn": {
+          "every": 3.5,
+          "damage": 9,
+          "interval": 0.5,
+          "arm": 0.9,
+          "seconds": 5.0,
+          "max": 4
+        }
+      }
+    ],
+    "scaling": {
+      "health_per_extra_player": 0.45,
+      "max_players": 4,
+      "radius": 30.0
+    },
+    "staggers": [
+      {
+        "ability": "signal_stomp",
+        "when": "miss",
+        "seconds": 2.0,
+        "damage_scale": 1.4
+      }
+    ]
+  }
+}

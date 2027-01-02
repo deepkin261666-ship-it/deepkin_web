@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_survey_hardsuit.json",
+  "strings": {
+    "description": {
+      "en": "The VDI survey crews' hardsuit: white shell plates with teal seams over a padded jacket. Medium armour. Tier III (Company): level 15.",
+      "es": "El traje rígido de las cuadrillas de relevamiento de VDI: placas blancas con costuras verde azuladas sobre una chaqueta acolchada. Armadura media. Tier III (Compañía): nivel 15."
+    },
+    "display_name": {
+      "en": "Survey Hardsuit",
+      "es": "Traje rígido de relevamiento"
+    }
+  }
+}

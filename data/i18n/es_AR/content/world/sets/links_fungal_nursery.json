@@ -1,0 +1,17 @@
+{
+  "source": "data/world/sets/links_fungal_nursery.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "The Fungal Depths · floor 1",
+      "es": "Las Profundidades Fúngicas · piso 1"
+    },
+    "signs/1/sub": {
+      "en": "up to the Sinkfall · one way",
+      "es": "sube a la Dolina · solo ida"
+    },
+    "signs/1/text": {
+      "en": "ROOT CLIMB",
+      "es": "TREPADA DE RAÍCES"
+    }
+  }
+}

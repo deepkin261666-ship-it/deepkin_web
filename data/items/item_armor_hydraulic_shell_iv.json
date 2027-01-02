@@ -2,16 +2,16 @@
   "id": "item.armor.hydraulic_shell_iv",
   "display_name": "Hydraulic Load-Bearing Shell IV",
   "equipment_slot": "chest",
-  "description": "A high-tier industrial shell with reinforced impact and environmental protection.",
+  "description": "The Hydraulic Load-Bearing Shell's plated torso: a high-tier industrial shell on load-bearing struts, sealed against spores and grit. Heavy, and it takes the hits a frontliner takes.",
   "visual_id": "visual.armor.hydraulic_shell",
   "gear_tier": 4,
   "requirements": {
     "minimum_level": 22
   },
   "properties": {
-    "armor_defense": 26,
-    "resistance_bonus": 8,
-    "speed_modifier": -0.15
+    "armor_defense": 22,
+    "resistance_bonus": 5,
+    "speed_modifier": -0.1
   },
-  "retired": true
+  "weight": 11.0
 }

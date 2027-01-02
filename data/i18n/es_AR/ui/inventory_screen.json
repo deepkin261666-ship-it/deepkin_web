@@ -101,7 +101,10 @@
     "TECHNOLOGY": "TECNOLOGÍA",
     "CHARGE  %d / %d": "CARGA  %d / %d",
     "FUEL L  %d / %d": "NAFTA L  %d / %d",
-    "CHARGE kWh  %d / %d": "CARGA kWh  %d / %d"
+    "CHARGE kWh  %d / %d": "CARGA kWh  %d / %d",
+    "CLOSE ALL  ×": "CERRAR TODO  ×",
+    "Close the loadout and every open bag": "Cierra el equipo y todos los bolsos abiertos",
+    "Close": "Cerrar"
   },
   "ignore": [
     "Button",

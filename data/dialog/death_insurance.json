@@ -1,0 +1,27 @@
+{
+  "comment": "Death insurance (2027-01-01, owner-approved 2026-12-31, docs/design/DEATH_INSURANCE.md): the Vantage Assurance clerk in Dustline (tools/author_dustline.py, beside the VDI pad) and the Ash Saint's shrine in the Lower Warrens (tools/author_warrens.py, under the departure board; a talker with no body, its lines are the shrine's carvings and what the Castoffs say of it). Trade is live for both (data/shops/dustline_vantage_assurance.json, data/shops/warrens_ash_saint.json). The numbers in these lines follow data/progression/cover.json; keep them in step. Spanish: data/i18n/es_AR/content/dialog/death_insurance.json. Lore provisional.",
+  "speakers": {
+    "npc.dustline_vantage_clerk": {
+      "name": "IVETTE  ·  VANTAGE ASSURANCE",
+      "lines": [
+        "Vantage Assurance, claims office. When you die, we pay out in the only currency that matters down here: what you get to keep.",
+        "Full cover: a death costs you four parts in a hundred of your experience instead of ten, and your weapon skills two instead of five.",
+        "Your backpack still stays where you fell. We insure the operator, not the luggage.",
+        "Every policy lapses the moment you do. Die, come back, buy again. Company policy. Literally.",
+        "A salvage tag is one use: nothing you wear or carry loose is shaken off you, and your remains are yours and your party's alone for ten minutes.",
+        "Under level eight you're on the Company's newcomer scheme: fully covered, nothing to pay. After that, premiums follow your level."
+      ]
+    },
+    "npc.warrens_ash_saint": {
+      "name": "THE ASH SAINT  ·  SHRINE",
+      "lines": [
+        "Ash on the plinth, coin in the bowl. The Castoffs say the Saint walked out of the fire on this platform and never stopped smelling of it.",
+        "Nobody remembers her name. They remember she went back in for the others.",
+        "One blessing at a time. It counts as one policy, and it costs less, because the Saint keeps no office.",
+        "The blessing holds for a day of your own time, logged in above ground or below. Die and it goes back to ash, like everything else.",
+        "Carved in the plinth: WHAT FALLS IS NOT LOST. WHAT IS LOST WAS NEVER YOURS.",
+        "Coin in the bowl, or a word sent up to your bank. The Saint is not proud about where it comes from."
+      ]
+    }
+  }
+}

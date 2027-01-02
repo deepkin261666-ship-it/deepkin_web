@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_shade_wraps.json",
+  "strings": {
+    "description": {
+      "en": "The Shade set's leg wraps: bound leather over the knee and shin, quiet on stone. Light armour. Tier III (Company): level 15.",
+      "es": "Las vendas de pierna del juego Sombra: cuero atado sobre rodilla y canilla, silencioso sobre la piedra. Armadura liviana. Tier III (Compañía): nivel 15."
+    },
+    "display_name": {
+      "en": "Shade Wraps",
+      "es": "Vendas de Sombra"
+    }
+  }
+}

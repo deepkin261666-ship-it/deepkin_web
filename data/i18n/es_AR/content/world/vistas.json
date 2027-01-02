@@ -1,0 +1,73 @@
+{
+  "source": "data/world/vistas.json",
+  "strings": {
+    "vistas/vista.c3_south_lookout/line": {
+      "en": "The open pit, bench by bench.",
+      "es": "El tajo abierto, bancada por bancada."
+    },
+    "vistas/vista.c3_south_lookout/name": {
+      "en": "C-3 South Lookout",
+      "es": "Mirador Sur del C-3"
+    },
+    "vistas/vista.dustline_exchange/line": {
+      "en": "The market at your feet.",
+      "es": "El mercado a tus pies."
+    },
+    "vistas/vista.floodlands_church/line": {
+      "en": "The Floodlands, flat and grey.",
+      "es": "Los Bañados, chatos y grises."
+    },
+    "vistas/vista.floodlands_church/name": {
+      "en": "The Drowned Church",
+      "es": "La Iglesia Ahogada"
+    },
+    "vistas/vista.old_tunnels_junction_board/line": {
+      "en": "The map board still lights.",
+      "es": "El tablero de mapas todavía se prende."
+    },
+    "vistas/vista.old_tunnels_junction_board/name": {
+      "en": "Westgate Junction",
+      "es": "Westgate Junction"
+    },
+    "vistas/vista.salt_coast_lighthouse/line": {
+      "en": "The Bitter Sea, all the way to nothing.",
+      "es": "El Mar Amargo, hasta la nada."
+    },
+    "vistas/vista.salt_coast_lighthouse/name": {
+      "en": "The Lighthouse",
+      "es": "El Faro"
+    },
+    "vistas/vista.salt_pit_mast/line": {
+      "en": "The terraces, down into the white.",
+      "es": "Las terrazas, bajando hacia el blanco."
+    },
+    "vistas/vista.salt_pit_mast/name": {
+      "en": "Survey Mast 7",
+      "es": "Mástil de Prospección 7"
+    },
+    "vistas/vista.scarp_old_towers/line": {
+      "en": "The whole Scarp below.",
+      "es": "Toda la Escarpa a tus pies."
+    },
+    "vistas/vista.scarp_old_towers/name": {
+      "en": "The Old Towers",
+      "es": "Las Torres Viejas"
+    },
+    "vistas/vista.sump_south_repeater/line": {
+      "en": "Dead masts across the water.",
+      "es": "Mástiles muertos sobre el agua."
+    },
+    "vistas/vista.sump_south_repeater/name": {
+      "en": "The South Repeater",
+      "es": "La Repetidora Sur"
+    },
+    "vistas/vista.westgate_rift/line": {
+      "en": "Ironhaven's works, 300 m down.",
+      "es": "Las obras de Ironhaven, 300 m más abajo."
+    },
+    "vistas/vista.westgate_rift/name": {
+      "en": "The Rift",
+      "es": "La Grieta"
+    }
+  }
+}

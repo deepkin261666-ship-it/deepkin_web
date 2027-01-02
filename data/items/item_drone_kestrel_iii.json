@@ -1,0 +1,32 @@
+{
+  "id": "item.drone.kestrel_iii",
+  "display_name": "Kestrel III Assault Drone",
+  "category": "drone",
+  "description": "A VDI-painted Kestrel with a Company fire-control board. Deployed, it flies beside you for up to 55 seconds and fires at whatever you are fighting (10 a shot every 1.2 s), loading Field or Hardened rounds from your cargo (32 a flight at most) and drawing 0.6 energy a second from your worn cell. Tier III (Company): level 15, Tech 20. Fuse builds one a run at Haul Level 140 from four Servo Cores.",
+  "visual_id": "visual.drone.kestrel_iii",
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_skills": {
+      "skill.tech": 20
+    }
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "drone": {
+    "function": "assault",
+    "energy_per_second": 0.6,
+    "duration": 55,
+    "hover_height": 1.6,
+    "follow_offset": [
+      -1.0,
+      1.0
+    ],
+    "damage": 10,
+    "attack_interval": 1.2,
+    "range": 9.0,
+    "max_damage": 15,
+    "rounds_per_deploy": 32
+  },
+  "weight": 2.8
+}

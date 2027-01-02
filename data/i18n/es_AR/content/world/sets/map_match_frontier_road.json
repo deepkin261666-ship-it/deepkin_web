@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/map_match_frontier_road.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "Dustline gate · mind the edge",
+      "es": "puerta de Dustline · cuidado con el borde"
+    },
+    "signs/0/text": {
+      "en": "CAUSEWAY 1",
+      "es": "TERRAPLÉN 1"
+    }
+  }
+}

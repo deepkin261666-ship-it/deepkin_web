@@ -1,0 +1,209 @@
+{
+  "source": "data/quests/quest_verdant_clean_water.json",
+  "strings": {
+    "offer/accept": {
+      "en": "Give me the sample kit.",
+      "es": "Dame el kit de muestras."
+    },
+    "offer/decline": {
+      "en": "Not now, Vesko.",
+      "es": "Ahora no, Vesko."
+    },
+    "offer/text": {
+      "en": "You've seen the green glow over the Sump's Upper Dam? That's Verdant Reach. I held a Chair there once: pharmacology. They struck my name from the register for saying the Sump's water could be cleaned from outside, and for proving it a little too early. An exile can't petition the Faculty. A stranger who cleans the water can. They won't hear me. They'll hear data.",
+      "es": "¿Viste el brillo verde arriba del Dique Alto del Sumidero? Eso es Verdant Reach. Yo tuve una cátedra ahí: farmacología. Me borraron del registro por decir que el agua del Sumidero se podía limpiar desde afuera, y por probarlo un poco antes de tiempo. Un exiliado no puede presentarle una petición a la Facultad. Un desconocido que limpia el agua, sí. A mí no me van a escuchar. A los datos, sí."
+    },
+    "steps/accord/lines": {
+      "en": "You read it. Clean water down the spillway, Relay's telemetry on the sluices, the Lower Plots in the basin. Then VDI drained it all for Pump Works 7 and everyone blamed everyone. Now the numbers: three spring gauges in the Rootfall, under the dam. Read all three.",
+      "es": "Lo leíste. Agua limpia por el aliviadero, la telemetría de Relay en las compuertas, las Parcelas Bajas en la cuenca. Después VDI lo secó todo para la Planta de Bombeo 7 y todos le echaron la culpa a todos. Ahora los números: tres medidores de manantial en la Caída de Raíces, debajo del dique. Leé los tres."
+    },
+    "steps/accord/objective": {
+      "en": "Read the broken Spillway Accord on the Sump's causeway",
+      "es": "Leé el Acuerdo del Aliviadero roto en la calzada del Sumidero"
+    },
+    "steps/arrival/lines": {
+      "en": "Welcome to Verdant Reach. Observe, record, contain: you'll hear it a lot. You cleaned the water the Faculty said couldn't be cleaned. Some of them are grateful. Some of them are writing it down. Both are compliments here.",
+      "es": "Bienvenido a Verdant Reach. Observar, registrar, contener: lo vas a escuchar mucho. Limpiaste el agua que la Facultad decía que no se podía limpiar. Algunos están agradecidos. Algunos lo están anotando. Las dos cosas son elogios acá."
+    },
+    "steps/arrival/objective": {
+      "en": "Ride the Root Lift down and meet the Registrar of Visitors in the Canopy Terraces",
+      "es": "Bajá por el Ascensor de Raíces y presentate ante la Registradora de Visitantes en las Terrazas del Dosel"
+    },
+    "steps/arrival/radio": {
+      "en": "They logged you in? Line four thousand and six, with my data on it. You wrote my name back in. In pencil, but still. Go on down the Root Lift.",
+      "es": "¿Te registraron? Línea cuatro mil seis, con mis datos. Volviste a escribir mi nombre. En lápiz, pero igual. Dale, bajá por el Ascensor de Raíces."
+    },
+    "steps/arrival/reply": {
+      "en": "Reporting in.",
+      "es": "Me presento."
+    },
+    "steps/ask/lines": {
+      "en": "Here: jars, swabs, a gauge key. Everything the Faculty will ask for, they'll ask for in writing. First read what they signed with Relay Nine a generation ago, the Spillway Accord. There's a copy in a case on the causeway plinth in the Sump. Start where they broke it.",
+      "es": "Tomá: frascos, hisopos, una llave de medidor. Todo lo que la Facultad te pida, te lo va a pedir por escrito. Primero leé lo que firmaron con Relay Nine hace una generación, el Acuerdo del Aliviadero. Hay una copia en un estuche sobre el pedestal de la calzada del Sumidero. Empezá por donde lo rompieron."
+    },
+    "steps/ask/objective": {
+      "en": "Take Vesko's field sample kit at his cart in Dustline",
+      "es": "Recibí el kit de muestras de campo de Vesko en su carro de Dustline"
+    },
+    "steps/ask/reply": {
+      "en": "I'm listening.",
+      "es": "Te escucho."
+    },
+    "steps/cohort/lines": {
+      "en": "The Faculty issues clearance from the eighteenth cohort. Their words. Get some more field hours, then take the valve key to the Sealer captain at the Iris.",
+      "es": "La Facultad da autorización a partir de la cohorte dieciocho. Palabras de ellos. Juntá más horas de campo y después llevale la llave de la válvula a la capitana de los Selladores en el Iris."
+    },
+    "steps/cohort/objective": {
+      "en": "Reach level 18: clearance is issued from the eighteenth cohort",
+      "es": "Llegá al nivel 18: la autorización se da a partir de la cohorte dieciocho"
+    },
+    "steps/decon/lines": {
+      "en": "Through the hatch. Walk the Decon Cascade and don't stop in it.",
+      "es": "Pasá la escotilla. Cruzá la Cascada de Descontaminación y no te quedes parado adentro."
+    },
+    "steps/decon/objective": {
+      "en": "Go through the Iris's Pass Hatch into the Spillway Locks",
+      "es": "Pasá por la Escotilla de Paso del Iris hasta las Esclusas del Aliviadero"
+    },
+    "steps/field_station/lines": {
+      "en": "Vesko's jars. I'd know his labels anywhere. The water won't clean while the Sluice Maw pumps the Bloom back up from No-Man's Water, and the bailers won't open their intake valves while it lives. Kill it, then talk to their chief at Bailers' Rest.",
+      "es": "Los frascos de Vesko. Reconocería sus etiquetas en cualquier lado. El agua no se va a limpiar mientras las Fauces de Esclusa sigan bombeando el Bloom desde el Agua de Nadie, y los bailers no van a abrir sus válvulas de toma mientras sigan vivas. Matalas y después hablá con su jefa en Bailers' Rest."
+    },
+    "steps/field_station/objective": {
+      "en": "Talk to the Thornwarden at the Seed Station after dark (20:00-05:00)",
+      "es": "Hablá con la Guardaespinas de la Estación de Semillas cuando oscurezca (20:00-05:00)"
+    },
+    "steps/field_station/radio": {
+      "en": "The Thornwarden at the Seed Station only talks after dark. Twenty hundred to five.",
+      "es": "La Guardaespinas de la Estación de Semillas solo habla de noche. De las veinte a las cinco."
+    },
+    "steps/field_station/reply": {
+      "en": "Vesko sent me.",
+      "es": "Me manda Vesko."
+    },
+    "steps/gauge_1/lines": {
+      "en": "Nitrate, high but falling. Good. Next, the sulphide gauge on the east spring.",
+      "es": "Nitrato, alto pero bajando. Bien. Ahora el medidor de sulfuro del manantial este."
+    },
+    "steps/gauge_1/objective": {
+      "en": "Read the nitrate gauge at the Rootfall's west spring",
+      "es": "Leé el medidor de nitrato del manantial oeste de la Caída de Raíces"
+    },
+    "steps/gauge_2/lines": {
+      "en": "Sulphide, steady. The last one is the one I'm afraid of: the Bloom index, at the grotto spring.",
+      "es": "Sulfuro, estable. El último es el que me da miedo: el índice del Bloom, en el manantial de la gruta."
+    },
+    "steps/gauge_2/objective": {
+      "en": "Read the sulphide gauge at the Rootfall's east spring",
+      "es": "Leé el medidor de sulfuro del manantial este de la Caída de Raíces"
+    },
+    "steps/gauge_3/lines": {
+      "en": "Off the scale. Of course it is. The Bloom is leaking up from the Fungal Depths into the water. The Faculty will want tissue, not readings: living samples from the Mire Sporelings in the Rootfall.",
+      "es": "Fuera de escala. Obvio. El Bloom está subiendo desde las Profundidades Fúngicas al agua. La Facultad va a querer tejido, no lecturas: muestras vivas de las Esporines del fango de la Caída de Raíces."
+    },
+    "steps/gauge_3/objective": {
+      "en": "Read the Bloom index gauge at the grotto spring",
+      "es": "Leé el medidor del índice del Bloom en el manantial de la gruta"
+    },
+    "steps/maw/lines": {
+      "en": "It's stopped. Listen: no pumps. Now the bailers' chief at Bailers' Rest, on the pad by the water.",
+      "es": "Se paró. Escuchá: ni una bomba. Ahora la jefa de los bailers en Bailers' Rest, en la plataforma junto al agua."
+    },
+    "steps/maw/objective": {
+      "en": "Kill the Sluice Maw at No-Man's Water's intake towers",
+      "es": "Matá a las Fauces de Esclusa en las torres de toma del Agua de Nadie"
+    },
+    "steps/maw/radio": {
+      "en": "The Sluice Maw. The intake towers. Bring friends.",
+      "es": "Las Fauces de Esclusa. Las torres de toma. Llevá amigos."
+    },
+    "steps/registry/lines": {
+      "en": "Scan clean. Token read. Name... Vesko's stranger, it says here. Well. Registry of Entry, line four thousand and six. Clearance C1: the city's shops, the Seed Vault's Deposit Window, the house agent. Take the Root Lift down. The Registrar of Visitors expects you.",
+      "es": "Escaneo limpio. Ficha leída. Nombre... el desconocido de Vesko, dice acá. Bueno. Registro de Entrada, línea cuatro mil seis. Autorización C1: los negocios de la ciudad, la Ventanilla de Depósito de la Bóveda de Semillas, el agente de viviendas. Bajá por el Ascensor de Raíces. La Registradora de Visitantes te espera."
+    },
+    "steps/registry/objective": {
+      "en": "Register with the Quarantine Clerk",
+      "es": "Registrate con la escribiente de cuarentena"
+    },
+    "steps/registry/reply": {
+      "en": "Register me.",
+      "es": "Registrame."
+    },
+    "steps/review/goal/options/0/label": {
+      "en": "Kill the Fungal Golem in the Fungal Depths for heart-core tissue",
+      "es": "Matá al Gólem Fúngico en las Profundidades Fúngicas para sacarle tejido del núcleo"
+    },
+    "steps/review/goal/options/1/label": {
+      "en": "Bring 3 Bog Pearls to the field assayer at the Seed Station",
+      "es": "Llevale 3 Perlas de pantano al ensayador de campo de la Estación de Semillas"
+    },
+    "steps/review/lines": {
+      "en": "Peer reviewed. The sample matches Vesko's data. Don't tell him I said that.",
+      "es": "Revisado por pares. La muestra coincide con los datos de Vesko. No le digas que te dije eso."
+    },
+    "steps/review/objective": {
+      "en": "Peer review: bring the Faculty a sample they will accept",
+      "es": "Revisión de pares: llevale a la Facultad una muestra que acepte"
+    },
+    "steps/review/radio": {
+      "en": "The Faculty accepts no claim without a sample. Either the Golem's heart-core in the Fungal Depths, or three Bog Pearls for the assayer at the Seed Station. Your choice.",
+      "es": "La Facultad no acepta ninguna afirmación sin muestra. O el núcleo del Gólem en las Profundidades Fúngicas, o tres Perlas de pantano para el ensayador de la Estación de Semillas. Vos elegís."
+    },
+    "steps/samples/lines": {
+      "en": "Six jars, all of them still twitching. Good work. Take them to the Thornwardens' Seed Station on the shelf under the dam. The ranger there will know what the Faculty wants, if she'll talk to you.",
+      "es": "Seis frascos, y todos siguen moviéndose. Buen trabajo. Llevalos a la Estación de Semillas de los Guardaespinas, en la repisa debajo del dique. La guardabosques de ahí sabe lo que quiere la Facultad, si es que te habla."
+    },
+    "steps/samples/objective": {
+      "en": "Take tissue samples from 6 Mire Sporelings in the Rootfall",
+      "es": "Tomá muestras de tejido de 6 Esporines del fango en la Caída de Raíces"
+    },
+    "steps/samples/radio": {
+      "en": "Six samples. Mire Sporelings, the Rootfall. Nearby friends count.",
+      "es": "Seis muestras. Esporines del fango, en la Caída de Raíces. Cuentan los compañeros que estén cerca."
+    },
+    "steps/scan/highlight/label": {
+      "en": "SCANNER",
+      "es": "ESCÁNER"
+    },
+    "steps/scan/lines": {
+      "en": "The plate hums. Somewhere a printer starts. Now the clerk.",
+      "es": "La placa zumba. En algún lado arranca una impresora. Ahora la escribiente."
+    },
+    "steps/scan/objective": {
+      "en": "Stand on the scanner plate in the Quarantine Hall",
+      "es": "Parate en la placa del escáner de la Sala de Cuarentena"
+    },
+    "steps/token/lines": {
+      "en": "The bailers' key. And Vesko's data, peer reviewed. Protocol says I issue you this: the Seed Token. A live culture in glass; the scanners read it. Keep it on you. The Pass Hatch will open for you now. Breathe normally.",
+      "es": "La llave de los bailers. Y los datos de Vesko, revisados por pares. El protocolo dice que te entregue esto: la Ficha de Semilla. Un cultivo vivo en vidrio; los escáneres lo leen. Tenela encima. La Escotilla de Paso se va a abrir para vos. Respirá normal."
+    },
+    "steps/token/objective": {
+      "en": "Give the Intake Valve Key to the Sealer captain at the Iris",
+      "es": "Entregale la Llave de la Válvula de Toma a la capitana de los Selladores en el Iris"
+    },
+    "steps/token/radio": {
+      "en": "You're cleared to ask. The Sealer captain keeps watch at the Iris, in the Sump's Upper Dam.",
+      "es": "Ya podés pedir. La capitana de los Selladores hace guardia en el Iris, en el Dique Alto del Sumidero."
+    },
+    "steps/token/reply": {
+      "en": "From the bailers.",
+      "es": "De parte de los bailers."
+    },
+    "steps/valves/lines": {
+      "en": "The Maw's dead? Then the valves open. Forty years we've bailed that water by hand. Here's the key. Tell the Sealers at the Iris it's from the bailers, and that we want our share of whatever they grow.",
+      "es": "¿Las Fauces están muertas? Entonces las válvulas se abren. Cuarenta años sacando esa agua a mano. Acá tenés la llave. Decile a los Selladores del Iris que es de parte de los bailers, y que queremos nuestra parte de lo que sea que cultiven."
+    },
+    "steps/valves/objective": {
+      "en": "Ask the bailers' chief at Bailers' Rest for the Intake Valve Key",
+      "es": "Pedile a la jefa de los bailers en Bailers' Rest la Llave de la Válvula de Toma"
+    },
+    "steps/valves/reply": {
+      "en": "The Maw is dead.",
+      "es": "Las Fauces están muertas."
+    },
+    "title": {
+      "en": "CLEAN WATER",
+      "es": "AGUA LIMPIA"
+    }
+  }
+}

@@ -137,6 +137,46 @@
     },
     {"item": "item.weapon.foundry_headsman_saw", "quantity": [1, 1], "chance": 0.04},
     {"item": "item.armor.power_frame_boots", "quantity": [1, 1], "chance": 0.08},
-    {"item": "item.weapon.piston_maul", "quantity": [1, 1], "chance": 0.04}
+    {"item": "item.weapon.piston_maul", "quantity": [1, 1], "chance": 0.04},
+    {
+      "item": "item.armor.furnace_cuirass",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.0075
+    },
+    {
+      "item": "item.armor.furnace_greaves",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.0075
+    },
+    {
+      "item": "item.armor.furnace_gauntlets",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.0075
+    },
+    {
+      "item": "item.armor.furnace_boots",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.0075
+    },
+    {
+      "item": "item.armor.foundry_furnace_helmet",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.03
+    }
   ]
 }

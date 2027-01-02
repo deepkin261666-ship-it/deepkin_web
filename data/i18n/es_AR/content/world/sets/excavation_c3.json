@@ -1,0 +1,9 @@
+{
+  "source": "data/world/sets/excavation_c3.json",
+  "strings": {
+    "signs/0/text": {
+      "en": "TO THE SHALLOWS",
+      "es": "A LOS BAJÍOS"
+    }
+  }
+}

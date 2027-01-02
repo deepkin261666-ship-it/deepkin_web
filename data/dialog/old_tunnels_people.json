@@ -1,0 +1,15 @@
+{
+  "comment": "The Old Tunnels' people (2026-12-30, docs/design/OLD_TUNNELS.md phase 4): Ines Kroll in the Signal Box. NpcTalkData: one random line per conversation when no quest leads her dialog.",
+  "speakers": {
+    "npc.old_tunnels_signalwoman": {
+      "name": "INES KROLL  ·  SIGNALWOMAN",
+      "lines": [
+        "Sit by the stove if you like. The box is the only warm place on the junction.",
+        "Red is stop, green is go, and blinking means DISPATCH is thinking. Don't stand on the tracks while it thinks.",
+        "The tannoy reads the same five lines. I've stopped answering it. Mostly.",
+        "I keep the lamp lit. Somebody should, in case anyone else is coming home.",
+        "The Castoffs on Platform 4 leave me alone. I tell them which tunnels the Linesmen walk. Fair trade."
+      ]
+    }
+  }
+}

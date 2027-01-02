@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_verdant_gauge_nitrate.json",
+  "strings": {
+    "description": {
+      "en": "A brass gauge plate on the Rootfall's west spring, its card filled in by a Thornwarden's hand. Provisional lore.",
+      "es": "Una placa de medidor de bronce en el manantial oeste de la Caída de Raíces, con la tarjeta llenada a mano por un Guardaespinas. Lore provisional."
+    },
+    "display_name": {
+      "en": "Spring Gauge 1: Nitrate",
+      "es": "Medidor de manantial 1: nitrato"
+    },
+    "log/text": {
+      "en": "Week 1: 48 mg/l. Week 2: 44. Week 3: 41. Week 4: 39.\n\nHigh but falling. The old pump sumps are still leaching. Given ten clean seasons this spring heals itself. - T.W.",
+      "es": "Semana 1: 48 mg/l. Semana 2: 44. Semana 3: 41. Semana 4: 39.\n\nAlto pero bajando. Los viejos pozos de las bombas todavía filtran. Con diez temporadas limpias este manantial se cura solo. - G.E."
+    },
+    "log/title": {
+      "en": "SPRING GAUGE 1 · WEST SPRING · NITRATE",
+      "es": "MEDIDOR DE MANANTIAL 1 · MANANTIAL OESTE · NITRATO"
+    }
+  }
+}

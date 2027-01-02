@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/links_excavation_c3.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "stairs down · floor 2 · 340 m",
+      "es": "escalera abajo · piso 2 · 340 m"
+    },
+    "signs/0/text": {
+      "en": "DEEP SURVEY SHAFT",
+      "es": "POZO DE LA PROSPECCIÓN PROFUNDA"
+    }
+  }
+}

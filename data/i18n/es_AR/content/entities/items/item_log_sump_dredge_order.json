@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_sump_dredge_order.json",
+  "strings": {
+    "description": {
+      "en": "A VDI work order in a rusted clip-board case, from the wheelhouse of the dredge barge VD-4 sunk in No-Man's Water. Provisional lore.",
+      "es": "Una orden de trabajo de VDI en un portapapeles oxidado, de la timonera de la draga VD-4 hundida en el Agua de Nadie. Lore provisional."
+    },
+    "display_name": {
+      "en": "Dredge Order 7-S",
+      "es": "Orden de dragado 7-S"
+    },
+    "log/text": {
+      "en": "VANTAGE DEEP INDUSTRIES · WATER WORKS · PUMP WORKS 7 FEED\nDREDGE ORDER 7-S · BARGE VD-4 · CREW OF THREE\n\nTake the lower basin down another 2 m by the end of the quarter. Pump Works 7 runs dry at the present head and the works do not stop.\n\nThe Verdant Reach water board has filed its fourth complaint: their lower gardens are on the old intake and the terraces are dying. Not our concern. The Spillway Accord gives them the overflow, and there is no overflow if we take it first.\n\nTelemetry from every intake tower goes up the North Line cable to the Relay Nine exchange, as contracted. Relay Nine reads our levels before we do. Do not discuss the levels on open channels.\n\n(written on the back, another hand)\nThe gardeners came down to the water last night with lamps and stood on the far bank. Nobody said anything. In the morning the anchor chain was cut. We are not going out again.",
+      "es": "VANTAGE DEEP INDUSTRIES · OBRAS DE AGUA · ALIMENTACIÓN DE PUMP WORKS 7\nORDEN DE DRAGADO 7-S · DRAGA VD-4 · TRIPULACIÓN DE TRES\n\nBajar la cuenca baja otros 2 m antes de fin de trimestre. Con la altura actual Pump Works 7 se queda seca, y las obras no paran.\n\nLa junta de aguas de Verdant Reach presentó su cuarta queja: sus jardines bajos dependen de la vieja toma y las terrazas se están muriendo. No es asunto nuestro. El Acuerdo del Aliviadero les da el desborde, y no hay desborde si lo tomamos primero.\n\nLa telemetría de cada torre de toma sube por el cable de la Línea Norte hasta la central de Relay Nine, según contrato. Relay Nine lee nuestros niveles antes que nosotros. No hablar de los niveles por canales abiertos.\n\n(escrito al dorso, otra letra)\nAnoche los jardineros bajaron al agua con faroles y se quedaron parados en la otra orilla. Nadie dijo nada. A la mañana la cadena del ancla estaba cortada. No salimos más."
+    },
+    "log/title": {
+      "en": "VDI DREDGE ORDER 7-S · BARGE VD-4 · NORTH RESERVOIR, LOWER BASIN",
+      "es": "ORDEN DE DRAGADO VDI 7-S · DRAGA VD-4 · EMBALSE NORTE, CUENCA BAJA"
+    }
+  }
+}

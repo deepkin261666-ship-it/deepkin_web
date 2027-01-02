@@ -1,0 +1,15 @@
+{
+  "id": "item.log.ironhaven_standing_order",
+  "display_name": "Standing Order 1: the Closed Shift",
+  "description": "A framed order from the Keeper of the Clock, hung behind the Weighhouse desk and copied for every petitioner who asks. Provisional lore.",
+  "visual_id": "visual.log.tablet",
+  "category": "log",
+  "log": {
+    "title": "IRONHAVEN · STANDING ORDER 1 · THE CLOSED SHIFT",
+    "text": "BY THE KEEPER OF THE CLOCK · STANDING ORDER 1\n\nAt 06:40 the machines of the Lineworks came up the North Incline without a train before them and killed the crew of Number Three furnace at their posts. Eleven names. The book keeps them.\n\nThe Clock was struck out of turn. From that strike the city stands on a CLOSED SHIFT:\n1. The North Incline is cut.\n2. The Westgate door is shut, not closed: shut.\n3. No person enters without a Works Warrant: a name in the book, a surety, and every debt paid.\n4. The Great Lift runs for the city only, until the Keeper strikes the shift open.\n\nThe Gatewardens will keep this order. The Sentries will keep the Gatewardens.\n\nEverything runs on time. Be on time, or be ballast."
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.1
+}

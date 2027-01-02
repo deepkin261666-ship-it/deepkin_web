@@ -1,0 +1,154 @@
+{
+  "comment": "Verdant Reach's people (2027-01-02, docs/design/VERDANT_REACH.md): at the Iris in the Sump (the Sealer captain), at the Seed Station (the Thornwarden ranger, the field assayer), at Bailers' Rest (the bailers' chief, a bailer), in the Spillway Locks (the Quarantine Clerk, the lift warden, the Quarantine Dock's trader) and on the Canopy Terraces (the Registrar of Visitors, the Dispensary's medic, the Specimen Exchange's buyer, the Deposit Window's clerk, Chair Sade, a Fellow at the Notice Court, the keeper of the trial beds, a Sealer at the post). CLEAN WATER's steps lead the dialog when it applies; otherwise NpcTalkData gives one random line per conversation (4 to 6 lines per speaker).",
+  "speakers": {
+    "npc.verdant_sealer_captain": {
+      "name": "SEALER CAPTAIN  ·  THE IRIS",
+      "lines": [
+        "Clearance first. Then the Iris. Then, maybe, you.",
+        "Stay behind the yellow line. The line is not a suggestion. The line is Protocol 7.",
+        "It opens on the hour. It breathes. It does not open for you.",
+        "The bailers want a share of the water. Everyone wants a share of the water. Nobody wants a share of the Bloom.",
+        "My mask stays on. Yours should too."
+      ]
+    },
+    "npc.verdant_thornwarden": {
+      "name": "THORNWARDEN  ·  SEED STATION",
+      "lines": [
+        "Come back after dark. The eye-plants sleep. So do the cameras.",
+        "We keep the Rootfall. The Sealers keep the door. Nobody keeps the Sealers.",
+        "Don't step on the pale roots. They were a garden once, and they remember.",
+        "Three springs, three gauges, one answer nobody upstairs wants to read."
+      ]
+    },
+    "npc.verdant_field_assayer": {
+      "name": "FIELD ASSAYER  ·  SEED STATION",
+      "lines": [
+        "A claim without a sample is a rumour with a title.",
+        "Bog Pearls form where the Bloom meets clean silt. Bring me three and I can date the leak.",
+        "I was a Fellow once. Now I'm field staff. The view is better, the coffee is worse.",
+        "Label everything. If you can't label it, don't touch it. If it touches you, label that."
+      ]
+    },
+    "npc.sump_bailers_chief": {
+      "name": "BAILERS' CHIEF",
+      "lines": [
+        "Forty years we've bailed this water by hand. Forty years they've watched us from behind the Iris.",
+        "The intake valves stay shut while that Maw pumps poison. I'm not feeding the Bloom.",
+        "Sit by the fire. Keep your boots dry. That's all the hospitality the Sump has.",
+        "The Faculty calls us 'the lower basin community'. We call them the neighbours upstairs."
+      ]
+    },
+    "npc.sump_bailer_pump": {
+      "name": "BAILER",
+      "lines": [
+        "Pump, rest, pump. The water doesn't care which.",
+        "Chief says the water might run clean again. Chief says a lot of things.",
+        "Once a night the Iris lights up green. You stop noticing. You never stop noticing.",
+        "Mind the pump's belt. It took my glove. Nearly took the hand in it."
+      ]
+    },
+    "npc.verdant_quarantine_clerk": {
+      "name": "QUARANTINE CLERK",
+      "lines": [
+        "Stand on the plate. Breathe normally. If you can't, tell me now.",
+        "Name, origin, cultures carried. Cultures carried is not a trick question.",
+        "The Registry of Entry has four thousand lines. Most of them are Faculty. Some of them are warnings.",
+        "Lockers are for specimens, not lunch. I have had to write that down.",
+        "Observe. Record. Contain. I do the second one. Professionally."
+      ]
+    },
+    "npc.verdant_lift_warden": {
+      "name": "LIFT WARDEN  ·  THE ROOT LIFT",
+      "lines": [
+        "The Root Lift runs to the Canopy Terraces. Floors two and three are closed by order of Containment.",
+        "The roots glow when you pass. They are not watching you. Probably.",
+        "Hands inside the cage. The shaft is lined with things that grow.",
+        "F3 is the Sealed Wing. You don't want F3. Nobody wants F3."
+      ]
+    },
+    "npc.verdant_dock_trader": {
+      "name": "DOCK TRADER  ·  QUARANTINE DOCK",
+      "lines": [
+        "C0 stands here and no further. I've stood here six years. The view is tile.",
+        "Salt and lamp oil in, sample vials out. The Faculty pays in Metal and lectures.",
+        "Dustline thinks they're saints in here. Dustline hasn't filled out their forms.",
+        "If the Iris ever opens for me, I'll walk in and ask for a chair. Any chair."
+      ]
+    },
+    "npc.verdant_registrar": {
+      "name": "REGISTRAR OF VISITORS",
+      "lines": [
+        "Welcome to Verdant Reach. Please do not touch anything that is labelled. Everything is labelled.",
+        "Your clearance is C1: the Terraces, the shops, the Deposit Window. The Dome waits for a Hearing.",
+        "We had a visitor last year. We still talk about it at meetings.",
+        "The Notice Court posts everything the Faculty decides. Reading it is optional. Obeying it is not.",
+        "Vesko's name is back in the register. In pencil. The Dean's pencil."
+      ]
+    },
+    "npc.verdant_dispensary": {
+      "name": "THE DISPENSARY  ·  INFIRMARY",
+      "lines": [
+        "Capsules, darts, spore rounds. Chair Sade signs for every one that leaves this counter.",
+        "Wound moss is a Chair Sade discovery. He names it in every lecture. Every single lecture.",
+        "If it bleeds, the Infirmary. If it glows, Containment. If it does both, run.",
+        "Outsiders pay a little more. The Faculty calls it a research contribution."
+      ]
+    },
+    "npc.verdant_specimen_buyer": {
+      "name": "SPECIMEN EXCHANGE",
+      "lines": [
+        "Pearls, ribbons, stones that sing. The Faculty buys what the deep grows, and pays better than an old alchemist.",
+        "Every specimen gets a label, a number and a shelf. Some of them get a Hearing.",
+        "Don't wash them. The dirt is data.",
+        "Lattice fragments go straight to the Vault. Don't ask me what Chair Ferro does with them."
+      ]
+    },
+    "npc.verdant_vault_clerk": {
+      "name": "DEPOSIT WINDOW  ·  THE SEED VAULT",
+      "lines": [
+        "The seed vow: a tissue sample in the Vault. If you fall, the cutting regrows. Twice, then it's spent.",
+        "Cleared visitors only. CLEAN WATER first, then we talk about your cells.",
+        "Chair Ferro holds the keys. I hold the forms.",
+        "It counts as one of your three covers. The Faculty does not do miracles, only records.",
+        "Nothing leaves the Vault. Except you, sometimes, on a good day."
+      ]
+    },
+    "npc.verdant_chair_sade": {
+      "name": "CHAIR SADE  ·  MEDICINE",
+      "lines": [
+        "Medicine kept in a vault is just a very expensive seed.",
+        "Vesko was my student. The best I had, and the loudest. Tell him the Infirmary still has his chair.",
+        "Chair Ferro wants the Vault closed. I want the bailers' children vaccinated. We vote on Tuesdays.",
+        "Of the wound moss, yes. It grew in a drain. Most good things do.",
+        "Trade with Dustline and the Sump keeps us honest. A city that only talks to itself starts to agree with itself."
+      ]
+    },
+    "npc.verdant_fellow_ines": {
+      "name": "FELLOW  ·  THE NOTICE COURT",
+      "lines": [
+        "The Hearing on the Sealed Wing is adjourned. Again. The minutes are longer than the Hearing.",
+        "Protocol 7: no culture crosses a threshold unlabelled. It was Chair Ondine's. It was a long week.",
+        "I publish my first paper next year. Then I get my type specimen. I'm hoping for something with a nice name.",
+        "Research or Containment: everyone here picks a side eventually. The Dean picks the middle, every time."
+      ]
+    },
+    "npc.verdant_bed_keeper": {
+      "name": "KEEPER OF THE TRIAL BEDS",
+      "lines": [
+        "These are experiments, not gardens. The gardens are experiments too, but we don't say so.",
+        "Bed three is the control. Nobody gets jealous of the control.",
+        "Outside, the Thornwardens keep the wild. In here, I keep the labels.",
+        "Don't feed the beds. Bed five bites."
+      ]
+    },
+    "npc.verdant_sealer_post": {
+      "name": "SEALER  ·  TERRACE POST",
+      "lines": [
+        "Move along, visitor. The root bridge is closed by order of Containment.",
+        "The Great Dome sits in Hearing. Visitors wait.",
+        "Mask on in the Sealed Wing. Here it's optional. I keep mine on.",
+        "Observe. Record. Contain. I'm on the third one."
+      ]
+    }
+  }
+}

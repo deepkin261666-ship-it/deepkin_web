@@ -1,0 +1,9 @@
+{
+  "source": "data/world/sets/salt_pit_frontier_track.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "v south track · haul trucks crossing",
+      "es": "v huella sur · cruce de camiones de acarreo"
+    }
+  }
+}

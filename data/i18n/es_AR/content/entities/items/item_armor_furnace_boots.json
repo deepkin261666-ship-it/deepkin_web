@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_furnace_boots.json",
+  "strings": {
+    "description": {
+      "en": "The Furnace Plate's boots: soot-black steel caps with amber plates over the instep. Heavy armour. Tier III (Company): level 15.",
+      "es": "Las botas de la Placa de Horno: punteras de acero negras de hollín con placas ámbar sobre el empeine. Armadura pesada. Tier III (Compañía): nivel 15."
+    },
+    "display_name": {
+      "en": "Furnace Boots",
+      "es": "Botas de horno"
+    }
+  }
+}

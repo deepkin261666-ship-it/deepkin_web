@@ -1,0 +1,45 @@
+{
+  "source": "data/world/sets/c3_site_upper.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "G · -1 bore station · -2 bore foot",
+      "es": "G · -1 estación del pozo · -2 pie del pozo"
+    },
+    "signs/1/sub": {
+      "en": "VDI · contract site 3",
+      "es": "VDI · sitio contratado 3"
+    },
+    "signs/2/sub": {
+      "en": "HAUL ROAD · ^ up to the rim",
+      "es": "CAMINO DE ACARREO · ^ sube al borde"
+    },
+    "signs/2/text": {
+      "en": "BENCH 3 · −22 m",
+      "es": "BANCADA 3 · −22 m"
+    },
+    "signs/3/sub": {
+      "en": "v down to the lower benches · bench 6",
+      "es": "v baja a las bancadas inferiores · bancada 6"
+    },
+    "signs/3/text": {
+      "en": "HAUL ROAD · SPIRAL 2",
+      "es": "CAMINO DE ACARREO · ESPIRAL 2"
+    },
+    "signs/4/sub": {
+      "en": "VDI bench crew · last roll call: all present",
+      "es": "cuadrilla de bancada VDI · último presente: todos presentes"
+    },
+    "signs/4/text": {
+      "en": "SHIFT CAMP 3",
+      "es": "CAMPAMENTO DE TURNO 3"
+    },
+    "signs/5/sub": {
+      "en": "stalled on the spiral · ore for Bore 1",
+      "es": "varado en la espiral · mineral para el Pozo 1"
+    },
+    "signs/5/text": {
+      "en": "CONVOY 7",
+      "es": "CONVOY 7"
+    }
+  }
+}

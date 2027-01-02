@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_cutter_saw.json",
+  "strings": {
+    "description": {
+      "en": "A safety-orange one-hand saw from the Warrens' salvage crews: fast, loud and light enough to keep a shield up. Burns gas like any saw. Tier II (Field): level 8, Blades 10.",
+      "es": "Una motosierra de una mano color naranja de seguridad, de las cuadrillas de rescate de las Madrigueras: rápida, ruidosa y liviana para mantener un escudo arriba. Quema nafta como cualquier motosierra. Tier II (Campo): nivel 8, Hojas 10."
+    },
+    "display_name": {
+      "en": "Cutter Saw",
+      "es": "Motosierra cortadora"
+    }
+  }
+}

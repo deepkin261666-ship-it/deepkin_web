@@ -1,0 +1,22 @@
+{
+  "id": "item.shield.choppers_bulwark",
+  "display_name": "Chopper's Bulwark",
+  "equipment_slot": "secondary_weapon",
+  "description": "MARKED. The Chopper's own hazard-striped blade guard, balanced on its drive arm: a heavy shield that costs no speed. Tier IV (Deep): level 22, Shielding 35.",
+  "visual_id": "visual.shield.choppers_bulwark",
+  "weapon_family": "skill.shielding",
+  "hands": 1,
+  "weight": 8.0,
+  "gear_tier": 4,
+  "requirements": {
+    "minimum_level": 22,
+    "minimum_skills": {
+      "skill.shielding": 35
+    }
+  },
+  "properties": {
+    "armor_defense": 32,
+    "resistance_bonus": 8
+  },
+  "marked": true
+}

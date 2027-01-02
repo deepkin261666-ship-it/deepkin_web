@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_hydraulic_shell_legs.json",
+  "strings": {
+    "description": {
+      "en": "The Hydraulic Load-Bearing Shell's leg frames: plated thighs and shins on load-bearing struts, sealed at the knee. Heavy; they take the hits a frontliner takes and keep the spores out of the joints.",
+      "es": "Los armazones de pierna de la Coraza Hidráulica de Carga: muslos y canillas blindados sobre puntales de carga, sellados en la rodilla. Pesadas; aguantan los golpes que se come el que va adelante y no dejan entrar esporas en las articulaciones."
+    },
+    "display_name": {
+      "en": "Hydraulic Shell IV Legs",
+      "es": "Perneras Coraza Hidráulica IV"
+    }
+  }
+}

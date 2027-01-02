@@ -11,19 +11,19 @@
     },
     "offer/text": {
       "en": "This one's been on the board longer than I have. Under the drowned pump station in the Sump there's a VDI works that never got the evacuation memo: the Pump Works, four floors of machines still running their shift. On the bottom floor, the Switchyard, the foreman machine runs the line. Crews call it the Chopper. It's the biggest thing anyone's seen down there and it doesn't sleep. The water board pays 1,500 to have it switched off for good. Don't go alone if you can help it.",
-      "es": "Este está en el tablero desde antes que yo. Abajo de la estación de bombeo ahogada en el Sump hay una planta de VDI a la que nunca le llegó el memo de evacuación: las Pump Works, cuatro pisos de máquinas que siguen cumpliendo su turno. En el piso de abajo de todo, el Switchyard, la máquina capataz maneja la línea. Las cuadrillas le dicen el Chopper. Es lo más grande que alguien vio ahí abajo y no duerme. La junta del agua paga 1,500 por apagarlo para siempre. No vayas solo si podés evitarlo."
+      "es": "Este está en el tablero desde antes que yo. Abajo de la estación de bombeo ahogada en el Sumidero hay una planta de VDI a la que nunca le llegó el memo de evacuación: la Planta de Bombeo, cuatro pisos de máquinas que siguen cumpliendo su turno. En el piso de abajo de todo, la Playa de Maniobras, la máquina capataz maneja la línea. Las cuadrillas le dicen el Chopper. Es lo más grande que alguien vio ahí abajo y no duerme. La junta del agua paga 1,500 por apagarlo para siempre. No vayas solo si podés evitarlo."
     },
     "steps/kill/lines": {
       "en": "Frontier Road east, through the floodgate into the Sump, down under the drowned pump station. Four floors of stairs, spikes and turrets; one of them goes dark when the grid trips. The Chopper's on the fourth, in the Switchyard. It's slow to turn and it hits like a press. Bring a crew, bring capsules, and don't stand where it's looking.",
-      "es": "Frontier Road este, por la compuerta al Sump, abajo de la estación de bombeo ahogada. Cuatro pisos de escaleras, pinchos y torretas; uno se queda a oscuras cuando salta la red. El Chopper está en el cuarto, en el Switchyard. Gira lento y pega como una prensa. Traé cuadrilla, traé cápsulas, y no te pares donde está mirando."
+      "es": "La Ruta de la Frontera este, por la compuerta al Sumidero, abajo de la estación de bombeo ahogada. Cuatro pisos de escaleras, pinchos y torretas; uno se queda a oscuras cuando salta la red. El Chopper está en el cuarto, en la Playa de Maniobras. Gira lento y pega como una prensa. Traé cuadrilla, traé cápsulas, y no te pares donde está mirando."
     },
     "steps/kill/objective": {
       "en": "Kill the Chopper on the Switchyard, the Pump Works' bottom floor",
-      "es": "Matá al Chopper en el Switchyard, el último piso de las Pump Works"
+      "es": "Matá al Chopper en la Playa de Maniobras, el último piso de la Planta de Bombeo"
     },
     "steps/redeem/lines": {
       "en": "The water board's sensors say the Switchyard went quiet an hour ago. First time in a hundred years. That's 1,500 on a drive: BANK app, INSERT DRIVE. Something that big always kept a locker; if you didn't open it on your way out, it's still down there.",
-      "es": "Los sensores de la junta del agua dicen que el Switchyard se quedó callado hace una hora. Primera vez en cien años. Son 1,500 en un pendrive: app BANK, INSERT DRIVE. Algo así de grande siempre tenía un casillero; si no lo abriste al salir, sigue allá abajo."
+      "es": "Los sensores de la junta del agua dicen que la Playa de Maniobras se quedó callada hace una hora. Primera vez en cien años. Son 1,500 en un pendrive: app BANK, INSERT DRIVE. Algo así de grande siempre tenía un casillero; si no lo abriste al salir, sigue allá abajo."
     },
     "steps/redeem/objective": {
       "en": "Collect your payment from Lister at the contract board",
@@ -35,7 +35,7 @@
     },
     "title": {
       "en": "SWITCH OFF THE SWITCHYARD",
-      "es": "APAGAR EL SWITCHYARD"
+      "es": "APAGAR LA PLAYA DE MANIOBRAS"
     }
   }
 }

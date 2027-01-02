@@ -11,7 +11,8 @@
     "item.log.castoff_warlord_orders",
     "item.armor.pilots_helmet",
     "item.armor.plated_gauntlets",
-    {"one_of": ["item.chip.bastion", "item.chip.long_shot", "item.chip.bloom", "item.chip.overload"], "chance": 0.25}
+    {"one_of": ["item.chip.bastion", "item.chip.long_shot", "item.chip.bloom", "item.chip.overload"], "chance": 0.25},
+    {"one_of": ["item.armor.furnace_cuirass", "item.armor.furnace_greaves", "item.armor.furnace_gauntlets", "item.armor.furnace_boots", "item.armor.foundry_furnace_helmet"], "chance": 0.5}
   ],
   "weight": 0.0
 }

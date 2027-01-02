@@ -1,0 +1,16 @@
+{
+  "id": "item.backpack.scrap_satchel",
+  "display_name": "Scrap Satchel",
+  "equipment_slot": "backpack",
+  "description": "A patched canvas satchel stitched from old pack scraps: ten cells that travel with it (drop it and its contents go with it) and 8 kg more carry capacity. Cheap enough to replace after a bad run.",
+  "visual_id": "visual.backpack.scrap_satchel",
+  "gear_tier": 1,
+  "properties": {
+    "capacity_modifier": 10,
+    "carry_bonus": 8.0
+  },
+  "container": {
+    "cells": 10
+  },
+  "weight": 0.8
+}

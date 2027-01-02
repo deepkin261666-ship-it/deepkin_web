@@ -13,7 +13,10 @@
         {"item": "item.weapon.press_hammer", "buy": 750, "sell": 187, "stock": 1, "cost_items": [{"item": "item.material.catenary_copper", "quantity": 8}]},
         {"item": "item.weapon.cinder_projector", "buy": 650, "sell": 162, "stock": 1, "cost_items": [{"item": "item.material.catenary_copper", "quantity": 6}, {"item": "item.component.servo_core", "quantity": 1}]},
         {"item": "item.weapon.bore_greatsword", "sell": 500},
-        {"item": "item.weapon.deepwarden_mace", "sell": 450}
+        {"item": "item.weapon.deepwarden_mace", "sell": 450},
+        {"item": "item.weapon.arc_thrower", "buy": 2000, "sell": 500, "cost_items": [{"item": "item.component.servo_core", "quantity": 6}, {"item": "item.mineral.lumenita", "quantity": 3}, {"item": "item.relic_fragment", "quantity": 2}]},
+        {"item": "item.shield.vault_door", "buy": 1200, "sell": 300, "stock": 1, "cost_items": [{"item": "item.material.catenary_copper", "quantity": 4}, {"item": "item.component.servo_core", "quantity": 2}]},
+        {"item": "item.armor.relay_nightwire_helmet", "buy": 1500, "sell": 375, "cost_items": [{"item": "item.material.catenary_copper", "quantity": 6}, {"item": "item.relic_fragment", "quantity": 2}]}
       ]
     }
   }

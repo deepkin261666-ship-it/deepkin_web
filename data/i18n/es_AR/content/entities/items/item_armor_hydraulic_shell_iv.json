@@ -2,8 +2,8 @@
   "source": "data/entities/items/item_armor_hydraulic_shell_iv.json",
   "strings": {
     "description": {
-      "en": "A high-tier industrial shell with reinforced impact and environmental protection.",
-      "es": "Un armazón industrial de tier alto, con protección reforzada contra impactos y contra el entorno."
+      "en": "The Hydraulic Load-Bearing Shell's plated torso: a high-tier industrial shell on load-bearing struts, sealed against spores and grit. Heavy, and it takes the hits a frontliner takes.",
+      "es": "El torso blindado de la Coraza Hidráulica de Carga: un caparazón industrial de alto nivel sobre puntales de carga, sellado contra esporas y arenilla. Pesado, y aguanta los golpes que se come el que va adelante."
     },
     "display_name": {
       "en": "Hydraulic Load-Bearing Shell IV",

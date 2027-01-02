@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/excavation_c3_f3.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "520 m · the survey's last camp · vault east",
+      "es": "520 m · el último campamento de la prospección · bóveda al este"
+    },
+    "signs/1/sub": {
+      "en": "west drift · collapsed · the abyss beyond",
+      "es": "galería oeste · derrumbada · más allá, el Abismo"
+    }
+  }
+}

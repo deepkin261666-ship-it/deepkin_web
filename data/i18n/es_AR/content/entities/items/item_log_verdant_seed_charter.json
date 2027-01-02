@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_verdant_seed_charter.json",
+  "strings": {
+    "description": {
+      "en": "The Faculty's founding charter, under glass in the Quarantine Hall. Provisional lore.",
+      "es": "La carta fundacional de la Facultad, bajo vidrio en la Sala de Cuarentena. Lore provisional."
+    },
+    "display_name": {
+      "en": "The Seed Charter",
+      "es": "La Carta de Semillas"
+    },
+    "log/text": {
+      "en": "We who kept the seed when the surface failed hold these to be our only law:\n\nI. Knowledge is kept. Nothing learned is thrown away.\nII. Every living thing is recorded.\nIII. Nothing is released untested.\nIV. The Faculty answers to the record, and the record is public.\n\nObserve. Record. Contain.",
+      "es": "Nosotros, que guardamos la semilla cuando la superficie cayó, tenemos esto como nuestra única ley:\n\nI. El conocimiento se guarda. Nada de lo aprendido se tira.\nII. Todo ser vivo queda registrado.\nIII. Nada se libera sin probarse.\nIV. La Facultad responde ante el registro, y el registro es público.\n\nObservar. Registrar. Contener."
+    },
+    "log/title": {
+      "en": "THE SEED CHARTER OF VERDANT REACH",
+      "es": "LA CARTA DE SEMILLAS DE VERDANT REACH"
+    }
+  }
+}

@@ -133,6 +133,14 @@
       ],
       "chance": 0.08
     },
-    {"item": "item.armor.black_visor_helmet", "quantity": [1, 1], "chance": 0.05}
+    {"item": "item.armor.black_visor_helmet", "quantity": [1, 1], "chance": 0.05},
+    {
+      "item": "item.armor.pilots_helmet",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.03
+    }
   ]
 }

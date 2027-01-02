@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_furnace_greaves.json",
+  "strings": {
+    "description": {
+      "en": "The Furnace Plate's greaves: riveted thigh and shin plates that ring when struck. Heavy armour. Tier III (Company): level 15.",
+      "es": "Las grebas de la Placa de Horno: placas remachadas de muslo y canilla que suenan al golpearlas. Armadura pesada. Tier III (Compañía): nivel 15."
+    },
+    "display_name": {
+      "en": "Furnace Greaves",
+      "es": "Grebas de horno"
+    }
+  }
+}

@@ -19,7 +19,7 @@
     },
     "boss/title": {
       "en": "PUMP WORKS FOREMAN",
-      "es": "CAPATAZ DE LAS PUMP WORKS"
+      "es": "CAPATAZ DE LA PLANTA DE BOMBEO"
     },
     "display_name": {
       "en": "Chopper",
@@ -27,11 +27,11 @@
     },
     "habitat": {
       "en": "The Pump Works, the Robot hideout under the Sump - the Switchyard, floor 4",
-      "es": "Las Pump Works, el escondite de los robots bajo el Sump: el Switchyard, piso 4"
+      "es": "La Planta de Bombeo, el escondite de los robots bajo el Sumidero: la Playa de Maniobras, piso 4"
     },
     "lore": {
       "en": "The Pump Works' foreman: a steel golem of pipes and armour plate, its piston fists driven by a red core, that still receives instructions from somewhere below. Nobody knows who sends them. Provisional lore.",
-      "es": "El capataz de las Pump Works: un gólem de acero hecho de caños y placas de blindaje, con puños de pistón movidos por un núcleo rojo, que todavía recibe instrucciones de algún lugar de abajo. Nadie sabe quién las manda. Lore provisional."
+      "es": "El capataz de la Planta de Bombeo: un gólem de acero hecho de caños y placas de blindaje, con puños de pistón movidos por un núcleo rojo, que todavía recibe instrucciones de algún lugar de abajo. Nadie sabe quién las manda. Lore provisional."
     },
     "rules/0": {
       "en": "It stands powered down until you come close; waking takes it a moment, and nothing hurts it until its core is lit.",

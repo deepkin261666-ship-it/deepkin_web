@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_verdant_spillway_accord.json",
+  "strings": {
+    "description": {
+      "en": "A sealed copy of the agreement between Verdant Reach and Relay Nine, torn across and left on the causeway plinth. Provisional lore.",
+      "es": "Una copia sellada del acuerdo entre Verdant Reach y Relay Nine, rota de lado a lado y dejada en el pedestal de la calzada. Lore provisional."
+    },
+    "display_name": {
+      "en": "The Spillway Accord (torn copy)",
+      "es": "La copia rota del Acuerdo del Aliviadero"
+    },
+    "log/text": {
+      "en": "Between the Faculty of Verdant Reach and the Network of Relay Nine.\n\n1. Verdant lets clean water down the spillway to the lower basin, at the rate the gauges ask.\n2. Relay runs the sluice telemetry and keeps the lines live.\n3. The lower basin is held in common: the Faculty's Lower Plots, open to the bailers.\n4. Neither party sells the water.\n\nSigned for the Faculty: Y. Marrow, of the Reservoir algae.\nSigned for the Network: (the signature is torn away)\n\nWritten across it in red: BROKEN. PUMP WORKS 7 DREW THE BASIN DRY ON RELAY'S NUMBERS. THE IRIS IS SHUT. - Containment.",
+      "es": "Entre la Facultad de Verdant Reach y la Red de Relay Nine.\n\n1. Verdant deja bajar agua limpia por el aliviadero hasta la cuenca baja, al ritmo que piden los medidores.\n2. Relay maneja la telemetría de las compuertas y mantiene las líneas vivas.\n3. La cuenca baja es de todos: las Parcelas Bajas de la Facultad, abiertas a los bailers.\n4. Ninguna de las partes vende el agua.\n\nFirma por la Facultad: Y. Marrow, de las algas del Embalse.\nFirma por la Red: (la firma está arrancada)\n\nEscrito encima en rojo: ROTO. LA PLANTA DE BOMBEO 7 SECÓ LA CUENCA CON LOS NÚMEROS DE RELAY. EL IRIS ESTÁ CERRADO. - Contención."
+    },
+    "log/title": {
+      "en": "THE SPILLWAY ACCORD · COPY 3 OF 3",
+      "es": "EL ACUERDO DEL ALIVIADERO · COPIA 3 DE 3"
+    }
+  }
+}

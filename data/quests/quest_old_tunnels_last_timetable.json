@@ -1,0 +1,136 @@
+{
+  "id": "quest.old_tunnels_last_timetable",
+  "version": 1,
+  "title": "THE LAST TIMETABLE",
+  "giver": "npc.old_tunnels_signalwoman",
+  "offer": {
+    "text": "Mind the step, it's the only one that's level. Kettle's on. You came down the West Line tube, so you've met DISPATCH's little helpers. It still thinks there's a train coming, and everything that breathes on its tracks is in the way. I can't shut it down from this box any more. But I can teach you how it thinks, if you'll clear the line for an old woman first.",
+    "accept": "I'll clear the line.",
+    "decline": "Another time, Ines."
+  },
+  "reward": {
+    "xp": 900
+  },
+  "reward_items": [
+    {
+      "item": "item.contract.drive_1500",
+      "quantity": 1
+    },
+    {
+      "item": "item.weapon.vantage_autocarbine",
+      "quantity": 1
+    }
+  ],
+  "steps": [
+    {
+      "id": "machines",
+      "objective": "Put down Linesmen or Lamp Eyes in the Running Tunnels",
+      "goal": {
+        "type": "kill",
+        "targets": [
+          "npc.lineworks_linesman",
+          "npc.lineworks_lamp_eye"
+        ],
+        "count": 6
+      },
+      "lines": "North door, into the tubes. The Linesmen walk a beat round both of them, the Lamp Eyes hang about the east end. Six of them. The pillars are cover from the Eyes; a Linesman that charges into a wall stands there like a fool for a moment. Use it."
+    },
+    {
+      "id": "rats",
+      "objective": "Thin the Rail Rat nests in the Flooded Cutting",
+      "goal": {
+        "type": "kill",
+        "target": "npc.lineworks_rail_rat",
+        "count": 8
+      },
+      "lines": "Now the rats. Two nests in the Cutting, one each end, past the platform and down the ramp. Hit one and it screams for the rest, so pull them one nest at a time. Eight will do. They'll be back; they always are."
+    },
+    {
+      "id": "cleared",
+      "objective": "Tell Ines in the Signal Box the line is clear",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.old_tunnels_signalwoman"
+      },
+      "highlight": {
+        "npc": "npc.old_tunnels_signalwoman"
+      },
+      "lines": "Clear. Listen to that: the tannoy's stopped calling engineers. First time in years. Here, for your trouble. Now, DISPATCH. It runs on the timetable, and the timetable's in pieces all over this junction. Find me three sheets: one by the ticket kiosk on Platform 4, one in the old 4012 down in the Cutting, one in the cable locker at the west cross-passage. Read them. Then you'll know what I know.",
+      "reply": "The line's clear, Ines.",
+      "grant": {
+        "items": [
+          {
+            "item": "item.currency.metal_coin",
+            "quantity": 100
+          },
+          {
+            "item": "item.contract.drive_300",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "sheet_1",
+      "objective": "Find and read the timetable sheet at Platform 4's ticket kiosk",
+      "goal": {
+        "type": "read_item",
+        "target": "item.log.westgate_timetable_1"
+      },
+      "lines": "The kiosk's at the east end of the platform, past the Castoffs. They don't read, so it'll still be there."
+    },
+    {
+      "id": "sheet_2",
+      "objective": "Find and read the timetable sheet in the sunk carriage 4012",
+      "goal": {
+        "type": "read_item",
+        "target": "item.log.westgate_timetable_2"
+      },
+      "lines": "The 4012's half under the water in the Cutting. Engineering kept their sheets in the guard's van. Mind the rats."
+    },
+    {
+      "id": "sheet_3",
+      "objective": "Find and read DISPATCH's copy in the Running Tunnels' cable locker",
+      "goal": {
+        "type": "read_item",
+        "target": "item.log.westgate_timetable_3"
+      },
+      "lines": "Last one's DISPATCH's own copy, in the cable locker at the west cross-passage between the tubes. It writes in the margins. Read what it wrote."
+    },
+    {
+      "id": "pages",
+      "objective": "Bring what you read back to Ines",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.old_tunnels_signalwoman"
+      },
+      "highlight": {
+        "npc": "npc.old_tunnels_signalwoman"
+      },
+      "lines": "So now you know. Kroll, that's me. I was nineteen, and I asked it to hold the 06:40, and it said no. The power went at 06:40 and it's been waiting for that train ever since. There's a fourth sheet: DISPATCH's own log, in the strongbox in the Roundhouse. It keeps the box. It keeps everything. Go and switch it off. Please. And I've set the West Line's points for you: the handcar under Dustline, at the Lower Warrens' West Line, will bring you here now, whenever you like. The one in our bay off the south tube always ran home.",
+      "reply": "You tried to stop the train."
+    },
+    {
+      "id": "last_call",
+      "objective": "Stop the Dispatcher in the Roundhouse",
+      "goal": {
+        "type": "kill",
+        "target": "npc.lineworks_dispatcher"
+      },
+      "lines": "The Roundhouse is west, down the south tube past the open shutter, or round by the depot yard from the Cutting. It sleeps on the turntable until you're close. Make it miss its stamp, and lure it into the buffer stops. Bring friends if you have any."
+    },
+    {
+      "id": "report",
+      "objective": "Tell Ines in the Signal Box that DISPATCH is quiet",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.old_tunnels_signalwoman"
+      },
+      "highlight": {
+        "npc": "npc.old_tunnels_signalwoman"
+      },
+      "lines": "It's quiet. Forty-one years, and it's quiet. Thank you. Take these: the company paid me in drives once, I never spent them, and the transit guard's carbine from the box locker; I never learned to shoot it. Read its log, if you found it. Then let an old woman sit with the kettle a while.",
+      "reply": "It's over, Ines."
+    }
+  ]
+}

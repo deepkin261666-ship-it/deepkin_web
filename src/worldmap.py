@@ -35,7 +35,7 @@ DANGER_ORDER = ["safe", "low", "medium", "high", "deadly"]
 STATUS = {"playable": L("Playable now", "Jugable hoy"), "planned": L("Planned", "Planeada")}
 LAYER = {"surface": L("Surface", "Superficie"), "underground": L("Underground", "Subterránea")}
 CONN = {"road": L("Road", "Camino"), "shaft": L("Shaft", "Pozo"), "tunnel": L("Tunnel", "Túnel"), "lift": L("Lift", "Elevador"),
-        "elevator": L("Elevator", "Elevador"), "tube": L("Tube", "Tubo")}
+        "elevator": L("Elevator", "Elevador"), "tube": L("Tube", "Tubo"), "rail": L("Rail line", "Vía férrea")}
 SERVICES = {
     "service.vendor_consumables": L("Consumables vendor", "Vendedor de consumibles"),
     "service.contract_board": L("Contract board", "Tablero de contratos"),
@@ -151,6 +151,7 @@ KIND_ICON = {  # 24x24, trazos
 # Pasajes verticales, 24x24: elevador (cabina y cable), elevador de varias paradas (cabina que sube y baja), escaleras,
 # pozo profundo (escalera en pozo), elevador de extraccion (solo sube), pozo generico (planeado), surtidor.
 PASS_ICON = {
+    "rail": '<path d="M8 21 10 3M16 21 14 3M7 17h10M8 12h8M9 7h6"/>',
     "lift": '<rect x="6" y="9" width="12" height="11" rx="1"/><path d="M12 2v7M9 5l3-3 3 3M9 14h6"/>',
     "elevator": '<rect x="5" y="2" width="14" height="20" rx="1.5"/><path d="M9 9.5l3-3 3 3M9 14.5l3 3 3-3"/>',
     "stairs": '<path d="M3 20h4v-4h4v-4h4v-4h4V4"/>',
@@ -460,7 +461,7 @@ def pres_name(p, lang):
     return L_({"tunnel": L("Tunnel", "Túnel"), "lift": L("Lift", "Elevador"), "stairs": L("Stairs", "Escaleras"),
                "gate": L("Gate", "Puerta"), "road": L("Road", "Camino"), "elevator": L("Elevator", "Elevador"),
                "deep": L("Deep shaft", "Pozo profundo"), "extract": L("Extraction lift", "Elevador de extracción"),
-               "shaft": L("Shaft", "Pozo"), "tube": L("Tube", "Tubo")}.get(p, L("Passage", "Pasaje")), lang)
+               "shaft": L("Shaft", "Pozo"), "tube": L("Tube", "Tubo"), "rail": L("Rail line", "Vía férrea")}.get(p, L("Passage", "Pasaje")), lang)
 
 
 def level_text(lv, lang, depth=None):
@@ -1024,7 +1025,7 @@ def city_svg(data, lang):
 
 # --- Datos para el JS y HTML de la seccion ------------------------------------------------------
 PRES = {"tunnel": L("Tunnel", "Túnel"), "lift": L("Lift", "Elevador"), "stairs": L("Stairs", "Escaleras"),
-        "gate": L("Gate", "Puerta"), "road": L("Road", "Camino"), "tube": L("Tube", "Tubo")}
+        "gate": L("Gate", "Puerta"), "road": L("Road", "Camino"), "tube": L("Tube", "Tubo"), "rail": L("Rail line", "Vía férrea")}
 
 
 def hunt_tiers(z):

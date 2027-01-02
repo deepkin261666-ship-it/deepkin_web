@@ -1,0 +1,117 @@
+{
+  "source": "data/world/sets/surface_westgate_canyons.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "east trail · Shaft 3 · the Outpost lift",
+      "es": "sendero este · el Pozo 3 · el elevador del Puesto"
+    },
+    "signs/1/sub": {
+      "en": "drovers' waystation south · hunting T2-T3",
+      "es": "posta de arrieros al sur · caza T2-T3"
+    },
+    "signs/1/text": {
+      "en": "WESTGATE CANYONS",
+      "es": "CAÑONES DE WESTGATE"
+    },
+    "signs/10/sub": {
+      "en": "the Old Tunnels · LV 15+ · the Castoffs' winch",
+      "es": "los Túneles Viejos · NV 15+ · el malacate de los Castoffs"
+    },
+    "signs/10/text": {
+      "en": "CAGE DOWN",
+      "es": "JAULA ABAJO"
+    },
+    "signs/11/sub": {
+      "en": "benchmark · do not move",
+      "es": "mojón · no mover"
+    },
+    "signs/11/text": {
+      "en": "VDI SURVEY · WG-07",
+      "es": "RELEVAMIENTO VDI · WG-07"
+    },
+    "signs/12/sub": {
+      "en": "the Forge City · by order of the Gatewardens",
+      "es": "la Ciudad Forja · por orden de los Gatewardens"
+    },
+    "signs/12/text": {
+      "en": "IRONHAVEN",
+      "es": "IRONHAVEN"
+    },
+    "signs/13/sub": {
+      "en": "no passage without a warrant",
+      "es": "no se pasa sin una orden"
+    },
+    "signs/13/text": {
+      "en": "SEALED · IRONHAVEN",
+      "es": "SELLADA · IRONHAVEN"
+    },
+    "signs/14/sub": {
+      "en": "post closed · petitions by rail (no service)",
+      "es": "puesto cerrado · peticiones por tren (sin servicio)"
+    },
+    "signs/14/text": {
+      "en": "GATEWARDENS",
+      "es": "GATEWARDENS"
+    },
+    "signs/15/sub": {
+      "en": "Ironhaven's upper works · 300 m down",
+      "es": "las obras altas de Ironhaven · 300 m abajo"
+    },
+    "signs/15/text": {
+      "en": "THE RIFT",
+      "es": "LA GRIETA"
+    },
+    "signs/2/sub": {
+      "en": "benchmark · do not move",
+      "es": "mojón · no mover"
+    },
+    "signs/2/text": {
+      "en": "VDI SURVEY · WG-01",
+      "es": "RELEVAMIENTO VDI · WG-01"
+    },
+    "signs/3/sub": {
+      "en": "drovers' rest · water · trade · no fighting in camp",
+      "es": "descanso de arrieros · agua · comercio · nada de peleas en el campamento"
+    },
+    "signs/3/text": {
+      "en": "WESTGATE WAYSTATION",
+      "es": "POSTA DE WESTGATE"
+    },
+    "signs/4/sub": {
+      "en": "water · rounds · capsules",
+      "es": "agua · munición · cápsulas"
+    },
+    "signs/5/sub": {
+      "en": "drinking water · boil it · spitters nest here",
+      "es": "agua para tomar · hervila · acá anidan Escupidores ácidos"
+    },
+    "signs/5/text": {
+      "en": "DRY FALLS",
+      "es": "CASCADA SECA"
+    },
+    "signs/6/sub": {
+      "en": "the last one",
+      "es": "la última"
+    },
+    "signs/6/text": {
+      "en": "CARAVAN 9 · IRONHAVEN RUN",
+      "es": "CARAVANA 9 · VIAJE A IRONHAVEN"
+    },
+    "signs/7/sub": {
+      "en": "westgate junction · 80 m",
+      "es": "Westgate Junction · 80 m"
+    },
+    "signs/7/text": {
+      "en": "LINEWORKS · VENT 3",
+      "es": "LINEWORKS · RESPIRADERO 3"
+    },
+    "signs/9/sub": {
+      "en": "the Old Tunnels' roof · 18 m · use the cage",
+      "es": "el techo de los Túneles Viejos · 18 m · usá la jaula"
+    },
+    "signs/9/text": {
+      "en": "THE SKYLIGHT",
+      "es": "EL TRAGALUZ"
+    }
+  }
+}

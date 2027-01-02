@@ -1,0 +1,17 @@
+{
+  "id": "item.armor.furnace_cuirass",
+  "display_name": "Furnace Cuirass",
+  "equipment_slot": "chest",
+  "description": "The Furnace Plate's cuirass: amber-lacquered plate blackened by the pour floors. Heavy armour. Tier III (Company): level 15.",
+  "visual_id": "visual.armor.furnace_plate",
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_level": 15
+  },
+  "properties": {
+    "armor_defense": 16,
+    "resistance_bonus": 3,
+    "speed_modifier": -0.1
+  },
+  "weight": 10.0
+}

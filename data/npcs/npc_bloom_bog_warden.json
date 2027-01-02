@@ -1,0 +1,145 @@
+{
+  "id": "npc.bloom_bog_warden",
+  "display_name": "Bog Warden",
+  "max_health": 900,
+  "movement_speed": 1.5,
+  "detection_range": 14.0,
+  "attack_range": 2.6,
+  "attack_damage": 16,
+  "attack_cooldown": 1.3,
+  "faction": "faction.bloom",
+  "species": "Bog Warden",
+  "role": "brute",
+  "archetype": "brute",
+  "tier": "elite",
+  "hunt_tier": 3,
+  "threat": 12,
+  "xp": 900,
+  "coins": [
+    30,
+    65
+  ],
+  "body_radius": 0.9,
+  "habitat": "The Sump: the grotto under the dam's west shoulder, in the Rootfall",
+  "lore": "PROVISIONAL. A younger warden the Bloom grew out of the drowned roots of Verdant Reach's lower gardens. Peat and moss instead of bark; it keeps its grotto and nothing else.",
+  "verbs": [
+    "GUARD",
+    "RUSH",
+    "STOMP",
+    "ROOT"
+  ],
+  "rules": [
+    "It holds its grotto and will not follow you far.",
+    "From range it lowers its head and rushes along a red lane: step off the lane. A rush into a wall hurts nobody.",
+    "Up close it stomps: a red ring fills round its feet and roots grab whoever stays in it (slowed). Step out, then come back."
+  ],
+  "perception": {
+    "aggro_radius": 10.0,
+    "memory_seconds": 8.0,
+    "call_radius": 0.0
+  },
+  "movement": {
+    "preferred_range": [
+      0.0,
+      2.4
+    ],
+    "leash_radius": 12.0,
+    "lure": "territorial",
+    "retreat_health": 0.0,
+    "retreat_seconds": 0.0
+  },
+  "abilities": [
+    {
+      "id": "root_rush",
+      "name": "Root Rush",
+      "shape": "charge",
+      "damage": 34,
+      "windup": 1.1,
+      "range": 8.0,
+      "width": 2.2,
+      "cooldown": 11.0,
+      "min_range": 4.0,
+      "trigger_range": 8.0,
+      "los": true,
+      "recovery": 1.2
+    },
+    {
+      "id": "stomp",
+      "name": "Root Stomp",
+      "damage": 26,
+      "windup": 1.0,
+      "radius": 3.0,
+      "reach": 0.0,
+      "cooldown": 7.0,
+      "trigger_range": 3.2,
+      "target": "position",
+      "recovery": 0.8,
+      "slow": 0.6,
+      "slow_seconds": 2.0
+    }
+  ],
+  "visual": {
+    "model": "res://assets/game/mobs/bloom/forest_guardian.glb",
+    "size": 2.6,
+    "fit": "height",
+    "gait": "stomp",
+    "yaw": -90,
+    "roughness": 0.8,
+    "glow": {
+      "color": "b0e070",
+      "energy": 1.0,
+      "range": 4.0,
+      "height": 1.6
+    },
+    "gait_legs": {
+      "height": 0.3,
+      "stride": 0.28,
+      "lift": 0.1,
+      "pattern": "biped",
+      "cycle": 2.0
+    },
+    "tint": "8a8a62"
+  },
+  "loot": [
+    {
+      "item": "item.material.mycel_thread",
+      "quantity": [
+        2,
+        3
+      ],
+      "chance": 0.6
+    },
+    {
+      "item": "item.mineral.lumenita",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.3
+    },
+    {
+      "item": "item.consumable.health_capsule",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.3
+    },
+    {
+      "item": "item.relic_fragment",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.04
+    },
+    {
+      "item": "item.weapon.thorn_projector",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.04
+    }
+  ]
+}

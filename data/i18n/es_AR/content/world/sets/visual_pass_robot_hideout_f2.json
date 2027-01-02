@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/visual_pass_robot_hideout_f2.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "grid 2 · do not open live",
+      "es": "red 2 · no abrir con tensión"
+    },
+    "signs/0/text": {
+      "en": "RELAY ROOM",
+      "es": "SALA DE RELÉS"
+    }
+  }
+}

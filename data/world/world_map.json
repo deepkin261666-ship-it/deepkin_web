@@ -113,7 +113,7 @@
       "id": "region.abyss",
       "name": {
         "en": "The Abyss",
-        "es": "The Abyss"
+        "es": "El Abismo"
       }
     }
   ],
@@ -232,28 +232,44 @@
         0.6355
       ],
       [
-        0.8018,
-        0.6939
+        0.845,
+        0.665
       ],
       [
-        0.7637,
-        0.7423
+        0.866,
+        0.725
       ],
       [
-        0.7027,
-        0.7807
+        0.85,
+        0.785
       ],
       [
-        0.6555,
-        0.7656
+        0.81,
+        0.83
       ],
       [
-        0.596,
-        0.769
+        0.785,
+        0.875
       ],
       [
-        0.5655,
-        0.794
+        0.745,
+        0.918
+      ],
+      [
+        0.69,
+        0.94
+      ],
+      [
+        0.635,
+        0.928
+      ],
+      [
+        0.59,
+        0.898
+      ],
+      [
+        0.562,
+        0.855
       ],
       [
         0.5351,
@@ -416,7 +432,7 @@
       },
       "summary": {
         "en": "The first cavern below the Outpost, at the foot of Shaft 3: lit, quiet, painted with instructions. The elevator goes back up; the tunnel east leads to the Shallows.",
-        "es": "La primera caverna bajo el Outpost, al pie del Shaft 3: iluminada, tranquila, con instrucciones pintadas. El elevador vuelve a subir; el túnel al este lleva a los Shallows."
+        "es": "La primera caverna bajo el Puesto, al pie del Pozo 3: iluminada, tranquila, con instrucciones pintadas. El elevador vuelve a subir; el túnel al este lleva a los Bajíos."
       },
       "size_m": [
         32,
@@ -479,7 +495,7 @@
       ],
       "summary": {
         "en": "A wide, damp cavern around the Keystone column. First ore, first Burrowborn nest, first Ravager.",
-        "es": "Una caverna amplia y húmeda alrededor de la columna Keystone. Primer mineral, primer nido Burrowborn, primer Ravager."
+        "es": "Una caverna amplia y húmeda alrededor de la columna Piedra Clave. Primer mineral, primer nido Burrowborn, primer Ravager."
       },
       "subtitle": {
         "en": "Surface exploration",
@@ -547,7 +563,7 @@
       ],
       "summary": {
         "en": "VDI's old survey workings east of the Shallows, held by ex-VDI site guards. Floor one is open; drilling through the Deep Seal at its east end opens the survey shaft down to floors two and three.",
-        "es": "Las viejas galerías de relevamiento de VDI al este de los Shallows, custodiadas por ex guardias de VDI. El piso uno está abierto; perforar el Deep Seal en su extremo este abre el pozo de relevamiento hacia los pisos dos y tres."
+        "es": "Las viejas galerías de relevamiento de VDI al este de los Bajíos, custodiadas por ex guardias de VDI. El piso uno está abierto; perforar el Sello Profundo en su extremo este abre el pozo de relevamiento hacia los pisos dos y tres."
       },
       "subtitle": {
         "en": "3 floors",
@@ -607,11 +623,11 @@
       },
       "summary": {
         "en": "Below the Deep Seal: The Dark Stratum, a basalt cavern 340 m down. The shaft's lift cage (back to floor one) stands at the shaft foot; down-screen of it the abandoned Survey Camp 4 (tents, crates, a dead generator, one lantern left on). The stratum hall beyond has a thermal vent in a side niche, a soft-rock seam to drill, a scavenger and ferrous samples; a rail drift runs east to the stair pit down to floor three.",
-        "es": "Debajo del Deep Seal: The Dark Stratum, una caverna de basalto a 340 m. La jaula del ascensor (vuelta al piso uno) está en la base del pozo; al lado, el Campamento de Relevamiento 4 abandonado (carpas, cajones, un generador muerto, un farol que quedó prendido). La sala del estrato tiene un respiradero térmico en un nicho, una veta de roca blanda para perforar, un carroñero y muestras ferrosas; un socavón con rieles lleva al este, a la escalera que baja al piso tres."
+        "es": "Debajo del Sello Profundo: el Estrato Oscuro, una caverna de basalto a 340 m. La jaula del ascensor (vuelta al piso uno) está en la base del pozo; al lado, el Campamento de Relevamiento 4 abandonado (carpas, cajones, un generador muerto, un farol que quedó prendido). La sala del estrato tiene un respiradero térmico en un nicho, una veta de roca blanda para perforar, un carroñero y muestras ferrosas; un socavón con rieles lleva al este, a la escalera que baja al piso tres."
       },
       "subtitle": {
         "en": "The Dark Stratum",
-        "es": "The Dark Stratum"
+        "es": "El Estrato Oscuro"
       },
       "size_m": [
         43,
@@ -663,11 +679,11 @@
       },
       "summary": {
         "en": "The bottom of the old survey: The Relic Chamber, 520 m down. From the foot of the stairs (up to floor two) the rock turns into old cut stone; past a fallen colonnade stands the Relic Vault, its front wall collapsed: the relic relay on its dais, the relic fragment on a pedestal, the survey team's last document case, a scavenger at the door. The extraction lift takes you straight up to the Deep Survey's floor one; the west drift toward the Abyss is collapsed and sealed.",
-        "es": "El fondo del viejo relevamiento: The Relic Chamber, a 520 m. Desde el pie de la escalera (sube al piso dos) la roca se vuelve piedra tallada antigua; pasando una columnata caída está la Bóveda de la Reliquia, con el frente derrumbado: el relé de reliquias en su estrado, el fragmento de reliquia sobre un pedestal, el último maletín de documentos del equipo de relevamiento y un carroñero en la puerta. El ascensor de extracción sube directo al piso uno del Deep Survey; el socavón oeste hacia el Abyss está derrumbado y sellado."
+        "es": "El fondo del viejo relevamiento: la Cámara de las Reliquias, a 520 m. Desde el pie de la escalera (sube al piso dos) la roca se vuelve piedra tallada antigua; pasando una columnata caída está la Bóveda de la Reliquia, con el frente derrumbado: el relé de reliquias en su estrado, el fragmento de reliquia sobre un pedestal, el último maletín de documentos del equipo de relevamiento y un carroñero en la puerta. El ascensor de extracción sube directo al piso uno de la Prospección Profunda; el socavón oeste hacia el Abismo está derrumbado y sellado."
       },
       "subtitle": {
         "en": "The Relic Chamber",
-        "es": "The Relic Chamber"
+        "es": "La Cámara de las Reliquias"
       },
       "size_m": [
         50,
@@ -870,7 +886,7 @@
       ],
       "summary": {
         "en": "Open sky over the Outpost: a basin of cracked mud and hoodoos with a scavenger camp. The shaft in its crater drops to The Threshold; a trail north-east leads to the Sump's wetland.",
-        "es": "Cielo abierto sobre el Outpost: una cuenca de barro agrietado y columnas de roca con un campamento de carroñeros. El pozo de su cráter baja al Threshold; un sendero al noreste lleva al humedal del Sump."
+        "es": "Cielo abierto sobre el Puesto: una cuenca de barro agrietado y columnas de roca con un campamento de carroñeros. El pozo de su cráter baja al Umbral; un sendero al noreste lleva al humedal del Sumidero."
       },
       "size_m": [
         96,
@@ -883,11 +899,11 @@
       },
       "connections": [
         "conn.scarp_saltpan_ne",
-        "conn.scarp_saltpan_sw",
         "conn.scarp_sump",
         "conn.scarp_c3_site",
         "conn.shaft3_scarp_outpost",
-        "conn.shaft3_scarp_threshold"
+        "conn.shaft3_scarp_threshold",
+        "conn.scarp_westgate_canyons"
       ],
       "hunting": {
         "tiers": [
@@ -907,8 +923,8 @@
       "layer": "surface",
       "depth_m": 0,
       "level": 0,
-      "tier": 1,
-      "danger": "low",
+      "tier": 3,
+      "danger": "high",
       "status": "playable",
       "region": "region.frontier",
       "cell": {
@@ -950,11 +966,11 @@
       ],
       "summary": {
         "en": "Frontier Road, west half. A salt flat where a convoy died on the old road; salvage, a salt-works ruin and the first raiders.",
-        "es": "Frontier Road, mitad oeste. Un salar donde murió un convoy en la vieja ruta; chatarra, las ruinas de una salinera y los primeros saqueadores."
+        "es": "La La Ruta de la Frontera, mitad oeste. Un salar donde murió un convoy en la vieja ruta; chatarra, las ruinas de una salinera y los primeros saqueadores."
       },
       "subtitle": {
         "en": "Frontier Road · west",
-        "es": "Frontier Road · oeste"
+        "es": "Ruta de la Frontera · oeste"
       },
       "size_m": [
         96,
@@ -967,7 +983,6 @@
       },
       "connections": [
         "conn.scarp_saltpan_ne",
-        "conn.scarp_saltpan_sw",
         "conn.saltpan_frontier_east",
         "conn.saltpan_salt_pit"
       ],
@@ -1121,7 +1136,7 @@
       },
       "summary": {
         "en": "PROVISIONAL. The Castoffs' hideout under Frontier Road east, first floor: a yard of containers and tarps behind a barricade. Lookouts and raiders; the stairs at the far end go down.",
-        "es": "PROVISIONAL. El escondite de los Castoffs bajo el Frontier Road este, primer piso: un patio de contenedores y lonas detrás de una barricada. Vigías y saqueadores; la escalera del fondo baja."
+        "es": "PROVISIONAL. El escondite de los Castoffs bajo la Ruta de la Frontera este, primer piso: un patio de contenedores y lonas detrás de una barricada. Vigías y saqueadores; la escalera del fondo baja."
       },
       "subtitle": {
         "en": "The Yard",
@@ -1368,7 +1383,7 @@
       ],
       "summary": {
         "en": "The trading city. Neutral ground where every civilisation buys, sells and hires: market, caravans, workshops, the Exchange and the Warrens.",
-        "es": "La ciudad del comercio. Terreno neutral donde todas las civilizaciones compran, venden y contratan: mercado, caravanas, talleres, el Exchange y los Warrens."
+        "es": "La ciudad del comercio. Terreno neutral donde todas las civilizaciones compran, venden y contratan: mercado, caravanas, talleres, la Bolsa y las Madrigueras."
       },
       "subtitle": {
         "en": "The Trading City",
@@ -1415,8 +1430,8 @@
         ]
       },
       "summary": {
-        "en": "PROVISIONAL. Dustline's floor −1, down the Warrens stair: the undercity market on the platform of the old station the city was built over (the Old Concourse). Rooms, a fence who buys what the Exchange won't, a broth bar, a back-alley medic and a rumour broker; behind a gate the Drain, a short tier-2 hunt of Brood and Red Mandibles. The North Line and the West Line tunnels are sealed, and so is the Undergrid hatch.",
-        "es": "PROVISIONAL. El piso −1 de Dustline, bajando la escalera de los Warrens: el mercado de abajo, en el andén de la vieja estación sobre la que se construyó la ciudad (el Old Concourse). Cuartos, un reducidor que compra lo que el Exchange no quiere, un puesto de caldo, un médico de callejón y un vendedor de rumores; detrás de un portón, el Drain, una cacería corta de tier 2 con Brood y Red Mandibles. Los túneles de la North Line y la West Line están sellados, igual que la escotilla del Undergrid."
+        "en": "PROVISIONAL. Dustline's floor −1, down the Warrens stair: the undercity market on the platform of the old station the city was built over (the Old Concourse). Rooms, a fence who buys what the Exchange won't, a broth bar, a back-alley medic and a rumour broker; behind a gate the Drain, a short tier-2 hunt of Brood and Red Mandibles. The North Line tunnel is sealed, and so is the Undergrid hatch; the West Line's handcar runs to Westgate Junction in the Old Tunnels (level door 15) for operators Ines Kroll trusts.",
+        "es": "PROVISIONAL. El piso −1 de Dustline, bajando la escalera de las Madrigueras: el mercado de abajo, en el andén de la vieja estación sobre la que se construyó la ciudad (el Hall Viejo). Cuartos, un reducidor que compra lo que la Bolsa no quiere, un puesto de caldo, un médico de callejón y un vendedor de rumores; detrás de un portón, el Desagüe, una cacería corta de tier 2 con Brood y Red Mandibles. El túnel de la Línea Norte está sellado, igual que la escotilla del Undergrid; el handcar de la Línea Oeste va a Westgate Junction, en los Túneles Viejos (puerta de nivel 15), para los operadores en los que confía Ines Kroll."
       },
       "subtitle": {
         "en": "Undercity market · Dustline −1",
@@ -1431,7 +1446,8 @@
         "zone_id": "zone.dustline_warrens"
       },
       "connections": [
-        "conn.dustline_warrens"
+        "conn.dustline_warrens",
+        "conn.west_line_handcar"
       ],
       "hunting": {
         "tiers": [
@@ -1499,7 +1515,7 @@
       ],
       "summary": {
         "en": "PROVISIONAL. A drained reservoir gone back to marsh north of Frontier Road: dry cracked banks to the west, peat and reeds in the middle, standing water and half-sunk wrecks to the east. War drones circle a drowned VDI pump station whose open hatch leads down into the Pump Works. A trail off the dry west bank climbs to the Scarp.",
-        "es": "PROVISIONAL. Un embalse drenado que volvió a ser pantano al norte de Frontier Road: orillas secas y agrietadas al oeste, turba y juncos en el medio, agua estancada y restos semihundidos al este. Drones de guerra rondan una estación de bombeo de VDI inundada cuya escotilla abierta baja a la Pump Works. Un sendero desde la orilla seca del oeste sube al Scarp."
+        "es": "PROVISIONAL. Un embalse drenado que volvió a ser pantano al norte de la Ruta de la Frontera: orillas secas y agrietadas al oeste, turba y juncos en el medio, agua estancada y restos semihundidos al este. Drones de guerra rondan una estación de bombeo de VDI inundada cuya escotilla abierta baja a la Planta de Bombeo. Un sendero desde la orilla seca del oeste sube a la Escarpa."
       },
       "subtitle": {
         "en": "Wetland · robot hideout below",
@@ -1518,8 +1534,8 @@
         0.455
       ],
       "size_m": [
-        160,
-        124
+        224,
+        236
       ],
       "game": {
         "file": "data/starting_region.json",
@@ -1528,13 +1544,23 @@
       "hunting": {
         "tiers": [
           1,
-          2
+          4
         ],
         "factions": [
+          "faction.bloom",
+          "faction.burrowborn",
           "faction.castoffs",
+          "faction.mutants",
           "faction.rustbound"
         ],
         "spawn_groups": [
+          "spawn.reaches_causeway",
+          "spawn.reaches_flats",
+          "spawn.reaches_grotto_warden",
+          "spawn.reaches_intake_maw",
+          "spawn.reaches_mast_field",
+          "spawn.reaches_repeater_walker",
+          "spawn.reaches_rootfall",
           "spawn.sump_drones",
           "spawn.sump_scavengers"
         ]
@@ -1594,8 +1620,8 @@
         0.235
       ],
       "summary": {
-        "en": "The Living City, home of the Verdant. Gardens grown over old reservoirs; medicine, seeds and symbiotes.",
-        "es": "La ciudad viva, hogar de Lo Vivo. Jardines crecidos sobre viejos embalses; medicina, semillas y simbiontes."
+        "en": "The Living City: the Faculty's research station inside the Upper Dam. Medicine, cultures and containment. Its gate, the Iris, stands in the Sump's spillway; the Spillway Locks below it are open to those cleared by CLEAN WATER (level 18).",
+        "es": "La ciudad viva: la estación de investigación de la Facultad dentro del Dique Alto. Medicina, cultivos y contención. Su puerta, el Iris, está en el aliviadero del Sumidero; las Esclusas del Aliviadero, debajo, se abren a quienes autoriza AGUA LIMPIA (nivel 18)."
       },
       "subtitle": {
         "en": "The Living City",
@@ -1603,7 +1629,6 @@
       },
       "art_icon": true,
       "connections": [
-        "conn.sump_verdant",
         "conn.verdant_fungal",
         "conn.shallows_verdant",
         "conn.verdant_relay"
@@ -1611,6 +1636,105 @@
       "label": [
         0.51,
         0.26
+      ]
+    },
+    {
+      "id": "zone.verdant_spillway_locks",
+      "name": "The Spillway Locks",
+      "kind": "outpost",
+      "biome": "caves",
+      "layer": "underground",
+      "depth_m": 20,
+      "level": -1,
+      "tier": 3,
+      "danger": "safe",
+      "status": "playable",
+      "region": "region.verdant",
+      "marker": [
+        0.565,
+        0.318
+      ],
+      "label": [
+        0.565,
+        0.338
+      ],
+      "art_icon": true,
+      "summary": {
+        "en": "PROVISIONAL. Behind the Iris in the Sump's Upper Dam: the Lock Chamber's grated causeway, the Decon Cascade (a curtain of water under green lamps), the Quarantine Hall where the clerk logs every visitor in the Registry of Entry, the Flooded Galleries' windows over the reservoir vault and the city glowing below it, and the Root Lift down to the Canopy Terraces. Outsiders without clearance may only trade at the Quarantine Dock. Safe: no fighting here.",
+        "es": "PROVISIONAL. Detrás del Iris, en el Dique Alto del Sumidero: la pasarela de rejilla de la Cámara de la Esclusa, la Cascada de Descontaminación (una cortina de agua bajo lámparas verdes), la Sala de Cuarentena donde la escribiente anota a cada visitante en el Registro de Entrada, las ventanas de las Galerías Inundadas sobre la bóveda del embalse y la ciudad que brilla abajo, y el Ascensor de Raíces hasta las Terrazas del Dosel. Quien no tiene autorización solo puede comerciar en el Muelle de Cuarentena. Zona segura: acá no se pelea."
+      },
+      "subtitle": {
+        "en": "Verdant Reach's gate · the Quarantine Hall",
+        "es": "La puerta de Verdant Reach · la Sala de Cuarentena"
+      },
+      "size_m": [
+        98,
+        68
+      ],
+      "game": {
+        "file": "data/starting_region.json",
+        "zone_id": "zone.verdant_spillway_locks"
+      },
+      "stack": {
+        "parent": "zone.verdant_reach",
+        "depth": 1,
+        "marker": [
+          0.565,
+          0.318
+        ]
+      },
+      "connections": [
+        "conn.sump_verdant",
+        "conn.verdant_root_lift"
+      ]
+    },
+    {
+      "id": "zone.verdant_canopy_terraces",
+      "name": "The Canopy Terraces",
+      "kind": "city",
+      "biome": "caves",
+      "layer": "underground",
+      "depth_m": 60,
+      "level": -2,
+      "tier": 3,
+      "danger": "safe",
+      "status": "playable",
+      "region": "region.verdant",
+      "marker": [
+        0.548,
+        0.33
+      ],
+      "label": [
+        0.548,
+        0.35
+      ],
+      "art_icon": true,
+      "summary": {
+        "en": "PROVISIONAL. Verdant Reach's first district, down the Root Lift from the Spillway Locks: three terraces stepping down the old reservoir wall under a canopy of grown trees. The Registry of Visitors, the Notice Court (Protocol 7), the Dispensary and the Infirmary, the Specimen Exchange, a terminal booth with the BANK, the recovery pod (respawn), the Seed Vault's Deposit Window (the seed vow) and the labelled trial beds. The root bridge and the Great Dome are closed for now. Safe: no fighting here.",
+        "es": "PROVISIONAL. El primer distrito de Verdant Reach, bajando por el Ascensor de Raíces desde las Esclusas del Aliviadero: tres terrazas que bajan por el viejo muro del embalse bajo un dosel de árboles cultivados. El Registro de Visitantes, el Patio de Avisos (Protocolo 7), el Dispensario y la Enfermería, la Bolsa de Especímenes, una cabina con terminal y el BANCO, la cápsula de recuperación (reaparición), la Ventanilla de Depósito de la Bóveda de Semillas (el voto de semilla) y los canteros de prueba etiquetados. El puente de raíces y la Gran Cúpula están cerrados por ahora. Zona segura: acá no se pelea."
+      },
+      "subtitle": {
+        "en": "Verdant Reach · arrival · market · bank",
+        "es": "Verdant Reach · llegada · mercado · banco"
+      },
+      "size_m": [
+        112,
+        104
+      ],
+      "game": {
+        "file": "data/starting_region.json",
+        "zone_id": "zone.verdant_canopy_terraces"
+      },
+      "stack": {
+        "parent": "zone.verdant_reach",
+        "depth": 2,
+        "marker": [
+          0.548,
+          0.33
+        ]
+      },
+      "connections": [
+        "conn.verdant_root_lift"
       ]
     },
     {
@@ -1762,7 +1886,8 @@
       "connections": [
         "conn.ash_ironhaven",
         "conn.ironhaven_rustbelt",
-        "conn.ironhaven_old_metro"
+        "conn.ironhaven_old_metro",
+        "conn.westgate_canyons_ironhaven"
       ],
       "label": [
         0.21,
@@ -2049,17 +2174,17 @@
       ]
     },
     {
-      "id": "zone.old_metro",
-      "name": "The Old Tunnels",
-      "kind": "dungeon",
-      "biome": "caves",
-      "layer": "underground",
-      "depth_m": 80,
-      "level": -2,
-      "tier": 3,
+      "id": "zone.westgate_canyons",
+      "name": "The Westgate Canyons",
+      "kind": "wild",
+      "biome": "desert",
+      "layer": "surface",
+      "depth_m": 0,
+      "level": 0,
+      "tier": 2,
       "danger": "medium",
       "status": "playable",
-      "region": "region.forgotten_works",
+      "region": "region.west",
       "cell": {
         "seed": [
           0.3,
@@ -2089,19 +2214,152 @@
           ]
         ]
       },
+      "label": [
+        0.3,
+        0.37
+      ],
+      "marker": [
+        0.3,
+        0.345
+      ],
+      "art_icon": true,
+      "summary": {
+        "en": "PROVISIONAL. West of the Scarp the old drove road drops into a maze of red canyons over the Old Tunnels. Drovers still rest at the Westgate Waystation (trade, water, no fighting); Acid Spitters nest at the dry falls, Brood pick at a wrecked Ironhaven caravan, Zombine Miners crawl out of a fallen Lineworks vent, a Castoff splinter crew holds a ledge, and Rail Rats climb out of the Skylight, the Old Tunnels' broken roof, where the Castoffs' winch cage goes down (LV 15). At the canyons' west end the sealed gate of Ironhaven stands over a rift full of the city's smoke and light. The way south-west to the Crags is under a rockfall.",
+        "es": "PROVISIONAL. Al oeste de la Escarpa, el viejo camino de arreo baja a un laberinto de cañones rojos sobre los Túneles Viejos. Los arrieros todavía paran en la Posta de Westgate (comercio, agua, nada de peleas); los Acid Spitters anidan en la cascada seca, la Brood picotea una caravana de Ironhaven destrozada, los Zombine Miners salen de un respiradero caído de los Lineworks, una banda escindida de Castoffs tiene una cornisa y las Ratas de vía trepan desde la Claraboya, el techo roto de los Túneles Viejos, por donde baja la jaula a cabrestante de los Castoffs (NV 15). En el extremo oeste de los cañones, la puerta sellada de Ironhaven se alza sobre una grieta llena del humo y la luz de la ciudad. El paso al suroeste, hacia los Peñascos, está bajo un derrumbe."
+      },
+      "subtitle": {
+        "en": "Canyon country · the Ironhaven gate",
+        "es": "Tierra de cañones · la puerta de Ironhaven"
+      },
+      "size_m": [
+        196,
+        110
+      ],
+      "game": {
+        "file": "data/starting_region.json",
+        "zone_id": "zone.westgate_canyons"
+      },
+      "hunting": {
+        "tiers": [
+          2,
+          3
+        ],
+        "factions": [
+          "faction.castoffs",
+          "faction.mutants",
+          "faction.lineworks"
+        ],
+        "spawn_groups": [
+          "spawn.westgate_ledge_castoffs",
+          "spawn.westgate_caravan_brood",
+          "spawn.westgate_falls_spitters",
+          "spawn.westgate_vent_zombines",
+          "spawn.westgate_gorge_ripper",
+          "spawn.westgate_skylight_rats"
+        ],
+        "note": {
+          "en": "Tier 2 in the open canyon (a Castoff splinter crew, Brood at the wrecked caravan); tier 3 in the side pockets: Acid Spitters at the dry falls, Zombine Miners at the fallen vent, a Ripper on the drove road and Rail Rats at the Skylight. The Waystation is safe.",
+          "es": "Tier 2 en el cañón abierto (una banda escindida de Castoffs, Brood en la caravana destrozada); tier 3 en los recovecos: Acid Spitters en la cascada seca, Zombine Miners en el respiradero caído, un Ripper en el camino de arreo y Ratas de vía en la Claraboya. La Posta es segura."
+        }
+      },
+      "map_frame": {
+        "origin": [
+          0.318,
+          0.3498
+        ],
+        "metres_per_px": 1.0
+      },
+      "connections": [
+        "conn.scarp_westgate_canyons",
+        "conn.westgate_canyons_old_metro",
+        "conn.westgate_canyons_ironhaven",
+        "conn.westgate_canyons_crags",
+        "conn.westgate_canyons_ironhaven_gate"
+      ]
+    },
+    {
+      "id": "zone.ironhaven_gate_terraces",
+      "name": "The Gate Terraces",
+      "kind": "outpost",
+      "biome": "caves",
+      "layer": "underground",
+      "depth_m": 60,
+      "level": -1,
+      "tier": 4,
+      "danger": "safe",
+      "status": "playable",
+      "region": "region.foundry",
+      "marker": [
+        0.2627,
+        0.3218
+      ],
+      "label": [
+        0.2627,
+        0.3418
+      ],
+      "art_icon": true,
+      "summary": {
+        "en": "PROVISIONAL. Behind the sealed Westgate door, a brick tunnel leads to the Gate Terraces: a shelf cut into the wall of Ironhaven's cavern. The Gatewardens and their Iron Sentries hold the posts; in the Weighhouse every person and every crate is weighed and written in the Clock's book. From the Parapet you look down on the city's upper works, its smokestacks and the Great Clock. The Great Lift down to Clock Square waits behind the Clock Gate, sealed by the closed shift. Only warrant holders of level 25 or more pass the door (THE WARRANT). Safe: no fighting here.",
+        "es": "PROVISIONAL. Detrás de la puerta sellada de Westgate, un túnel de ladrillo lleva a las Terrazas de la Puerta: una cornisa cortada en la pared de la caverna de Ironhaven. Los Gatewardens y sus Centinelas de Hierro custodian los puestos; en la Casa de Pesaje se pesa a cada persona y cada cajón y se anota en el libro del Reloj. Desde el Parapeto se ven los talleres altos de la ciudad, sus chimeneas y el Gran Reloj. El Gran Elevador a la Plaza del Reloj espera detrás de la Puerta del Reloj, sellada por el turno cerrado. Solo pasan la puerta los que tienen salvoconducto y nivel 25 o más (EL SALVOCONDUCTO). Zona segura: acá no se pelea."
+      },
+      "subtitle": {
+        "en": "Ironhaven's gate · the Weighhouse",
+        "es": "La puerta de Ironhaven · la Casa de Pesaje"
+      },
+      "size_m": [
+        98,
+        74
+      ],
+      "game": {
+        "file": "data/starting_region.json",
+        "zone_id": "zone.ironhaven_gate_terraces"
+      },
+      "map_frame": {
+        "origin": [
+          0.2546,
+          0.3197
+        ],
+        "metres_per_px": 4.0
+      },
+      "stack": {
+        "parent": "zone.westgate_canyons",
+        "depth": 1,
+        "marker": [
+          0.2627,
+          0.3218
+        ]
+      },
+      "connections": [
+        "conn.westgate_canyons_ironhaven_gate"
+      ]
+    },
+    {
+      "id": "zone.old_metro",
+      "name": "The Old Tunnels",
+      "kind": "dungeon",
+      "biome": "caves",
+      "layer": "underground",
+      "depth_m": 80,
+      "level": -2,
+      "tier": 3,
+      "danger": "medium",
+      "status": "playable",
+      "region": "region.forgotten_works",
       "marker": [
         0.3,
         0.345
       ],
       "summary": {
-        "en": "PROVISIONAL. Westgate Junction, the western hub of the old-world rail lines, 80 m down: the trains stopped before the Collapse, but the signals still blink and the tannoy still reads the timetable. A tube from the Shallows (level door 15) reaches the East Spur and the Signal Box, a safe room; Castoffs strip copper on Platform 4, Rippers hunt the Running Tunnels and the Flooded Cutting. The Roundhouse depot is closed, the West Line handcar has no service, and the incline to Ironhaven, the way to the Crags and an older door on the South Line are sealed.",
-        "es": "PROVISIONAL. Westgate Junction, el nudo oeste de las viejas líneas de tren, a 80 m de profundidad: los trenes pararon antes del Colapso, pero las señales siguen parpadeando y la megafonía sigue leyendo el horario. Un túnel desde los Shallows (puerta de nivel 15) llega al East Spur y a la Signal Box, un refugio seguro; los Castoffs arrancan cobre en el Andén 4 y los Rippers cazan en los túneles y en la trinchera inundada. El depósito Roundhouse está cerrado, el handcar de la West Line no tiene servicio, y la rampa a Ironhaven, el paso a los Crags y una puerta más antigua en la South Line están sellados."
+        "en": "PROVISIONAL. Westgate Junction, the western hub of the old-world rail lines, 80 m down: the trains stopped before the Collapse, but the signals still blink and the tannoy still reads the timetable. A tube from the Shallows (level door 15) reaches the East Spur and the Signal Box, a safe room; Castoffs strip copper on Platform 4, the Lineworks' machines and Rail Rats hold the Running Tunnels and the Flooded Cutting, and a Tunnel Weaver waits in the Crossover. In the Roundhouse depot the Dispatcher guards the timetable; its Tube goes up to the Outpost. The West Line handcar has no service, and the incline to Ironhaven, the way to the Crags and an older door on the South Line are sealed.",
+        "es": "PROVISIONAL. Westgate Junction, el nudo oeste de las viejas líneas de tren, a 80 m de profundidad: los trenes pararon antes del Colapso, pero las señales siguen parpadeando y la megafonía sigue leyendo el horario. Un túnel desde los Bajíos (puerta de nivel 15) llega al Ramal Este y a la Cabina de Señales, un refugio seguro; los Castoffs arrancan cobre en el Andén 4, las máquinas de los Lineworks y las Ratas de vía dominan los Túneles de Vía y la Trinchera Inundada, y una Tejedora de Túneles espera en el Cruce. En el depósito, la Rotonda, el Despachador custodia el horario; su Tube sube al Puesto. El handcar de la Línea Oeste no tiene servicio, y la rampa a Ironhaven, el paso a los Peñascos y una puerta más antigua en la Línea Sur están sellados."
       },
       "art_icon": true,
       "connections": [
         "conn.ironhaven_old_metro",
         "conn.old_metro_shallows",
-        "conn.crags_old_metro"
+        "conn.crags_old_metro",
+        "conn.west_line_handcar",
+        "conn.westgate_canyons_old_metro"
       ],
       "label": [
         0.3,
@@ -2141,12 +2399,14 @@
           "spawn.old_tunnels_tunnel_linesmen",
           "spawn.old_tunnels_tunnel_lamp_eyes",
           "spawn.old_tunnels_cutting_rats_west",
-          "spawn.old_tunnels_cutting_rats_east"
+          "spawn.old_tunnels_cutting_rats_east",
+          "spawn.old_tunnels_crossover_weaver",
+          "spawn.old_tunnels_roundhouse_dispatcher"
         ]
       },
       "footprint": [
         [
-          0.2263,
+          0.2212,
           0.2894
         ],
         [
@@ -2158,10 +2418,18 @@
           0.4006
         ],
         [
-          0.2263,
+          0.2212,
           0.4006
         ]
-      ]
+      ],
+      "stack": {
+        "parent": "zone.westgate_canyons",
+        "depth": 1,
+        "marker": [
+          0.3,
+          0.345
+        ]
+      }
     },
     {
       "id": "zone.the_crags",
@@ -2222,13 +2490,14 @@
       ],
       "summary": {
         "en": "Broken uplands west of the Outpost. Climbing routes, nests on ledges, and a cave entrance nobody maps the same way twice.",
-        "es": "Tierras altas quebradas al oeste del Outpost. Rutas de escalada, nidos en las cornisas y una entrada a cuevas que nadie dibuja igual dos veces."
+        "es": "Tierras altas quebradas al oeste del Puesto. Rutas de escalada, nidos en las cornisas y una entrada a cuevas que nadie dibuja igual dos veces."
       },
       "art_icon": true,
       "connections": [
         "conn.rustbelt_crags",
         "conn.crags_old_metro",
-        "conn.crags_ruins"
+        "conn.crags_ruins",
+        "conn.westgate_canyons_crags"
       ],
       "label": [
         0.14,
@@ -2428,13 +2697,14 @@
         0.295
       ],
       "summary": {
-        "en": "PROVISIONAL. The first tier-4 hunting ground, 220 m under the Sump: a sinkhole in the Sump's north-east corner drops into a dark mycelium cave lit by its own glowing caps. The Bloom lives here: Cap Crawler swarms and Spore Drifters in the Glowcap Hollow, the Sporebound spitting from the Rot Gallery, the Rootwarden at the crossing and the Fungal Golem in the Heart of the Bloom. Floor 2 (the Rot Queen) is grown shut. The roads toward Verdant Reach and the Floodlands are planned.",
-        "es": "PROVISIONAL. El primer coto de caza de tier 4, a 220 m bajo el Sump: una dolina en la esquina noreste del Sump baja a una cueva oscura de micelio iluminada por sus propios hongos. Aquí vive el Bloom: enjambres de Cap Crawlers y Spore Drifters en el Glowcap Hollow, los Sporebound escupiendo desde la Rot Gallery, el Rootwarden en el cruce y el Fungal Golem en el Corazón del Bloom. El piso 2 (la Rot Queen) está cerrado por raíces. Los caminos a Verdant Reach y los Floodlands están planeados."
+        "en": "PROVISIONAL. The first tier-4 hunting ground, 220 m under the Sump: a sinkhole in the Sump's north-east corner drops into a dark mycelium cave lit by its own glowing caps. The Bloom lives here: Cap Crawler swarms and Spore Drifters in the Glowcap Hollow, the Sporebound spitting from the Rot Gallery, the Rootwarden at the crossing and the Fungal Golem in the Heart of the Bloom. A torn shaft beside the Heart leads down to floor 2, the Rot Nursery (level 25, once the Golem is dead). The roads toward Verdant Reach and the Floodlands are planned.",
+        "es": "PROVISIONAL. El primer coto de caza de tier 4, a 220 m bajo el Sumidero: una dolina en la esquina noreste del Sumidero baja a una cueva oscura de micelio iluminada por sus propios hongos. Aquí vive el Bloom: enjambres de Cap Crawlers y Spore Drifters en la Hondonada Luminosa, los Sporebound escupiendo desde la Galería Podrida, el Rootwarden en el cruce y el Fungal Golem en el Corazón del Bloom. Un pozo desgarrado junto al Corazón baja al piso 2, el Criadero Podrido (nivel 25, una vez muerto el Golem). Los caminos a Verdant Reach y los Bañados están planeados."
       },
       "connections": [
         "conn.sump_fungal",
         "conn.fungal_floodlands",
-        "conn.verdant_fungal"
+        "conn.verdant_fungal",
+        "conn.fungal_f2"
       ],
       "label": [
         0.73,
@@ -2476,6 +2746,69 @@
           "spawn.fungal_sporebound",
           "spawn.fungal_rootwarden",
           "spawn.fungal_fungal_golem"
+        ]
+      }
+    },
+    {
+      "id": "zone.fungal_depths_f2",
+      "name": "The Rot Nursery",
+      "kind": "dungeon",
+      "biome": "caves",
+      "layer": "underground",
+      "depth_m": 260,
+      "level": -3,
+      "level_label": "FLOOR 2",
+      "tier": 4,
+      "danger": "high",
+      "status": "playable",
+      "region": "region.verdant",
+      "stack": {
+        "parent": "zone.the_sump",
+        "depth": 2,
+        "marker": [
+          0.675,
+          0.35
+        ]
+      },
+      "summary": {
+        "en": "PROVISIONAL. The Fungal Depths' second floor, 260 m under the Sump: the Rot Queen's brood cave. A root-torn shaft off the Heart of the Bloom drops into a darker, violet cave where the Bloom breeds. Brood Sacs swell and burst over the Egg Fields while Rot Larvae crawl from them; Spore Drifters float over the burning Nurse Pools, the Sporebound spit from the Mantle Ledges and two Rootwardens hold the Warden Gate. In the Cradle the Rot Queen sits rooted, raining rot. The shaft opens once you have killed the Fungal Golem for Lister (THE ROT BENEATH) and reached level 25. A root climb leads straight back up to the Sinkfall; the North Line's tunnel toward Relay Nine is sealed.",
+        "es": "PROVISIONAL. El segundo piso de las Profundidades Fúngicas, a 260 m bajo el Sumidero: la cueva de cría de la Reina Podrida. Un pozo de raíces desgarradas junto al Corazón del Bloom baja a una cueva más oscura y violeta donde el Bloom se reproduce. Los Sacos de cría se hinchan y revientan sobre los Campos de Huevos mientras las Larvas podridas salen de ellos; los Errantes de esporas flotan sobre los Estanques Nodriza, que queman, los Esporados escupen desde las Cornisas del Manto y dos Guardarraíces custodian la Puerta del Guardián. En la Cuna, la Reina Podrida está enraizada y hace llover podredumbre. El pozo se abre cuando mataste al Gólem Fúngico para Lister (LA PODREDUMBRE DE ABAJO) y llegaste al nivel 25. Una trepada de raíces sube directo a la Dolina; el túnel de la Línea Norte hacia Relay Nine está sellado."
+      },
+      "subtitle": {
+        "en": "The Rot Queen's brood · hunting T4",
+        "es": "La cría de la Reina Podrida · caza T4"
+      },
+      "size_m": [
+        150,
+        92
+      ],
+      "game": {
+        "file": "data/starting_region.json",
+        "zone_id": "zone.fungal_depths_f2"
+      },
+      "connections": [
+        "conn.fungal_f2"
+      ],
+      "extraction": {
+        "zone": "zone.fungal_depths",
+        "exit": "ROOT CLIMB · THE SINKFALL",
+        "transition": 334
+      },
+      "hunting": {
+        "tiers": [
+          4,
+          4
+        ],
+        "factions": [
+          "faction.bloom"
+        ],
+        "spawn_groups": [
+          "spawn.nursery_sacs_west",
+          "spawn.nursery_sacs_east",
+          "spawn.nursery_pools",
+          "spawn.nursery_ledges",
+          "spawn.nursery_guard",
+          "spawn.nursery_rot_queen"
         ]
       }
     },
@@ -2538,7 +2871,7 @@
       ],
       "summary": {
         "en": "PROVISIONAL. The drowned east past Dustline's East Gate: a causeway through standing water, a half-sunk church, a dead quay and its crane, old gateways that lead underground. One of them, the Drowned Cellar, is a Burrowborn nest; the others are sealed. Two Sluice Maws, rooted VDI flood intakes, guard the quay and the south marsh.",
-        "es": "PROVISIONAL. El este ahogado pasando la Puerta Este de Dustline: una calzada entre agua estancada, una iglesia medio hundida, un muelle muerto con su grúa y portales viejos que bajan bajo tierra. Uno de ellos, el Drowned Cellar, es un nido de Burrowborn; los otros están sellados. Dos Fauces de Esclusa, tomas de agua de VDI ancladas, guardan el muelle y el pantano del sur."
+        "es": "PROVISIONAL. El este ahogado pasando la Puerta Este de Dustline: una calzada entre agua estancada, una iglesia medio hundida, un muelle muerto con su grúa y portales viejos que bajan bajo tierra. Uno de ellos, el Sótano Ahogado, es un nido de Burrowborn; los otros están sellados. Dos Fauces de Esclusa, tomas de agua de VDI ancladas, guardan el muelle y el pantano del sur."
       },
       "art_icon": true,
       "connections": [
@@ -2605,7 +2938,7 @@
       },
       "summary": {
         "en": "PROVISIONAL. A flooded cellar under a ruined gateway in the Floodlands: a Burrowborn nest of Crawlers with a Ravager in the back room. A small hunting spot; they come back a minute or two later.",
-        "es": "PROVISIONAL. Un sótano inundado bajo un portal en ruinas de los Floodlands: un nido de Burrowborn con Crawlers y un Ravager en el cuarto del fondo. Un coto de caza chico; vuelven a aparecer un minuto o dos después."
+        "es": "PROVISIONAL. Un sótano inundado bajo un portal en ruinas de los Bañados: un nido de Burrowborn con Crawlers y un Ravager en el cuarto del fondo. Un coto de caza chico; vuelven a aparecer un minuto o dos después."
       },
       "subtitle": {
         "en": "Hunting spot · Burrowborn nest",
@@ -2644,7 +2977,7 @@
       "layer": "underground",
       "depth_m": 90,
       "level": -1,
-      "tier": 3,
+      "tier": 4,
       "danger": "high",
       "status": "playable",
       "region": "region.frontier",
@@ -2658,7 +2991,7 @@
       },
       "summary": {
         "en": "PROVISIONAL. A dragon hunting ground under a cleft off Frontier Road east: galleries of an older people swallowed by basalt, four Dragons on the hunt and a Greater Dragon on its nest. Come in, hunt, take the loot and climb out; they are back a minute or two later.",
-        "es": "PROVISIONAL. Un coto de caza de dragones bajo una grieta del Frontier Road este: galerías de un pueblo antiguo tragadas por el basalto, cuatro Dragones cazando y un Gran Dragón en su nido. Entrás, cazás, juntás el botín y salís; vuelven a aparecer un minuto o dos después."
+        "es": "PROVISIONAL. Un coto de caza de dragones bajo una grieta de la Ruta de la Frontera este: galerías de un pueblo antiguo tragadas por el basalto, cuatro Dragones cazando y un Gran Dragón en su nido. Entrás, cazás, juntás el botín y salís; vuelven a aparecer un minuto o dos después."
       },
       "subtitle": {
         "en": "Dragon lair · hunting ground",
@@ -2766,7 +3099,7 @@
       ],
       "summary": {
         "en": "PROVISIONAL. An old open-cast salt and ore pit in the white flats south of Frontier Road: terraces of rust-red rock, a haul road down to the floor 30 m below, wrecked trucks and a machine graveyard, Castoff salvage crews, Rustbound robots still working the crusher. ADIT 1 on the floor is open again: its stairs lead down into the flooded Old Workings.",
-        "es": "PROVISIONAL. Una vieja cantera a cielo abierto de sal y mineral en los salares blancos al sur de Frontier Road: terrazas de roca rojiza, un camino de acarreo hasta el fondo 30 m más abajo, camiones destrozados y un cementerio de máquinas, cuadrillas de chatarreros Castoff, robots Rustbound que siguen trabajando la trituradora. El ADIT 1 del fondo volvió a abrirse: sus escaleras bajan a los Old Workings inundados."
+        "es": "PROVISIONAL. Una vieja cantera a cielo abierto de sal y mineral en los salares blancos al sur de la Ruta de la Frontera: terrazas de roca rojiza, un camino de acarreo hasta el fondo 30 m más abajo, camiones destrozados y un cementerio de máquinas, cuadrillas de chatarreros Castoff, robots Rustbound que siguen trabajando la trituradora. El ADIT 1 del fondo volvió a abrirse: sus escaleras bajan a las Galerías Viejas inundadas."
       },
       "subtitle": {
         "en": "Open-cast pit · 3 levels",
@@ -2776,7 +3109,8 @@
         "conn.saltpan_salt_pit",
         "conn.frontier_east_salt_pit",
         "conn.c3_site_salt_pit",
-        "conn.salt_pit_old_workings"
+        "conn.salt_pit_old_workings",
+        "conn.salt_pit_salt_coast"
       ],
       "label": [
         0.69,
@@ -2813,6 +3147,149 @@
       }
     },
     {
+      "id": "zone.salt_coast",
+      "name": "The Salt Coast",
+      "kind": "wild",
+      "biome": "desert",
+      "layer": "surface",
+      "depth_m": 0,
+      "level": 0,
+      "tier": 2,
+      "danger": "medium",
+      "status": "playable",
+      "region": "region.frontier",
+      "cell": {
+        "seed": [
+          0.7,
+          0.88
+        ],
+        "weight": 0.001,
+        "polygon": [
+          [
+            0.8095,
+            0.6355
+          ],
+          [
+            0.8018,
+            0.6939
+          ],
+          [
+            0.7637,
+            0.7423
+          ],
+          [
+            0.7027,
+            0.7807
+          ],
+          [
+            0.6555,
+            0.7656
+          ],
+          [
+            0.596,
+            0.769
+          ],
+          [
+            0.5655,
+            0.794
+          ],
+          [
+            0.5351,
+            0.8207
+          ],
+          [
+            0.562,
+            0.855
+          ],
+          [
+            0.59,
+            0.898
+          ],
+          [
+            0.635,
+            0.928
+          ],
+          [
+            0.69,
+            0.94
+          ],
+          [
+            0.745,
+            0.918
+          ],
+          [
+            0.785,
+            0.875
+          ],
+          [
+            0.81,
+            0.83
+          ],
+          [
+            0.85,
+            0.785
+          ],
+          [
+            0.866,
+            0.725
+          ],
+          [
+            0.845,
+            0.665
+          ]
+        ]
+      },
+      "label": [
+        0.7,
+        0.86
+      ],
+      "marker": [
+        0.7,
+        0.885
+      ],
+      "art_icon": true,
+      "summary": {
+        "en": "PROVISIONAL. South of the Salt Pit the white flats run down to the dried shore of the Bitter Sea, a dead inland sea that has pulled back a kilometre in a lifetime. Beached boats lie where the water left them; Brine Scorpions nest in the Ship Graveyard. Rustbound units still rake the old Saltworks for no one, Brine Grubs and a Saltback Beetle burrow in the Tide Flats, and a Castoff crew holds the dead lighthouse on the spit. The Wreckers' Camp, built against the old sea wall, buys salvage and is safe. A VDI tide gauge counts the water going down.",
+        "es": "PROVISIONAL. Al sur de la Cantera de Sal, las salinas blancas bajan hasta la orilla seca del Mar Amargo, un mar interior muerto que se retiró un kilómetro en una vida. Los barcos varados quedaron donde los dejó el agua; los Escorpiones de salmuera anidan en el Cementerio de Barcos. Unidades Rustbound todavía rastrillan las viejas Salinas para nadie, Larvas de salmuera y un Escarabajo de sal cavan en las Marismas, y una banda de Castoffs tiene el faro muerto de la punta. El Campamento de los Raqueros, levantado contra el viejo malecón, compra chatarra y es seguro. Un mareógrafo de VDI cuenta cómo baja el agua."
+      },
+      "subtitle": {
+        "en": "The dead sea's shore · wrecks and salt",
+        "es": "La orilla del mar muerto · naufragios y sal"
+      },
+      "size_m": [
+        200,
+        110
+      ],
+      "game": {
+        "file": "data/starting_region.json",
+        "zone_id": "zone.salt_coast"
+      },
+      "hunting": {
+        "tiers": [
+          2,
+          3
+        ],
+        "factions": [
+          "faction.burrowborn",
+          "faction.castoffs",
+          "faction.rustbound"
+        ],
+        "spawn_groups": [
+          "spawn.salt_coast_flats_burrowers",
+          "spawn.salt_coast_graveyard_scorpions",
+          "spawn.salt_coast_lighthouse_gunners",
+          "spawn.salt_coast_saltworks_rustbound"
+        ],
+        "note": {
+          "en": "Tier 2 in the open: Brine Scorpions in the Ship Graveyard, Castoff Gunners on the lighthouse path; tier 3 at the Saltworks (Rustbound Miner Units and a drone) and in the Tide Flats (Brine Grubs, a Saltback Beetle). The Wreckers' Camp is safe.",
+          "es": "Tier 2 a cielo abierto: Escorpiones de salmuera en el Cementerio de Barcos, Castoff Gunners en el camino al faro; tier 3 en las Salinas (Unidades mineras Rustbound y un dron) y en las Marismas (Larvas de salmuera, un Escarabajo de sal). El Campamento de los Raqueros es seguro."
+        }
+      },
+      "connections": [
+        "conn.salt_pit_salt_coast"
+      ]
+    },
+    {
       "id": "zone.salt_pit_old_workings",
       "name": "Salt Pit · Old Workings",
       "kind": "dungeon",
@@ -2835,7 +3312,7 @@
       },
       "summary": {
         "en": "PROVISIONAL. The old salt galleries behind ADIT 1 on the Salt Pit floor, half under brine. Brine Grubs burst from the pools and Saltback Beetles hunt in threes; the Pit Wyrm sometimes comes up in the north-east lair. A hermit lives off the pans; a crack behind the pillars leads to a Tube up to the Saltpan.",
-        "es": "PROVISIONAL. Las viejas galerías de sal detrás del ADIT 1, en el fondo del Salt Pit, medio bajo salmuera. Las Brine Grubs salen de los charcos y los Saltback Beetles cazan de a tres; a veces el Pit Wyrm sube en la guarida del noreste. Un ermitaño vive junto a las piletas; una grieta detrás de los pilares lleva a un Tubo que sube al Saltpan."
+        "es": "PROVISIONAL. Las viejas galerías de sal detrás del ADIT 1, en el fondo de la Cantera de Sal, medio bajo salmuera. Las Brine Grubs salen de los charcos y los Saltback Beetles cazan de a tres; a veces el Pit Wyrm sube en la guarida del noreste. Un ermitaño vive junto a las piletas; una grieta detrás de los pilares lleva a un Tubo que sube al Salar."
       },
       "subtitle": {
         "en": "The flooded salt galleries",
@@ -2924,7 +3401,7 @@
       },
       "summary": {
         "en": "PROVISIONAL. The haulers' side of the -2 level: the loading dock, the barracks, the ore bunkers and the rail yard, held by the Hollow Men who once worked them and the Brutes; the drying room is a brood nest again. A tunnel west joins Haul Level 140; a one-way brine lift climbs to the Old Workings.",
-        "es": "PROVISIONAL. El lado de los acarreadores del nivel -2: el muelle de carga, las barracas, las tolvas de mineral y el patio de vías, en manos de los Hollow Men que antes trabajaban ahí y de los Brutes; el secadero volvió a ser un nido. Un túnel al oeste une con Haul Level 140; un elevador de salmuera de una sola vía sube a los Old Workings."
+        "es": "PROVISIONAL. El lado de los acarreadores del nivel -2: el muelle de carga, las barracas, las tolvas de mineral y el patio de vías, en manos de los Hollow Men que antes trabajaban ahí y de los Brutes; el secadero volvió a ser un nido. Un túnel al oeste une con el Nivel de Acarreo 140; un elevador de salmuera de una sola vía sube a las Galerías Viejas."
       },
       "subtitle": {
         "en": "The haulers' level",
@@ -3013,7 +3490,7 @@
       },
       "summary": {
         "en": "PROVISIONAL. VDI's haul tunnel, 140 m down, joining C-3's bore to the Salt Pit's workings. Pump Station 9 at its middle is the only lit, safe room below: Ilsa keeps the pumps turning, Fuse trades on the bank, Doc Amari sells capsules and Old Tamsin tells you where to hunt. Rustbound sidings to the west, Hollow Men and grubs to the east.",
-        "es": "PROVISIONAL. El túnel de acarreo de VDI, a 140 m, que une el pozo de C-3 con las galerías del Salt Pit. La Estación de Bombeo 9, en el medio, es el único cuarto iluminado y seguro de abajo: Ilsa mantiene las bombas, Fuse comercia con el banco, la Doc Amari vende cápsulas y la vieja Tamsin te dice dónde cazar. Al oeste, apartaderos de Rustbound; al este, Hollow Men y gusanos."
+        "es": "PROVISIONAL. El túnel de acarreo de VDI, a 140 m, que une el pozo de C-3 con las galerías de la Cantera de Sal. La Estación de Bombeo 9, en el medio, es el único cuarto iluminado y seguro de abajo: Ilsa mantiene las bombas, Fuse comercia con el banco, la Doc Amari vende cápsulas y la vieja Tamsin te dice dónde cazar. Al oeste, apartaderos de Rustbound; al este, Hollow Men y gusanos."
       },
       "subtitle": {
         "en": "The haul tunnel · Pump Station 9",
@@ -3097,7 +3574,7 @@
       },
       "summary": {
         "en": "PROVISIONAL. The first stop of the Bore Cage under C-3's rig: VDI's maintenance deck, still worked by its machines. Haul Crawlers ram, Line Androids shoot in pairs and Sapper Pods blow themselves up. A broken android in the east nook still talks; stairs and the cage go down to the Bore Foot.",
-        "es": "PROVISIONAL. La primera parada de la Jaula del Pozo bajo el equipo de C-3: la cubierta de mantenimiento de VDI, todavía trabajada por sus máquinas. Los Haul Crawlers embisten, los Line Androids disparan de a dos y los Sapper Pods se hacen volar. Un androide roto en el rincón del este todavía habla; la escalera y la jaula bajan al Bore Foot."
+        "es": "PROVISIONAL. La primera parada de la Jaula del Pozo bajo el equipo de C-3: la cubierta de mantenimiento de VDI, todavía trabajada por sus máquinas. Los Haul Crawlers embisten, los Line Androids disparan de a dos y los Sapper Pods se hacen volar. Un androide roto en el rincón del este todavía habla; la escalera y la jaula bajan al Pie del Pozo."
       },
       "subtitle": {
         "en": "VDI's maintenance deck",
@@ -3181,7 +3658,7 @@
       },
       "summary": {
         "en": "PROVISIONAL. The Bore Cage's old terminus, 140 m down: the drill gallery, the long hall where Picket Walkers hold the back wall, the spoil cavern and the bore sump. A tunnel east joins Haul Level 140.",
-        "es": "PROVISIONAL. La vieja terminal de la Jaula del Pozo, a 140 m: la galería de perforación, el salón largo donde los Picket Walkers sostienen la pared del fondo, la caverna de escombros y el sumidero del pozo. Un túnel al este une con Haul Level 140."
+        "es": "PROVISIONAL. La vieja terminal de la Jaula del Pozo, a 140 m: la galería de perforación, el salón largo donde los Picket Walkers sostienen la pared del fondo, la caverna de escombros y el sumidero del pozo. Un túnel al este une con el Nivel de Acarreo 140."
       },
       "subtitle": {
         "en": "The cage terminus",
@@ -3536,31 +4013,6 @@
       ]
     },
     {
-      "id": "conn.scarp_saltpan_sw",
-      "kind": "road",
-      "status": "playable",
-      "ends": [
-        {
-          "zone": "zone.surface_scarp",
-          "exit": "WEST TRAIL · THE SALTPAN",
-          "edge": "W",
-          "edge_fixed": true,
-          "transition": 127
-        },
-        {
-          "zone": "zone.surface_saltpan",
-          "exit": "NORTH-WEST TRAIL · THE SCARP",
-          "edge": "NW",
-          "edge_fixed": true,
-          "transition": 128
-        }
-      ],
-      "exit_at": [
-        0.5047,
-        0.5413
-      ]
-    },
-    {
       "id": "conn.saltpan_frontier_east",
       "kind": "road",
       "status": "playable",
@@ -3787,24 +4239,70 @@
       ]
     },
     {
+      "id": "conn.fungal_f2",
+      "kind": "shaft",
+      "status": "playable",
+      "ends": [
+        {
+          "zone": "zone.fungal_depths",
+          "exit": "STAIRS DOWN · THE ROT NURSERY",
+          "edge": "STAIR",
+          "edge_fixed": true,
+          "transition": 332
+        },
+        {
+          "zone": "zone.fungal_depths_f2",
+          "exit": "STAIRS UP · THE FUNGAL DEPTHS",
+          "edge": "CLIMB",
+          "edge_fixed": true,
+          "transition": 333
+        }
+      ]
+    },
+    {
       "id": "conn.sump_verdant",
-      "kind": "road",
-      "status": "planned",
+      "kind": "shaft",
+      "status": "playable",
       "ends": [
         {
           "zone": "zone.the_sump",
-          "exit": "NORTH · VERDANT REACH",
-          "edge": "NW"
+          "exit": "THE IRIS · THE SPILLWAY LOCKS",
+          "edge": "NW",
+          "transition": 510
         },
         {
-          "zone": "zone.verdant_reach",
-          "exit": "SOUTH · THE SUMP",
-          "edge": "SE"
+          "zone": "zone.verdant_spillway_locks",
+          "exit": "THE PASS HATCH · THE SUMP",
+          "edge": "PASS HATCH",
+          "edge_fixed": true,
+          "transition": 511
         }
       ],
       "exit_at": [
         0.582,
         0.3289
+      ]
+    },
+    {
+      "id": "conn.verdant_root_lift",
+      "kind": "elevator",
+      "status": "playable",
+      "elevator": "elevator.verdant_root_lift",
+      "ends": [
+        {
+          "zone": "zone.verdant_spillway_locks",
+          "exit": "THE ROOT LIFT · THE SPILLWAY LOCKS",
+          "edge": "DOWN",
+          "edge_fixed": true,
+          "transition": 571
+        },
+        {
+          "zone": "zone.verdant_canopy_terraces",
+          "exit": "THE ROOT LIFT · F1 · THE CANOPY TERRACES",
+          "edge": "UP",
+          "edge_fixed": true,
+          "transition": 572
+        }
       ]
     },
     {
@@ -4041,6 +4539,25 @@
       ]
     },
     {
+      "id": "conn.west_line_handcar",
+      "kind": "rail",
+      "status": "playable",
+      "ends": [
+        {
+          "zone": "zone.dustline_warrens",
+          "exit": "WEST LINE · HANDCAR TO WESTGATE",
+          "edge": "W",
+          "transition": 367
+        },
+        {
+          "zone": "zone.old_metro",
+          "exit": "WEST LINE · HANDCAR TO DUSTLINE",
+          "edge": "E",
+          "transition": 368
+        }
+      ]
+    },
+    {
       "id": "conn.rustbelt_crags",
       "kind": "road",
       "status": "planned",
@@ -4227,8 +4744,8 @@
         }
       ],
       "exit_at": [
-        0.7125,
-        0.6415
+        0.708,
+        0.6334
       ]
     },
     {
@@ -4702,6 +5219,136 @@
           "transition": 252
         }
       ]
+    },
+    {
+      "id": "conn.scarp_westgate_canyons",
+      "kind": "road",
+      "status": "playable",
+      "ends": [
+        {
+          "zone": "zone.surface_scarp",
+          "exit": "WEST TRAIL · THE WESTGATE CANYONS",
+          "edge": "W",
+          "transition": 127
+        },
+        {
+          "zone": "zone.westgate_canyons",
+          "exit": "EAST TRAIL · THE SCARP",
+          "edge": "E",
+          "transition": 128
+        }
+      ],
+      "exit_at": [
+        0.3619,
+        0.4535
+      ]
+    },
+    {
+      "id": "conn.westgate_canyons_old_metro",
+      "kind": "shaft",
+      "status": "playable",
+      "ends": [
+        {
+          "zone": "zone.westgate_canyons",
+          "exit": "CAGE DOWN · THE OLD TUNNELS",
+          "edge": "SKYLIGHT",
+          "edge_fixed": true,
+          "transition": 930
+        },
+        {
+          "zone": "zone.old_metro",
+          "exit": "CAGE UP · THE WESTGATE CANYONS",
+          "edge": "CLIMB",
+          "edge_fixed": true,
+          "transition": 931
+        }
+      ]
+    },
+    {
+      "id": "conn.westgate_canyons_ironhaven",
+      "kind": "road",
+      "status": "planned",
+      "ends": [
+        {
+          "zone": "zone.westgate_canyons",
+          "exit": "SEALED · IRONHAVEN",
+          "edge": "NW"
+        },
+        {
+          "zone": "zone.ironhaven",
+          "exit": "SOUTH-EAST · THE WESTGATE CANYONS",
+          "edge": "SE"
+        }
+      ],
+      "exit_at": [
+        0.256,
+        0.2799
+      ]
+    },
+    {
+      "id": "conn.westgate_canyons_crags",
+      "kind": "road",
+      "status": "planned",
+      "ends": [
+        {
+          "zone": "zone.westgate_canyons",
+          "exit": "SW · THE CRAGS",
+          "edge": "SW"
+        },
+        {
+          "zone": "zone.the_crags",
+          "exit": "NE · THE WESTGATE CANYONS",
+          "edge": "NE"
+        }
+      ],
+      "exit_at": [
+        0.2325,
+        0.4141
+      ]
+    },
+    {
+      "id": "conn.salt_pit_salt_coast",
+      "kind": "road",
+      "status": "playable",
+      "ends": [
+        {
+          "zone": "zone.salt_pit",
+          "exit": "SOUTH ROAD · THE SALT COAST",
+          "edge": "S",
+          "transition": 200
+        },
+        {
+          "zone": "zone.salt_coast",
+          "exit": "NORTH ROAD · THE SALT PIT",
+          "edge": "N",
+          "transition": 201
+        }
+      ],
+      "exit_at": [
+        0.6345,
+        0.7621
+      ]
+    },
+    {
+      "id": "conn.westgate_canyons_ironhaven_gate",
+      "kind": "shaft",
+      "status": "playable",
+      "ends": [
+        {
+          "zone": "zone.westgate_canyons",
+          "exit": "WESTGATE DOOR · THE GATE TERRACES",
+          "edge": "IRONHAVEN GATE",
+          "edge_fixed": true,
+          "transition": 940
+        },
+        {
+          "zone": "zone.ironhaven_gate_terraces",
+          "exit": "WESTGATE DOOR · THE WESTGATE CANYONS",
+          "edge": "GATE TUNNEL",
+          "edge_fixed": true,
+          "transition": 941
+        }
+      ]
     }
   ],
   "routes": [
@@ -4713,7 +5360,7 @@
       },
       "summary": {
         "en": "From the Outpost to Dustline: down the Shaft 3 elevator, back up to open sky, and along Frontier Road to the first city.",
-        "es": "Del Outpost a Dustline: bajar en el elevador del Shaft 3, subir al cielo abierto y seguir Frontier Road hasta la primera ciudad."
+        "es": "Del Puesto a Dustline: bajar en el elevador del Pozo 3, subir al cielo abierto y seguir la Ruta de la Frontera hasta la primera ciudad."
       },
       "zones": [
         "zone.outpost",
@@ -4745,14 +5392,14 @@
           "zone": "zone.outpost",
           "text": {
             "en": "Open the newcomer crates, hear Old Brannock out, and ride the Shaft 3 elevator down.",
-            "es": "Abrí los cajones de recién llegado, escuchá al viejo Brannock y bajá en el elevador del Shaft 3."
+            "es": "Abrí los cajones de recién llegado, escuchá al viejo Brannock y bajá en el elevador del Pozo 3."
           }
         },
         {
           "zone": "zone.threshold",
           "text": {
             "en": "Painted signs teach movement, loadout, lantern and dash. The Shaft 3 elevator climbs to open sky.",
-            "es": "Los carteles pintados enseñan movimiento, inventario, linterna y dash. El elevador del Shaft 3 sube al cielo abierto."
+            "es": "Los carteles pintados enseñan movimiento, inventario, linterna y dash. El elevador del Pozo 3 sube al cielo abierto."
           }
         },
         {
@@ -4766,21 +5413,21 @@
           "zone": "zone.surface_saltpan",
           "text": {
             "en": "Frontier Road begins at the wrecked convoy: salvage it, drill the magnetite seam, and clear the raiders at the salt works.",
-            "es": "Frontier Road empieza en el convoy destruido: rescatá lo que sirva, perforá la veta de magnetita y despejá a los saqueadores de la salinera."
+            "es": "La La Ruta de la Frontera empieza en el convoy destruido: rescatá lo que sirva, perforá la veta de magnetita y despejá a los saqueadores de la salinera."
           }
         },
         {
           "zone": "zone.frontier_road_east",
           "text": {
             "en": "A long dry valley with Dustline on the horizon. The Sump's edge to the north is an optional hunting detour.",
-            "es": "Un valle seco y largo con Dustline en el horizonte. El borde del Sump, al norte, es un desvío de caza opcional."
+            "es": "Un valle seco y largo con Dustline en el horizonte. El borde del Sumidero, al norte, es un desvío de caza opcional."
           }
         },
         {
           "zone": "zone.dustline",
           "text": {
             "en": "Through the Frontier Gate, where guards inspect your cargo, into the market under the Exchange tower.",
-            "es": "Cruzá la Puerta de la Frontera, donde los guardias revisan tu carga, y entrá al mercado bajo la torre del Exchange."
+            "es": "Cruzá la Puerta de la Frontera, donde los guardias revisan tu carga, y entrá al mercado bajo la torre de la Bolsa."
           }
         }
       ]
@@ -4789,7 +5436,7 @@
       "id": "route.frontier_road",
       "name": {
         "en": "Frontier Road",
-        "es": "Frontier Road"
+        "es": "Ruta de la Frontera"
       },
       "summary": {
         "en": "The old convoy road from the shaft country to Dustline.",
@@ -4938,7 +5585,7 @@
         "id": "street.exchange_steps",
         "name": {
           "en": "Exchange Steps",
-          "es": "Escalinata del Exchange"
+          "es": "Escalinata de la Bolsa"
         },
         "points": [
           [
@@ -4955,7 +5602,7 @@
         "id": "street.warren_stairs",
         "name": {
           "en": "Warren Stairs",
-          "es": "Escaleras de los Warrens"
+          "es": "Escaleras de las Madrigueras"
         },
         "points": [
           [
@@ -5112,7 +5759,7 @@
         "number": "03",
         "name": {
           "en": "Scrapper's Row",
-          "es": "Scrapper's Row"
+          "es": "Cuadra de los Chatarreros"
         },
         "polygon": [
           [
@@ -5162,7 +5809,7 @@
         "number": "04",
         "name": {
           "en": "The Exchange",
-          "es": "The Exchange"
+          "es": "La Bolsa"
         },
         "polygon": [
           [
@@ -5211,7 +5858,7 @@
         "number": "05",
         "name": {
           "en": "The Lower Warrens",
-          "es": "The Lower Warrens"
+          "es": "Las Madrigueras Bajas"
         },
         "polygon": [
           [
@@ -5276,7 +5923,7 @@
         "connection": "conn.frontier_east_dustline",
         "purpose": {
           "en": "The only way in from Frontier Road. Guards inspect cargo under floodlights; a caravan is always getting ready to leave.",
-          "es": "La única entrada desde Frontier Road. Los guardias revisan la carga bajo reflectores; siempre hay una caravana preparándose para salir."
+          "es": "La única entrada desde la Ruta de la Frontera. Los guardias revisan la carga bajo reflectores; siempre hay una caravana preparándose para salir."
         }
       },
       {
@@ -5293,7 +5940,7 @@
         "connection": "conn.dustline_floodlands",
         "purpose": {
           "en": "Out toward the frontier: the Floodlands and everything nobody has mapped yet.",
-          "es": "Hacia la frontera: los Floodlands y todo lo que nadie mapeó todavía."
+          "es": "Hacia la frontera: los Bañados y todo lo que nadie mapeó todavía."
         }
       }
     ],
@@ -5307,7 +5954,7 @@
         ],
         "name": {
           "en": "Exchange Tower",
-          "es": "Torre del Exchange"
+          "es": "Torre de la Bolsa"
         },
         "note": {
           "en": "Tall, lit amber at the top; the city's orientation point. Seen from the market and the gate.",
@@ -5387,7 +6034,7 @@
         ],
         "name": {
           "en": "Warren Stair",
-          "es": "Escalera de los Warrens"
+          "es": "Escalera de las Madrigueras"
         },
         "note": {
           "en": "Concrete steps down from Gate Road into the Lower Warrens, the market on the old station platform below the city (floor −1).",

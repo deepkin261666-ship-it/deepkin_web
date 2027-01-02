@@ -1,0 +1,53 @@
+{
+  "source": "data/world/sets/sump_reaches_water.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "Verdant Reach · Relay Nine · VDI\nthe overflow belongs to the gardens",
+      "es": "Verdant Reach · Relay Nine · VDI\nel desborde es de los jardines"
+    },
+    "signs/0/text": {
+      "en": "THE SPILLWAY ACCORD",
+      "es": "EL ACUERDO DEL ALIVIADERO"
+    },
+    "signs/1/sub": {
+      "en": "reservoir gauge · lower basin",
+      "es": "escala del embalse · cuenca baja"
+    },
+    "signs/1/text": {
+      "en": "HIGH WATER 2071",
+      "es": "AGUA ALTA 2071"
+    },
+    "signs/2/sub": {
+      "en": "turn back · Verdant Reach",
+      "es": "volvete · Verdant Reach"
+    },
+    "signs/2/text": {
+      "en": "THE WATER IS OURS",
+      "es": "EL AGUA ES NUESTRA"
+    },
+    "signs/3/sub": {
+      "en": "turn back · Verdant Reach",
+      "es": "volvete · Verdant Reach"
+    },
+    "signs/3/text": {
+      "en": "THE WATER IS OURS",
+      "es": "EL AGUA ES NUESTRA"
+    },
+    "signs/4/sub": {
+      "en": "keep off the line · no fishing the cable",
+      "es": "no pisar la línea · no pescar el cable"
+    },
+    "signs/4/text": {
+      "en": "RELAY NINE · SIGNAL EASEMENT",
+      "es": "RELAY NINE · SERVIDUMBRE DE SEÑAL"
+    },
+    "signs/5/sub": {
+      "en": "keep off the line · no fishing the cable",
+      "es": "no pisar la línea · no pescar el cable"
+    },
+    "signs/5/text": {
+      "en": "RELAY NINE · SIGNAL EASEMENT",
+      "es": "RELAY NINE · SERVIDUMBRE DE SEÑAL"
+    }
+  }
+}

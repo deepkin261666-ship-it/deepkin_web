@@ -1,0 +1,22 @@
+{
+  "id": "item.shield.bore_shield",
+  "display_name": "Bore Shield",
+  "equipment_slot": "secondary_weapon",
+  "description": "A VDI bore-crew tactical shield, teal-striped and stencilled with the shaft number: the all-round shield of the Company levels. Tier III (Company): level 15, Shielding 20.",
+  "visual_id": "visual.shield.bore_shield",
+  "weapon_family": "skill.shielding",
+  "hands": 1,
+  "weight": 5.0,
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_level": 15,
+    "minimum_skills": {
+      "skill.shielding": 20
+    }
+  },
+  "properties": {
+    "armor_defense": 15,
+    "resistance_bonus": 4,
+    "speed_modifier": -0.05
+  }
+}

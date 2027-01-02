@@ -130,9 +130,18 @@
         2
       ],
       "chance": 0.4
+    },
+    {
+      "item": "item.weapon.deep_marksman",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.04
     }
   ],
   "visual": {
+    "feel": {"overlap": [{"bone": "MountainDragon_ Tail1_084", "yaw": 12, "pitch": 4, "hz": 1.5, "damping": 0.35}, {"bone": "MountainDragon_ Neck1_07", "yaw": -6, "pitch": 5, "hz": 2.0, "damping": 0.45}], "tilt": {"length": 3.4, "width": 1.8}, "death": "burn"},
     "model": "res://assets/game/mobs/dragons/greater_dragon.glb",
     "rig": "animated",
     "size": 5.6,

@@ -1,0 +1,161 @@
+{
+  "source": "data/world/sets/old_tunnels.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "to the Shallows",
+      "es": "a los Bajíos"
+    },
+    "signs/0/text": {
+      "en": "EAST LINE",
+      "es": "LÍNEA ESTE"
+    },
+    "signs/1/sub": {
+      "en": "platform 4 · signal box · the lines west >",
+      "es": "andén 4 · cabina de señales · las líneas al oeste >"
+    },
+    "signs/10/sub": {
+      "en": "this way · keep off the lines",
+      "es": "por acá · no te metas en las vías"
+    },
+    "signs/10/text": {
+      "en": "SIGNAL BOX",
+      "es": "CABINA DE SEÑALES"
+    },
+    "signs/11/sub": {
+      "en": "Ironhaven · SEALED",
+      "es": "Ironhaven · SELLADO"
+    },
+    "signs/11/text": {
+      "en": "NORTH INCLINE",
+      "es": "RAMPA NORTE"
+    },
+    "signs/12/sub": {
+      "en": "depot · staff only",
+      "es": "depósito · solo personal"
+    },
+    "signs/12/text": {
+      "en": "THE ROUNDHOUSE",
+      "es": "LA ROTONDA"
+    },
+    "signs/13/sub": {
+      "en": "handcar to Dustline · the Lower Warrens",
+      "es": "zorra a Dustline · las Madrigueras Bajas"
+    },
+    "signs/13/text": {
+      "en": "WEST LINE",
+      "es": "LÍNEA OESTE"
+    },
+    "signs/15/sub": {
+      "en": "flooded · mind the rats",
+      "es": "inundada · cuidado con las ratas"
+    },
+    "signs/15/text": {
+      "en": "THE CUTTING",
+      "es": "LA TRINCHERA"
+    },
+    "signs/16/sub": {
+      "en": "the Roundhouse · staff only",
+      "es": "la Rotonda · solo personal"
+    },
+    "signs/16/text": {
+      "en": "DEPOT YARD",
+      "es": "PLAYA DEL DEPÓSITO"
+    },
+    "signs/17/sub": {
+      "en": "rockfall · SEALED",
+      "es": "derrumbe · SELLADO"
+    },
+    "signs/18/sub": {
+      "en": "an older door · it does not open",
+      "es": "una puerta más vieja · no se abre"
+    },
+    "signs/18/text": {
+      "en": "SOUTH LINE",
+      "es": "LÍNEA SUR"
+    },
+    "signs/19/sub": {
+      "en": "timetable control · keep the line clear",
+      "es": "control de horarios · mantené la vía libre"
+    },
+    "signs/19/text": {
+      "en": "DISPATCH",
+      "es": "DESPACHO"
+    },
+    "signs/2/sub": {
+      "en": "Westgate · stay off the lines",
+      "es": "Westgate · no te metas en las vías"
+    },
+    "signs/2/text": {
+      "en": "SIGNAL BOX",
+      "es": "CABINA DE SEÑALES"
+    },
+    "signs/20/sub": {
+      "en": "Westgate depot · mind the turntable",
+      "es": "depósito de Westgate · cuidado con la tornamesa"
+    },
+    "signs/20/text": {
+      "en": "THE ROUNDHOUSE",
+      "es": "LA ROTONDA"
+    },
+    "signs/21/sub": {
+      "en": "up to the Outpost · one way",
+      "es": "sube al Puesto · sentido único"
+    },
+    "signs/22/sub": {
+      "en": "the Skylight · the Westgate Canyons",
+      "es": "el Tragaluz · los Cañones de Westgate"
+    },
+    "signs/22/text": {
+      "en": "CAGE UP",
+      "es": "JAULA ARRIBA"
+    },
+    "signs/3/sub": {
+      "en": "junction · the west lines",
+      "es": "empalme · las líneas del oeste"
+    },
+    "signs/3/text": {
+      "en": "WESTGATE",
+      "es": "WESTGATE"
+    },
+    "signs/4/text": {
+      "en": "PLATFORM 4",
+      "es": "ANDÉN 4"
+    },
+    "signs/5/text": {
+      "en": "PLATFORM 4",
+      "es": "ANDÉN 4"
+    },
+    "signs/6/sub": {
+      "en": "06:40 Ironhaven · delayed",
+      "es": "06:40 Ironhaven · demorado"
+    },
+    "signs/6/text": {
+      "en": "DEPARTURES",
+      "es": "SALIDAS"
+    },
+    "signs/7/sub": {
+      "en": "all lines · no service",
+      "es": "todas las líneas · sin servicio"
+    },
+    "signs/7/text": {
+      "en": "TICKETS",
+      "es": "BOLETERÍA"
+    },
+    "signs/8/sub": {
+      "en": "strip crew · keep walking",
+      "es": "cuadrilla de desguace · seguí caminando"
+    },
+    "signs/8/text": {
+      "en": "CASTOFF COPPER",
+      "es": "COBRE CASTOFF"
+    },
+    "signs/9/sub": {
+      "en": "north line · west line",
+      "es": "línea norte · línea oeste"
+    },
+    "signs/9/text": {
+      "en": "THE CROSSOVER",
+      "es": "EL CRUCE"
+    }
+  }
+}

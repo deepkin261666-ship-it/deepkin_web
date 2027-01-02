@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_quest_ironhaven_caravan_freight.json",
+  "strings": {
+    "description": {
+      "en": "A heavy iron-banded crate from Dustline's caravan yard: the lamp oil, salt and sealed seed Ironhaven paid for forty-one years ago and never received. Nobody buys it; Ironhaven is owed it. It drops with you if you die.",
+      "es": "Un cajón pesado con zunchos de hierro del patio de caravanas de Dustline: el aceite para lámparas, la sal y la semilla sellada que Ironhaven pagó hace cuarenta y un años y nunca recibió. Nadie lo compra; a Ironhaven se lo deben. Si te morís, se cae con vos."
+    },
+    "display_name": {
+      "en": "Caravan 9 Freight",
+      "es": "Carga de la Caravana 9"
+    }
+  }
+}

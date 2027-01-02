@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_ironhaven_kroll_surety.json",
+  "strings": {
+    "description": {
+      "en": "A transit company surety form, signed and stamped by Ines Kroll, signalwoman at Westgate Junction, answering to the Clock of Ironhaven for its bearer. Provisional lore.",
+      "es": "Un formulario de aval de la compañía de transporte, firmado y sellado por Ines Kroll, guardavías de Westgate Junction, que responde ante el Reloj de Ironhaven por quien lo porte. Lore provisional."
+    },
+    "display_name": {
+      "en": "Kroll's Surety",
+      "es": "Aval de Kroll"
+    },
+    "log/text": {
+      "en": "NORTHERN LINES TRANSIT COMPANY · FORM 7 · SURETY\nTo the Clerks of the Clock, Ironhaven.\n\nI, INES KROLL, signalwoman, Westgate Junction, badge 0419, whose name stands in your book since the 06:40, answer for the bearer of this form: for their conduct, their debts and their timekeeping.\n\nShould they be late, I am late.\nShould they owe, I owe.\n\nSigned at the Signal Box by the light of the last lamp on the junction.\nI. KROLL\n\n(stamped in red)\nPETITION LOGGED · 06:40 · LINE LIVE",
+      "es": "COMPAÑÍA DE TRANSPORTE DE LAS LÍNEAS DEL NORTE · FORMULARIO 7 · AVAL\nA los Escribientes del Reloj, Ironhaven.\n\nYo, INES KROLL, guardavías, Westgate Junction, chapa 0419, cuyo nombre figura en su libro desde el de las 06:40, respondo por quien porte este formulario: por su conducta, sus deudas y su puntualidad.\n\nSi llega tarde, llego tarde yo.\nSi debe, debo yo.\n\nFirmado en la Cabina de Señales a la luz de la última lámpara del empalme.\nI. KROLL\n\n(sellado en rojo)\nPETICIÓN REGISTRADA · 06:40 · LÍNEA ACTIVA"
+    },
+    "log/title": {
+      "en": "SURETY · WESTGATE JUNCTION · FORM 7",
+      "es": "AVAL · WESTGATE JUNCTION · FORMULARIO 7"
+    }
+  }
+}

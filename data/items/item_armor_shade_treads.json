@@ -1,0 +1,17 @@
+{
+  "id": "item.armor.shade_treads",
+  "display_name": "Shade Treads",
+  "equipment_slot": "boots",
+  "description": "The Shade set's boots: soft-soled runner boots dyed to the dark. Light armour; the quickest feet of the Company tier. Tier III (Company): level 15.",
+  "visual_id": "visual.armor.shade",
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_level": 15
+  },
+  "properties": {
+    "armor_defense": 2,
+    "resistance_bonus": 0,
+    "speed_modifier": 0.06
+  },
+  "weight": 0.8
+}

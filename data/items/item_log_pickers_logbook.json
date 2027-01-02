@@ -1,0 +1,15 @@
+{
+  "id": "item.log.pickers_logbook",
+  "display_name": "The Pickers' Logbook",
+  "description": "A glowcap pickers' tally book from the camp under the Sump sinkhole: weights, prices and, toward the end, fewer names each day. Provisional lore.",
+  "visual_id": "visual.log.tablet",
+  "category": "log",
+  "log": {
+    "title": "GLOWCAP CREW · TALLY BOOK",
+    "text": "WEEK 1\nCaps in: 31 kg. Dustline pays 4 a kilo for the bright ones. Rook says the Heart has the biggest. Nobody goes near the Heart.\n\nWEEK 3\nCaps in: 58 kg. Found a shaft behind the Heart, full of roots. Warm air coming up. Smells like bread gone bad.\n\nWEEK 4\nThe big one in the Heart stood up when Ama got close. Stood UP. We lost the cart. Nobody goes near the Heart.\n\nWEEK 6\nRook and Tesh went down the shaft. Roots are thinner on the far side, they said, and the caps down there glow violet. Violet sells for ten.\n\nWEEK 7\nRook and Tesh not back.\n\nWEEK 8\nAma went to look. Took the good lamp.\n\n(the last page, a different hand)\nThe roots closed again overnight. Like a hand. Whoever reads this: the shaft only opens for something that killed the big one. Don't."
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.3
+}

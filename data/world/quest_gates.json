@@ -1,0 +1,41 @@
+{
+  "comment": "Quest gates (2026-12-29, docs/WORLD.md \"Quest gates\"): a passage that opens per character, once that character's quest progress reaches \"step\" (a stable step id of \"quest\"; leave it out to need the whole quest complete). The server refuses everyone else (ExpeditionResult LOCKED) from the saved quest progress; the client shows \"locked_label\" on the passage and ACCESS DENIED naming the quest. world/expedition_data.gd applies this table at load as \"requires_quest\" on the passage records (QuestGates.apply), so re-running an authoring tool never drops a gate. Only the way in is gated; the ways out stay open. First users: the Old Tunnels' West Line handcar (367, 2026-12-30; the ride back, 368, is a way out and always runs): Ines sets the points once you know the timetable (THE LAST TIMETABLE's step \"last_call\"). The Rot Nursery's torn shaft (332, 2026-12-31) opens once THE ROT BENEATH reaches \"beneath\" (the Fungal Golem killed). \"route_passages\" (2026-12-31) are GPS-only: written as \"route_requires_quest\", read only by the route planner (the GPS and the quest marker avoid that passage until the step, or take it marked LOCKED · QUEST when there is no other way); the server and the passage ignore them.",
+  "passages": [
+    {
+      "passage": 367,
+      "quest": "quest.old_tunnels_last_timetable",
+      "step": "last_call",
+      "locked_label": "WEST LINE · NO SERVICE",
+      "why": "The Lower Warrens -> the Old Tunnels by handcar: Ines Kroll sets the West Line's points for you (THE LAST TIMETABLE, after the three timetable sheets)."
+    },
+    {
+      "passage": 940,
+      "quest": "quest.ironhaven_warrant",
+      "step": "descent",
+      "locked_label": "WESTGATE DOOR · SEALED · NO WARRANT",
+      "why": "The Westgate Canyons -> the Gate Terraces (2026-12-31, docs/design/IRONHAVEN.md): the Gatewardens hand you the Works Warrant (THE WARRANT's step \"warrant\"); the door then opens to warrant holders of level 25 (data/world/level_gates.json)."
+    },
+    {
+      "passage": 332,
+      "quest": "quest.contract_rot_beneath",
+      "step": "beneath",
+      "locked_label": "SEALED · THE ROOTS HOLD",
+      "why": "The Fungal Depths -> the Rot Nursery (2026-12-31, docs/design/FUNGAL_DEPTHS.md): the roots in the torn shaft only part for an operator who has read the pickers' logbook and killed the Fungal Golem (THE ROT BENEATH's step \"beneath\"); the door then opens from level 25 (data/world/level_gates.json)."
+    },
+    {
+      "passage": 510,
+      "quest": "quest.verdant_clean_water",
+      "step": "decon",
+      "locked_label": "THE IRIS · SEALED · NO CLEARANCE",
+      "why": "The Sump -> the Spillway Locks (2027-01-02, docs/design/VERDANT_REACH.md): the Sealer captain hands you the Seed Token (CLEAN WATER's step \"token\"); the Pass Hatch then opens from level 18 (data/world/level_gates.json)."
+    }
+  ],
+  "route_passages": [
+    {
+      "passage": 368,
+      "quest": "quest.old_tunnels_last_timetable",
+      "step": "last_call",
+      "why": "GPS only (2026-12-31, owner: the GPS prefers the Shaft 3 lift until the handcar quest is done): the ride back from Westgate Junction (368) stays open to everyone, but routes avoid it until THE LAST TIMETABLE reaches last_call, the step that opens 367; when it is the only way the route still takes it, marked LOCKED · QUEST."
+    }
+  ]
+}

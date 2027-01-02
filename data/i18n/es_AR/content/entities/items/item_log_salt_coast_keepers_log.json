@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_salt_coast_keepers_log.json",
+  "strings": {
+    "description": {
+      "en": "Loose pages from the Bitter Sea lighthouse's logbook, kicked under the keeper's bunk. Provisional lore.",
+      "es": "Hojas sueltas del libro de guardia del faro del Mar Amargo, pateadas bajo el catre del farero. Lore provisional."
+    },
+    "display_name": {
+      "en": "The Keeper's Last Log",
+      "es": "El último diario del farero"
+    },
+    "log/text": {
+      "en": "Day 1. No ships. Lamp lit at dusk, out at dawn. Wind west.\n\nDay 40. No ships for eleven years now. Lit the lamp anyway. The water is a long walk from the door these days.\n\nDay 112. VDI men came with a mast and a hut and a box that counts the sea. They said the light is a waste of oil. I said that is what lights are.\n\nDay 230. The mole is dry to the third bollard. Gulls nest in the hulls.\n\nDay 301. Oil for nine nights. Asked the wreckers for more. Maren sent two cans and a joke.\n\nDay 309. Men on the headland at night with rifles. Not wreckers. They want the tower for a lookout.\n\nDay 310. Lamp out. Leaving the log here. If you read this, the bulb is a Dustline make. The oil is not the hard part.",
+      "es": "Día 1. No hay barcos. Lámpara prendida al atardecer, apagada al amanecer. Viento del oeste.\n\nDía 40. Hace once años que no pasa un barco. Prendí la lámpara igual. Ahora el agua queda a una buena caminata de la puerta.\n\nDía 112. Vinieron hombres de VDI con un mástil, una casilla y una caja que cuenta el mar. Dicen que el faro es un desperdicio de aceite. Les dije que para eso están los faros.\n\nDía 230. La escollera está seca hasta el tercer bolardo. Las gaviotas anidan en los cascos.\n\nDía 301. Aceite para nueve noches. Les pedí más a los raqueros. Maren mandó dos latas y un chiste.\n\nDía 309. Hombres con rifles en el cabo, de noche. No son raqueros. Quieren la torre de mirador.\n\nDía 310. Lámpara apagada. Dejo el diario acá. Si leés esto, la lamparita es de fabricación de Dustline. El aceite no es lo difícil."
+    },
+    "log/title": {
+      "en": "THE BITTER SEA LIGHT · KEEPER'S LOG",
+      "es": "EL FARO DEL MAR AMARGO · DIARIO DEL FARERO"
+    }
+  }
+}

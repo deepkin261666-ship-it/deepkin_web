@@ -18,16 +18,16 @@
       "es": "ELEVADOR ARRIBA"
     },
     "steps/back/lines": {
-      "en": "You came back up. Most do, the first time. Give that here: first ore goes on my wall, every one of them. Here's your pay, and my old lantern tag. Kept me lucky thirty years. And this: your map tablet. It has a GPS. Let's set it.",
-      "es": "Volviste arriba. La mayoría vuelve, la primera vez. Dame eso: el primer mineral va a mi pared, el de todos. Acá tenés tu paga, y mi vieja chapa de farol. Me tuvo con suerte treinta años. Y esto: tu tablet de mapa. Tiene GPS. Vamos a configurarlo."
+      "en": "You came back up. Most do, the first time. Give that here: first ore goes on my wall, every one of them. Here's your pay, and my old lantern tag. Kept me lucky thirty years. And this: your map tablet, with GPS. The old satellites are dead, but VDI got one of its own up there. Works most days. Let's set it.",
+      "es": "Volviste arriba. La mayoría vuelve, la primera vez. Dame eso: el primer mineral va a mi pared, el de todos. Acá tenés tu paga, y mi vieja chapa de farol. Me tuvo con suerte treinta años. Y esto: tu tablet de mapa, con GPS. Los satélites viejos están muertos, pero VDI subió uno propio. Anda casi siempre. Vamos a configurarlo."
     },
     "steps/back/objective": {
       "en": "Pick up your ore and bring it to Old Brannock",
       "es": "Juntá tu mineral y llevaselo al viejo Brannock"
     },
     "steps/back/radio": {
-      "en": "Breathe. Lights are back. Pick up your ore and ride up. Show me what you dug.",
-      "es": "Respirá. Volvieron las luces. Juntá tu mineral y subí. Mostrame qué sacaste."
+      "en": "Breathe. Lights are back. Kill that lantern, it eats your charge. Pick up your ore and ride up. Show me what you dug.",
+      "es": "Respirá. Volvieron las luces. Apagá ese farol, te come la carga. Juntá tu mineral y subí. Mostrame qué sacaste."
     },
     "steps/back/reply": {
       "en": "Thanks, Brannock.",
@@ -99,7 +99,7 @@
     },
     "steps/gps/lines": {
       "en": "Open the tablet. MAP, then WORLD, tap Dustline and mark it. Your radar points the way from there, passage by passage. Then the lift, up to the Scarp.",
-      "es": "Abrí la tablet. MAPA, después MUNDO, tocá Dustline y marcalo. Desde ahí tu radar te marca el camino, paso por paso. Después el elevador, arriba hasta el Scarp."
+      "es": "Abrí la tablet. MAPA, después MUNDO, tocá Dustline y marcalo. Desde ahí tu radar te marca el camino, paso por paso. Después el elevador, arriba hasta la Escarpa."
     },
     "steps/gps/objective": {
       "en": "Mark Dustline on your GPS, then ride the lift up",
@@ -119,11 +119,11 @@
     },
     "steps/lift/lines": {
       "en": "The lift's in the well behind me. Step onto the car, open its panel, pick the Threshold.",
-      "es": "El elevador está en el pozo, atrás mío. Subite a la cabina, abrí su panel y elegí el Threshold."
+      "es": "El elevador está en el pozo, atrás mío. Subite a la cabina, abrí su panel y elegí el Umbral."
     },
     "steps/lift/objective": {
       "en": "Ride the lift down to the Threshold",
-      "es": "Bajá en el elevador hasta el Threshold"
+      "es": "Bajá en el elevador hasta el Umbral"
     },
     "steps/ore/highlight/label": {
       "en": "ORE FACE",
@@ -139,7 +139,7 @@
     },
     "steps/report/lines": {
       "en": "Look at you. Company issue: a status device. It shows you yourself: health, energy, kit. Now your first shift. One floor down, the Threshold. Drill the face I chalked by the lift and bring me the ore. Nothing deeper.",
-      "es": "Mirate. Provisión de la empresa: un dispositivo de estado. Te muestra a vos mismo: vida, energía, equipo. Ahora, tu primer turno. Un piso abajo, el Threshold. Perforá el frente que marqué con tiza al lado del elevador y traeme el mineral. Nada más hondo."
+      "es": "Mirate. Provisión de la empresa: un dispositivo de estado. Te muestra a vos mismo: vida, energía, equipo. Ahora, tu primer turno. Un piso abajo, el Umbral. Perforá el frente que marqué con tiza al lado del elevador y traeme el mineral. Nada más hondo."
     },
     "steps/report/objective": {
       "en": "Talk to Old Brannock",
@@ -163,7 +163,7 @@
     },
     "steps/road/radio": {
       "en": "Topside. From here on it's real, so go careful. East across the Saltpan, then Frontier Road to the gate. Margo keeps it. Spend that pay on rounds.",
-      "es": "Superficie. De acá en adelante va en serio, así que andá con cuidado. Al este cruzando el Saltpan, después Frontier Road hasta la puerta. La cuida Margo. Gastate esa paga en balas."
+      "es": "Superficie. De acá en adelante va en serio, así que andá con cuidado. Al este cruzando el Salar, después la Ruta de la Frontera hasta la puerta. La cuida Margo. Gastate esa paga en balas."
     },
     "steps/road/reply": {
       "en": "Thanks, Margo.",

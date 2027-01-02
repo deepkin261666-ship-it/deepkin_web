@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_shade_treads.json",
+  "strings": {
+    "description": {
+      "en": "The Shade set's boots: soft-soled runner boots dyed to the dark. Light armour; the quickest feet of the Company tier. Tier III (Company): level 15.",
+      "es": "Las botas del juego Sombra: botas de corredor de suela blanda teñidas de oscuro. Armadura liviana; los pies más rápidos del tier de la Compañía. Tier III (Compañía): nivel 15."
+    },
+    "display_name": {
+      "en": "Shade Treads",
+      "es": "Pisadas de Sombra"
+    }
+  }
+}

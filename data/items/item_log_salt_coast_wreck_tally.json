@@ -1,0 +1,15 @@
+{
+  "id": "item.log.salt_coast_wreck_tally",
+  "display_name": "The Wreckers' Tally",
+  "description": "The Wreckers' Camp's tally sheet, pinned under the scrap scale. Provisional lore.",
+  "visual_id": "visual.log.tablet",
+  "category": "log",
+  "log": {
+    "title": "WRECKERS' CAMP · TALLY · SOLD TO THE DUSTLINE CARAVANS",
+    "text": "WRECKERS' CAMP · WHAT WE SOLD THIS SEASON\n\nCopper wire, stripped ........ 410 kg\nCable, steel, by the drum .... 22 drums\nEngine blocks ................ 3 (the Malpas II's went to the bike shop)\nBrass fittings ............... 2 crates\nPlate, cut to sheet .......... 9 tonnes\n\nPaid out by the Dustline caravans, less the road tax: enough for water and rounds till spring.\n\nNOTES (Maren)\n- Stay off the headland. The Castoffs shoot at anything that climbs it.\n- The scorpions sleep in the big hull by day. Cut in the morning, never at dusk.\n- Old Ode says the last ship left before the wall was dry. He says a lot of things.\n- VDI asked to buy the whole graveyard. We said no. They said they can wait."
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.3
+}

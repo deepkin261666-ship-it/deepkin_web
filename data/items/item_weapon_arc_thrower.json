@@ -1,0 +1,25 @@
+{
+  "id": "item.weapon.arc_thrower",
+  "display_name": "Arc Thrower",
+  "equipment_slot": "primary_weapon",
+  "description": "A coil gun that throws a violet arc instead of a round: every shot draws 2.2 energy from the worn cell. Tier IV (Deep): level 22, Tech 35.",
+  "visual_id": "visual.weapon.arc_thrower",
+  "weapon_type": "ranged",
+  "weapon_family": "skill.tech",
+  "hands": 2,
+  "gear_tier": 4,
+  "requirements": {
+    "minimum_skills": {
+      "skill.tech": 35
+    }
+  },
+  "properties": {
+    "base_damage": 31,
+    "attack_range": 8.0,
+    "attack_interval": 0.8,
+    "aim_width": 1.2,
+    "energy_per_shot": 2.2
+  },
+  "weight": 4.2,
+  "damage_type": "energy"
+}

@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_hydraulic_shell_boots.json",
+  "strings": {
+    "description": {
+      "en": "Steel-capped boots on the Hydraulic Shell's ankle struts. They hold you on your feet under a hit and slow you a little.",
+      "es": "Botas con puntera de acero sobre los puntales de tobillo de la Coraza Hidráulica. Te mantienen de pie cuando te pegan y te frenan un poco."
+    },
+    "display_name": {
+      "en": "Hydraulic Shell IV Boots",
+      "es": "Botas Coraza Hidráulica IV"
+    }
+  }
+}

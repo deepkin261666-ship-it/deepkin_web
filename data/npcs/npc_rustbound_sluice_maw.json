@@ -162,6 +162,7 @@
     {"item": "item.weapon.nightwire_knife", "quantity": [1, 1], "chance": 0.08}
   ],
   "visual": {
+    "feel": {"overlap": [{"bone": "bn_Head_01.26", "yaw": 10, "pitch": 6, "hz": 1.8, "damping": 0.35}]},
     "model": "res://assets/game/mobs/rustbound/sluice_maw.glb",
     "rig": "animated",
     "size": 3.2,

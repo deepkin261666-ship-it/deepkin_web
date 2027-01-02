@@ -15,6 +15,13 @@
       "zone_id": "zone.dustline",
       "position": [33.59, 0.0, 833.59],
       "rotation": 0.785
+    },
+    {
+      "id": "hub.verdant_reach",
+      "name": "Verdant Reach",
+      "zone_id": "zone.verdant_canopy_terraces",
+      "position": [-2241.37, 0.0, 1252.97],
+      "rotation": 0.895
     }
   ]
 }

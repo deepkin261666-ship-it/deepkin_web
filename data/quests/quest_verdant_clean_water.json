@@ -1,0 +1,272 @@
+{
+  "id": "quest.verdant_clean_water",
+  "version": 1,
+  "title": "CLEAN WATER",
+  "giver": "npc.dustline_alchemist",
+  "requires": [
+    "quest.geology_first_cut"
+  ],
+  "min_level": 15,
+  "offer": {
+    "text": "You've seen the green glow over the Sump's Upper Dam? That's Verdant Reach. I held a Chair there once: pharmacology. They struck my name from the register for saying the Sump's water could be cleaned from outside, and for proving it a little too early. An exile can't petition the Faculty. A stranger who cleans the water can. They won't hear me. They'll hear data.",
+    "accept": "Give me the sample kit.",
+    "decline": "Not now, Vesko."
+  },
+  "reward": {
+    "xp": 4000
+  },
+  "reward_items": [
+    {
+      "item": "item.contract.drive_1500",
+      "quantity": 1
+    },
+    {
+      "item": "item.armor.verdant_hornet_helmet",
+      "quantity": 1
+    }
+  ],
+  "steps": [
+    {
+      "id": "ask",
+      "objective": "Take Vesko's field sample kit at his cart in Dustline",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.dustline_alchemist"
+      },
+      "highlight": {
+        "npc": "npc.dustline_alchemist"
+      },
+      "lines": "Here: jars, swabs, a gauge key. Everything the Faculty will ask for, they'll ask for in writing. First read what they signed with Relay Nine a generation ago, the Spillway Accord. There's a copy in a case on the causeway plinth in the Sump. Start where they broke it.",
+      "reply": "I'm listening."
+    },
+    {
+      "id": "accord",
+      "objective": "Read the broken Spillway Accord on the Sump's causeway",
+      "goal": {
+        "type": "read_item",
+        "target": "item.log.verdant_spillway_accord"
+      },
+      "lines": "You read it. Clean water down the spillway, Relay's telemetry on the sluices, the Lower Plots in the basin. Then VDI drained it all for Pump Works 7 and everyone blamed everyone. Now the numbers: three spring gauges in the Rootfall, under the dam. Read all three."
+    },
+    {
+      "id": "gauge_1",
+      "objective": "Read the nitrate gauge at the Rootfall's west spring",
+      "goal": {
+        "type": "read_item",
+        "target": "item.log.verdant_gauge_nitrate"
+      },
+      "lines": "Nitrate, high but falling. Good. Next, the sulphide gauge on the east spring."
+    },
+    {
+      "id": "gauge_2",
+      "objective": "Read the sulphide gauge at the Rootfall's east spring",
+      "goal": {
+        "type": "read_item",
+        "target": "item.log.verdant_gauge_sulphide"
+      },
+      "lines": "Sulphide, steady. The last one is the one I'm afraid of: the Bloom index, at the grotto spring."
+    },
+    {
+      "id": "gauge_3",
+      "objective": "Read the Bloom index gauge at the grotto spring",
+      "goal": {
+        "type": "read_item",
+        "target": "item.log.verdant_gauge_bloom"
+      },
+      "lines": "Off the scale. Of course it is. The Bloom is leaking up from the Fungal Depths into the water. The Faculty will want tissue, not readings: living samples from the Mire Sporelings in the Rootfall."
+    },
+    {
+      "id": "samples",
+      "objective": "Take tissue samples from 6 Mire Sporelings in the Rootfall",
+      "goal": {
+        "type": "kill",
+        "targets": [
+          "npc.bloom_mire_sporeling"
+        ],
+        "count": 6
+      },
+      "radio": "Six samples. Mire Sporelings, the Rootfall. Nearby friends count.",
+      "lines": "Six jars, all of them still twitching. Good work. Take them to the Thornwardens' Seed Station on the shelf under the dam. The ranger there will know what the Faculty wants, if she'll talk to you."
+    },
+    {
+      "id": "field_station",
+      "objective": "Talk to the Thornwarden at the Seed Station after dark (20:00-05:00)",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.verdant_thornwarden",
+        "hours": [
+          20,
+          5
+        ],
+        "early": "Come back after dark. The eye-plants sleep. So do the cameras."
+      },
+      "highlight": {
+        "npc": "npc.verdant_thornwarden"
+      },
+      "radio": "The Thornwarden at the Seed Station only talks after dark. Twenty hundred to five.",
+      "lines": "Vesko's jars. I'd know his labels anywhere. The water won't clean while the Sluice Maw pumps the Bloom back up from No-Man's Water, and the bailers won't open their intake valves while it lives. Kill it, then talk to their chief at Bailers' Rest.",
+      "reply": "Vesko sent me."
+    },
+    {
+      "id": "maw",
+      "objective": "Kill the Sluice Maw at No-Man's Water's intake towers",
+      "goal": {
+        "type": "kill",
+        "targets": [
+          "npc.rustbound_sluice_maw"
+        ]
+      },
+      "radio": "The Sluice Maw. The intake towers. Bring friends.",
+      "lines": "It's stopped. Listen: no pumps. Now the bailers' chief at Bailers' Rest, on the pad by the water."
+    },
+    {
+      "id": "valves",
+      "objective": "Ask the bailers' chief at Bailers' Rest for the Intake Valve Key",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.sump_bailers_chief"
+      },
+      "highlight": {
+        "npc": "npc.sump_bailers_chief"
+      },
+      "lines": "The Maw's dead? Then the valves open. Forty years we've bailed that water by hand. Here's the key. Tell the Sealers at the Iris it's from the bailers, and that we want our share of whatever they grow.",
+      "reply": "The Maw is dead.",
+      "grant": {
+        "items": [
+          {
+            "item": "item.quest.sump_intake_valve_key",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "review",
+      "objective": "Peer review: bring the Faculty a sample they will accept",
+      "goal": {
+        "type": "any_of",
+        "options": [
+          {
+            "label": "Kill the Fungal Golem in the Fungal Depths for heart-core tissue",
+            "goal": {
+              "type": "kill",
+              "targets": [
+                "npc.bloom_fungal_golem"
+              ]
+            }
+          },
+          {
+            "label": "Bring 3 Bog Pearls to the field assayer at the Seed Station",
+            "goal": {
+              "type": "deliver",
+              "target": "npc.verdant_field_assayer",
+              "items": [
+                "item.specimen.bog_pearl"
+              ],
+              "count": 3
+            }
+          }
+        ]
+      },
+      "highlight": {
+        "npc": "npc.verdant_field_assayer"
+      },
+      "radio": "The Faculty accepts no claim without a sample. Either the Golem's heart-core in the Fungal Depths, or three Bog Pearls for the assayer at the Seed Station. Your choice.",
+      "lines": "Peer reviewed. The sample matches Vesko's data. Don't tell him I said that."
+    },
+    {
+      "id": "cohort",
+      "objective": "Reach level 18: clearance is issued from the eighteenth cohort",
+      "goal": {
+        "type": "level",
+        "min": 18
+      },
+      "lines": "The Faculty issues clearance from the eighteenth cohort. Their words. Get some more field hours, then take the valve key to the Sealer captain at the Iris."
+    },
+    {
+      "id": "token",
+      "objective": "Give the Intake Valve Key to the Sealer captain at the Iris",
+      "goal": {
+        "type": "deliver",
+        "target": "npc.verdant_sealer_captain",
+        "items": [
+          "item.quest.sump_intake_valve_key"
+        ]
+      },
+      "highlight": {
+        "npc": "npc.verdant_sealer_captain"
+      },
+      "radio": "You're cleared to ask. The Sealer captain keeps watch at the Iris, in the Sump's Upper Dam.",
+      "lines": "The bailers' key. And Vesko's data, peer reviewed. Protocol says I issue you this: the Seed Token. A live culture in glass; the scanners read it. Keep it on you. The Pass Hatch will open for you now. Breathe normally.",
+      "reply": "From the bailers.",
+      "grant": {
+        "items": [
+          {
+            "item": "item.quest.verdant_seed_token",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "decon",
+      "objective": "Go through the Iris's Pass Hatch into the Spillway Locks",
+      "goal": {
+        "type": "enter_zone",
+        "target": "zone.verdant_spillway_locks"
+      },
+      "lines": "Through the hatch. Walk the Decon Cascade and don't stop in it."
+    },
+    {
+      "id": "scan",
+      "objective": "Stand on the scanner plate in the Quarantine Hall",
+      "goal": {
+        "type": "reach",
+        "zone": "zone.verdant_spillway_locks",
+        "point": [
+          -1885.15,
+          0.0,
+          1246.46
+        ],
+        "radius": 1.5
+      },
+      "highlight": {
+        "point": [
+          -1885.15,
+          0.0,
+          1246.46
+        ],
+        "zone": "zone.verdant_spillway_locks",
+        "label": "SCANNER"
+      },
+      "lines": "The plate hums. Somewhere a printer starts. Now the clerk."
+    },
+    {
+      "id": "registry",
+      "objective": "Register with the Quarantine Clerk",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.verdant_quarantine_clerk"
+      },
+      "highlight": {
+        "npc": "npc.verdant_quarantine_clerk"
+      },
+      "lines": "Scan clean. Token read. Name... Vesko's stranger, it says here. Well. Registry of Entry, line four thousand and six. Clearance C1: the city's shops, the Seed Vault's Deposit Window, the house agent. Take the Root Lift down. The Registrar of Visitors expects you.",
+      "reply": "Register me."
+    },
+    {
+      "id": "arrival",
+      "objective": "Ride the Root Lift down and meet the Registrar of Visitors in the Canopy Terraces",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.verdant_registrar"
+      },
+      "highlight": {
+        "npc": "npc.verdant_registrar"
+      },
+      "radio": "They logged you in? Line four thousand and six, with my data on it. You wrote my name back in. In pencil, but still. Go on down the Root Lift.",
+      "lines": "Welcome to Verdant Reach. Observe, record, contain: you'll hear it a lot. You cleaned the water the Faculty said couldn't be cleaned. Some of them are grateful. Some of them are writing it down. Both are compliments here.",
+      "reply": "Reporting in."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "item.log.westgate_timetable_2",
+  "display_name": "Westgate Timetable, Sheet 2",
+  "description": "A timetable sheet found in the sunk carriage 4012, swollen with water: the engineering possessions for the week. Provisional lore.",
+  "visual_id": "visual.log.tablet",
+  "category": "log",
+  "log": {
+    "title": "TIMETABLE · SHEET 2 OF 4 · ENGINEERING",
+    "text": "WESTGATE JUNCTION · ENGINEERING POSSESSIONS · SHEET 2 OF 4\n\nMON  NORTH INCLINE · TRACKBED SURVEY · 01:00-05:00\nTUE  NORTH INCLINE · TRACKBED SURVEY · 01:00-05:00\nWED  NORTH INCLINE · TRACKBED SURVEY · CANCELLED (CREW REFUSED)\nTHU  SOUTH LINE · TUNNEL END · INSPECT DOOR (SEE NOTE)\nFRI  ALL LINES · NO WORKS\n\nNOTE (THU): Crews report a door at the South Line's dead end. There is no door on the drawings. The South Line ends in rock and has done since it was cut. Inspection team to photograph and report. Do not open.\n\n(stamped across the note, red)\nINSPECTION NOT CARRIED OUT · STAFF ABSENT"
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.3
+}

@@ -2,16 +2,15 @@
   "id": "item.armor.drift_visor_helmet",
   "display_name": "Pathfinder Visor",
   "equipment_slot": "head",
-  "description": "A long-range scout helmet with a gold heads-up visor, scuffed from a hundred surface runs. Tier III. Not issued yet.",
+  "description": "A long-range scout helmet with a gold heads-up visor, scuffed from a hundred surface runs. Tier III, medium (the Survey Hardsuit's helm). Fuse keeps one a run at Haul Level 140; VDI caches hold more.",
   "visual_id": "visual.armor.drift_visor_helmet",
   "gear_tier": 3,
   "requirements": {
     "minimum_level": 15
   },
   "properties": {
-    "armor_defense": 10,
-    "resistance_bonus": 4
+    "armor_defense": 6,
+    "resistance_bonus": 1
   },
-  "weight": 2.4,
-  "planned": true
+  "weight": 2.4
 }

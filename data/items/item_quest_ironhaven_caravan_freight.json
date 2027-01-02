@@ -1,0 +1,10 @@
+{
+  "id": "item.quest.ironhaven_caravan_freight",
+  "display_name": "Caravan 9 Freight",
+  "description": "A heavy iron-banded crate from Dustline's caravan yard: the lamp oil, salt and sealed seed Ironhaven paid for forty-one years ago and never received. Nobody buys it; Ironhaven is owed it. It drops with you if you die.",
+  "visual_id": "visual.container.gear_crate",
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 18.0
+}

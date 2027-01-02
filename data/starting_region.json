@@ -1810,10 +1810,10 @@
       "type": "model",
       "model": "tool_cart",
       "position": [
-       -7.0,
-       -3.4
+       -11.8,
+       -1.6
       ],
-      "yaw": 15.0,
+      "yaw": 90.0,
       "scale": 1.0,
       "solid": true
      },
@@ -1882,6 +1882,21 @@
       0.9,
       0.8,
       0.9
+     ],
+     "material": "neutral",
+     "solid": true
+    },
+    {
+     "name": "threshold_supply_crate_b",
+     "position": [
+      -5.8,
+      0.35,
+      -5.1
+     ],
+     "size": [
+      0.8,
+      0.7,
+      0.8
      ],
      "material": "neutral",
      "solid": true
@@ -2012,8 +2027,8 @@
       "item_id": "item.ore.limonite",
       "quantity": 2,
       "offset": [
-       0.0,
-       1.5
+       0.3,
+       1.8
       ]
      },
      "newcomer_respawn": {
@@ -2039,8 +2054,8 @@
       "item_id": "item.ore.limonite",
       "quantity": 2,
       "offset": [
-       0.6,
-       1.4
+       1.2,
+       0.9
       ]
      },
      "newcomer_respawn": {
@@ -2704,6 +2719,7 @@
    ],
    "set": "res://data/world/sets/shallows.json",
    "extra_sets": [
+    "res://data/world/sets/ambient_shallows.json",
     "res://data/world/sets/visual_pass_shallows.json",
     "res://data/world/sets/shallows_west_line.json"
    ]
@@ -3637,7 +3653,7 @@
       "width": 9.0
      },
      {
-      "name": "saltpan_trail",
+      "name": "west_trail",
       "points": [
        [
         -28.0,
@@ -3751,7 +3767,7 @@
       "width": 3.6
      },
      {
-      "name": "saltpan_trail",
+      "name": "west_trail",
       "points": [
        [
         -12.73,
@@ -4344,7 +4360,7 @@
    "links": "res://data/world/sets/links_surface_scarp.json",
    "extra_sets": [
     "res://data/world/sets/map_match_scarp.json",
-    "res://data/world/sets/scarp_saltpan_trail.json"
+    "res://data/world/sets/scarp_west_trail.json"
    ]
   },
   {
@@ -4492,24 +4508,6 @@
        ]
       ],
       "width": 9.0
-     },
-     {
-      "name": "saltpan_trail",
-      "points": [
-       [
-        -26.87,
-        -2.83
-       ],
-       [
-        -29.0,
-        -19.0
-       ],
-       [
-        -43.51,
-        -19.0
-       ]
-      ],
-      "width": 9.0
      }
     ],
     "wet": [],
@@ -4586,28 +4584,6 @@
        ]
       ],
       "width": 3.8
-     },
-     {
-      "name": "saltpan_trail",
-      "points": [
-       [
-        -16.97,
-        -2.83
-       ],
-       [
-        -26.87,
-        -2.83
-       ],
-       [
-        -33.0,
-        -19.0
-       ],
-       [
-        -40.0,
-        -19.0
-       ]
-      ],
-      "width": 3.6
      }
     ],
     "props": [
@@ -5252,8 +5228,7 @@
    "set": "res://data/world/sets/surface_saltpan.json",
    "extra_sets": [
     "res://data/world/sets/underworks_saltpan_tube.json",
-    "res://data/world/sets/salt_pit_saltpan_gate.json",
-    "res://data/world/sets/saltpan_scarp_trail.json"
+    "res://data/world/sets/salt_pit_saltpan_gate.json"
    ]
   },
   {
@@ -5705,7 +5680,8 @@
     "res://data/world/sets/sump_floodgate.json",
     "res://data/world/sets/salt_pit_frontier_track.json",
     "res://data/world/sets/visual_pass_frontier_road.json",
-    "res://data/world/sets/map_match_frontier_road.json"
+    "res://data/world/sets/map_match_frontier_road.json",
+    "res://data/world/sets/ambient_frontier_road.json"
    ]
   },
   {
@@ -6572,6 +6548,21 @@
      "height": 0.7,
      "hover": 1.45,
      "tag_height": 2.6
+    },
+    {
+     "id": "npc.dustline_vantage_clerk",
+     "position": [
+      -1.34,
+      20.44
+     ],
+     "rotation": -89.5,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.violet",
+      "headgear": "headgear.visor"
+     },
+     "model": "characters/dustline/nell",
+     "height": 1.7
     },
     {
      "id": "npc.dustline_alley_lounger",
@@ -8737,6 +8728,7 @@
    "signs": [],
    "drill_sites": [],
    "extra_sets": [
+    "res://data/world/sets/ambient_castoff_hideout_f1.json",
     "res://data/world/sets/visual_pass_castoff_hideout_f1.json"
    ]
   },
@@ -9243,8 +9235,8 @@
    ],
    "bounds": [
     -80,
-    80,
-    -62,
+    144,
+    -174,
     62
    ],
    "arrival": [
@@ -9268,7 +9260,7 @@
    "set": "res://data/world/sets/the_sump.json",
    "cavern": {
     "seed": 1501,
-    "cell": 0.75,
+    "cell": 1.0,
     "material": "res://assets/game/materials/sump/geology_sump.tres",
     "wall_height": 6.5,
     "near_wall_height": 2.2,
@@ -9307,6 +9299,138 @@
        30.0
       ],
       "rotation": 10
+     },
+     {
+      "center": [
+       -19.0,
+       -54.0
+      ],
+      "radius": [
+       10.0,
+       8.0
+      ],
+      "rotation": 0
+     },
+     {
+      "center": [
+       -22.0,
+       -96.0
+      ],
+      "radius": [
+       12.0,
+       11.0
+      ],
+      "rotation": 0
+     },
+     {
+      "center": [
+       64.0,
+       -82.0
+      ],
+      "radius": [
+       13.0,
+       11.0
+      ],
+      "rotation": 0
+     },
+     {
+      "center": [
+       52.0,
+       -120.0
+      ],
+      "radius": [
+       10.0,
+       8.0
+      ],
+      "rotation": 0
+     },
+     {
+      "center": [
+       -32.0,
+       -134.0
+      ],
+      "radius": [
+       22.0,
+       17.0
+      ],
+      "rotation": -8
+     },
+     {
+      "center": [
+       -42.0,
+       -155.0
+      ],
+      "radius": [
+       14.0,
+       9.0
+      ],
+      "rotation": 0
+     },
+     {
+      "center": [
+       -66.0,
+       -116.0
+      ],
+      "radius": [
+       8.0,
+       7.0
+      ],
+      "rotation": 0
+     },
+     {
+      "center": [
+       92.0,
+       -120.0
+      ],
+      "radius": [
+       26.0,
+       28.0
+      ],
+      "rotation": 6
+     },
+     {
+      "center": [
+       100.0,
+       -82.0
+      ],
+      "radius": [
+       13.0,
+       10.0
+      ],
+      "rotation": 0
+     },
+     {
+      "center": [
+       112.0,
+       -156.0
+      ],
+      "radius": [
+       14.0,
+       9.0
+      ],
+      "rotation": 0
+     },
+     {
+      "center": [
+       -58.0,
+       -146.0
+      ],
+      "radius": [
+       8.0,
+       7.0
+      ],
+      "rotation": 0
+     },
+     {
+      "center": [
+       66.0,
+       -146.0
+      ],
+      "radius": [
+       9.0,
+       7.0
+      ],
+      "rotation": 0
      }
     ],
     "passages": [
@@ -9366,6 +9490,294 @@
       "width": 14.0
      },
      {
+      "points": [
+       [
+        -6.0,
+        -22.0
+       ],
+       [
+        -8.0,
+        -46.0
+       ],
+       [
+        -4.0,
+        -66.0
+       ],
+       [
+        4.0,
+        -76.0
+       ]
+      ],
+      "width": 12.0
+     },
+     {
+      "points": [
+       [
+        42.0,
+        -34.0
+       ],
+       [
+        50.0,
+        -52.0
+       ],
+       [
+        60.0,
+        -72.0
+       ]
+      ],
+      "width": 11.0
+     },
+     {
+      "points": [
+       [
+        -54.0,
+        -30.0
+       ],
+       [
+        -60.0,
+        -68.0
+       ],
+       [
+        -52.0,
+        -104.0
+       ],
+       [
+        -44.0,
+        -120.0
+       ]
+      ],
+      "width": 9.0
+     },
+     {
+      "points": [
+       [
+        58.0,
+        -98.0
+       ],
+       [
+        56.24,
+        -89.97
+       ],
+       [
+        51.12,
+        -82.72
+       ],
+       [
+        43.16,
+        -76.97
+       ],
+       [
+        33.12,
+        -73.27
+       ],
+       [
+        22.0,
+        -72.0
+       ],
+       [
+        10.88,
+        -73.27
+       ],
+       [
+        0.84,
+        -76.97
+       ],
+       [
+        -7.12,
+        -82.72
+       ],
+       [
+        -12.24,
+        -89.97
+       ],
+       [
+        -14.0,
+        -98.0
+       ],
+       [
+        -12.24,
+        -106.03
+       ],
+       [
+        -7.12,
+        -113.28
+       ],
+       [
+        0.84,
+        -119.03
+       ],
+       [
+        10.88,
+        -122.73
+       ],
+       [
+        22.0,
+        -124.0
+       ],
+       [
+        33.12,
+        -122.73
+       ],
+       [
+        43.16,
+        -119.03
+       ],
+       [
+        51.12,
+        -113.28
+       ],
+       [
+        56.24,
+        -106.03
+       ],
+       [
+        58.0,
+        -98.0
+       ]
+      ],
+      "width": 12.0
+     },
+     {
+      "points": [
+       [
+        -24.0,
+        -104.0
+       ],
+       [
+        -28.0,
+        -120.0
+       ],
+       [
+        -36.0,
+        -140.0
+       ],
+       [
+        -42.0,
+        -152.0
+       ]
+      ],
+      "width": 11.0
+     },
+     {
+      "points": [
+       [
+        -8.0,
+        -54.0
+       ],
+       [
+        -19.0,
+        -54.0
+       ]
+      ],
+      "width": 9.0
+     },
+     {
+      "points": [
+       [
+        -52.0,
+        -124.0
+       ],
+       [
+        -62.0,
+        -118.0
+       ]
+      ],
+      "width": 6.0
+     },
+     {
+      "points": [
+       [
+        60.0,
+        -120.0
+       ],
+       [
+        70.0,
+        -120.0
+       ]
+      ],
+      "width": 10.0
+     },
+     {
+      "points": [
+       [
+        72.0,
+        -82.0
+       ],
+       [
+        90.0,
+        -82.0
+       ],
+       [
+        100.0,
+        -90.0
+       ],
+       [
+        98.0,
+        -98.0
+       ],
+       [
+        104.0,
+        -138.0
+       ],
+       [
+        110.0,
+        -152.0
+       ]
+      ],
+      "width": 10.0
+     },
+     {
+      "points": [
+       [
+        138.0,
+        -44.0
+       ],
+       [
+        137.0,
+        -70.0
+       ],
+       [
+        132.0,
+        -104.0
+       ],
+       [
+        128.0,
+        -140.0
+       ],
+       [
+        120.0,
+        -158.0
+       ]
+      ],
+      "width": 8.0
+     },
+     {
+      "points": [
+       [
+        114.0,
+        -112.0
+       ],
+       [
+        131.0,
+        -114.0
+       ]
+      ],
+      "width": 7.0
+     },
+     {
+      "points": [
+       [
+        66.0,
+        -146.0
+       ],
+       [
+        76.0,
+        -136.0
+       ]
+      ],
+      "width": 8.0
+     },
+     {
       "name": "scarp_sump",
       "points": [
        [
@@ -9383,6 +9795,20 @@
        [
         -76.5,
         20.0
+       ]
+      ],
+      "width": 9.0
+     },
+     {
+      "name": "verdant_iris_apron",
+      "points": [
+       [
+        -42.0,
+        -153.0
+       ],
+       [
+        -42.0,
+        -163.5
        ]
       ],
       "width": 9.0
@@ -9439,6 +9865,50 @@
        8.0
       ],
       "rotation": 0
+     },
+     {
+      "center": [
+       22.0,
+       -98.0
+      ],
+      "radius": [
+       46.0,
+       34.0
+      ],
+      "rotation": 0
+     },
+     {
+      "center": [
+       -30.0,
+       -136.0
+      ],
+      "radius": [
+       24.0,
+       22.0
+      ],
+      "rotation": -8
+     },
+     {
+      "center": [
+       -66.0,
+       -116.0
+      ],
+      "radius": [
+       8.0,
+       7.0
+      ],
+      "rotation": 0
+     },
+     {
+      "center": [
+       86.0,
+       -128.0
+      ],
+      "radius": [
+       18.0,
+       14.0
+      ],
+      "rotation": 20
      }
     ],
     "worn": [
@@ -9483,6 +9953,114 @@
        ]
       ],
       "width": 8.0
+     },
+     {
+      "points": [
+       [
+        -6.0,
+        -22.0
+       ],
+       [
+        -8.0,
+        -46.0
+       ],
+       [
+        -4.0,
+        -66.0
+       ],
+       [
+        4.0,
+        -76.0
+       ],
+       [
+        -12.0,
+        -88.0
+       ],
+       [
+        -22.0,
+        -96.0
+       ]
+      ],
+      "width": 3.5
+     },
+     {
+      "points": [
+       [
+        42.0,
+        -34.0
+       ],
+       [
+        50.0,
+        -52.0
+       ],
+       [
+        60.0,
+        -72.0
+       ],
+       [
+        64.0,
+        -82.0
+       ],
+       [
+        90.0,
+        -82.0
+       ]
+      ],
+      "width": 3.0
+     },
+     {
+      "points": [
+       [
+        -22.0,
+        -96.0
+       ],
+       [
+        -24.0,
+        -104.0
+       ],
+       [
+        -28.0,
+        -120.0
+       ],
+       [
+        -34.0,
+        -134.0
+       ],
+       [
+        -42.0,
+        -152.0
+       ]
+      ],
+      "width": 3.0
+     },
+     {
+      "points": [
+       [
+        64.0,
+        -82.0
+       ],
+       [
+        62.0,
+        -104.0
+       ],
+       [
+        52.0,
+        -120.0
+       ],
+       [
+        70.0,
+        -120.0
+       ],
+       [
+        92.0,
+        -120.0
+       ],
+       [
+        108.0,
+        -150.0
+       ]
+      ],
+      "width": 3.0
      },
      {
       "name": "scarp_sump",
@@ -9602,7 +10180,112 @@
    "drill_sites": [],
    "extra_sets": [
     "res://data/world/sets/map_match_sump.json",
+    "res://data/world/sets/sump_reaches_water.json",
+    "res://data/world/sets/sump_reaches_rootfall.json",
+    "res://data/world/sets/sump_reaches_mast_field.json",
+    "res://data/world/sets/sump_verdant_iris.json",
+    "res://data/world/sets/sump_bailers_rest.json",
     "res://data/world/sets/sump_sinkhole.json"
+   ],
+   "workers": [
+    {
+     "id": "npc.verdant_sealer_captain",
+     "position": [
+      -34.0,
+      -157.5
+     ],
+     "rotation": 113.6,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.bone",
+      "headgear": "headgear.visor"
+     },
+     "height": 1.9
+    },
+    {
+     "id": "npc.verdant_sealer_iris_west",
+     "position": [
+      -46.8,
+      -159.5
+     ],
+     "rotation": -153.2,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.bone",
+      "headgear": "headgear.visor"
+     },
+     "height": 1.85
+    },
+    {
+     "id": "npc.verdant_sealer_iris_east",
+     "position": [
+      -37.2,
+      -159.5
+     ],
+     "rotation": 153.2,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.bone",
+      "headgear": "headgear.visor"
+     },
+     "height": 1.85
+    },
+    {
+     "id": "npc.verdant_thornwarden",
+     "position": [
+      -56.5,
+      -143.0
+     ],
+     "rotation": -120.5,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.moss",
+      "headgear": "headgear.filter_mask"
+     },
+     "height": 1.8
+    },
+    {
+     "id": "npc.verdant_field_assayer",
+     "position": [
+      -60.5,
+      -143.5
+     ],
+     "rotation": -40.4,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.teal",
+      "headgear": "headgear.goggles"
+     },
+     "height": 1.7
+    },
+    {
+     "id": "npc.sump_bailers_chief",
+     "position": [
+      -24.5,
+      -93.5
+     ],
+     "rotation": -45.0,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.rust",
+      "headgear": "headgear.cap"
+     },
+     "height": 1.78
+    },
+    {
+     "id": "npc.sump_bailer_pump",
+     "position": [
+      -19.0,
+      -98.5
+     ],
+     "rotation": -76.0,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.rust",
+      "headgear": "headgear.cap"
+     },
+     "height": 1.72
+    }
    ]
   },
   {
@@ -10957,128 +11640,256 @@
         -49.21
        ],
        [
-        54.67,
-        -41.87
+        52.7,
+        -45.17
        ],
        [
-        58.02,
-        -32.91
+        55.57,
+        -40.66
        ],
        [
-        59.15,
-        -22.69
+        57.8,
+        -35.76
        ],
        [
-        58.0,
-        -11.6
+        59.37,
+        -30.56
        ],
        [
-        54.62,
-        -0.06
+        60.29,
+        -25.13
        ],
        [
-        49.15,
-        11.48
+        60.59,
+        -19.55
        ],
        [
-        41.78,
-        22.58
+        60.29,
+        -13.86
        ],
        [
-        32.81,
-        32.81
+        59.41,
+        -8.12
        ],
        [
-        22.58,
-        41.78
+        57.99,
+        -2.35
        ],
        [
-        11.48,
-        49.15
+        56.05,
+        3.39
        ],
        [
-        -0.06,
-        54.62
+        53.62,
+        9.06
        ],
        [
-        -11.6,
-        58.0
+        50.72,
+        14.63
        ],
        [
-        -22.69,
-        59.15
+        47.38,
+        20.06
        ],
        [
-        -32.91,
-        58.02
+        43.64,
+        25.3
        ],
        [
-        -41.87,
-        54.67
+        39.52,
+        30.32
+       ],
+       [
+        35.07,
+        35.07
+       ],
+       [
+        30.32,
+        39.52
+       ],
+       [
+        25.3,
+        43.64
+       ],
+       [
+        20.06,
+        47.38
+       ],
+       [
+        14.63,
+        50.72
+       ],
+       [
+        9.06,
+        53.62
+       ],
+       [
+        3.39,
+        56.05
+       ],
+       [
+        -2.35,
+        57.99
+       ],
+       [
+        -8.12,
+        59.41
+       ],
+       [
+        -13.86,
+        60.29
+       ],
+       [
+        -19.55,
+        60.59
+       ],
+       [
+        -25.13,
+        60.29
+       ],
+       [
+        -30.56,
+        59.37
+       ],
+       [
+        -35.76,
+        57.8
+       ],
+       [
+        -40.66,
+        55.57
+       ],
+       [
+        -45.17,
+        52.7
        ],
        [
         -49.21,
         49.21
        ],
        [
-        -54.67,
-        41.87
+        -52.7,
+        45.17
        ],
        [
-        -58.02,
-        32.91
+        -55.57,
+        40.66
        ],
        [
-        -59.15,
-        22.69
+        -57.8,
+        35.76
        ],
        [
-        -58.0,
-        11.6
+        -59.37,
+        30.56
        ],
        [
-        -54.62,
-        0.06
+        -60.29,
+        25.13
        ],
        [
-        -49.15,
-        -11.48
+        -60.59,
+        19.55
        ],
        [
-        -41.78,
-        -22.58
+        -60.29,
+        13.86
        ],
        [
-        -32.81,
-        -32.81
+        -59.41,
+        8.12
        ],
        [
-        -22.58,
-        -41.78
+        -57.99,
+        2.35
        ],
        [
-        -11.48,
-        -49.15
+        -56.05,
+        -3.39
        ],
        [
-        0.06,
-        -54.62
+        -53.62,
+        -9.06
        ],
        [
-        11.6,
-        -58.0
+        -50.72,
+        -14.63
        ],
        [
-        22.69,
-        -59.15
+        -47.38,
+        -20.06
        ],
        [
-        32.91,
-        -58.02
+        -43.64,
+        -25.3
        ],
        [
-        41.87,
-        -54.67
+        -39.52,
+        -30.32
+       ],
+       [
+        -35.07,
+        -35.07
+       ],
+       [
+        -30.32,
+        -39.52
+       ],
+       [
+        -25.3,
+        -43.64
+       ],
+       [
+        -20.06,
+        -47.38
+       ],
+       [
+        -14.63,
+        -50.72
+       ],
+       [
+        -9.06,
+        -53.62
+       ],
+       [
+        -3.39,
+        -56.05
+       ],
+       [
+        2.35,
+        -57.99
+       ],
+       [
+        8.12,
+        -59.41
+       ],
+       [
+        13.86,
+        -60.29
+       ],
+       [
+        19.55,
+        -60.59
+       ],
+       [
+        25.13,
+        -60.29
+       ],
+       [
+        30.56,
+        -59.37
+       ],
+       [
+        35.76,
+        -57.8
+       ],
+       [
+        40.66,
+        -55.57
+       ],
+       [
+        45.17,
+        -52.7
        ],
        [
         49.21,
@@ -11135,8 +11946,8 @@
         30.03
        ],
        [
-        -56.35,
-        38.26
+        -57.5,
+        36.54
        ]
       ],
       "width": 9.0,
@@ -11161,8 +11972,8 @@
         -57.67
        ],
        [
-        33.34,
-        -57.92
+        31.03,
+        -59.26
        ]
       ],
       "width": 9.0,
@@ -11175,8 +11986,8 @@
         -32.53
        ],
        [
-        -39.34,
-        -25.64
+        -41.31,
+        -28.23
        ]
       ],
       "width": 7.0,
@@ -11189,8 +12000,8 @@
         -70.71
        ],
        [
-        -7.91,
-        -51.06
+        -11.18,
+        -52.57
        ]
       ],
       "width": 7.0,
@@ -11203,8 +12014,8 @@
         60.81
        ],
        [
-        16.0,
-        46.41
+        18.99,
+        48.08
        ]
       ],
       "width": 8.0,
@@ -11217,8 +12028,8 @@
         31.11
        ],
        [
-        44.43,
-        18.95
+        46.18,
+        21.83
        ]
       ],
       "width": 8.0,
@@ -11242,6 +12053,24 @@
        [
         -83.11,
         60.81
+       ]
+      ],
+      "width": 9.0
+     },
+     {
+      "name": "salt_coast",
+      "points": [
+       [
+        17.68,
+        78.49
+       ],
+       [
+        12.73,
+        82.93
+       ],
+       [
+        12.73,
+        97.92
        ]
       ],
       "width": 9.0
@@ -11395,6 +12224,24 @@
        ]
       ],
       "width": 3.6
+     },
+     {
+      "name": "salt_coast",
+      "points": [
+       [
+        17.68,
+        78.49
+       ],
+       [
+        12.73,
+        83.92
+       ],
+       [
+        12.73,
+        96.93
+       ]
+      ],
+      "width": 3.6
      }
     ],
     "holes": [
@@ -11408,7 +12255,8 @@
        60.8,
        40.53333333333333
       ],
-      "rotation": 45.0
+      "rotation": 45.0,
+      "lip": 3.0
      }
     ],
     "props": [],
@@ -11517,7 +12365,8 @@
    "extra_sets": [
     "res://data/world/sets/c3_site_salt_pit_gate.json",
     "res://data/world/sets/map_match_salt_pit.json",
-    "res://data/world/sets/pits_salt_pit.json"
+    "res://data/world/sets/pits_salt_pit.json",
+    "res://data/world/sets/salt_pit_coast_gate.json"
    ]
   },
   {
@@ -12064,168 +12913,264 @@
      {
       "points": [
        [
-        65.05,
-        -65.05
+        65.76,
+        -65.76
        ],
        [
-        73.16,
-        -55.35
+        71.31,
+        -59.55
        ],
        [
-        79.46,
-        -44.28
+        76.14,
+        -52.75
        ],
        [
-        83.81,
-        -32.12
+        80.2,
+        -45.44
        ],
        [
-        86.09,
-        -19.17
+        83.45,
+        -37.7
        ],
        [
-        86.25,
-        -5.75
+        85.86,
+        -29.61
        ],
        [
-        84.29,
-        7.81
+        87.42,
+        -21.26
        ],
        [
-        80.25,
-        21.18
+        88.12,
+        -12.74
        ],
        [
-        74.24,
-        34.03
+        87.97,
+        -4.14
        ],
        [
-        66.4,
-        46.04
+        86.98,
+        4.48
        ],
        [
-        56.92,
-        56.92
+        85.16,
+        13.02
        ],
        [
-        46.04,
-        66.4
+        82.54,
+        21.42
        ],
        [
-        34.03,
-        74.24
+        79.15,
+        29.59
        ],
        [
-        21.18,
-        80.25
+        75.03,
+        37.47
        ],
        [
-        7.81,
-        84.29
+        70.21,
+        44.99
        ],
        [
-        -5.75,
-        86.25
+        64.75,
+        52.08
        ],
        [
-        -19.17,
-        86.09
+        58.69,
+        58.69
        ],
        [
-        -32.12,
-        83.81
+        52.08,
+        64.75
        ],
        [
-        -44.28,
-        79.46
+        44.99,
+        70.21
        ],
        [
-        -55.35,
-        73.16
+        37.47,
+        75.03
        ],
        [
-        -65.05,
-        65.05
+        29.59,
+        79.15
        ],
        [
-        -73.16,
-        55.35
+        21.42,
+        82.54
        ],
        [
-        -79.46,
-        44.28
+        13.02,
+        85.16
        ],
        [
-        -83.81,
-        32.12
+        4.48,
+        86.98
        ],
        [
-        -86.09,
-        19.17
+        -4.14,
+        87.97
        ],
        [
-        -86.25,
-        5.75
+        -12.74,
+        88.12
        ],
        [
-        -84.29,
-        -7.81
+        -21.26,
+        87.42
        ],
        [
-        -80.25,
-        -21.18
+        -29.61,
+        85.86
        ],
        [
-        -74.24,
-        -34.03
+        -37.7,
+        83.45
        ],
        [
-        -66.4,
-        -46.04
+        -45.44,
+        80.2
        ],
        [
-        -56.92,
-        -56.92
+        -52.75,
+        76.14
        ],
        [
-        -46.04,
-        -66.4
+        -59.55,
+        71.31
        ],
        [
-        -34.03,
-        -74.24
+        -65.76,
+        65.76
        ],
        [
-        -21.18,
-        -80.25
+        -71.31,
+        59.55
        ],
        [
-        -7.81,
-        -84.29
+        -76.14,
+        52.75
        ],
        [
-        5.75,
-        -86.25
+        -80.2,
+        45.44
        ],
        [
-        19.17,
-        -86.09
+        -83.45,
+        37.7
        ],
        [
-        32.12,
-        -83.81
+        -85.86,
+        29.61
        ],
        [
-        44.28,
-        -79.46
+        -87.42,
+        21.26
        ],
        [
-        55.35,
-        -73.16
+        -88.12,
+        12.74
        ],
        [
-        65.05,
-        -65.05
+        -87.97,
+        4.14
+       ],
+       [
+        -86.98,
+        -4.48
+       ],
+       [
+        -85.16,
+        -13.02
+       ],
+       [
+        -82.54,
+        -21.42
+       ],
+       [
+        -79.15,
+        -29.59
+       ],
+       [
+        -75.03,
+        -37.47
+       ],
+       [
+        -70.21,
+        -44.99
+       ],
+       [
+        -64.75,
+        -52.08
+       ],
+       [
+        -58.69,
+        -58.69
+       ],
+       [
+        -52.08,
+        -64.75
+       ],
+       [
+        -44.99,
+        -70.21
+       ],
+       [
+        -37.47,
+        -75.03
+       ],
+       [
+        -29.59,
+        -79.15
+       ],
+       [
+        -21.42,
+        -82.54
+       ],
+       [
+        -13.02,
+        -85.16
+       ],
+       [
+        -4.48,
+        -86.98
+       ],
+       [
+        4.14,
+        -87.97
+       ],
+       [
+        12.74,
+        -88.12
+       ],
+       [
+        21.26,
+        -87.42
+       ],
+       [
+        29.61,
+        -85.86
+       ],
+       [
+        37.7,
+        -83.45
+       ],
+       [
+        45.44,
+        -80.2
+       ],
+       [
+        52.75,
+        -76.14
+       ],
+       [
+        59.55,
+        -71.31
+       ],
+       [
+        65.76,
+        -65.76
        ]
       ],
       "width": 22.0,
@@ -12315,8 +13260,8 @@
         -29.88
        ],
        [
-        -74.2,
-        -12.37
+        -75.55,
+        -12.6
        ]
       ],
       "width": 4.5
@@ -12383,7 +13328,8 @@
        80.8,
        70.7
       ],
-      "rotation": 45.0
+      "rotation": 45.0,
+      "lip": 3.0
      }
     ],
     "props": []
@@ -17074,6 +18020,21 @@
      },
      "model": "characters/dustline/ps2_drifter",
      "height": 1.72
+    },
+    {
+     "id": "npc.warrens_ash_saint",
+     "position": [
+      10.61,
+      -26.16
+     ],
+     "rotation": -91.1,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.moss",
+      "headgear": "headgear.filter_mask"
+     },
+     "model": "-",
+     "tag_height": 2.5
     }
    ]
   },
@@ -17204,6 +18165,18 @@
        10.2
       ],
       "rotation": 0.0
+     },
+     {
+      "name": "fungal_shaft_alcove",
+      "center": [
+       28.28,
+       -63.64
+      ],
+      "radius": [
+       6.5,
+       5.52
+      ],
+      "rotation": 0.0
      }
     ],
     "passages": [
@@ -17308,6 +18281,28 @@
        ]
       ],
       "width": 4.0
+     },
+     {
+      "name": "fungal_shaft",
+      "points": [
+       [
+        16.97,
+        -36.77
+       ],
+       [
+        16.97,
+        -48.08
+       ],
+       [
+        19.45,
+        -59.75
+       ],
+       [
+        24.75,
+        -65.76
+       ]
+      ],
+      "width": 4.5
      }
     ],
     "wet": [
@@ -17423,13 +18418,31 @@
       ],
       "seed": 2204
      }
+    ],
+    "holes": [
+     {
+      "name": "deep_fungal_f2",
+      "center": [
+       29.7,
+       -63.64
+      ],
+      "size": [
+       2.8000000000000003,
+       4.6000000000000005
+      ],
+      "rotation": 45
+     }
     ]
    },
    "links": "res://data/world/sets/links_fungal_depths.json",
    "pieces": [],
    "lights": [],
    "signs": [],
-   "drill_sites": []
+   "drill_sites": [],
+   "extra_sets": [
+    "res://data/world/sets/ambient_fungal_depths.json",
+    "res://data/world/sets/fungal_shaft.json"
+   ]
   },
   {
    "zone_id": "zone.old_metro",
@@ -17440,10 +18453,10 @@
     1500.0
    ],
    "bounds": [
-    -70,
+    -73,
     73,
     -73,
-    70
+    73
    ],
    "arrival": [
     -550.54,
@@ -17523,6 +18536,17 @@
       "radius": [
        6.0,
        5.4
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -33.94,
+       31.11
+      ],
+      "radius": [
+       13.0,
+       11.700000000000001
       ],
       "rotation": 0.0
      }
@@ -17675,10 +18699,32 @@
        [
         -18.38,
         33.94
+       ],
+       [
+        -23.69,
+        33.59
        ]
       ],
       "width": 5.0,
       "name": "depot_yard"
+     },
+     {
+      "points": [
+       [
+        -41.01,
+        12.73
+       ],
+       [
+        -41.01,
+        18.38
+       ],
+       [
+        -38.89,
+        24.04
+       ]
+      ],
+      "width": 5.0,
+      "name": "depot_spur"
      },
      {
       "points": [
@@ -17935,6 +18981,2643 @@
       ]
      }
     }
+   ],
+   "workers": [
+    {
+     "id": "npc.old_tunnels_signalwoman",
+     "position": [
+      19.09,
+      -30.69
+     ],
+     "rotation": 179.2,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     },
+     "model": "characters/dustline/street_medic",
+     "height": 1.66
+    }
+   ],
+   "extraction": {
+    "zone": "zone.outpost",
+    "exit": "TUBE · THE OUTPOST",
+    "transition": 362
+   },
+   "extra_sets": [
+    "res://data/world/sets/ambient_old_tunnels.json"
+   ]
+  },
+  {
+   "zone_id": "zone.westgate_canyons",
+   "name": "The Westgate Canyons",
+   "anchor": [
+    -1100.0,
+    0.0,
+    800.0
+   ],
+   "bounds": [
+    -121,
+    97,
+    -104,
+    114
+   ],
+   "arrival": [
+    -1063.23,
+    0.0,
+    736.12
+   ],
+   "surface": true,
+   "set": "res://data/world/sets/surface_westgate_canyons.json",
+   "cavern": {
+    "seed": 1080,
+    "cell": 1.0,
+    "material": "res://assets/game/materials/geology/geology_surface.tres",
+    "wall_height": 11.0,
+    "near_wall_height": 2.4,
+    "smooth": 4.0,
+    "warp": 2.2,
+    "chambers": [
+     {
+      "center": [
+       35.36,
+       -49.5
+      ],
+      "radius": [
+       11.0,
+       11.0
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       35.36,
+       4.24
+      ],
+      "radius": [
+       12.0,
+       12.0
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -20.51,
+       -27.58
+      ],
+      "radius": [
+       9.0,
+       9.0
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       4.24,
+       -55.15
+      ],
+      "radius": [
+       11.0,
+       11.0
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -38.18,
+       -7.07
+      ],
+      "radius": [
+       8.5,
+       8.5
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       7.07,
+       21.21
+      ],
+      "radius": [
+       9.0,
+       9.0
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -16.97,
+       42.43
+      ],
+      "radius": [
+       10.0,
+       10.0
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -65.76,
+       27.58
+      ],
+      "radius": [
+       12.5,
+       12.5
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -19.8,
+       8.49
+      ],
+      "radius": [
+       9.0,
+       9.0
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       21.21,
+       -18.38
+      ],
+      "radius": [
+       9.5,
+       9.5
+      ],
+      "rotation": 0.0
+     }
+    ],
+    "passages": [
+     {
+      "points": [
+       [
+        36.77,
+        -69.88
+       ],
+       [
+        36.77,
+        -59.88
+       ],
+       [
+        35.36,
+        -49.5
+       ]
+      ],
+      "width": 10.0,
+      "name": "east_gate"
+     },
+     {
+      "points": [
+       [
+        35.36,
+        -52.33
+       ],
+       [
+        31.11,
+        -33.94
+       ],
+       [
+        21.92,
+        -17.68
+       ],
+       [
+        7.78,
+        -6.36
+       ],
+       [
+        -9.19,
+        2.12
+       ],
+       [
+        -27.58,
+        12.02
+       ],
+       [
+        -46.67,
+        21.21
+       ],
+       [
+        -59.4,
+        25.46
+       ]
+      ],
+      "width": 15.0,
+      "name": "main_canyon"
+     },
+     {
+      "points": [
+       [
+        19.09,
+        -14.85
+       ],
+       [
+        27.58,
+        -3.54
+       ]
+      ],
+      "width": 8.0,
+      "name": "waystation"
+     },
+     {
+      "points": [
+       [
+        7.78,
+        -6.36
+       ],
+       [
+        -5.66,
+        -16.97
+       ],
+       [
+        -14.85,
+        -23.33
+       ]
+      ],
+      "width": 9.0,
+      "name": "dry_falls"
+     },
+     {
+      "points": [
+       [
+        29.7,
+        -32.53
+       ],
+       [
+        21.21,
+        -41.01
+       ],
+       [
+        9.9,
+        -49.5
+       ]
+      ],
+      "width": 8.0,
+      "name": "caravan"
+     },
+     {
+      "points": [
+       [
+        -20.51,
+        7.78
+       ],
+       [
+        -32.53,
+        -1.41
+       ]
+      ],
+      "width": 7.0,
+      "name": "vent"
+     },
+     {
+      "points": [
+       [
+        -7.07,
+        1.41
+       ],
+       [
+        2.12,
+        14.85
+       ]
+      ],
+      "width": 7.0,
+      "name": "ledge"
+     },
+     {
+      "points": [
+       [
+        -28.99,
+        13.44
+       ],
+       [
+        -24.04,
+        29.7
+       ],
+       [
+        -21.21,
+        38.18
+       ]
+      ],
+      "width": 8.0,
+      "name": "skylight_hollow"
+     },
+     {
+      "points": [
+       [
+        1.41,
+        26.87
+       ],
+       [
+        -9.9,
+        36.77
+       ]
+      ],
+      "width": 6.0,
+      "name": "ledge_hollow"
+     },
+     {
+      "points": [
+       [
+        -65.76,
+        27.58
+       ],
+       [
+        -81.02,
+        27.58
+       ]
+      ],
+      "width": 11.0,
+      "name": "ironhaven_approach"
+     },
+     {
+      "points": [
+       [
+        -48.08,
+        22.63
+       ],
+       [
+        -43.84,
+        35.36
+       ],
+       [
+        -40.31,
+        43.13
+       ]
+      ],
+      "width": 6.0,
+      "name": "crags_rockfall"
+     }
+    ],
+    "worn": [
+     {
+      "points": [
+       [
+        36.77,
+        -63.88
+       ],
+       [
+        35.36,
+        -49.5
+       ],
+       [
+        31.11,
+        -33.94
+       ],
+       [
+        21.92,
+        -17.68
+       ],
+       [
+        7.78,
+        -6.36
+       ],
+       [
+        -9.19,
+        2.12
+       ],
+       [
+        -27.58,
+        12.02
+       ],
+       [
+        -46.67,
+        21.21
+       ],
+       [
+        -65.76,
+        27.58
+       ]
+      ],
+      "width": 3.0,
+      "name": "drove_road"
+     },
+     {
+      "points": [
+       [
+        19.09,
+        -14.85
+       ],
+       [
+        27.58,
+        -3.54
+       ],
+       [
+        35.36,
+        4.24
+       ]
+      ],
+      "width": 2.4,
+      "name": "walk_waystation"
+     }
+    ],
+    "props": [
+     {
+      "type": "boulder",
+      "position": [
+       33.94,
+       -39.6
+      ],
+      "size": [
+       3.0,
+       2.0,
+       2.6
+      ],
+      "seed": 1081
+     },
+     {
+      "type": "boulder",
+      "position": [
+       15.56,
+       -7.07
+      ],
+      "size": [
+       2.4,
+       1.6,
+       2.2
+      ],
+      "seed": 1082
+     },
+     {
+      "type": "boulder",
+      "position": [
+       -17.68,
+       2.12
+      ],
+      "size": [
+       2.8,
+       1.8,
+       2.4
+      ],
+      "seed": 1083
+     },
+     {
+      "type": "boulder",
+      "position": [
+       -46.67,
+       26.87
+      ],
+      "size": [
+       3.4,
+       2.2,
+       3.0
+      ],
+      "seed": 1084
+     }
+    ],
+    "holes": [
+     {
+      "name": "skylight",
+      "center": [
+       -3.89,
+       55.51
+      ],
+      "radius": [
+       9.5,
+       5.5
+      ],
+      "rotation": 45.0,
+      "lip": 2.5
+     },
+     {
+      "name": "ironhaven_rift",
+      "center": [
+       -77.78,
+       50.91
+      ],
+      "radius": [
+       11.0,
+       8.0
+      ],
+      "rotation": 45.0,
+      "lip": 2.5
+     }
+    ],
+    "skirt": {
+     "width": 60.0
+    }
+   },
+   "prop_models": [
+    {
+     "model": "dead_quiver_trunk",
+     "position": [
+      38.18,
+      0.0,
+      -38.18
+     ],
+     "rotation": 40.0,
+     "scale": 1.2,
+     "solid": true
+    },
+    {
+     "model": "dead_tree_trunk",
+     "position": [
+      16.97,
+      0.0,
+      -25.46
+     ],
+     "rotation": 120.0,
+     "scale": 1.0,
+     "solid": false
+    },
+    {
+     "model": "dead_quiver_trunk",
+     "position": [
+      5.66,
+      0.0,
+      2.83
+     ],
+     "rotation": 200.0,
+     "scale": 1.1,
+     "solid": true
+    },
+    {
+     "model": "dead_tree_trunk",
+     "position": [
+      -39.6,
+      0.0,
+      11.31
+     ],
+     "rotation": 15.0,
+     "scale": 1.0,
+     "solid": false
+    },
+    {
+     "model": "rock_07",
+     "position": [
+      0.0,
+      0.0,
+      -16.97
+     ],
+     "rotation": 80.0,
+     "scale": 4.0,
+     "solid": true
+    },
+    {
+     "model": "moon_rock_02",
+     "position": [
+      2.83,
+      0.0,
+      8.49
+     ],
+     "rotation": 300.0,
+     "scale": 5.0,
+     "solid": true
+    },
+    {
+     "model": "moon_rock_03",
+     "position": [
+      45.25,
+      0.0,
+      -39.6
+     ],
+     "rotation": 200.0,
+     "scale": 8.0,
+     "solid": true
+    },
+    {
+     "model": "rock_07",
+     "position": [
+      -60.81,
+      0.0,
+      18.38
+     ],
+     "rotation": 140.0,
+     "scale": 4.5,
+     "solid": true
+    }
+   ],
+   "pieces": [],
+   "lights": [],
+   "signs": [],
+   "drill_sites": [
+    {
+     "entity_id": 934,
+     "content_id": "material.ore_magnetite",
+     "position": [
+      -1118.03,
+      0.85,
+      765.71
+     ],
+     "size": [
+      2.2,
+      1.7,
+      1.1
+     ],
+     "rotation": 2.787,
+     "yield": {
+      "item_id": "item.ore.magnetite",
+      "quantity": 2,
+      "offset": [
+       -0.52,
+       1.41
+      ]
+     }
+    },
+    {
+     "entity_id": 935,
+     "content_id": "material.ore_magnetite",
+     "position": [
+      -1140.66,
+      0.85,
+      799.65
+     ],
+     "size": [
+      2.2,
+      1.7,
+      1.1
+     ],
+     "rotation": 5.929,
+     "yield": {
+      "item_id": "item.ore.magnetite",
+      "quantity": 2,
+      "offset": [
+       0.52,
+       -1.41
+      ]
+     }
+    }
+   ],
+   "workers": [
+    {
+     "id": "npc.westgate_waystation_trader",
+     "position": [
+      30.41,
+      5.66
+     ],
+     "rotation": -180.0,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     },
+     "model": "characters/dustline/ps2_drifter",
+     "height": 1.74
+    },
+    {
+     "id": "npc.westgate_waystation_drover",
+     "position": [
+      41.01,
+      3.54
+     ],
+     "rotation": 105.2,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.moss",
+      "headgear": "headgear.filter_mask"
+     },
+     "model": "characters/dustline/old_man",
+     "height": 1.7
+    },
+    {
+     "id": "npc.westgate_waystation_guard",
+     "position": [
+      29.7,
+      -3.54
+     ],
+     "rotation": 47.3,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.amber",
+      "headgear": "headgear.welder"
+     },
+     "model": "characters/dustline/street_medic",
+     "height": 1.78
+    },
+    {
+     "id": "npc.ironhaven_speaking_tube",
+     "position": [
+      -81.32,
+      31.18
+     ],
+     "rotation": -90.0,
+     "pose": "idle",
+     "model": "-",
+     "tag_height": 2.2
+    }
+   ]
+  },
+  {
+   "zone_id": "zone.fungal_depths_f2",
+   "name": "The Rot Nursery",
+   "anchor": [
+    -300.0,
+    0.0,
+    1720.0
+   ],
+   "bounds": [
+    -85,
+    87,
+    -87,
+    85
+   ],
+   "arrival": [
+    -315.34,
+    0.0,
+    1783.86
+   ],
+   "set": "res://data/world/sets/fungal_nursery.json",
+   "atmosphere": {
+    "ambient_color": "8a82a0",
+    "ambient_energy": 0.5,
+    "fog_color": "140c18",
+    "fog_density": 0.0045,
+    "exposure": 1.2,
+    "pool_strength": 0.85,
+    "contrast": 1.08,
+    "saturation": 1.06,
+    "time_of_day": false
+   },
+   "cavern": {
+    "seed": 2400,
+    "cell": 0.5,
+    "material": "res://assets/game/materials/fungal/geology_fungal_depths.tres",
+    "wall_height": 8.0,
+    "near_wall_height": 1.6,
+    "smooth": 3.0,
+    "warp": 1.6,
+    "chambers": [
+     {
+      "center": [
+       -15.56,
+       55.15
+      ],
+      "radius": [
+       11.0,
+       9.35
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -8.49,
+       8.49
+      ],
+      "radius": [
+       19.0,
+       16.15
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       15.56,
+       26.87
+      ],
+      "radius": [
+       9.0,
+       7.6499999999999995
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -8.49,
+       -28.28
+      ],
+      "radius": [
+       11.0,
+       9.35
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       21.21,
+       -15.56
+      ],
+      "radius": [
+       8.0,
+       6.8
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       33.94,
+       -39.6
+      ],
+      "radius": [
+       16.0,
+       13.6
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       10.61,
+       -45.96
+      ],
+      "radius": [
+       5.0,
+       4.25
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -15.56,
+       21.21
+      ],
+      "radius": [
+       11.0,
+       9.35
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       0.0,
+       0.0
+      ],
+      "radius": [
+       12.0,
+       10.2
+      ],
+      "rotation": 0.0
+     }
+    ],
+    "passages": [
+     {
+      "points": [
+       [
+        -15.56,
+        45.25
+       ],
+       [
+        -15.56,
+        35.36
+       ],
+       [
+        -14.14,
+        25.46
+       ]
+      ],
+      "width": 6.0,
+      "name": "throat"
+     },
+     {
+      "points": [
+       [
+        4.24,
+        18.38
+       ],
+       [
+        10.61,
+        21.92
+       ]
+      ],
+      "width": 6.0,
+      "name": "fields_pools"
+     },
+     {
+      "points": [
+       [
+        -9.9,
+        -7.07
+       ],
+       [
+        -9.9,
+        -18.38
+       ]
+      ],
+      "width": 7.0,
+      "name": "fields_mantle"
+     },
+     {
+      "points": [
+       [
+        7.07,
+        -1.41
+       ],
+       [
+        16.26,
+        -10.61
+       ]
+      ],
+      "width": 7.0,
+      "name": "fields_gate"
+     },
+     {
+      "points": [
+       [
+        25.46,
+        -21.21
+       ],
+       [
+        27.58,
+        -27.58
+       ]
+      ],
+      "width": 7.5,
+      "name": "gate_cradle"
+     },
+     {
+      "points": [
+       [
+        -0.71,
+        -33.23
+       ],
+       [
+        17.68,
+        -37.48
+       ]
+      ],
+      "width": 4.5,
+      "name": "mantle_cradle"
+     },
+     {
+      "points": [
+       [
+        21.21,
+        -39.6
+       ],
+       [
+        12.73,
+        -43.84
+       ]
+      ],
+      "width": 5.0,
+      "name": "cradle_climb"
+     },
+     {
+      "points": [
+       [
+        -21.21,
+        -1.41
+       ],
+       [
+        -39.6,
+        -11.31
+       ]
+      ],
+      "width": 5.0,
+      "name": "north_line"
+     },
+     {
+      "name": "deep_nursery_up",
+      "points": [
+       [
+        -16.97,
+        62.23
+       ],
+       [
+        -21.64,
+        57.56
+       ]
+      ],
+      "width": 4.0
+     },
+     {
+      "name": "deep_nursery_climb",
+      "points": [
+       [
+        9.9,
+        -46.67
+       ],
+       [
+        5.23,
+        -51.34
+       ]
+      ],
+      "width": 4.0
+     },
+     {
+      "name": "portal_0",
+      "points": [
+       [
+        -41.23,
+        -12.94
+       ],
+       [
+        -42.64,
+        -14.35
+       ]
+      ],
+      "width": 4.78
+     }
+    ],
+    "wet": [
+     {
+      "center": [
+       15.56,
+       26.87
+      ],
+      "radius": [
+       9.0,
+       7.0
+      ],
+      "rotation": 0.0
+     }
+    ],
+    "worn": [
+     {
+      "points": [
+       [
+        -16.97,
+        53.74
+       ],
+       [
+        -15.56,
+        35.36
+       ],
+       [
+        -9.9,
+        18.38
+       ],
+       [
+        7.07,
+        -1.41
+       ],
+       [
+        21.21,
+        -15.56
+       ],
+       [
+        27.58,
+        -27.58
+       ],
+       [
+        31.11,
+        -36.77
+       ]
+      ],
+      "width": 3.0,
+      "name": "trail"
+     }
+    ],
+    "props": [
+     {
+      "type": "boulder",
+      "position": [
+       -26.87,
+       21.21
+      ],
+      "size": [
+       2.4,
+       1.3,
+       2.0
+      ],
+      "seed": 2401
+     },
+     {
+      "type": "boulder",
+      "position": [
+       19.8,
+       5.66
+      ],
+      "size": [
+       2.0,
+       1.1,
+       1.8
+      ],
+      "seed": 2402
+     },
+     {
+      "type": "boulder",
+      "position": [
+       18.38,
+       -24.04
+      ],
+      "size": [
+       1.8,
+       1.0,
+       1.6
+      ],
+      "seed": 2403
+     },
+     {
+      "type": "boulder",
+      "position": [
+       -5.66,
+       56.57
+      ],
+      "size": [
+       2.2,
+       1.2,
+       1.9
+      ],
+      "seed": 2404
+     }
+    ]
+   },
+   "links": "res://data/world/sets/links_fungal_nursery.json",
+   "pieces": [],
+   "lights": [],
+   "signs": [],
+   "drill_sites": [],
+   "extraction": {
+    "zone": "zone.fungal_depths",
+    "exit": "ROOT CLIMB · THE SINKFALL",
+    "transition": 334
+   },
+   "extra_sets": [
+    "res://data/world/sets/ambient_fungal_nursery.json"
+   ]
+  },
+  {
+   "zone_id": "zone.salt_coast",
+   "name": "The Salt Coast",
+   "anchor": [
+    2500.0,
+    0.0,
+    2700.0
+   ],
+   "bounds": [
+    -114,
+    107,
+    -114,
+    107
+   ],
+   "arrival": [
+    2524.04,
+    0.0,
+    2614.91
+   ],
+   "surface": true,
+   "atmosphere": {
+    "sun_color": "fff2e0",
+    "sun_energy": 0.95,
+    "sun_pitch": -46.0,
+    "sun_yaw": -20.0,
+    "fog_color": "d6dcd4",
+    "fog_density": 0.0025,
+    "ambient_energy": 0.44,
+    "sky_top": "6f90a6",
+    "sky_horizon": "e0e2d8",
+    "exposure": 0.82,
+    "ambient_color": "98aab8",
+    "saturation": 1.08,
+    "contrast": 1.05,
+    "pool_strength": 1.0
+   },
+   "set": "res://data/world/sets/surface_salt_coast.json",
+   "cavern": {
+    "seed": 2000,
+    "cell": 1.0,
+    "material": "res://assets/game/materials/salt_coast/geology_salt_coast.tres",
+    "wall_height": 3.5,
+    "near_wall_height": 1.2,
+    "smooth": 3.5,
+    "warp": 1.4,
+    "chambers": [
+     {
+      "center": [
+       25.46,
+       -73.54
+      ],
+      "radius": [
+       10.0,
+       10.0
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -2.83,
+       -50.91
+      ],
+      "radius": [
+       13.0,
+       13.0
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -31.11,
+       -11.31
+      ],
+      "radius": [
+       12.0,
+       12.0
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       16.97,
+       0.0
+      ],
+      "radius": [
+       14.0,
+       14.0
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       52.33,
+       -29.7
+      ],
+      "radius": [
+       13.0,
+       13.0
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       39.6,
+       -5.66
+      ],
+      "radius": [
+       6.5,
+       6.5
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -12.73,
+       35.36
+      ],
+      "radius": [
+       10.0,
+       10.0
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -41.01,
+       63.64
+      ],
+      "radius": [
+       10.0,
+       10.0
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -38.18,
+       77.78
+      ],
+      "radius": [
+       6.5,
+       6.5
+      ],
+      "rotation": 0.0
+     }
+    ],
+    "passages": [
+     {
+      "points": [
+       [
+        24.04,
+        -91.09
+       ],
+       [
+        24.04,
+        -81.09
+       ],
+       [
+        25.46,
+        -73.54
+       ]
+      ],
+      "width": 10.0,
+      "name": "north_gate"
+     },
+     {
+      "points": [
+       [
+        25.46,
+        -73.54
+       ],
+       [
+        21.21,
+        -52.33
+       ],
+       [
+        12.73,
+        -29.7
+       ],
+       [
+        1.41,
+        -9.9
+       ],
+       [
+        -15.56,
+        9.9
+       ],
+       [
+        -29.7,
+        32.53
+       ],
+       [
+        -39.6,
+        50.91
+       ],
+       [
+        -41.01,
+        60.81
+       ]
+      ],
+      "width": 13.0,
+      "name": "shore_road"
+     },
+     {
+      "points": [
+       [
+        15.56,
+        -35.36
+       ],
+       [
+        4.24,
+        -43.84
+       ]
+      ],
+      "width": 9.0,
+      "name": "saltworks"
+     },
+     {
+      "points": [
+       [
+        -15.56,
+        7.07
+       ],
+       [
+        -24.04,
+        -4.24
+       ]
+      ],
+      "width": 9.0,
+      "name": "camp"
+     },
+     {
+      "points": [
+       [
+        2.12,
+        -10.61
+       ],
+       [
+        9.19,
+        -6.36
+       ]
+      ],
+      "width": 10.0,
+      "name": "graveyard"
+     },
+     {
+      "points": [
+       [
+        19.8,
+        -39.6
+       ],
+       [
+        39.6,
+        -33.94
+       ]
+      ],
+      "width": 9.0,
+      "name": "tide_flats"
+     },
+     {
+      "points": [
+       [
+        47.38,
+        -19.09
+       ],
+       [
+        42.43,
+        -8.49
+       ]
+      ],
+      "width": 6.0,
+      "name": "tide_gauge"
+     },
+     {
+      "points": [
+       [
+        -21.21,
+        22.63
+       ],
+       [
+        -16.97,
+        31.11
+       ]
+      ],
+      "width": 8.0,
+      "name": "harbour"
+     },
+     {
+      "points": [
+       [
+        -8.49,
+        39.6
+       ],
+       [
+        4.95,
+        53.03
+       ]
+      ],
+      "width": 4.0,
+      "name": "mole"
+     },
+     {
+      "points": [
+       [
+        -41.01,
+        63.64
+       ],
+       [
+        -38.18,
+        77.78
+       ],
+       [
+        -32.53,
+        79.2
+       ]
+      ],
+      "width": 7.0,
+      "name": "spit"
+     }
+    ],
+    "wet": [
+     {
+      "center": [
+       51.62,
+       -23.33
+      ],
+      "radius": [
+       6.5,
+       6.5
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       53.03,
+       -36.06
+      ],
+      "radius": [
+       5.5,
+       5.5
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       59.4,
+       -25.46
+      ],
+      "radius": [
+       4.9,
+       4.9
+      ],
+      "rotation": 0.0
+     }
+    ],
+    "worn": [
+     {
+      "points": [
+       [
+        24.04,
+        -85.09
+       ],
+       [
+        25.46,
+        -73.54
+       ],
+       [
+        21.21,
+        -52.33
+       ],
+       [
+        12.73,
+        -29.7
+       ],
+       [
+        1.41,
+        -9.9
+       ],
+       [
+        -15.56,
+        9.9
+       ],
+       [
+        -29.7,
+        32.53
+       ],
+       [
+        -39.6,
+        50.91
+       ],
+       [
+        -41.01,
+        60.81
+       ]
+      ],
+      "width": 3.6,
+      "name": "shore_road"
+     },
+     {
+      "points": [
+       [
+        -15.56,
+        7.07
+       ],
+       [
+        -24.04,
+        -4.24
+       ],
+       [
+        -31.11,
+        -11.31
+       ]
+      ],
+      "width": 2.4,
+      "name": "walk_camp"
+     }
+    ],
+    "props": [
+     {
+      "type": "boulder",
+      "position": [
+       35.36,
+       -43.84
+      ],
+      "size": [
+       2.6,
+       1.4,
+       2.2
+      ],
+      "seed": 2001
+     },
+     {
+      "type": "boulder",
+      "position": [
+       -32.53,
+       9.9
+      ],
+      "size": [
+       2.4,
+       1.3,
+       2.0
+      ],
+      "seed": 2002
+     },
+     {
+      "type": "boulder",
+      "position": [
+       -43.84,
+       35.36
+      ],
+      "size": [
+       3.0,
+       1.6,
+       2.6
+      ],
+      "seed": 2003
+     }
+    ],
+    "holes": [],
+    "skirt": {
+     "width": 60.0,
+     "near_height": -14.5,
+     "height": 3.5,
+     "sediment": 0.85
+    }
+   },
+   "pieces": [],
+   "lights": [],
+   "signs": [],
+   "drill_sites": [],
+   "workers": [
+    {
+     "id": "npc.salt_coast_wreck_boss",
+     "position": [
+      -35.71,
+      -7.42
+     ],
+     "rotation": -64.6,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     },
+     "model": "characters/dustline/nell",
+     "height": 1.7
+    },
+    {
+     "id": "npc.salt_coast_old_captain",
+     "position": [
+      -23.69,
+      -10.96
+     ],
+     "rotation": 93.8,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.moss",
+      "headgear": "headgear.filter_mask"
+     },
+     "model": "characters/dustline/old_man",
+     "height": 1.7
+    },
+    {
+     "id": "npc.salt_coast_lookout",
+     "position": [
+      -28.64,
+      -19.45
+     ],
+     "rotation": 173.2,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.violet",
+      "headgear": "headgear.visor"
+     },
+     "model": "characters/dustline/vesko",
+     "height": 1.62
+    }
+   ]
+  },
+  {
+   "zone_id": "zone.ironhaven_gate_terraces",
+   "name": "The Gate Terraces",
+   "anchor": [
+    -1500.0,
+    0.0,
+    1250.0
+   ],
+   "bounds": [
+    -66,
+    57,
+    -67,
+    56
+   ],
+   "arrival": [
+    -1466.77,
+    0.0,
+    1230.91
+   ],
+   "set": "res://data/world/sets/ironhaven_gate_terraces.json",
+   "atmosphere": {
+    "ambient_color": "8c8a84",
+    "ambient_energy": 0.9,
+    "fog_color": "1a120c",
+    "fog_density": 0.002,
+    "exposure": 1.1,
+    "pool_strength": 1.0,
+    "contrast": 1.06,
+    "saturation": 0.96,
+    "time_of_day": false
+   },
+   "cavern": {
+    "seed": 9400,
+    "cell": 0.5,
+    "material": "res://assets/game/materials/hideout/geology_hideout.tres",
+    "wall_height": 8.0,
+    "near_wall_height": 1.8,
+    "smooth": 1.6,
+    "warp": 0.5,
+    "chambers": [
+     {
+      "center": [
+       24.04,
+       -9.9
+      ],
+      "radius": [
+       8.5,
+       7.65
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       9.9,
+       2.83
+      ],
+      "radius": [
+       13.0,
+       11.700000000000001
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -17.68,
+       26.16
+      ],
+      "radius": [
+       8.5,
+       7.65
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       5.66,
+       -19.8
+      ],
+      "radius": [
+       7.0,
+       6.3
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       12.73,
+       -8.49
+      ],
+      "radius": [
+       6.0,
+       5.4
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -9.9,
+       4.24
+      ],
+      "radius": [
+       6.0,
+       5.4
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       2.83,
+       -4.24
+      ],
+      "radius": [
+       8.0,
+       7.2
+      ],
+      "rotation": 0.0
+     }
+    ],
+    "passages": [
+     {
+      "points": [
+       [
+        38.18,
+        -24.04
+       ],
+       [
+        28.28,
+        -14.14
+       ]
+      ],
+      "width": 6.5,
+      "name": "gate_tunnel"
+     },
+     {
+      "points": [
+       [
+        28.28,
+        -14.14
+       ],
+       [
+        24.04,
+        -9.9
+       ],
+       [
+        9.9,
+        2.83
+       ]
+      ],
+      "width": 9.0,
+      "name": "posts_way"
+     },
+     {
+      "points": [
+       [
+        -4.24,
+        8.49
+       ],
+       [
+        -16.26,
+        0.71
+       ]
+      ],
+      "width": 8.0,
+      "name": "hall_parapet"
+     },
+     {
+      "points": [
+       [
+        12.73,
+        -29.7
+       ],
+       [
+        -6.36,
+        -12.02
+       ],
+       [
+        -29.34,
+        11.67
+       ]
+      ],
+      "width": 9.0,
+      "name": "parapet"
+     },
+     {
+      "points": [
+       [
+        9.9,
+        2.83
+       ],
+       [
+        -17.68,
+        26.16
+       ]
+      ],
+      "width": 8.0,
+      "name": "hall_lift"
+     }
+    ],
+    "worn": [
+     {
+      "points": [
+       [
+        38.18,
+        -24.04
+       ],
+       [
+        28.28,
+        -14.14
+       ],
+       [
+        24.04,
+        -9.9
+       ],
+       [
+        9.9,
+        2.83
+       ],
+       [
+        -17.68,
+        26.16
+       ]
+      ],
+      "width": 2.6,
+      "name": "walk_terraces"
+     }
+    ],
+    "holes": [
+     {
+      "name": "ironhaven_chasm",
+      "center": [
+       -23.33,
+       -20.51
+      ],
+      "radius": [
+       40.0,
+       9.5
+      ],
+      "rotation": 45.0,
+      "lip": 2.5
+     }
+    ]
+   },
+   "pieces": [],
+   "lights": [],
+   "signs": [],
+   "drill_sites": [],
+   "workers": [
+    {
+     "id": "npc.ironhaven_weighhouse_clerk",
+     "position": [
+      2.55,
+      -4.53
+     ],
+     "rotation": -135.1,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     },
+     "height": 1.7
+    },
+    {
+     "id": "npc.ironhaven_gate_captain",
+     "position": [
+      17.04,
+      -13.36
+     ],
+     "rotation": -86.0,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.moss",
+      "headgear": "headgear.filter_mask"
+     },
+     "height": 1.95,
+     "model": "props/ironhaven/gatewarden",
+     "remat": [
+      "painted",
+      "8a3a2c"
+     ]
+    },
+    {
+     "id": "npc.ironhaven_lift_warden",
+     "position": [
+      -15.56,
+      21.21
+     ],
+     "rotation": -108.5,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.moss",
+      "headgear": "headgear.filter_mask"
+     },
+     "height": 1.8
+    }
+   ]
+  },
+  {
+   "zone_id": "zone.verdant_spillway_locks",
+   "name": "The Spillway Locks",
+   "anchor": [
+    -1900.0,
+    0.0,
+    1250.0
+   ],
+   "bounds": [
+    -64,
+    54,
+    -66,
+    53
+   ],
+   "arrival": [
+    -1866.77,
+    0.0,
+    1228.08
+   ],
+   "set": "res://data/world/sets/verdant_spillway_locks.json",
+   "atmosphere": {
+    "ambient_color": "a8b8b0",
+    "ambient_energy": 0.95,
+    "fog_color": "0c1612",
+    "fog_density": 0.002,
+    "exposure": 1.1,
+    "pool_strength": 1.0,
+    "contrast": 1.04,
+    "saturation": 0.96,
+    "time_of_day": false
+   },
+   "cavern": {
+    "seed": 5120,
+    "cell": 0.5,
+    "material": "res://assets/game/materials/sump/geology_sump.tres",
+    "wall_height": 8.0,
+    "near_wall_height": 1.8,
+    "smooth": 1.4,
+    "warp": 0.4,
+    "chambers": [
+     {
+      "center": [
+       33.94,
+       -22.63
+      ],
+      "radius": [
+       5.0,
+       4.5
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       10.61,
+       0.71
+      ],
+      "radius": [
+       12.5,
+       11.25
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       20.51,
+       9.19
+      ],
+      "radius": [
+       5.0,
+       4.5
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -22.63,
+       28.28
+      ],
+      "radius": [
+       7.5,
+       6.75
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       -16.97,
+       2.83
+      ],
+      "radius": [
+       6.0,
+       5.4
+      ],
+      "rotation": 0.0
+     }
+    ],
+    "passages": [
+     {
+      "points": [
+       [
+        38.18,
+        -26.87
+       ],
+       [
+        25.46,
+        -14.14
+       ]
+      ],
+      "width": 6.0,
+      "name": "lock_causeway"
+     },
+     {
+      "points": [
+       [
+        25.46,
+        -14.14
+       ],
+       [
+        22.63,
+        -11.31
+       ],
+       [
+        10.61,
+        0.71
+       ]
+      ],
+      "width": 6.5,
+      "name": "decon_corridor"
+     },
+     {
+      "points": [
+       [
+        1.41,
+        1.41
+       ],
+       [
+        -7.07,
+        -4.24
+       ]
+      ],
+      "width": 7.0,
+      "name": "hall_gallery"
+     },
+     {
+      "points": [
+       [
+        -6.36,
+        -9.19
+       ],
+       [
+        -28.99,
+        13.44
+       ]
+      ],
+      "width": 8.0,
+      "name": "flooded_galleries"
+     },
+     {
+      "points": [
+       [
+        -28.99,
+        13.44
+       ],
+       [
+        -21.92,
+        16.97
+       ],
+       [
+        -20.86,
+        24.4
+       ]
+      ],
+      "width": 7.0,
+      "name": "gallery_lift"
+     },
+     {
+      "points": [
+       [
+        10.61,
+        0.71
+       ],
+       [
+        20.51,
+        9.19
+       ]
+      ],
+      "width": 6.0,
+      "name": "hall_dock"
+     }
+    ],
+    "worn": [
+     {
+      "points": [
+       [
+        38.18,
+        -26.87
+       ],
+       [
+        22.63,
+        -11.31
+       ],
+       [
+        10.61,
+        0.71
+       ],
+       [
+        -7.07,
+        -4.24
+       ],
+       [
+        -28.99,
+        13.44
+       ],
+       [
+        -21.92,
+        16.97
+       ],
+       [
+        -20.86,
+        24.4
+       ],
+       [
+        -22.63,
+        28.28
+       ]
+      ],
+      "width": 2.4,
+      "name": "walk_locks"
+     }
+    ],
+    "holes": [
+     {
+      "name": "lock_basin",
+      "center": [
+       25.1,
+       -27.22
+      ],
+      "radius": [
+       9.0,
+       3.6
+      ],
+      "rotation": 45.0,
+      "lip": 1.5
+     },
+     {
+      "name": "reservoir_vault",
+      "center": [
+       -26.52,
+       -9.55
+      ],
+      "radius": [
+       30.0,
+       9.0
+      ],
+      "rotation": 45.0,
+      "lip": 2.5
+     }
+    ]
+   },
+   "pieces": [],
+   "lights": [],
+   "signs": [],
+   "drill_sites": [],
+   "workers": [
+    {
+     "id": "npc.verdant_quarantine_clerk",
+     "position": [
+      1.7,
+      -3.96
+     ],
+     "rotation": -135.0,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.teal",
+      "headgear": "headgear.goggles"
+     },
+     "height": 1.72
+    },
+    {
+     "id": "npc.verdant_sealer_hall_north",
+     "position": [
+      12.52,
+      -7.99
+     ],
+     "rotation": -152.4,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.bone",
+      "headgear": "headgear.visor"
+     },
+     "height": 1.85
+    },
+    {
+     "id": "npc.verdant_sealer_hall_south",
+     "position": [
+      19.3,
+      -1.2
+     ],
+     "rotation": 62.3,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.bone",
+      "headgear": "headgear.visor"
+     },
+     "height": 1.85
+    },
+    {
+     "id": "npc.verdant_lift_warden",
+     "position": [
+      -20.51,
+      23.33
+     ],
+     "rotation": -135.0,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.bone",
+      "headgear": "headgear.visor"
+     },
+     "height": 1.8
+    },
+    {
+     "id": "npc.verdant_dock_trader",
+     "position": [
+      22.06,
+      10.75
+     ],
+     "rotation": 44.9,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.sky",
+      "headgear": "headgear.goggles"
+     },
+     "height": 1.75
+    }
+   ]
+  },
+  {
+   "zone_id": "zone.verdant_canopy_terraces",
+   "name": "The Canopy Terraces",
+   "anchor": [
+    -2250.0,
+    0.0,
+    1250.0
+   ],
+   "bounds": [
+    -80,
+    74,
+    -80,
+    74
+   ],
+   "arrival": [
+    -2277.93,
+    0.0,
+    1222.07
+   ],
+   "set": "res://data/world/sets/verdant_canopy_terraces.json",
+   "atmosphere": {
+    "ambient_color": "b0c4a8",
+    "ambient_energy": 1.0,
+    "fog_color": "16221a",
+    "fog_density": 0.0025,
+    "exposure": 1.15,
+    "pool_strength": 1.0,
+    "contrast": 1.04,
+    "saturation": 1.05,
+    "time_of_day": false
+   },
+   "cavern": {
+    "seed": 5720,
+    "cell": 0.75,
+    "material": "res://assets/game/materials/fungal/geology_fungal_depths.tres",
+    "wall_height": 9.0,
+    "near_wall_height": 1.8,
+    "smooth": 1.6,
+    "warp": 0.5,
+    "chambers": [
+     {
+      "center": [
+       -26.87,
+       -26.87
+      ],
+      "radius": [
+       13.0,
+       11.700000000000001
+      ],
+      "rotation": 0.0
+     },
+     {
+      "center": [
+       42.43,
+       -16.97
+      ],
+      "radius": [
+       6.0,
+       5.4
+      ],
+      "rotation": 0.0
+     }
+    ],
+    "passages": [
+     {
+      "points": [
+       [
+        -34.65,
+        7.78
+       ],
+       [
+        7.78,
+        -34.65
+       ]
+      ],
+      "width": 20.0,
+      "name": "upper_terrace"
+     },
+     {
+      "points": [
+       [
+        -20.51,
+        23.33
+       ],
+       [
+        23.33,
+        -20.51
+       ]
+      ],
+      "width": 22.0,
+      "name": "middle_terrace"
+     },
+     {
+      "points": [
+       [
+        -4.95,
+        40.31
+       ],
+       [
+        40.31,
+        -4.95
+       ]
+      ],
+      "width": 24.0,
+      "name": "lower_terrace"
+     },
+     {
+      "points": [
+       [
+        -27.93,
+        -27.93
+       ],
+       [
+        -24.75,
+        -16.26
+       ],
+       [
+        -13.44,
+        -13.44
+       ]
+      ],
+      "width": 7.0,
+      "name": "plaza_upper"
+     },
+     {
+      "points": [
+       [
+        -6.36,
+        -20.51
+       ],
+       [
+        1.41,
+        -12.73
+       ],
+       [
+        8.49,
+        -5.66
+       ]
+      ],
+      "width": 7.0,
+      "name": "upper_middle"
+     },
+     {
+      "points": [
+       [
+        -5.66,
+        8.49
+       ],
+       [
+        2.83,
+        16.97
+       ],
+       [
+        10.61,
+        24.75
+       ]
+      ],
+      "width": 7.0,
+      "name": "middle_lower"
+     },
+     {
+      "points": [
+       [
+        43.13,
+        -7.78
+       ],
+       [
+        52.33,
+        -1.41
+       ]
+      ],
+      "width": 6.0,
+      "name": "lower_bridge"
+     },
+     {
+      "points": [
+       [
+        43.13,
+        -7.78
+       ],
+       [
+        42.43,
+        -16.97
+       ]
+      ],
+      "width": 7.0,
+      "name": "lower_dome"
+     }
+    ],
+    "worn": [
+     {
+      "points": [
+       [
+        -27.93,
+        -27.93
+       ],
+       [
+        -24.75,
+        -16.26
+       ],
+       [
+        -13.44,
+        -13.44
+       ],
+       [
+        1.41,
+        -12.73
+       ],
+       [
+        1.41,
+        1.41
+       ],
+       [
+        2.83,
+        16.97
+       ],
+       [
+        17.68,
+        17.68
+       ]
+      ],
+      "width": 2.6,
+      "name": "walk_terraces"
+     }
+    ]
+   },
+   "pieces": [],
+   "lights": [],
+   "signs": [],
+   "drill_sites": [],
+   "computers": [
+    {
+     "id": "computer.verdant.terraces_booth",
+     "position": [
+      -3.11,
+      8.2
+     ],
+     "rotation": 45.099999999999994
+    }
+   ],
+   "workers": [
+    {
+     "id": "npc.verdant_registrar",
+     "position": [
+      -31.61,
+      2.33
+     ],
+     "rotation": -135.0,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.teal",
+      "headgear": "headgear.goggles"
+     },
+     "height": 1.7
+    },
+    {
+     "id": "npc.verdant_dispensary",
+     "position": [
+      -17.32,
+      19.45
+     ],
+     "rotation": -135.0,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.signal",
+      "headgear": "headgear.filter_mask"
+     },
+     "height": 1.72
+    },
+    {
+     "id": "npc.verdant_specimen_buyer",
+     "position": [
+      18.03,
+      -15.91
+     ],
+     "rotation": -135.0,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.teal",
+      "headgear": "headgear.goggles"
+     },
+     "height": 1.76
+    },
+    {
+     "id": "npc.verdant_vault_clerk",
+     "position": [
+      1.84,
+      30.12
+     ],
+     "rotation": -135.0,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.amber",
+      "headgear": "headgear.goggles"
+     },
+     "height": 1.68
+    },
+    {
+     "id": "npc.verdant_chair_sade",
+     "position": [
+      -11.31,
+      17.68
+     ],
+     "rotation": 129.7,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.bone",
+      "headgear": "headgear.goggles"
+     },
+     "height": 1.8
+    },
+    {
+     "id": "npc.verdant_fellow_ines",
+     "position": [
+      -13.08,
+      -10.25
+     ],
+     "rotation": -3.8,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.teal",
+      "headgear": "headgear.goggles"
+     },
+     "height": 1.66
+    },
+    {
+     "id": "npc.verdant_bed_keeper",
+     "position": [
+      16.97,
+      20.51
+     ],
+     "rotation": -0.0,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.moss",
+      "headgear": "headgear.filter_mask"
+     },
+     "height": 1.74
+    },
+    {
+     "id": "npc.verdant_sealer_post",
+     "position": [
+      0.0,
+      -30.41
+     ],
+     "rotation": 113.4,
+     "pose": "idle",
+     "look": {
+      "accent": "accent.bone",
+      "headgear": "headgear.visor"
+     },
+     "height": 1.86
+    }
    ]
   }
  ],
@@ -18084,52 +21767,6 @@
    "label_offset": [
     0.0,
     3.0,
-    0.0
-   ]
-  },
-  {
-   "entity_id": 127,
-   "from_zone": "zone.surface_scarp",
-   "position": [
-    -42.2,
-    0.0,
-    216.0
-   ],
-   "to_zone": "zone.surface_saltpan",
-   "arrival": [
-    -37.0,
-    0.0,
-    321.0
-   ],
-   "arrival_rotation": -1.571,
-   "label": "WEST TRAIL · THE SALTPAN",
-   "presentation": "gate",
-   "label_offset": [
-    0.0,
-    3.2,
-    0.0
-   ]
-  },
-  {
-   "entity_id": 128,
-   "from_zone": "zone.surface_saltpan",
-   "position": [
-    -42.21,
-    0.0,
-    321.0
-   ],
-   "to_zone": "zone.surface_scarp",
-   "arrival": [
-    -37.0,
-    0.0,
-    216.0
-   ],
-   "arrival_rotation": -1.571,
-   "label": "NORTH-WEST TRAIL · THE SCARP",
-   "presentation": "gate",
-   "label_offset": [
-    0.0,
-    3.2,
     0.0
    ]
   },
@@ -19241,9 +22878,9 @@
    "entity_id": 404,
    "from_zone": "zone.c3_site",
    "position": [
-    925.8,
+    924.45,
     0.0,
-    1237.63
+    1237.4
    ],
    "to_zone": "zone.c3_site_upper",
    "arrival": [
@@ -19834,6 +23471,374 @@
     3.0,
     0.0
    ]
+  },
+  {
+   "entity_id": 362,
+   "from_zone": "zone.old_metro",
+   "position": [
+    -636.2,
+    0.0,
+    1539.56
+   ],
+   "to_zone": "zone.outpost",
+   "arrival": [
+    -135.6,
+    0.0,
+    119.1
+   ],
+   "arrival_rotation": 0.785,
+   "label": "TUBE · THE OUTPOST",
+   "presentation": "tube",
+   "label_offset": [
+    0.0,
+    3.3,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 367,
+   "from_zone": "zone.dustline_warrens",
+   "position": [
+    -24.4,
+    0.0,
+    1120.15
+   ],
+   "to_zone": "zone.old_metro",
+   "arrival": [
+    -579.85,
+    0.0,
+    1450.92
+   ],
+   "arrival_rotation": -3.142,
+   "label": "WEST LINE · HANDCAR TO WESTGATE",
+   "presentation": "rail",
+   "label_offset": [
+    0.0,
+    2.6,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 368,
+   "from_zone": "zone.old_metro",
+   "position": [
+    -579.85,
+    0.0,
+    1447.32
+   ],
+   "to_zone": "zone.dustline_warrens",
+   "arrival": [
+    -20.8,
+    0.0,
+    1120.15
+   ],
+   "arrival_rotation": -2.831,
+   "label": "WEST LINE · HANDCAR TO DUSTLINE",
+   "presentation": "rail",
+   "label_offset": [
+    0.0,
+    2.6,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 127,
+   "from_zone": "zone.surface_scarp",
+   "position": [
+    -42.2,
+    0.0,
+    216.0
+   ],
+   "to_zone": "zone.westgate_canyons",
+   "arrival": [
+    -1063.23,
+    0.0,
+    736.12
+   ],
+   "arrival_rotation": -3.142,
+   "label": "WEST TRAIL · THE WESTGATE CANYONS",
+   "presentation": "gate",
+   "label_offset": [
+    0.0,
+    3.2,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 128,
+   "from_zone": "zone.westgate_canyons",
+   "position": [
+    -1063.23,
+    0.0,
+    730.92
+   ],
+   "to_zone": "zone.surface_scarp",
+   "arrival": [
+    -37.0,
+    0.0,
+    216.0
+   ],
+   "arrival_rotation": -1.571,
+   "label": "EAST TRAIL · THE SCARP",
+   "presentation": "gate",
+   "label_offset": [
+    0.0,
+    3.2,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 930,
+   "from_zone": "zone.westgate_canyons",
+   "position": [
+    -1110.89,
+    0.0,
+    848.51
+   ],
+   "to_zone": "zone.old_metro",
+   "arrival": [
+    -592.93,
+    0.0,
+    1522.63
+   ],
+   "arrival_rotation": -2.354,
+   "label": "CAGE DOWN · THE OLD TUNNELS",
+   "presentation": "lift",
+   "label_offset": [
+    0.0,
+    2.8,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 931,
+   "from_zone": "zone.old_metro",
+   "position": [
+    -596.11,
+    0.0,
+    1519.45
+   ],
+   "to_zone": "zone.westgate_canyons",
+   "arrival": [
+    -1114.28,
+    0.0,
+    845.11
+   ],
+   "arrival_rotation": 0.787,
+   "label": "CAGE UP · THE WESTGATE CANYONS",
+   "presentation": "lift",
+   "label_offset": [
+    0.0,
+    2.8,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 332,
+   "from_zone": "zone.fungal_depths",
+   "position": [
+    -272.35,
+    0.0,
+    1434.31
+   ],
+   "to_zone": "zone.fungal_depths_f2",
+   "arrival": [
+    -315.34,
+    0.0,
+    1783.86
+   ],
+   "arrival_rotation": 0.024,
+   "label": "STAIRS DOWN · THE ROT NURSERY",
+   "presentation": "stairs",
+   "label_offset": [
+    0.0,
+    2.4,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 333,
+   "from_zone": "zone.fungal_depths_f2",
+   "position": [
+    -316.33,
+    0.0,
+    1782.87
+   ],
+   "to_zone": "zone.fungal_depths",
+   "arrival": [
+    -266.77,
+    0.0,
+    1437.63
+   ],
+   "arrival_rotation": 2.356,
+   "label": "STAIRS UP · THE FUNGAL DEPTHS",
+   "presentation": "stairs",
+   "label_offset": [
+    0.0,
+    2.6,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 334,
+   "from_zone": "zone.fungal_depths_f2",
+   "position": [
+    -289.46,
+    0.0,
+    1673.97
+   ],
+   "to_zone": "zone.fungal_depths",
+   "arrival": [
+    -315.56,
+    0.0,
+    1548.08
+   ],
+   "arrival_rotation": -0.0,
+   "label": "ROOT CLIMB · THE SINKFALL",
+   "presentation": "stairs",
+   "label_offset": [
+    0.0,
+    2.6,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 200,
+   "from_zone": "zone.salt_pit",
+   "position": [
+    312.73,
+    0.0,
+    1293.13
+   ],
+   "to_zone": "zone.salt_coast",
+   "arrival": [
+    2524.04,
+    0.0,
+    2614.91
+   ],
+   "arrival_rotation": -3.142,
+   "label": "SOUTH ROAD · THE SALT COAST",
+   "presentation": "gate",
+   "label_offset": [
+    0.0,
+    3.2,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 201,
+   "from_zone": "zone.salt_coast",
+   "position": [
+    2524.04,
+    0.0,
+    2609.7
+   ],
+   "to_zone": "zone.salt_pit",
+   "arrival": [
+    312.73,
+    0.0,
+    1287.92
+   ],
+   "arrival_rotation": -0.0,
+   "label": "NORTH ROAD · THE SALT PIT",
+   "presentation": "gate",
+   "label_offset": [
+    0.0,
+    3.2,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 940,
+   "from_zone": "zone.westgate_canyons",
+   "position": [
+    -1180.43,
+    0.0,
+    827.58
+   ],
+   "to_zone": "zone.ironhaven_gate_terraces",
+   "arrival": [
+    -1466.77,
+    0.0,
+    1230.91
+   ],
+   "arrival_rotation": 2.356,
+   "label": "WESTGATE DOOR · THE GATE TERRACES",
+   "presentation": "gate",
+   "label_offset": [
+    0.0,
+    3.4,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 941,
+   "from_zone": "zone.ironhaven_gate_terraces",
+   "position": [
+    -1462.81,
+    0.0,
+    1226.95
+   ],
+   "to_zone": "zone.westgate_canyons",
+   "arrival": [
+    -1175.02,
+    0.0,
+    827.58
+   ],
+   "arrival_rotation": -1.571,
+   "label": "WESTGATE DOOR · THE WESTGATE CANYONS",
+   "presentation": "gate",
+   "label_offset": [
+    0.0,
+    3.2,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 510,
+   "from_zone": "zone.the_sump",
+   "position": [
+    -562.0,
+    0.0,
+    395.4
+   ],
+   "to_zone": "zone.verdant_spillway_locks",
+   "arrival": [
+    -1866.77,
+    0.0,
+    1228.08
+   ],
+   "arrival_rotation": 2.356,
+   "label": "THE IRIS · THE SPILLWAY LOCKS",
+   "presentation": "gate",
+   "label_offset": [
+    0.0,
+    3.2,
+    0.0
+   ]
+  },
+  {
+   "entity_id": 511,
+   "from_zone": "zone.verdant_spillway_locks",
+   "position": [
+    -1863.51,
+    0.0,
+    1224.83
+   ],
+   "to_zone": "zone.the_sump",
+   "arrival": [
+    -562.0,
+    0.0,
+    402.0
+   ],
+   "arrival_rotation": 3.142,
+   "label": "THE PASS HATCH · THE SUMP",
+   "presentation": "gate",
+   "label_offset": [
+    0.0,
+    3.0,
+    0.0
+   ]
   }
  ],
  "entities": [
@@ -20330,9 +24335,9 @@
    "content_id": "item.scrap_component",
    "zone_id": "zone.c3_site",
    "position": [
-    915.9,
+    914.55,
     0.0,
-    1236.21
+    1235.99
    ],
    "quantity": 2
   },
@@ -20500,6 +24505,314 @@
    "crate_loot": [
     "item.log.vdi_unit14_memory"
    ]
+  },
+  {
+   "entity_id": 363,
+   "entity_type": 4,
+   "content_id": "item.container.dispatcher_strongbox",
+   "zone_id": "zone.old_metro",
+   "position": [
+    -643.91,
+    0.32,
+    1529.91
+   ],
+   "quantity": 1,
+   "collider": [
+    1.2,
+    0.9,
+    0.8
+   ],
+   "claim": "claim.lineworks_dispatcher_strongbox"
+  },
+  {
+   "entity_id": 364,
+   "entity_type": 4,
+   "content_id": "item.container.document_case",
+   "zone_id": "zone.old_metro",
+   "position": [
+    -589.04,
+    0.12,
+    1480.55
+   ],
+   "quantity": 1,
+   "crate_loot": [
+    "item.log.westgate_timetable_1"
+   ]
+  },
+  {
+   "entity_id": 365,
+   "entity_type": 4,
+   "content_id": "item.container.document_case",
+   "zone_id": "zone.old_metro",
+   "position": [
+    -590.81,
+    0.12,
+    1527.58
+   ],
+   "quantity": 1,
+   "crate_loot": [
+    "item.log.westgate_timetable_2"
+   ]
+  },
+  {
+   "entity_id": 366,
+   "entity_type": 4,
+   "content_id": "item.container.document_case",
+   "zone_id": "zone.old_metro",
+   "position": [
+    -638.25,
+    0.12,
+    1505.44
+   ],
+   "quantity": 1,
+   "crate_loot": [
+    "item.log.westgate_timetable_3"
+   ]
+  },
+  {
+   "entity_id": 932,
+   "entity_type": 4,
+   "content_id": "item.container.document_case",
+   "zone_id": "zone.westgate_canyons",
+   "position": [
+    -1097.17,
+    0.12,
+    749.8
+   ],
+   "quantity": 1,
+   "crate_loot": [
+    "item.log.westgate_caravan_manifest"
+   ]
+  },
+  {
+   "entity_id": 933,
+   "entity_type": 4,
+   "content_id": "item.container.document_case",
+   "zone_id": "zone.westgate_canyons",
+   "position": [
+    -1109.19,
+    0.12,
+    842.43
+   ],
+   "quantity": 1,
+   "crate_loot": [
+    "item.log.westgate_survey_note"
+   ]
+  },
+  {
+   "entity_id": 525,
+   "entity_type": 4,
+   "content_id": "item.container.document_case",
+   "zone_id": "zone.the_sump",
+   "position": [
+    -531.0,
+    0.12,
+    459.0
+   ],
+   "quantity": 1,
+   "crate_loot": [
+    "item.log.sump_dredge_order"
+   ]
+  },
+  {
+   "entity_id": 335,
+   "entity_type": 4,
+   "content_id": "item.container.document_case",
+   "zone_id": "zone.fungal_depths",
+   "position": [
+    -313.08,
+    0.12,
+    1556.92
+   ],
+   "quantity": 1,
+   "crate_loot": [
+    "item.log.pickers_logbook"
+   ]
+  },
+  {
+   "entity_id": 336,
+   "entity_type": 4,
+   "content_id": "item.container.document_case",
+   "zone_id": "zone.fungal_depths_f2",
+   "position": [
+    -311.31,
+    0.12,
+    1774.45
+   ],
+   "quantity": 1,
+   "crate_loot": [
+    "item.log.last_picker_note"
+   ]
+  },
+  {
+   "entity_id": 340,
+   "entity_type": 4,
+   "content_id": "item.container.rot_queen_box",
+   "zone_id": "zone.fungal_depths_f2",
+   "position": [
+    -266.77,
+    0.32,
+    1666.97
+   ],
+   "quantity": 1,
+   "collider": [
+    1.2,
+    0.9,
+    0.8
+   ],
+   "claim": "claim.bloom_rot_queen_box",
+   "requires_group_cleared": "spawn.nursery_rot_queen",
+   "sealed_label": "SEALED · THE QUEEN'S ROOTS HOLD IT"
+  },
+  {
+   "entity_id": 202,
+   "entity_type": 4,
+   "content_id": "item.container.document_case",
+   "zone_id": "zone.salt_coast",
+   "position": [
+    2538.54,
+    0.12,
+    2694.7
+   ],
+   "quantity": 1,
+   "crate_loot": [
+    "item.log.salt_coast_tide_card"
+   ]
+  },
+  {
+   "entity_id": 203,
+   "entity_type": 4,
+   "content_id": "item.container.document_case",
+   "zone_id": "zone.salt_coast",
+   "position": [
+    2460.05,
+    0.12,
+    2766.82
+   ],
+   "quantity": 1,
+   "crate_loot": [
+    "item.log.salt_coast_keepers_log"
+   ]
+  },
+  {
+   "entity_id": 204,
+   "entity_type": 4,
+   "content_id": "item.container.document_case",
+   "zone_id": "zone.salt_coast",
+   "position": [
+    2458.92,
+    0.12,
+    2693.57
+   ],
+   "quantity": 1,
+   "crate_loot": [
+    "item.log.salt_coast_wreck_tally"
+   ]
+  },
+  {
+   "entity_id": 944,
+   "entity_type": 4,
+   "content_id": "item.container.document_case",
+   "zone_id": "zone.ironhaven_gate_terraces",
+   "position": [
+    -1489.32,
+    0.12,
+    1241.59
+   ],
+   "quantity": 1,
+   "crate_loot": [
+    "item.log.ironhaven_standing_order"
+   ]
+  },
+  {
+   "entity_id": 526,
+   "entity_type": 4,
+   "content_id": "item.container.document_case",
+   "zone_id": "zone.the_sump",
+   "position": [
+    -526.5,
+    0.12,
+    498.0
+   ],
+   "quantity": 1,
+   "crate_loot": [
+    "item.log.verdant_spillway_accord"
+   ]
+  },
+  {
+   "entity_id": 527,
+   "entity_type": 4,
+   "content_id": "item.container.document_case",
+   "zone_id": "zone.the_sump",
+   "position": [
+    -567.0,
+    0.12,
+    429.0
+   ],
+   "quantity": 1,
+   "crate_loot": [
+    "item.log.verdant_gauge_nitrate"
+   ]
+  },
+  {
+   "entity_id": 528,
+   "entity_type": 4,
+   "content_id": "item.container.document_case",
+   "zone_id": "zone.the_sump",
+   "position": [
+    -537.0,
+    0.12,
+    419.0
+   ],
+   "quantity": 1,
+   "crate_loot": [
+    "item.log.verdant_gauge_sulphide"
+   ]
+  },
+  {
+   "entity_id": 529,
+   "entity_type": 4,
+   "content_id": "item.container.document_case",
+   "zone_id": "zone.the_sump",
+   "position": [
+    -584.5,
+    0.12,
+    441.0
+   ],
+   "quantity": 1,
+   "crate_loot": [
+    "item.log.verdant_gauge_bloom"
+   ]
+  },
+  {
+   "entity_id": 581,
+   "entity_type": 4,
+   "content_id": "item.container.document_case",
+   "zone_id": "zone.verdant_spillway_locks",
+   "position": [
+    -1890.81,
+    0.12,
+    1262.02
+   ],
+   "quantity": 1,
+   "crate_loot": [
+    "item.log.verdant_seed_charter"
+   ]
+  },
+  {
+   "entity_id": 582,
+   "entity_type": 4,
+   "content_id": "item.container.document_case",
+   "zone_id": "zone.verdant_canopy_terraces",
+   "position": [
+    -2259.9,
+    0.12,
+    1235.86
+   ],
+   "quantity": 1,
+   "crate_loot": [
+    "item.log.verdant_protocol_seven"
+   ]
   }
  ],
  "hazards": [
@@ -20515,6 +24828,58 @@
    "radius": 2.1,
    "damage": 4,
    "interval": 1.25
+  },
+  {
+   "entity_id": 341,
+   "content_id": "hazard.rot_pool",
+   "zone_id": "zone.fungal_depths_f2",
+   "position": [
+    -285.86,
+    0.0,
+    1749.7
+   ],
+   "radius": 2.4,
+   "damage": 14,
+   "interval": 1.0
+  },
+  {
+   "entity_id": 342,
+   "content_id": "hazard.rot_pool",
+   "zone_id": "zone.fungal_depths_f2",
+   "position": [
+    -284.09,
+    0.0,
+    1742.98
+   ],
+   "radius": 1.8,
+   "damage": 14,
+   "interval": 1.0
+  },
+  {
+   "entity_id": 343,
+   "content_id": "hazard.rot_pool",
+   "zone_id": "zone.fungal_depths_f2",
+   "position": [
+    -278.43,
+    0.0,
+    1745.81
+   ],
+   "radius": 2.0,
+   "damage": 14,
+   "interval": 1.0
+  },
+  {
+   "entity_id": 344,
+   "content_id": "hazard.rot_pool",
+   "zone_id": "zone.fungal_depths_f2",
+   "position": [
+    -290.81,
+    0.0,
+    1746.87
+   ],
+   "radius": 1.6,
+   "damage": 14,
+   "interval": 1.0
   }
  ],
  "discoveries": [
@@ -24112,16 +28477,16 @@
    "members": [
     {
      "content_id": "npc.lineworks_lamp_eye",
-     "count": 2
+     "count": 1
     }
    ],
-   "threat_budget": 12,
+   "threat_budget": 6,
    "respawn_seconds": [
     60.0,
     95.0
    ],
    "safe_radius": 12.0,
-   "max_alive": 2
+   "max_alive": 1
   },
   {
    "id": "spawn.old_tunnels_cutting_rats_west",
@@ -24184,16 +28549,1014 @@
    "members": [
     {
      "content_id": "npc.lineworks_rail_rat",
-     "count": 3
+     "count": 2
     }
    ],
-   "threat_budget": 15,
+   "threat_budget": 10,
    "respawn_seconds": [
     55.0,
     85.0
    ],
    "safe_radius": 12.0,
+   "max_alive": 2
+  },
+  {
+   "id": "spawn.old_tunnels_crossover_weaver",
+   "zone_id": "zone.old_metro",
+   "center": [
+    -622.27,
+    1487.63
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -622.27,
+     1487.63
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.lineworks_tunnel_weaver",
+     "count": 1
+    }
+   ],
+   "threat_budget": 14,
+   "respawn_seconds": [
+    180.0,
+    240.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 1
+  },
+  {
+   "id": "spawn.old_tunnels_roundhouse_dispatcher",
+   "zone_id": "zone.old_metro",
+   "center": [
+    -633.94,
+    1531.11
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -633.94,
+     1531.11
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.lineworks_dispatcher",
+     "count": 1
+    }
+   ],
+   "threat_budget": 40,
+   "respawn_seconds": [
+    600.0,
+    900.0
+   ],
+   "safe_radius": 16.0,
+   "max_alive": 1
+  },
+  {
+   "id": "spawn.westgate_ledge_castoffs",
+   "zone_id": "zone.westgate_canyons",
+   "center": [
+    -1094.34,
+    822.63
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -1094.34,
+     822.63
+    ],
+    [
+     -1089.39,
+     821.92
+    ],
+    [
+     -1092.22,
+     816.26
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.castoff_gunner",
+     "count": 3
+    }
+   ],
+   "threat_budget": 18,
+   "respawn_seconds": [
+    60.0,
+    90.0
+   ],
+   "safe_radius": 12.0,
    "max_alive": 3
+  },
+  {
+   "id": "spawn.westgate_caravan_brood",
+   "zone_id": "zone.westgate_canyons",
+   "center": [
+    -1097.17,
+    746.26
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -1097.17,
+     746.26
+    ],
+    [
+     -1096.46,
+     741.31
+    ],
+    [
+     -1090.81,
+     744.14
+    ],
+    [
+     -1092.93,
+     749.09
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.mutant_brood",
+     "count": 4
+    }
+   ],
+   "threat_budget": 12,
+   "respawn_seconds": [
+    45.0,
+    70.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 4
+  },
+  {
+   "id": "spawn.westgate_falls_spitters",
+   "zone_id": "zone.westgate_canyons",
+   "center": [
+    -1124.04,
+    773.13
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -1124.04,
+     773.13
+    ],
+    [
+     -1120.51,
+     768.18
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.mutant_spitter",
+     "count": 2
+    }
+   ],
+   "threat_budget": 12,
+   "respawn_seconds": [
+    70.0,
+    100.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 2
+  },
+  {
+   "id": "spawn.westgate_vent_zombines",
+   "zone_id": "zone.westgate_canyons",
+   "center": [
+    -1140.31,
+    793.64
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -1140.31,
+     793.64
+    ],
+    [
+     -1137.48,
+     789.39
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.mutant_zombine",
+     "count": 2
+    }
+   ],
+   "threat_budget": 12,
+   "respawn_seconds": [
+    70.0,
+    100.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 2
+  },
+  {
+   "id": "spawn.westgate_gorge_ripper",
+   "zone_id": "zone.westgate_canyons",
+   "center": [
+    -1129.7,
+    812.73
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -1129.7,
+     812.73
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.mutant_ripper",
+     "count": 1
+    }
+   ],
+   "threat_budget": 8,
+   "respawn_seconds": [
+    90.0,
+    130.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 1,
+   "patrol": [
+    [
+     -1135.36,
+     815.56
+    ],
+    [
+     -1114.85,
+     804.95
+    ]
+   ]
+  },
+  {
+   "id": "spawn.westgate_skylight_rats",
+   "zone_id": "zone.westgate_canyons",
+   "center": [
+    -1121.21,
+    832.53
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -1121.21,
+     832.53
+    ],
+    [
+     -1124.04,
+     825.46
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.lineworks_rail_rat",
+     "count": 2
+    }
+   ],
+   "threat_budget": 10,
+   "respawn_seconds": [
+    55.0,
+    85.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 2
+  },
+  {
+   "id": "spawn.reaches_causeway",
+   "zone_id": "zone.the_sump",
+   "center": [
+    -539.0,
+    506.0
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -539.0,
+     506.0
+    ],
+    [
+     -543.0,
+     510.0
+    ],
+    [
+     -535.0,
+     502.0
+    ],
+    [
+     -544.0,
+     502.0
+    ],
+    [
+     -534.0,
+     510.0
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.mutant_brood",
+     "count": 3
+    },
+    {
+     "content_id": "npc.burrowborn_red_mandible",
+     "count": 2
+    }
+   ],
+   "threat_budget": 18,
+   "respawn_seconds": [
+    50.0,
+    80.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 4
+  },
+  {
+   "id": "spawn.reaches_flats",
+   "zone_id": "zone.the_sump",
+   "center": [
+    -454.0,
+    480.0
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -454.0,
+     480.0
+    ],
+    [
+     -450.0,
+     474.0
+    ],
+    [
+     -460.0,
+     474.0
+    ],
+    [
+     -448.0,
+     482.0
+    ],
+    [
+     -456.0,
+     470.0
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.mutant_ripper",
+     "count": 2
+    },
+    {
+     "content_id": "npc.burrowborn_ravager",
+     "count": 2
+    },
+    {
+     "content_id": "npc.rustbound_millennium_bug",
+     "count": 1
+    }
+   ],
+   "threat_budget": 44,
+   "respawn_seconds": [
+    60.0,
+    90.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 4,
+   "patrol": [
+    [
+     -462.0,
+     480.0
+    ],
+    [
+     -450.0,
+     484.0
+    ],
+    [
+     -449.0,
+     473.0
+    ],
+    [
+     -458.0,
+     471.0
+    ]
+   ]
+  },
+  {
+   "id": "spawn.reaches_intake_maw",
+   "zone_id": "zone.the_sump",
+   "center": [
+    -468.0,
+    441.0
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -468.0,
+     441.0
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.rustbound_sluice_maw",
+     "count": 1
+    }
+   ],
+   "threat_budget": 13,
+   "respawn_seconds": [
+    150.0,
+    210.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 1
+  },
+  {
+   "id": "spawn.reaches_rootfall",
+   "zone_id": "zone.the_sump",
+   "center": [
+    -542.0,
+    432.0
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -542.0,
+     432.0
+    ],
+    [
+     -538.0,
+     428.0
+    ],
+    [
+     -546.0,
+     434.0
+    ],
+    [
+     -534.0,
+     432.0
+    ],
+    [
+     -540.0,
+     424.0
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.bloom_mire_sporeling",
+     "count": 4
+    },
+    {
+     "content_id": "npc.mutant_ripper",
+     "count": 1
+    }
+   ],
+   "threat_budget": 20,
+   "respawn_seconds": [
+    55.0,
+    85.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 5
+  },
+  {
+   "id": "spawn.reaches_grotto_warden",
+   "zone_id": "zone.the_sump",
+   "center": [
+    -587.0,
+    444.0
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -587.0,
+     444.0
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.bloom_bog_warden",
+     "count": 1
+    }
+   ],
+   "threat_budget": 12,
+   "respawn_seconds": [
+    240.0,
+    300.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 1
+  },
+  {
+   "id": "spawn.reaches_mast_field",
+   "zone_id": "zone.the_sump",
+   "center": [
+    -428.0,
+    438.0
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -428.0,
+     438.0
+    ],
+    [
+     -424.0,
+     432.0
+    ],
+    [
+     -432.0,
+     432.0
+    ],
+    [
+     -422.0,
+     444.0
+    ],
+    [
+     -430.0,
+     446.0
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.rustbound_line_android",
+     "count": 2
+    },
+    {
+     "content_id": "npc.rustbound_sapper_pod",
+     "count": 2
+    },
+    {
+     "content_id": "npc.rustbound_drone",
+     "count": 1
+    }
+   ],
+   "threat_budget": 28,
+   "respawn_seconds": [
+    60.0,
+    90.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 4,
+   "patrol": [
+    [
+     -436.0,
+     448.0
+    ],
+    [
+     -420.0,
+     450.0
+    ],
+    [
+     -416.0,
+     432.0
+    ],
+    [
+     -430.0,
+     424.0
+    ]
+   ]
+  },
+  {
+   "id": "spawn.reaches_repeater_walker",
+   "zone_id": "zone.the_sump",
+   "center": [
+    -420.0,
+    474.0
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -420.0,
+     474.0
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.rustbound_picket_walker",
+     "count": 1
+    }
+   ],
+   "threat_budget": 12,
+   "respawn_seconds": [
+    180.0,
+    240.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 1,
+   "patrol": [
+    [
+     -426.0,
+     476.0
+    ],
+    [
+     -416.0,
+     482.0
+    ],
+    [
+     -410.0,
+     476.0
+    ]
+   ]
+  },
+  {
+   "id": "spawn.nursery_sacs_west",
+   "zone_id": "zone.fungal_depths_f2",
+   "center": [
+    -315.56,
+    1738.38
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -315.56,
+     1738.38
+    ],
+    [
+     -318.38,
+     1729.9
+    ],
+    [
+     -322.63,
+     1736.97
+    ],
+    [
+     -309.9,
+     1741.21
+    ],
+    [
+     -311.31,
+     1732.73
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.bloom_brood_sac",
+     "count": 3
+    },
+    {
+     "content_id": "npc.bloom_rot_larva",
+     "count": 2
+    }
+   ],
+   "threat_budget": 23,
+   "respawn_seconds": [
+    60.0,
+    90.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 4
+  },
+  {
+   "id": "spawn.nursery_sacs_east",
+   "zone_id": "zone.fungal_depths_f2",
+   "center": [
+    -302.83,
+    1717.17
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -302.83,
+     1717.17
+    ],
+    [
+     -309.9,
+     1715.76
+    ],
+    [
+     -295.76,
+     1720.0
+    ],
+    [
+     -301.41,
+     1727.07
+    ],
+    [
+     -309.9,
+     1711.51
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.bloom_brood_sac",
+     "count": 3
+    },
+    {
+     "content_id": "npc.bloom_rot_larva",
+     "count": 2
+    }
+   ],
+   "threat_budget": 23,
+   "respawn_seconds": [
+    60.0,
+    90.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 4
+  },
+  {
+   "id": "spawn.nursery_pools",
+   "zone_id": "zone.fungal_depths_f2",
+   "center": [
+    -287.27,
+    1746.87
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -287.27,
+     1746.87
+    ],
+    [
+     -279.49,
+     1746.16
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.bloom_spore_drifter",
+     "count": 2
+    }
+   ],
+   "threat_budget": 12,
+   "respawn_seconds": [
+    70.0,
+    100.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 2,
+   "patrol": [
+    [
+     -287.27,
+     1746.87
+    ],
+    [
+     -280.91,
+     1743.33
+    ],
+    [
+     -280.91,
+     1750.41
+    ]
+   ]
+  },
+  {
+   "id": "spawn.nursery_ledges",
+   "zone_id": "zone.fungal_depths_f2",
+   "center": [
+    -311.31,
+    1697.37
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -311.31,
+     1697.37
+    ],
+    [
+     -309.9,
+     1687.47
+    ],
+    [
+     -302.12,
+     1691.01
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.bloom_sporebound",
+     "count": 3
+    }
+   ],
+   "threat_budget": 21,
+   "respawn_seconds": [
+    70.0,
+    100.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.nursery_guard",
+   "zone_id": "zone.fungal_depths_f2",
+   "center": [
+    -276.67,
+    1707.98
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -276.67,
+     1707.98
+    ],
+    [
+     -280.91,
+     1700.91
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.bloom_rootwarden",
+     "count": 2
+    }
+   ],
+   "threat_budget": 32,
+   "respawn_seconds": [
+    240.0,
+    300.0
+   ],
+   "safe_radius": 14.0,
+   "max_alive": 2
+  },
+  {
+   "id": "spawn.nursery_rot_queen",
+   "zone_id": "zone.fungal_depths_f2",
+   "center": [
+    -266.06,
+    1674.75
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     -266.06,
+     1674.75
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.bloom_rot_queen",
+     "count": 1
+    }
+   ],
+   "threat_budget": 45,
+   "respawn_seconds": [
+    900.0,
+    1200.0
+   ],
+   "safe_radius": 16.0,
+   "max_alive": 1
+  },
+  {
+   "id": "spawn.salt_coast_graveyard_scorpions",
+   "zone_id": "zone.salt_coast",
+   "center": [
+    2511.31,
+    2700.0
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     2511.31,
+     2700.0
+    ],
+    [
+     2520.51,
+     2703.54
+    ],
+    [
+     2517.68,
+     2712.02
+    ],
+    [
+     2520.51,
+     2695.05
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.burrowborn_brine_scorpion",
+     "count": 4
+    }
+   ],
+   "threat_budget": 16,
+   "respawn_seconds": [
+    45.0,
+    70.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 4
+  },
+  {
+   "id": "spawn.salt_coast_lighthouse_gunners",
+   "zone_id": "zone.salt_coast",
+   "center": [
+    2458.99,
+    2757.98
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     2458.99,
+     2757.98
+    ],
+    [
+     2461.11,
+     2768.59
+    ],
+    [
+     2462.52,
+     2760.1
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.castoff_gunner",
+     "count": 3
+    }
+   ],
+   "threat_budget": 18,
+   "respawn_seconds": [
+    60.0,
+    90.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.salt_coast_saltworks_rustbound",
+   "zone_id": "zone.salt_coast",
+   "center": [
+    2491.51,
+    2651.92
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     2491.51,
+     2651.92
+    ],
+    [
+     2498.59,
+     2642.02
+    ],
+    [
+     2500.71,
+     2652.62
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.rustbound_miner",
+     "count": 2
+    },
+    {
+     "content_id": "npc.rustbound_drone",
+     "count": 1
+    }
+   ],
+   "threat_budget": 21,
+   "respawn_seconds": [
+    70.0,
+    100.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 3
+  },
+  {
+   "id": "spawn.salt_coast_flats_burrowers",
+   "zone_id": "zone.salt_coast",
+   "center": [
+    2546.67,
+    2673.13
+   ],
+   "radius": 0.0,
+   "points": [
+    [
+     2546.67,
+     2673.13
+    ],
+    [
+     2557.98,
+     2670.3
+    ],
+    [
+     2552.33,
+     2661.82
+    ],
+    [
+     2556.57,
+     2677.37
+    ]
+   ],
+   "members": [
+    {
+     "content_id": "npc.burrowborn_brine_grub",
+     "count": 3
+    },
+    {
+     "content_id": "npc.burrowborn_saltback_beetle",
+     "count": 1
+    }
+   ],
+   "threat_budget": 14,
+   "respawn_seconds": [
+    60.0,
+    90.0
+   ],
+   "safe_radius": 12.0,
+   "max_alive": 4
   }
  ],
  "elevators": [
@@ -24328,6 +29691,56 @@
       0.0,
       1619.23
      ],
+     "label_offset": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "elevator.verdant_root_lift",
+   "label": "THE ROOT LIFT",
+   "floors": [
+    {
+     "zone": "zone.verdant_spillway_locks",
+     "level": 0,
+     "label": "THE SPILLWAY LOCKS",
+     "stop": 571,
+     "position": [
+      -1924.61,
+      0.0,
+      1276.3
+     ],
+     "arrival": [
+      -1923.19,
+      0.0,
+      1277.72
+     ],
+     "arrival_rotation": -2.356,
+     "label_offset": [
+      0.0,
+      3.0,
+      0.0
+     ]
+    },
+    {
+     "zone": "zone.verdant_canopy_terraces",
+     "level": -1,
+     "label": "F1 · THE CANOPY TERRACES",
+     "stop": 572,
+     "position": [
+      -2280.05,
+      0.0,
+      1219.95
+     ],
+     "arrival": [
+      -2277.93,
+      0.0,
+      1222.07
+     ],
+     "arrival_rotation": -2.356,
      "label_offset": [
       0.0,
       3.0,
@@ -24718,6 +30131,30 @@
     "damage": 14,
     "slow": 1.0
    }
+  },
+  {
+   "entity_id": 521,
+   "zone_id": "zone.the_sump",
+   "position": [
+    -414.0,
+    0.0,
+    472.0
+   ],
+   "network": "network.sump_south_repeater",
+   "sets": [
+    "sump_reaches_mast_field"
+   ],
+   "emergency": [
+    [
+     -415.2,
+     475.6,
+     2.6
+    ]
+   ],
+   "announce": [
+    "SOUTH REPEATER DARK · THE MAST FIELD GOES QUIET",
+    "SOUTH REPEATER LIVE · THE MASTS ARE LISTENING AGAIN"
+   ]
   }
  ],
  "breakers": [
@@ -24738,6 +30175,87 @@
    "hold": 3.0,
    "dark": 150.0,
    "cooldown": 240.0
+  },
+  {
+   "entity_id": 522,
+   "zone_id": "zone.the_sump",
+   "position": [
+    -421.0,
+    0.0,
+    480.0
+   ],
+   "network": "network.sump_south_repeater",
+   "lamp": [
+    0.0,
+    2.1,
+    -0.4
+   ],
+   "hold": 3.0,
+   "dark": 90.0,
+   "cooldown": 180.0,
+   "announce": [
+    "THROW THE REPEATER BREAKER · CUT THE MASTS",
+    "REPEATER BREAKER · THROWING · HOLD AT THE PANEL",
+    "REPEATER BREAKER · TRIPPED · THE MASTS ARE DARK",
+    "REPEATER BREAKER · RESETTING",
+    "REPEATER BREAKER · THROW ABORTED",
+    "REPEATER BREAKER · RESET · READY",
+    "The repeater breaker is not ready (thrown or resetting)."
+   ]
+  },
+  {
+   "entity_id": 523,
+   "zone_id": "zone.the_sump",
+   "position": [
+    -416.5,
+    0.0,
+    479.5
+   ],
+   "network": "network.sump_south_repeater",
+   "lamp": [
+    0.0,
+    2.1,
+    -0.4
+   ],
+   "hold": 3.0,
+   "dark": 90.0,
+   "cooldown": 180.0,
+   "announce": [
+    "THROW THE REPEATER BREAKER · CUT THE MASTS",
+    "REPEATER BREAKER · THROWING · HOLD AT THE PANEL",
+    "REPEATER BREAKER · TRIPPED · THE MASTS ARE DARK",
+    "REPEATER BREAKER · RESETTING",
+    "REPEATER BREAKER · THROW ABORTED",
+    "REPEATER BREAKER · RESET · READY",
+    "The repeater breaker is not ready (thrown or resetting)."
+   ]
+  },
+  {
+   "entity_id": 524,
+   "zone_id": "zone.the_sump",
+   "position": [
+    -412.0,
+    0.0,
+    479.0
+   ],
+   "network": "network.sump_south_repeater",
+   "lamp": [
+    0.0,
+    2.1,
+    -0.4
+   ],
+   "hold": 3.0,
+   "dark": 90.0,
+   "cooldown": 180.0,
+   "announce": [
+    "THROW THE REPEATER BREAKER · CUT THE MASTS",
+    "REPEATER BREAKER · THROWING · HOLD AT THE PANEL",
+    "REPEATER BREAKER · TRIPPED · THE MASTS ARE DARK",
+    "REPEATER BREAKER · RESETTING",
+    "REPEATER BREAKER · THROW ABORTED",
+    "REPEATER BREAKER · RESET · READY",
+    "The repeater breaker is not ready (thrown or resetting)."
+   ]
   }
  ]
 }

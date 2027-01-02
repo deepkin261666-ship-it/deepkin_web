@@ -1,0 +1,58 @@
+{
+  "id": "quest.bounty_brood_cull",
+  "version": 1,
+  "title": "BROOD CULL",
+  "giver": "npc.dustline_board_keeper",
+  "requires": [
+    "quest.contract_rot_beneath"
+  ],
+  "offer": {
+    "text": "The glowcap buyers want the Bloom's nursery thinned before it spills up into floor one. Brood Sacs and Rot Larvae on the Rot Nursery's egg fields: twelve of either, and their kitty pays a small drive and some coin. A sac that bursts on its own doesn't count; pop it first. Anyone with you when one drops counts it. The kitty fills again every day.",
+    "accept": "I'll cull the brood.",
+    "decline": "Not today."
+  },
+  "reward": {
+    "xp": 500
+  },
+  "reward_items": [
+    {
+      "item": "item.contract.drive_300",
+      "quantity": 1
+    },
+    {
+      "item": "item.currency.metal_coin",
+      "quantity": 100
+    }
+  ],
+  "repeatable": {
+    "cooldown_seconds": 72000
+  },
+  "steps": [
+    {
+      "id": "cull",
+      "objective": "Kill Brood Sacs or Rot Larvae in the Rot Nursery",
+      "goal": {
+        "type": "kill",
+        "targets": [
+          "npc.bloom_brood_sac",
+          "npc.bloom_rot_larva"
+        ],
+        "count": 12
+      },
+      "lines": "Floor two of the Fungal Depths, the egg fields past the throat. Kill the sacs from range before they swell; the larvae come running when one's hurt. Twelve."
+    },
+    {
+      "id": "redeem",
+      "objective": "Collect the buyers' kitty from Lister at the contract board",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.dustline_board_keeper"
+      },
+      "highlight": {
+        "npc": "npc.dustline_board_keeper"
+      },
+      "lines": "Thinned out. The buyers will sleep better. Small drive: BANK app, INSERT DRIVE, and the coin's in your hand. Come back tomorrow.",
+      "reply": "Pay up."
+    }
+  ]
+}

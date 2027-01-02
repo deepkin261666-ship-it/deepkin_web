@@ -1,0 +1,17 @@
+{
+  "id": "item.armor.furnace_boots",
+  "display_name": "Furnace Boots",
+  "equipment_slot": "boots",
+  "description": "The Furnace Plate's boots: soot-black steel caps with amber plates over the instep. Heavy armour. Tier III (Company): level 15.",
+  "visual_id": "visual.armor.furnace_plate",
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_level": 15
+  },
+  "properties": {
+    "armor_defense": 5,
+    "resistance_bonus": 0,
+    "speed_modifier": -0.05
+  },
+  "weight": 4.2
+}

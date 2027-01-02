@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_thorn_projector.json",
+  "strings": {
+    "description": {
+      "en": "A one-handed spore sprayer with a thorned muzzle: it fires Spore Cartridges that poison what they hit and keeps the off hand free for a shield. Tier II (Field): level 8, Spores 10.",
+      "es": "Un rociador de esporas de una mano con boca espinada: dispara Cartuchos de esporas que envenenan lo que tocan y deja la otra mano libre para un escudo. Tier II (Campo): nivel 8, Esporas 10."
+    },
+    "display_name": {
+      "en": "Thorn Projector",
+      "es": "Proyector de espinas"
+    }
+  }
+}

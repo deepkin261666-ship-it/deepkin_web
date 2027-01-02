@@ -1,0 +1,93 @@
+{
+  "source": "data/dialog/ironhaven_gate_people.json",
+  "strings": {
+    "speakers/npc.ironhaven_gate_captain/lines/0": {
+      "en": "Keep to the brass line. The Sentries count anyone who steps off it.",
+      "es": "Quedate en la línea de bronce. Los Centinelas cuentan a cualquiera que se salga."
+    },
+    "speakers/npc.ironhaven_gate_captain/lines/1": {
+      "en": "No, the mask stays on. The furnaces breathe up the cavern wall, and so would you.",
+      "es": "No, la máscara no me la saco. Los hornos respiran por la pared de la caverna, y vos también lo harías."
+    },
+    "speakers/npc.ironhaven_gate_captain/lines/2": {
+      "en": "Forty-one years we held this post with the door shut. Holding it open is harder.",
+      "es": "Cuarenta y un años sostuvimos este puesto con la puerta trancada. Sostenerlo abierta es más difícil."
+    },
+    "speakers/npc.ironhaven_gate_captain/lines/3": {
+      "en": "The Sentries do not sleep, do not bargain and do not laugh. I recommend all three to you.",
+      "es": "Los Centinelas no duermen, no negocian y no se ríen. Te recomiendo las tres cosas."
+    },
+    "speakers/npc.ironhaven_gate_captain/lines/4": {
+      "en": "Weighhouse is straight on. Parapet is to the right. The lift is not for you.",
+      "es": "La Casa de Pesaje, derecho. El Parapeto, a la derecha. El elevador no es para vos."
+    },
+    "speakers/npc.ironhaven_gate_captain/name": {
+      "en": "GATEWARDEN CAPTAIN",
+      "es": "CAPITÁN DE LOS GATEWARDENS"
+    },
+    "speakers/npc.ironhaven_lift_warden/lines/0": {
+      "en": "The Great Lift. Four hundred metres of chain to Clock Square. Not today.",
+      "es": "El Gran Elevador. Cuatrocientos metros de cadena hasta la Plaza del Reloj. Hoy no."
+    },
+    "speakers/npc.ironhaven_lift_warden/lines/1": {
+      "en": "When the Keeper strikes the shift open, you'll hear it from here. Everyone will.",
+      "es": "Cuando el Guardián abra el turno, lo vas a oír desde acá. Todos lo van a oír."
+    },
+    "speakers/npc.ironhaven_lift_warden/lines/2": {
+      "en": "Stand back from the gate. It bites when it closes, and it closes on the strike.",
+      "es": "Alejate de la puerta. Muerde cuando se cierra, y se cierra con la campanada."
+    },
+    "speakers/npc.ironhaven_lift_warden/lines/3": {
+      "en": "That gear has turned every minute for longer than you've been alive. Don't touch it.",
+      "es": "Ese engranaje dio una vuelta por minuto desde antes de que nacieras. No lo toques."
+    },
+    "speakers/npc.ironhaven_lift_warden/name": {
+      "en": "GATEWARDEN  ·  THE GREAT LIFT",
+      "es": "GATEWARDEN  ·  EL GRAN ELEVADOR"
+    },
+    "speakers/npc.ironhaven_speaking_tube/lines/0": {
+      "en": "The brass mouth hisses. Somewhere far below, a hammer keeps time.",
+      "es": "La boca de bronce sisea. Muy abajo, un martillo marca el tiempo."
+    },
+    "speakers/npc.ironhaven_speaking_tube/lines/1": {
+      "en": "You lean in. Warm air, soot, and a voice counting under its breath. It does not count to you.",
+      "es": "Te acercás. Aire tibio, hollín y una voz que cuenta por lo bajo. No te cuenta a vos."
+    },
+    "speakers/npc.ironhaven_speaking_tube/lines/2": {
+      "en": "\"Westgate post. Petitions by rail.\" The tube clacks shut.",
+      "es": "\"Puesto de Westgate. Peticiones por vía férrea.\" El tubo se cierra con un clac."
+    },
+    "speakers/npc.ironhaven_speaking_tube/lines/3": {
+      "en": "A bell rope hangs beside the tube, its tassel black with forty years of hands.",
+      "es": "Al lado del tubo cuelga una cuerda de campana, con la borla negra de cuarenta años de manos."
+    },
+    "speakers/npc.ironhaven_speaking_tube/name": {
+      "en": "SPEAKING TUBE  ·  WESTGATE POST",
+      "es": "TUBO PARLANTE  ·  PUESTO DE WESTGATE"
+    },
+    "speakers/npc.ironhaven_weighhouse_clerk/lines/0": {
+      "en": "Name, freight, debts. In that order. The book does not do conversation.",
+      "es": "Nombre, carga, deudas. En ese orden. El libro no conversa."
+    },
+    "speakers/npc.ironhaven_weighhouse_clerk/lines/1": {
+      "en": "Every crate that comes through that door is weighed twice. Once by the scale, once by me.",
+      "es": "Cada cajón que pasa por esa puerta se pesa dos veces. Una la balanza, otra yo."
+    },
+    "speakers/npc.ironhaven_weighhouse_clerk/lines/2": {
+      "en": "The Great Lift runs when the Keeper says. The Keeper says on the strike. The strike is not today.",
+      "es": "El Gran Elevador funciona cuando el Guardián lo dice. El Guardián lo dice con la campanada. La campanada no es hoy."
+    },
+    "speakers/npc.ironhaven_weighhouse_clerk/lines/3": {
+      "en": "Standing Order 1 is on the wall. A copy is in the case. Reading it is not optional, merely unchecked.",
+      "es": "La Orden Permanente 1 está en la pared. Hay una copia en el estuche. Leerla no es opcional, nomás nadie lo controla."
+    },
+    "speakers/npc.ironhaven_weighhouse_clerk/lines/4": {
+      "en": "You are late. Everyone is late. That is why there is a Clock.",
+      "es": "Llega tarde. Todos llegan tarde. Para eso hay un Reloj."
+    },
+    "speakers/npc.ironhaven_weighhouse_clerk/name": {
+      "en": "CLERK OF THE WEIGHHOUSE",
+      "es": "EMPLEADO DE LA CASA DE PESAJE"
+    }
+  }
+}

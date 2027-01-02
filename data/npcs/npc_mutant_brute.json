@@ -130,6 +130,14 @@
         1
       ],
       "chance": 0.3
+    },
+    {
+      "item": "item.armor.drift_tactical_helmet",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.03
     }
   ],
   "visual": {

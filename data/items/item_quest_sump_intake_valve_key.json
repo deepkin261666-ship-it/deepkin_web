@@ -1,0 +1,10 @@
+{
+  "id": "item.quest.sump_intake_valve_key",
+  "display_name": "Intake Valve Key",
+  "description": "A long brass key on a chain, worn smooth by forty years of bailers' hands. It opens the Sump's intake valves. The Sealers at the Iris will want to see it. It drops with you if you die.",
+  "visual_id": "visual.container.gear_crate",
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.3
+}

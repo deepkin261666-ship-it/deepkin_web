@@ -1,0 +1,33 @@
+{
+  "source": "data/world/sets/surface_scarp.json",
+  "strings": {
+    "signs/0/text": {
+      "en": "TO EXCAVATION C-3",
+      "es": "A EXCAVATION C-3"
+    },
+    "signs/1/text": {
+      "en": "TO EXCAVATION C-3",
+      "es": "A EXCAVATION C-3"
+    },
+    "signs/2/text": {
+      "en": "TO THE SALTPAN",
+      "es": "AL SALAR"
+    },
+    "signs/3/text": {
+      "en": "TO THE SALTPAN",
+      "es": "AL SALAR"
+    },
+    "signs/4/sub": {
+      "en": "outpost · threshold",
+      "es": "puesto · umbral"
+    },
+    "signs/4/text": {
+      "en": "SHAFT 3 · ELEVATOR",
+      "es": "POZO 3 · ELEVADOR"
+    },
+    "signs/5/text": {
+      "en": "THE THRESHOLD · 120 m DOWN",
+      "es": "EL UMBRAL · 120 m ABAJO"
+    }
+  }
+}

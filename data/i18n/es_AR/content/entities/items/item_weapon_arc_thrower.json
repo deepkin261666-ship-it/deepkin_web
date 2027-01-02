@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_arc_thrower.json",
+  "strings": {
+    "description": {
+      "en": "A coil gun that throws a violet arc instead of a round: every shot draws 2.2 energy from the worn cell. Tier IV (Deep): level 22, Tech 35.",
+      "es": "Un arma de bobina que lanza un arco violeta en vez de una bala: cada disparo toma 2,2 de energía de la celda puesta. Tier IV (Profundo): nivel 22, Tecnología 35."
+    },
+    "display_name": {
+      "en": "Arc Thrower",
+      "es": "Lanzaarcos"
+    }
+  }
+}

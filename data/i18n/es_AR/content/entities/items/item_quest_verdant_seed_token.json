@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_quest_verdant_seed_token.json",
+  "strings": {
+    "description": {
+      "en": "A glass bead holding a live green culture. The Faculty's scanners read it: it is your name in the Registry of Entry. Nobody buys it.",
+      "es": "Una cuenta de vidrio con un cultivo verde vivo. Los escáneres de la Facultad la leen: es tu nombre en el Registro de Entrada. Nadie la compra."
+    },
+    "display_name": {
+      "en": "Seed Token",
+      "es": "Ficha de Semilla"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "source": "data/world/sets/sump_reaches_mast_field.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "Relay Nine · exchange 9-S",
+      "es": "Relay Nine · central 9-S"
+    },
+    "signs/0/text": {
+      "en": "SOUTH REPEATER",
+      "es": "REPETIDORA SUR"
+    },
+    "signs/1/sub": {
+      "en": "end of track · sealed south",
+      "es": "fin de vía · sellada al sur"
+    }
+  }
+}

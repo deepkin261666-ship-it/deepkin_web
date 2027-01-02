@@ -1,0 +1,21 @@
+{
+  "source": "data/world/sets/fungal_shaft.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "the roots are torn · hunting T4 · LV 25+",
+      "es": "las raíces están desgarradas · caza T4 · NV 25+"
+    },
+    "signs/0/text": {
+      "en": "FLOOR 2 · THE ROT NURSERY",
+      "es": "PISO 2 · EL CRIADERO PODRIDO"
+    },
+    "signs/1/sub": {
+      "en": "stairs down · floor 2 · hunting T4",
+      "es": "escalera abajo · piso 2 · caza T4"
+    },
+    "signs/1/text": {
+      "en": "THE ROT NURSERY",
+      "es": "EL CRIADERO PODRIDO"
+    }
+  }
+}

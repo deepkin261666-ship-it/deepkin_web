@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/visual_pass_robot_hideout_f1.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "sump lift · 4 bar",
+      "es": "elevador del sumidero · 4 bar"
+    },
+    "signs/0/text": {
+      "en": "INTAKE 1-3",
+      "es": "TOMA 1-3"
+    }
+  }
+}

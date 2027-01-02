@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_ironhaven_standing_order.json",
+  "strings": {
+    "description": {
+      "en": "A framed order from the Keeper of the Clock, hung behind the Weighhouse desk and copied for every petitioner who asks. Provisional lore.",
+      "es": "Una orden enmarcada del Guardián del Reloj, colgada detrás del mostrador de la Casa de Pesaje y copiada para todo peticionario que la pida. Lore provisional."
+    },
+    "display_name": {
+      "en": "Standing Order 1: the Closed Shift",
+      "es": "Orden Permanente 1: el Turno Cerrado"
+    },
+    "log/text": {
+      "en": "BY THE KEEPER OF THE CLOCK · STANDING ORDER 1\n\nAt 06:40 the machines of the Lineworks came up the North Incline without a train before them and killed the crew of Number Three furnace at their posts. Eleven names. The book keeps them.\n\nThe Clock was struck out of turn. From that strike the city stands on a CLOSED SHIFT:\n1. The North Incline is cut.\n2. The Westgate door is shut, not closed: shut.\n3. No person enters without a Works Warrant: a name in the book, a surety, and every debt paid.\n4. The Great Lift runs for the city only, until the Keeper strikes the shift open.\n\nThe Gatewardens will keep this order. The Sentries will keep the Gatewardens.\n\nEverything runs on time. Be on time, or be ballast.",
+      "es": "POR EL GUARDIÁN DEL RELOJ · ORDEN PERMANENTE 1\n\nA las 06:40 las máquinas de los Lineworks subieron por la Rampa Norte sin ningún tren delante y mataron en sus puestos a la cuadrilla del horno Número Tres. Once nombres. El libro los guarda.\n\nEl Reloj dio una campanada fuera de turno. Desde esa campanada la ciudad está en TURNO CERRADO:\n1. La Rampa Norte queda cortada.\n2. La puerta de Westgate queda trancada, no cerrada: trancada.\n3. Nadie entra sin un Salvoconducto de los Talleres: un nombre en el libro, un aval y todas las deudas pagadas.\n4. El Gran Elevador funciona solo para la ciudad, hasta que el Guardián abra el turno.\n\nLos Gatewardens harán cumplir esta orden. Los Centinelas harán cumplir a los Gatewardens.\n\nTodo funciona a horario. Llegá a horario, o sos lastre."
+    },
+    "log/title": {
+      "en": "IRONHAVEN · STANDING ORDER 1 · THE CLOSED SHIFT",
+      "es": "IRONHAVEN · ORDEN PERMANENTE 1 · EL TURNO CERRADO"
+    }
+  }
+}

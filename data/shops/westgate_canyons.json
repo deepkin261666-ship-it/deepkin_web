@@ -1,0 +1,37 @@
+{
+  "comment": "The Westgate Waystation's trader (2026-12-31, docs/design/WESTGATE_CANYONS.md). Same format as dustline.json (ShopCatalog). A roadside camp: rounds, capsules and food a little above Dustline's, scrap bought cheap; no ore buyer (that is Dustline's Exchange). A bank shop like every seeded trader (tests/trade_tests.gd). Provisional balance.",
+  "shops": {
+    "npc.westgate_waystation_trader": {
+      "bank": true,
+      "goods": [
+        {
+          "item": "item.consumable.health_capsule",
+          "buy": 30,
+          "stock": 8
+        },
+        {
+          "item": "item.ammunition.field_round",
+          "buy": 3,
+          "sell": 1,
+          "stock": 80
+        },
+        {
+          "item": "item.food.empanada",
+          "buy": 8,
+          "sell": 2,
+          "stock": 20
+        },
+        {
+          "item": "item.scrap_component",
+          "sell": 2
+        },
+        {"item": "item.armor.shade_coat", "buy": 320, "sell": 80, "stock": 1},
+        {"item": "item.armor.shade_wraps", "buy": 260, "sell": 65, "stock": 1},
+        {"item": "item.armor.shade_grips", "buy": 110, "sell": 27, "stock": 1},
+        {"item": "item.armor.shade_treads", "buy": 180, "sell": 45, "stock": 1},
+        {"item": "item.armor.relay_signal_helmet", "buy": 700, "sell": 175, "stock": 1},
+        {"item": "item.armor.pilots_helmet", "buy": 360, "sell": 90}
+      ]
+    }
+  }
+}

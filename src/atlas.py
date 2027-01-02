@@ -27,7 +27,7 @@ COND = "'Saira Condensed','Arial Narrow','Roboto Condensed','DejaVu Sans Condens
 C = {"bg": "#0b0d0c", "panel": "#111513", "line": "#262c28", "line2": "#363d38", "text": "#e8e3d5", "soft": "#c6c0b0",
      "muted": "#9a958a", "dim": "#5f5d56", "amber": "#d39a4b", "warm": "#e2c88f", "danger": "#d9614f", "teal": "#6fb3ac",
      "green": "#00ff41", "sand": "#b9a688", "rock": "#4a5568", "cave": "#1a2230", "cave2": "#243044"}
-TYPE_COLOR = {"tunnel": "#6fb3ac", "elevator": "#d39a4b", "lift": "#d39a4b", "tube": "#9fd8e8", "stairs": "#e2c88f", "road": "#c6c0b0", "gate": "#d9614f"}
+TYPE_COLOR = {"tunnel": "#6fb3ac", "elevator": "#d39a4b", "lift": "#d39a4b", "tube": "#9fd8e8", "stairs": "#e2c88f", "road": "#c6c0b0", "rail": "#c6c0b0", "gate": "#d9614f"}
 
 T = {
     "title": L("FIELD ATLAS", "ATLAS DE CAMPO"),
@@ -48,7 +48,7 @@ T = {
     "locked": L("LOCKED · drill the Deep Seal", "CERRADO · perforá el Sello Profundo"),
     "one_way": L("one way", "sólo ida"),
     "t_tunnel": L("Tunnel", "Túnel"), "t_elevator": L("Elevator", "Elevador"), "t_lift": L("Lift", "Elevador"), "t_tube": L("Tube", "Tubo"), "t_stairs": L("Stairs", "Escaleras"),
-    "t_road": L("Road", "Camino"), "t_gate": L("Gate", "Puerta"),
+    "t_road": L("Road", "Camino"), "t_gate": L("Gate", "Puerta"), "t_rail": L("Rail line", "Vía férrea"),
     "down": L("down", "baja"), "up": L("up", "sube"),
     "i_city": L("City · safe", "Ciudad · segura"), "i_outpost": L("Outpost · start", "Outpost · inicio"),
     "i_hunt": L("Hunting ground", "Coto de caza"), "i_dungeon": L("Dungeon floor", "Piso de mazmorra"),
@@ -194,6 +194,8 @@ GLYPH = {
     "tube": WMAP.PASS_ICON["tube"],
     "stairs": '<path d="M3 20h5v-5h5v-5h5V5h3"/>',
     "road": '<path d="M8 21 10 3M16 21 14 3M12 6v2M12 11v2M12 16v2"/>',
+    # Rail line (0.17.0, the West Line handcar): two rails and sleepers.
+    "rail": '<path d="M8 21 10 3M16 21 14 3M7 17h10M8 12h8M9 7h6"/>',
     "gate": '<path d="M5 21V5M19 21V5M5 10h14M3 21h4M17 21h4"/>',
     "city": '<path d="M4 20V10l3-2 3 2v10M10 20V6l2-3 2 3v14M14 20v-9l3-2 3 2v9M3 20h18"/>',
     "outpost": '<path d="M8 20 12 4l4 16M9.5 14h5M10.6 9.5h2.8M5 20h14M12 4V2"/>',
@@ -951,7 +953,7 @@ def legend_svg(x0, y0, w, lang, L, cols=3):
              ("hub", C["green"], "i_hub"), ("house", SITE_COLOR["house"], "i_house"), ("shop", SITE_COLOR["shop"], "i_shop"),
              ("bike", SITE_COLOR["bike"], "i_bike"), ("vdi", SITE_COLOR["vdi"], "i_vdi"), ("excavation", SITE_COLOR["excavation"], "i_excavation")]
     n_shops = sum(1 for st in SITES if st["kind"] == "shop" and st["zone"] == "zone.dustline")
-    lines = [("road", "t_road"), ("tunnel", "t_tunnel"), ("elevator", "t_elevator"), ("lift", "t_lift"), ("tube", "t_tube"), ("stairs", "t_stairs"), ("gate", "t_gate")]
+    lines = [("road", "t_road"), ("tunnel", "t_tunnel"), ("elevator", "t_elevator"), ("lift", "t_lift"), ("tube", "t_tube"), ("stairs", "t_stairs"), ("rail", "t_rail"), ("gate", "t_gate")]
     o = [text(x0, y0, tr("legend", lang), L["fs_title"], C["amber"], "start", 600, MONO, .14, False)]
     y = y0 + L["fs_title"] * 1.4
     colw = w / cols

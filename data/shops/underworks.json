@@ -25,7 +25,15 @@
         {"item": "item.concentrate.limonite", "sell": 8},
         {"item": "item.concentrate.hematite", "sell": 8},
         {"item": "item.concentrate.magnetite", "sell": 13},
-        {"item": "item.concentrate.ilmenite", "sell": 27}
+        {"item": "item.concentrate.ilmenite", "sell": 27},
+        {"item": "item.armor.survey_hardsuit", "buy": 460, "sell": 115, "stock": 1},
+        {"item": "item.armor.survey_legguards", "buy": 380, "sell": 95, "stock": 1},
+        {"item": "item.armor.survey_gloves", "buy": 150, "sell": 37, "stock": 1},
+        {"item": "item.armor.survey_boots", "buy": 170, "sell": 42, "stock": 1},
+        {"item": "item.armor.drift_visor_helmet", "buy": 850, "sell": 212, "stock": 1},
+        {"item": "item.shield.bore_shield", "buy": 950, "sell": 237, "stock": 1},
+        {"item": "item.backpack.survey_pack", "buy": 1100, "sell": 275, "stock": 1},
+        {"item": "item.drone.kestrel_iii", "buy": 6500, "sell": 1625, "stock": 1, "cost_items": [{"item": "item.component.servo_core", "quantity": 4}]}
       ]
     },
     "npc.underworks_tamsin": {
@@ -48,7 +56,8 @@
       "bank": true,
       "goods": [
         {"item": "item.consumable.health_capsule", "buy": 32, "stock": 12},
-        {"item": "item.armor.filter_mask", "buy": 200, "sell": 50}
+        {"item": "item.armor.filter_mask", "buy": 200, "sell": 50},
+        {"item": "item.weapon.synapse_lance", "buy": 500, "sell": 125}
       ]
     }
   }

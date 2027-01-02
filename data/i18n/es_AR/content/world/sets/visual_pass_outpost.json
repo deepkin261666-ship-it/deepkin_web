@@ -1,0 +1,33 @@
+{
+  "source": "data/world/sets/visual_pass_outpost.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "kit pallet  ·  brannock  ·  lift down",
+      "es": "palé de equipo  ·  brannock  ·  elevador abajo"
+    },
+    "signs/0/text": {
+      "en": "NEWCOMERS",
+      "es": "RECIÉN LLEGADOS"
+    },
+    "signs/1/sub": {
+      "en": "down  ·  the threshold",
+      "es": "abajo  ·  el Umbral"
+    },
+    "signs/1/text": {
+      "en": "SHAFT 3 LIFT",
+      "es": "ELEVADOR DEL POZO 3"
+    },
+    "signs/2/text": {
+      "en": "SHIFT BOARD",
+      "es": "TABLERO DE TURNOS"
+    },
+    "signs/3/text": {
+      "en": "HIGH VOLTAGE",
+      "es": "ALTA TENSIÓN"
+    },
+    "signs/4/text": {
+      "en": "LOADING BAY 2",
+      "es": "BAHÍA DE CARGA 2"
+    }
+  }
+}

@@ -3,19 +3,19 @@
   "strings": {
     "speakers/npc.warrens_broker/lines/0": {
       "en": "The North Line ran to Relay Nine. Welded shut before you were born. Something on the other side still knocks.",
-      "es": "La North Line iba a Relay Nine. La soldaron antes de que nacieras. Algo del otro lado todavía golpea."
+      "es": "La Línea Norte iba a Relay Nine. La soldaron antes de que nacieras. Algo del otro lado todavía golpea."
     },
     "speakers/npc.warrens_broker/lines/1": {
       "en": "West Line goes under the Sump, all the way to Ironhaven, they say. They say a lot.",
-      "es": "La West Line pasa por debajo del Sump, hasta Ironhaven, dicen. Dicen muchas cosas."
+      "es": "La Línea Oeste pasa por debajo del Sumidero, hasta Ironhaven, dicen. Dicen muchas cosas."
     },
     "speakers/npc.warrens_broker/lines/2": {
       "en": "There's a hatch past the Drain marked UNDERGRID. Nobody's opened it. Nobody who talks, anyway.",
-      "es": "Pasando el Drain hay una escotilla que dice UNDERGRID. Nadie la abrió. Nadie que hable, por lo menos."
+      "es": "Pasando el Desagüe hay una escotilla que dice UNDERGRID. Nadie la abrió. Nadie que hable, por lo menos."
     },
     "speakers/npc.warrens_broker/lines/3": {
       "en": "The Exchange hall upstairs? That was the booking hall. The whole city's a station that forgot to leave.",
-      "es": "¿El hall del Exchange, arriba? Era la boletería. La ciudad entera es una estación que se olvidó de irse."
+      "es": "¿El hall de la Bolsa, arriba? Era la boletería. La ciudad entera es una estación que se olvidó de irse."
     },
     "speakers/npc.warrens_broker/lines/4": {
       "en": "Rumours are cheap. True ones cost extra. Today they're all cheap.",
@@ -39,7 +39,7 @@
     },
     "speakers/npc.warrens_cook/lines/3": {
       "en": "Sit. Eat. The Drain will still be there, and so will the things in it.",
-      "es": "Sentate. Comé. El Drain va a seguir ahí, y lo que vive adentro también."
+      "es": "Sentate. Comé. El Desagüe va a seguir ahí, y lo que vive adentro también."
     },
     "speakers/npc.warrens_cook/name": {
       "en": "OLD TAM  ·  BROTH",
@@ -63,7 +63,7 @@
     },
     "speakers/npc.warrens_drain_warden/name": {
       "en": "GATE-KEEPER BRAND  ·  THE DRAIN",
-      "es": "PORTERO BRAND  ·  THE DRAIN"
+      "es": "PORTERO BRAND  ·  EL DESAGÜE"
     },
     "speakers/npc.warrens_dweller_a/lines/0": {
       "en": "I live on the north track. Rent's free until a train comes.",
@@ -79,7 +79,7 @@
     },
     "speakers/npc.warrens_dweller_a/lines/3": {
       "en": "Down the Drain the Brood breed faster than the bounty pays. Whisper knows. Whisper always knows.",
-      "es": "Allá en el Drain los Brood se reproducen más rápido de lo que paga la recompensa. Whisper sabe. Whisper siempre sabe."
+      "es": "Allá en el Desagüe los Brood se reproducen más rápido de lo que paga la recompensa. Whisper sabe. Whisper siempre sabe."
     },
     "speakers/npc.warrens_dweller_a/name": {
       "en": "TRACK DWELLER",
@@ -91,11 +91,11 @@
     },
     "speakers/npc.warrens_dweller_b/lines/1": {
       "en": "Upstairs they've got the sun and the Exchange. Down here we've got neither. Even trade.",
-      "es": "Arriba tienen el sol y el Exchange. Acá abajo no tenemos ninguno de los dos. Trato justo."
+      "es": "Arriba tienen el sol y la Bolsa. Acá abajo no tenemos ninguno de los dos. Trato justo."
     },
     "speakers/npc.warrens_dweller_b/lines/2": {
       "en": "Ask Whisper about the North Line. Then don't sleep near it.",
-      "es": "Preguntale a Whisper por la North Line. Después no duermas cerca."
+      "es": "Preguntale a Whisper por la Línea Norte. Después no duermas cerca."
     },
     "speakers/npc.warrens_dweller_b/lines/3": {
       "en": "Kobi buys anything with metal in it. Including, once, my boot. I was still wearing it.",
@@ -107,7 +107,7 @@
     },
     "speakers/npc.warrens_fence/lines/0": {
       "en": "Scrap, servos, rust from the Drain. I buy what the Exchange won't touch, at prices the Exchange would.",
-      "es": "Chatarra, servos, óxido del Drain. Compro lo que el Exchange no toca, a los precios que pagaría el Exchange."
+      "es": "Chatarra, servos, óxido del Desagüe. Compro lo que la Bolsa no toca, a los precios que pagaría la Bolsa."
     },
     "speakers/npc.warrens_fence/lines/1": {
       "en": "Hard rounds, a little dearer than upstairs. You're paying for the stairs.",
@@ -119,7 +119,7 @@
     },
     "speakers/npc.warrens_fence/lines/3": {
       "en": "The seep at the back of the Drain sweats ferrous rock. Bring me a sample, I'll pay what the tinker pays.",
-      "es": "La filtración del fondo del Drain suda roca ferrosa. Traeme una muestra y te pago lo que paga el tinker."
+      "es": "La filtración del fondo del Desagüe suda roca ferrosa. Traeme una muestra y te pago lo que paga el tinker."
     },
     "speakers/npc.warrens_fence/lines/4": {
       "en": "Everything has a price. Mine's just closer to the floor.",
@@ -139,7 +139,7 @@
     },
     "speakers/npc.warrens_medic/lines/2": {
       "en": "Used to stitch train crews. Now it's whatever crawls out of the Drain. The crews complained more.",
-      "es": "Antes cosía a las tripulaciones de los trenes. Ahora, lo que sale arrastrándose del Drain. Las tripulaciones se quejaban más."
+      "es": "Antes cosía a las tripulaciones de los trenes. Ahora, lo que sale arrastrándose del Desagüe. Las tripulaciones se quejaban más."
     },
     "speakers/npc.warrens_medic/lines/3": {
       "en": "No beds, no promises. Capsules and a clean needle; that's the whole clinic.",

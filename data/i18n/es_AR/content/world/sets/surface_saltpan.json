@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/surface_saltpan.json",
+  "strings": {
+    "signs/0/text": {
+      "en": "TO THE SCARP",
+      "es": "A LA ESCARPA"
+    },
+    "signs/1/text": {
+      "en": "TO FRONTIER ROAD",
+      "es": "A LA RUTA DE LA FRONTERA"
+    }
+  }
+}

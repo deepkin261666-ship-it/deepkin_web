@@ -1,0 +1,17 @@
+{
+  "source": "data/world/sets/salt_pit_coast_gate.json",
+  "strings": {
+    "signs/0/text": {
+      "en": "TO THE SALT COAST",
+      "es": "A LA COSTA DE SAL"
+    },
+    "signs/1/sub": {
+      "en": "the salt coast · the wreckers' camp",
+      "es": "la Costa de Sal · el Campamento de los Raqueros"
+    },
+    "signs/1/text": {
+      "en": "SOUTH ROAD",
+      "es": "CAMINO SUR"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "source": "data/world/sets/links_excavation_c3_f3.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "stairs up · 340 m",
+      "es": "escalera arriba · 340 m"
+    },
+    "signs/1/sub": {
+      "en": "up · Deep Survey floor 1",
+      "es": "arriba · Prospección Profunda piso 1"
+    },
+    "signs/1/text": {
+      "en": "EXTRACTION TUBE",
+      "es": "TUBO DE EXTRACCIÓN"
+    }
+  }
+}

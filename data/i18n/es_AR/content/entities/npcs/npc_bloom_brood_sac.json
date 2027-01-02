@@ -1,0 +1,33 @@
+{
+  "source": "data/entities/npcs/npc_bloom_brood_sac.json",
+  "strings": {
+    "display_name": {
+      "en": "Brood Sac",
+      "es": "Saco de cría"
+    },
+    "habitat": {
+      "en": "The Rot Nursery: in clutches over the Egg Fields; the Rot Queen grows more round her",
+      "es": "El Criadero Podrido: en nidadas sobre los Campos de Huevos; la Reina Podrida hace crecer más a su alrededor"
+    },
+    "lore": {
+      "en": "PROVISIONAL. An egg the size of a stove, rooted to the floor. Something inside is almost ready. Get close and it decides it is.",
+      "es": "PROVISIONAL. Un huevo del tamaño de una cocina, enraizado al piso. Algo adentro está casi listo. Acercate y decide que ya está."
+    },
+    "rules/0": {
+      "en": "It never moves. Come close and it swells: a violet ring fills round it, then it bursts. The spores burn and slow.",
+      "es": "Nunca se mueve. Acercate y se hincha: se llena un anillo violeta a su alrededor y después revienta. Las esporas queman y frenan."
+    },
+    "rules/1": {
+      "en": "A sac that bursts is gone, and it gives nothing: kill it from range before it swells.",
+      "es": "Un saco que revienta desaparece y no deja nada: matalo de lejos antes de que se hinche."
+    },
+    "rules/2": {
+      "en": "The Rot Larvae of its clutch come when one is hurt.",
+      "es": "Las Larvas podridas de su nidada vienen cuando lastiman a uno."
+    },
+    "species": {
+      "en": "Brood Sac",
+      "es": "Saco de cría"
+    }
+  }
+}

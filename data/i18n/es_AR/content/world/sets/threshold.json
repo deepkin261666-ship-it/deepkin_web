@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/threshold.json",
+  "strings": {
+    "signs/0/text": {
+      "en": "TO THE SHALLOWS",
+      "es": "A LOS BAJÍOS"
+    },
+    "signs/1/text": {
+      "en": "TO THE SHALLOWS",
+      "es": "A LOS BAJÍOS"
+    }
+  }
+}

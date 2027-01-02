@@ -1,0 +1,25 @@
+{
+  "source": "data/world/sets/robot_hideout_f2.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "floor 1",
+      "es": "piso 1"
+    },
+    "signs/0/text": {
+      "en": "STAIRS UP",
+      "es": "ESCALERA ARRIBA"
+    },
+    "signs/1/sub": {
+      "en": "stairs down · 90 m",
+      "es": "escalera abajo · 90 m"
+    },
+    "signs/2/sub": {
+      "en": "the Pump Works · floor 2 · 60 m",
+      "es": "la Planta de Bombeo · piso 2 · 60 m"
+    },
+    "signs/2/text": {
+      "en": "THE RELAY GALLERY",
+      "es": "LA GALERÍA DE RELÉS"
+    }
+  }
+}

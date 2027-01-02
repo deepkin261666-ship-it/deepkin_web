@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_drone_kestrel_iii.json",
+  "strings": {
+    "description": {
+      "en": "A VDI-painted Kestrel with a Company fire-control board. Deployed, it flies beside you for up to 55 seconds and fires at whatever you are fighting (10 a shot every 1.2 s), loading Field or Hardened rounds from your cargo (32 a flight at most) and drawing 0.6 energy a second from your worn cell. Tier III (Company): level 15, Tech 20. Fuse builds one a run at Haul Level 140 from four Servo Cores.",
+      "es": "Un Cernícalo pintado de VDI con una placa de control de tiro de la Compañía. Desplegado, vuela a tu lado hasta 55 segundos y le tira a lo que sea que estés peleando (10 por tiro cada 1,2 s); carga balas de campaña o endurecidas de tu carga (32 por vuelo como máximo) y consume 0,6 de energía por segundo de la celda que llevás puesta. Tier III (Compañía): nivel 15, Tecnología 20. Fuse arma uno por ronda en el Nivel de Acarreo 140 con cuatro Núcleos servo."
+    },
+    "display_name": {
+      "en": "Kestrel III Assault Drone",
+      "es": "Dron de asalto Cernícalo III"
+    }
+  }
+}

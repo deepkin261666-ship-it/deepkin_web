@@ -1,0 +1,29 @@
+{
+  "source": "data/entities/npcs/npc_bloom_bog_warden.json",
+  "strings": {
+    "display_name": {
+      "en": "Bog Warden",
+      "es": "Guardián del pantano"
+    },
+    "habitat": {
+      "en": "The Sump: the grotto under the dam's west shoulder, in the Rootfall",
+      "es": "El Sumidero: la gruta bajo el hombro oeste de la represa, en la Caída de Raíces"
+    },
+    "lore": {
+      "en": "PROVISIONAL. A younger warden the Bloom grew out of the drowned roots of Verdant Reach's lower gardens. Peat and moss instead of bark; it keeps its grotto and nothing else.",
+      "es": "PROVISIONAL. Un guardián más joven que el Bloom hizo crecer de las raíces ahogadas de los jardines bajos de Verdant Reach. Turba y musgo en vez de corteza; cuida su gruta y nada más."
+    },
+    "rules/0": {
+      "en": "It holds its grotto and will not follow you far.",
+      "es": "Defiende su gruta y no te sigue lejos."
+    },
+    "rules/1": {
+      "en": "From range it lowers its head and rushes along a red lane: step off the lane. A rush into a wall hurts nobody.",
+      "es": "De lejos baja la cabeza y embiste por un carril rojo: salite del carril. Una embestida contra una pared no lastima a nadie."
+    },
+    "species": {
+      "en": "Bog Warden",
+      "es": "Guardián del pantano"
+    }
+  }
+}

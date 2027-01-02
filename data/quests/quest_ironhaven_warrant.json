@@ -1,0 +1,239 @@
+{
+  "id": "quest.ironhaven_warrant",
+  "version": 1,
+  "title": "THE WARRANT",
+  "giver": "npc.westgate_waystation_drover",
+  "requires": [
+    "quest.old_tunnels_last_timetable"
+  ],
+  "min_level": 20,
+  "offer": {
+    "text": "You want in. I can see it on you, same as I saw it on every drover's kid who stared at that door. Forty years I drove the road to Ironhaven, and the gate was never shut. Now it is. You'll need a warrant, and nobody up here has seen one in years. But I know what one costs: a name in the Clock's book, somebody to answer for you, and the city's debt paid. I'll walk you through it, if you've the boots for it.",
+    "accept": "Walk me through it.",
+    "decline": "Another time, Tam."
+  },
+  "reward": {
+    "xp": 8000
+  },
+  "reward_items": [
+    {
+      "item": "item.contract.drive_1500",
+      "quantity": 2
+    },
+    {
+      "item": "item.armor.hydraulic_shell_iv",
+      "quantity": 1
+    }
+  ],
+  "steps": [
+    {
+      "id": "pour",
+      "objective": "Watch the Pour from the Rift's edge by the Ironhaven gate (18:00-21:00)",
+      "goal": {
+        "type": "reach",
+        "zone": "zone.westgate_canyons",
+        "point": [
+          -1170.0,
+          0.0,
+          837.48
+        ],
+        "radius": 6.0,
+        "hours": [
+          18,
+          21
+        ]
+      },
+      "highlight": {
+        "point": [
+          -1170.0,
+          0.0,
+          837.48
+        ],
+        "zone": "zone.westgate_canyons",
+        "label": "THE RIFT"
+      },
+      "lines": "Before I put my name to anything, see what you're asking to walk into. Go to the Rift by the gate at six in the evening and stand at the edge. That's the Pour: every furnace in the upper works tapped at once. The whole rock goes orange. Watch it till the light settles, then read what Hal Orr left in his cab."
+    },
+    {
+      "id": "manifest",
+      "objective": "Read the Caravan 9 Manifest in the wrecked caravan",
+      "goal": {
+        "type": "read_item",
+        "target": "item.log.westgate_caravan_manifest"
+      },
+      "lines": "Saw it, didn't you? That's a city that never stopped working, behind a door that stopped opening. Now Hal's manifest: the wrecked caravan south of the road, the tin wallet in the cab. Read what the last man to knock on that door wrote."
+    },
+    {
+      "id": "bell",
+      "objective": "Ring the bell rope at the Ironhaven gate on the night shift (22:00-04:00)",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.ironhaven_speaking_tube",
+        "hours": [
+          22,
+          4
+        ],
+        "early": "You pull the bell rope. Somewhere behind the iron a bell answers, then nothing. Only the tube's hiss. The Gatewardens keep the night shift: come back after ten."
+      },
+      "highlight": {
+        "npc": "npc.ironhaven_speaking_tube"
+      },
+      "radio": "Hal rang the bell rope and left the mail. He rang it by day. Ring it on the night shift, after ten, when the Gatewardens change. There's a speaking tube beside the doors. Somebody's always listening to a tube.",
+      "lines": "A bell answers deep in the rock. A long breath through the brass, then a voice, flat as a ledger: \"Westgate post. State your business.\" You state it. \"Petitions to the Clock are received by rail. The rail is dead. Mend it.\" The tube shuts with a clack.",
+      "reply": "Pull the bell rope."
+    },
+    {
+      "id": "telegraph",
+      "objective": "Bring Ines Kroll 12 Catenary Copper to rewire the North Incline telegraph",
+      "goal": {
+        "type": "deliver",
+        "target": "npc.old_tunnels_signalwoman",
+        "items": [
+          "item.material.catenary_copper"
+        ],
+        "count": 12
+      },
+      "highlight": {
+        "npc": "npc.old_tunnels_signalwoman"
+      },
+      "radio": "\"By rail.\" Ha. The only rail left to Ironhaven is the North Incline, under the junction, and the only one who still works its telegraph is Ines in the Signal Box. The wire's been stripped. She'll want copper, the green kind the Lineworks drop. A dozen, I'd say.",
+      "lines": "Twelve lengths. Good copper, too. You took it off the machines that stripped it, I suppose: there's a kind of justice in that. The Incline telegraph runs straight up to the Ironhaven post. Give me tonight to splice it. And mind: the line only carries when it's live, and it's only live for one train.",
+      "reply": "Twelve lengths, as asked."
+    },
+    {
+      "id": "six_forty",
+      "objective": "Be at the Signal Box for the 06:40 (05:00-09:00)",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.old_tunnels_signalwoman",
+        "hours": [
+          5,
+          9
+        ],
+        "early": "Not yet. The Incline only goes live for the 06:40, like it always did. Come back in the morning, between five and nine, and we'll send your petition up with the train that never comes."
+      },
+      "highlight": {
+        "npc": "npc.old_tunnels_signalwoman"
+      },
+      "radio": "Ines radioed down the junction's wire: the telegraph's spliced. The Incline goes live for the 06:40 and not a minute else. Be in her box in the morning, between five and nine.",
+      "lines": "Six-forty. There, the needle moved. I've sent it: your name, your business, a petition to the Clock. Listen to DISPATCH's printer... \"PETITION LOGGED. SURETY REQUIRED. DEBT OUTSTANDING: CARAVAN 9.\" Surety. They want somebody in their book to answer for you. Well. Kroll's name is still in their book; the company kept it there forty-one years. I'll stand for you. Take this, signed and stamped. Don't make me regret it.",
+      "reply": "Send it up.",
+      "grant": {
+        "items": [
+          {
+            "item": "item.log.ironhaven_kroll_surety",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "debt",
+      "objective": "Ask Old Tallow, Dustline's caravan master, about Caravan 9's freight",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.dustline_caravan_master"
+      },
+      "highlight": {
+        "npc": "npc.dustline_caravan_master"
+      },
+      "radio": "A surety from Ines? Then you've done more than I ever did. Now the debt. Caravan 9 was paid for in advance by the Clock, and it never arrived. Dustline's caravan master, Old Tallow, kept the yard's books in those days. If anyone still has what Ironhaven paid for, it's him.",
+      "lines": "Caravan 9. Forty-one years and somebody finally asks. Hal Orr turned back at a shut door, and the yard kept his load: lamp oil, salt and sealed seed, paid for by the Clock and never delivered, because the Clock doesn't forget and neither do I. Here, packed into one crate. It's heavy, it's theirs, and if you die on the road the scavengers will have it. Don't die on the road.",
+      "reply": "I'll carry it.",
+      "grant": {
+        "items": [
+          {
+            "item": "item.quest.ironhaven_caravan_freight",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "hatch",
+      "objective": "Carry Caravan 9's freight to the Ironhaven gate and hand it in at the speaking tube",
+      "goal": {
+        "type": "deliver",
+        "target": "npc.ironhaven_speaking_tube",
+        "items": [
+          "item.quest.ironhaven_caravan_freight"
+        ]
+      },
+      "highlight": {
+        "npc": "npc.ironhaven_speaking_tube"
+      },
+      "radio": "Frontier Road, the Saltpan, the Scarp, the canyons. Long road with weight on your back. If you go down on the way, the freight goes down with you: go back for it. At the gate, ring and tell the tube you've brought Caravan 9.",
+      "lines": "A hatch drops open beside the doors and the crate rides in on chains. You hear it weighed: the clank of the scale, a pencil on paper. \"Caravan 9. Received. Forty-one years late. The debt is entered as paid.\" A pause. \"Number three furnace is cold. A warrant is paid in heat. Bring heat.\"",
+      "reply": "Caravan 9, delivered."
+    },
+    {
+      "id": "heat",
+      "objective": "Kill the Greater Dragon in the Cinder Deep or the Fungal Golem for a heat-stone",
+      "goal": {
+        "type": "kill",
+        "targets": [
+          "npc.greater_dragon",
+          "npc.bloom_fungal_golem"
+        ]
+      },
+      "lines": "Heat. They mean a heat-stone, the kind that never cools. You get one out of the Greater Dragon in the Cinder Deep, or out of the old Golem in the Fungal Depths, where the Bloom runs hot. Pick your fight. Neither one is a stroll."
+    },
+    {
+      "id": "shift",
+      "objective": "Reach level 23: the Clock enrols no one below the twenty-third shift",
+      "goal": {
+        "type": "level",
+        "min": 23
+      },
+      "lines": "You've the stone. One more thing, and it's not mine to change. The Clock enrols no one below the twenty-third shift. Their words. Get some more hours on you, and come back to the door."
+    },
+    {
+      "id": "warrant",
+      "objective": "Hand Ines' surety in at the Ironhaven gate's speaking tube",
+      "goal": {
+        "type": "deliver",
+        "target": "npc.ironhaven_speaking_tube",
+        "items": [
+          "item.log.ironhaven_kroll_surety"
+        ]
+      },
+      "highlight": {
+        "npc": "npc.ironhaven_speaking_tube"
+      },
+      "radio": "Twenty-three shifts. Now go and hand them the surety. Ring, and give it to the tube.",
+      "lines": "The surety goes in through the slot. Steam, a long silence, then the shutter beside the doors rolls up for the first time in forty-one years. A masked Gatewarden looks at you through brass lenses and pushes a stamped card across the sill. \"Works Warrant. Name entered, surety held, debt paid, heat received. The door opens to the twenty-fifth shift. Report to the Weighhouse. Mind the Clock.\"",
+      "reply": "Here is my surety.",
+      "grant": {
+        "items": [
+          {
+            "item": "item.log.ironhaven_works_warrant",
+            "quantity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "descent",
+      "objective": "Go through the Westgate door into the Gate Terraces (level 25)",
+      "goal": {
+        "type": "enter_zone",
+        "target": "zone.ironhaven_gate_terraces"
+      },
+      "lines": "A warrant. I never thought I'd see one. The door will open for you from the twenty-fifth shift. Go on through. Show it to whoever asks, and don't stare at the Sentries: they don't like it."
+    },
+    {
+      "id": "book",
+      "objective": "Sign the Clock's book with the Clerk of the Weighhouse",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.ironhaven_weighhouse_clerk"
+      },
+      "highlight": {
+        "npc": "npc.ironhaven_weighhouse_clerk"
+      },
+      "radio": "You're in. Ha! Find the Weighhouse. They'll want your name in the book before you so much as sneeze.",
+      "lines": "Warrant. Surety, Kroll, signalwoman, still good. Debt, Caravan 9, paid. Heat, received. Sign here. Not there: here. Welcome to Ironhaven, petitioner. The Great Lift stays shut until the Keeper opens the shift, but the Weighhouse knows you now, and that is the first step of every road in this city. Mind the Clock.",
+      "reply": "Sign the book."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "item.armor.hydraulic_shell_boots",
+  "display_name": "Hydraulic Shell IV Boots",
+  "equipment_slot": "boots",
+  "description": "Steel-capped boots on the Hydraulic Shell's ankle struts. They hold you on your feet under a hit and slow you a little.",
+  "visual_id": "visual.armor.hydraulic_shell",
+  "gear_tier": 4,
+  "requirements": {
+    "minimum_level": 22
+  },
+  "properties": {
+    "armor_defense": 6,
+    "resistance_bonus": 1,
+    "speed_modifier": -0.05
+  },
+  "weight": 5.0
+}

@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/sump_floodgate.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "floodgate 2 · wetland road",
+      "es": "compuerta 2 · camino del humedal"
+    },
+    "signs/0/text": {
+      "en": "TO THE SUMP",
+      "es": "AL SUMIDERO"
+    }
+  }
+}

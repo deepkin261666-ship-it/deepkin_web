@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/shallows_west_line.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "the Old Tunnels · hunting T3 · LV 15+",
+      "es": "los Túneles Viejos · caza T3 · NV 15+"
+    },
+    "signs/0/text": {
+      "en": "WEST LINE",
+      "es": "LÍNEA OESTE"
+    }
+  }
+}

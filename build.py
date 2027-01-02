@@ -1989,6 +1989,12 @@ SYNC_FILES = {
     "shared/gameplay/drill_system.gd": "rules/drill_system.gd",
     # The leather set's bonus (2026-12-30, the drops report): it was missing from the sync.
     "data/loot/leather_set.json": "loot/leather_set.json",
+    # 0.17.0: quest gates (the quests page's "unlocks a place"), death cover (Vantage Assurance, the salvage tag, the Ash
+    # Saint), level perks and skill pacing (kill training and catch-up).
+    "data/world/quest_gates.json": "world/quest_gates.json",
+    "data/progression/cover.json": "progression/cover.json",
+    "data/progression/perks.json": "progression/perks.json",
+    "data/progression/skill_pacing.json": "progression/skill_pacing.json",
 }
 # Tiendas, casas y plantillas de excavacion (Fases 3-7, 2026-10-23): los lee el wiki (comercio, casas, excavaciones).
 SYNC_DIRS = {"data/world/sets": "world/sets", "data/dialog": "dialog", "data/quests": "quests",
@@ -2200,7 +2206,17 @@ def manifest(lang):
 def main():
     global GAME_REPO, SYNC_COMMIT
     if "--sync" in sys.argv:
-        if "--commit" in sys.argv:
+        if "--game" in sys.argv:
+            # A copy of the game already extracted (git archive <commit> | tar -x); --commit only names it in the stamp.
+            game = GAME_REPO
+            GAME_REPO = os.path.abspath(sys.argv[sys.argv.index("--game") + 1])
+            if "--commit" in sys.argv:
+                SYNC_COMMIT = sys.argv[sys.argv.index("--commit") + 1]
+            try:
+                sync()
+            finally:
+                GAME_REPO = game
+        elif "--commit" in sys.argv:
             game = GAME_REPO
             GAME_REPO, SYNC_COMMIT = export_commit(sys.argv[sys.argv.index("--commit") + 1])
             try:

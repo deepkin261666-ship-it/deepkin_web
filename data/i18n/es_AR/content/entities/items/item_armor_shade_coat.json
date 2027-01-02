@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_shade_coat.json",
+  "strings": {
+    "description": {
+      "en": "The Shade set's coat: a charcoal-violet runner's coat with stitched pouches, light enough to run in. Light armour. Tier III (Company): level 15.",
+      "es": "El saco del juego Sombra: un saco de corredor gris carbón y violeta con bolsillos cosidos, liviano para correr. Armadura liviana. Tier III (Compañía): nivel 15."
+    },
+    "display_name": {
+      "en": "Shade Coat",
+      "es": "Saco de Sombra"
+    }
+  }
+}

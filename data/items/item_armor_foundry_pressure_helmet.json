@@ -2,16 +2,15 @@
   "id": "item.armor.foundry_pressure_helmet",
   "display_name": "Pressure Helm",
   "equipment_slot": "head",
-  "description": "A sealed deep-pressure helm with a hose-fed mask; the Foundry's answer to the lower galleries. Tier IV. Not issued yet.",
+  "description": "A sealed deep-pressure helm with a hose-fed mask; the Foundry's answer to the lower galleries. Tier IV, heavy: the Hydraulic Shell IV's helm. The Rot Queen and the pickers' locker in the Cradle give it up.",
   "visual_id": "visual.armor.foundry_pressure_helmet",
   "gear_tier": 4,
   "requirements": {
     "minimum_level": 22
   },
   "properties": {
-    "armor_defense": 15,
-    "resistance_bonus": 5
+    "armor_defense": 13,
+    "resistance_bonus": 3
   },
-  "weight": 3.2,
-  "planned": true
+  "weight": 3.2
 }

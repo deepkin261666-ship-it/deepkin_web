@@ -67,7 +67,6 @@
     "fit": "height",
     "gait": "stomp",
     "yaw": 180,
-    "tint": "ffffff",
     "metallic": 0.35,
     "roughness": 0.55
   },

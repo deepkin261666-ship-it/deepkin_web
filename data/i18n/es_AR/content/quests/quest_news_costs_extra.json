@@ -11,23 +11,23 @@
     },
     "offer/text": {
       "en": "Water's free. News costs extra, and here's the news: the bugs on the Saltpan have built themselves totems in the north-west hoodoos. Tribal Bugs. Big, clever, and they come out at the caravans. Tallow's lost two carts this month and stopped paying me for the road. Kill three of them and the road's open again. I pay well. A waystation keeper always has a drive or two.",
-      "es": "El agua es gratis. Las noticias se cobran aparte, y acá va la noticia: los bichos del Saltpan se armaron tótems en las columnas de roca del noroeste. Bichos tribales. Grandes, vivos, y salen a las caravanas. Tallow perdió dos carros este mes y dejó de pagarme por la ruta. Matá tres y la ruta vuelve a estar abierta. Pago bien. El que cuida una posta siempre tiene un pendrive o dos."
+      "es": "El agua es gratis. Las noticias se cobran aparte, y acá va la noticia: los bichos del Salar se armaron tótems en las columnas de roca del noroeste. Bichos tribales. Grandes, vivos, y salen a las caravanas. Tallow perdió dos carros este mes y dejó de pagarme por la ruta. Matá tres y la ruta vuelve a estar abierta. Pago bien. El que cuida una posta siempre tiene un pendrive o dos."
     },
     "steps/cull/lines": {
       "en": "North-west across the Saltpan, where the hoodoos stand up out of the salt like teeth. Their totems are in there. They hit hard and they don't come alone; take a friend if you have one. Three of them.",
-      "es": "Al noroeste, cruzando el Saltpan, donde las columnas de roca salen de la sal como dientes. Ahí adentro tienen los tótems. Pegan fuerte y no vienen solos; llevate a alguien si tenés. Tres."
+      "es": "Al noroeste, cruzando el Salar, donde las columnas de roca salen de la sal como dientes. Ahí adentro tienen los tótems. Pegan fuerte y no vienen solos; llevate a alguien si tenés. Tres."
     },
     "steps/cull/objective": {
       "en": "Kill Tribal Bugs in the Saltpan's north-west hoodoos",
-      "es": "Matá Bichos tribales en las columnas de roca del noroeste del Saltpan"
+      "es": "Matá Bichos tribales en las columnas de roca del noroeste del Salar"
     },
     "steps/report/lines": {
       "en": "Three? Then the road's open till they breed back, and Tallow pays me again. Here: five hundred on a drive. Now the news is free, for you: the rest of the Saltpan's crawling with mutants. If you want steady work, I keep a paper on them.",
-      "es": "¿Tres? Entonces la ruta queda abierta hasta que se reproduzcan, y Tallow me vuelve a pagar. Tomá: quinientos en un pendrive. Ahora la noticia te sale gratis: el resto del Saltpan está lleno de mutantes. Si querés laburo fijo, tengo un papel por ellos."
+      "es": "¿Tres? Entonces la ruta queda abierta hasta que se reproduzcan, y Tallow me vuelve a pagar. Tomá: quinientos en un pendrive. Ahora la noticia te sale gratis: el resto del Salar está lleno de mutantes. Si querés laburo fijo, tengo un papel por ellos."
     },
     "steps/report/objective": {
       "en": "Report to Harl at the Frontier Road waystation",
-      "es": "Volvé con Harl a la posta de Frontier Road"
+      "es": "Volvé con Harl a la posta de la Ruta de la Frontera"
     },
     "steps/report/reply": {
       "en": "Road's open.",

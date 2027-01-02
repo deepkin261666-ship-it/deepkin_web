@@ -1,0 +1,241 @@
+{
+  "source": "data/world/sets/dustline.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "everything has a price",
+      "es": "todo tiene precio"
+    },
+    "signs/1/sub": {
+      "en": "all loads declared",
+      "es": "toda carga se declara"
+    },
+    "signs/1/text": {
+      "en": "CARGO INSPECTION",
+      "es": "INSPECCIÓN DE CARGA"
+    },
+    "signs/10/sub": {
+      "en": "hauls · bounties · escorts",
+      "es": "fletes · recompensas · escoltas"
+    },
+    "signs/11/text": {
+      "en": "THE EXCHANGE",
+      "es": "LA BOLSA"
+    },
+    "signs/12/text": {
+      "en": "SCRAPPER'S ROW",
+      "es": "CUADRA DE LOS CHATARREROS"
+    },
+    "signs/13/text": {
+      "en": "EAST GATE",
+      "es": "PUERTA ESTE"
+    },
+    "signs/14/text": {
+      "en": "CARAVAN YARD",
+      "es": "PATIO DE CARAVANAS"
+    },
+    "signs/15/text": {
+      "en": "FRONTIER GATE",
+      "es": "PUERTA DE LA FRONTERA"
+    },
+    "signs/16/text": {
+      "en": "CENTRAL MARKET",
+      "es": "MERCADO CENTRAL"
+    },
+    "signs/17/sub": {
+      "en": "bank · coin · secure depot",
+      "es": "banco · monedas · depósito seguro"
+    },
+    "signs/17/text": {
+      "en": "THE EXCHANGE",
+      "es": "LA BOLSA"
+    },
+    "signs/18/sub": {
+      "en": "four terminals · one account each",
+      "es": "cuatro terminales · una cuenta cada una"
+    },
+    "signs/18/text": {
+      "en": "DEPOT · BANK",
+      "es": "DEPÓSITO · BANCO"
+    },
+    "signs/19/sub": {
+      "en": "Brack's forge",
+      "es": "la fragua de Brack"
+    },
+    "signs/19/text": {
+      "en": "REPAIR · CRAFT",
+      "es": "REPARACIÓN · FABRICACIÓN"
+    },
+    "signs/2/sub": {
+      "en": "your goods are safe with us",
+      "es": "su mercadería está a salvo con nosotros"
+    },
+    "signs/2/text": {
+      "en": "THE EXCHANGE",
+      "es": "LA BOLSA"
+    },
+    "signs/20/sub": {
+      "en": "any condition · fair weight",
+      "es": "en cualquier estado · peso justo"
+    },
+    "signs/20/text": {
+      "en": "SCRAP BOUGHT",
+      "es": "SE COMPRA CHATARRA"
+    },
+    "signs/21/sub": {
+      "en": "repair · craft · scrap",
+      "es": "reparación · fabricación · chatarra"
+    },
+    "signs/21/text": {
+      "en": "SCRAPPER'S ROW",
+      "es": "CUADRA DE LOS CHATARREROS"
+    },
+    "signs/22/sub": {
+      "en": "the Floodlands road · open",
+      "es": "el camino a los Bañados · abierto"
+    },
+    "signs/22/text": {
+      "en": "EAST GATE  >",
+      "es": "PUERTA ESTE  >"
+    },
+    "signs/23/sub": {
+      "en": "stairs down · the Old Concourse market",
+      "es": "escalera abajo · el mercado del Hall Viejo"
+    },
+    "signs/23/text": {
+      "en": "LOWER WARRENS",
+      "es": "MADRIGUERAS BAJAS"
+    },
+    "signs/25/text": {
+      "en": "ROOMS",
+      "es": "PIEZAS"
+    },
+    "signs/26/sub": {
+      "en": "east gate · the drowned road",
+      "es": "puerta este · el camino ahogado"
+    },
+    "signs/26/text": {
+      "en": "FLOODLANDS",
+      "es": "LOS BAÑADOS"
+    },
+    "signs/27/sub": {
+      "en": "bikes · cargo bikes · crane",
+      "es": "motos · motos de carga · grúa"
+    },
+    "signs/27/text": {
+      "en": "BIKE SHOP",
+      "es": "MOTOS"
+    },
+    "signs/28/sub": {
+      "en": "batteries · health",
+      "es": "baterías · salud"
+    },
+    "signs/28/text": {
+      "en": "CELLS · CAPSULES",
+      "es": "CELDAS · CÁPSULAS"
+    },
+    "signs/29/sub": {
+      "en": "fuel · parts · fixes",
+      "es": "nafta · repuestos · arreglos"
+    },
+    "signs/29/text": {
+      "en": "TINKER",
+      "es": "HOJALATERO"
+    },
+    "signs/3/sub": {
+      "en": "hot · cheap · mostly",
+      "es": "calientes · baratos · casi siempre"
+    },
+    "signs/3/text": {
+      "en": "NOODLES · TEA",
+      "es": "FIDEOS · TÉ"
+    },
+    "signs/30/sub": {
+      "en": "rounds sold · family prices",
+      "es": "se venden balas · precios de familia"
+    },
+    "signs/30/text": {
+      "en": "ORE BOUGHT",
+      "es": "SE COMPRA MINERAL"
+    },
+    "signs/31/sub": {
+      "en": "private · owner only",
+      "es": "privado · solo el dueño"
+    },
+    "signs/32/sub": {
+      "en": "one unit left · ask the agent",
+      "es": "queda una unidad · preguntale al agente"
+    },
+    "signs/32/text": {
+      "en": "CONTAINER HOMES",
+      "es": "CASAS CONTENEDOR"
+    },
+    "signs/33/sub": {
+      "en": "expedition service · ask the agent",
+      "es": "servicio de expedición · preguntale al agente"
+    },
+    "signs/34/sub": {
+      "en": "checkpoint · Saltpan · Scarp  v",
+      "es": "control · el Salar · la Escarpa  v"
+    },
+    "signs/35/sub": {
+      "en": "<  ore · fuel · a fire",
+      "es": "<  mineral · nafta · un fuego"
+    },
+    "signs/35/text": {
+      "en": "OUTSKIRTS CAMP",
+      "es": "CAMPAMENTO DE LAS AFUERAS"
+    },
+    "signs/36/text": {
+      "en": "NOODLES",
+      "es": "FIDEOS"
+    },
+    "signs/37/sub": {
+      "en": "cover · salvage tags",
+      "es": "coberturas · etiquetas de rescate"
+    },
+    "signs/37/text": {
+      "en": "VANTAGE ASSURANCE",
+      "es": "VANTAGE ASSURANCE"
+    },
+    "signs/4/sub": {
+      "en": "departures · escorts · route maps",
+      "es": "salidas · escoltas · mapas de ruta"
+    },
+    "signs/4/text": {
+      "en": "CARAVAN YARD",
+      "es": "PATIO DE CARAVANAS"
+    },
+    "signs/5/sub": {
+      "en": "Saltpan > Scarp > Outpost\nFloodlands: road out",
+      "es": "Salar > Escarpa > Puesto\nBañados: ruta cortada"
+    },
+    "signs/5/text": {
+      "en": "ROUTES",
+      "es": "RUTAS"
+    },
+    "signs/6/sub": {
+      "en": "rations · water · smoke",
+      "es": "raciones · agua · puchos"
+    },
+    "signs/6/text": {
+      "en": "FOOD · WATER",
+      "es": "COMIDA · AGUA"
+    },
+    "signs/7/sub": {
+      "en": "rounds · cells · charges",
+      "es": "balas · celdas · cargas"
+    },
+    "signs/8/sub": {
+      "en": "stims · bandages · filters",
+      "es": "estimulantes · vendas · filtros"
+    },
+    "signs/8/text": {
+      "en": "MEDICAL",
+      "es": "SALA MÉDICA"
+    },
+    "signs/9/sub": {
+      "en": "we buy · we sell",
+      "es": "compramos · vendemos"
+    }
+  }
+}

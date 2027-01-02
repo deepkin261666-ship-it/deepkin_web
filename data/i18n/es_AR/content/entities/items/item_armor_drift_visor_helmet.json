@@ -2,8 +2,8 @@
   "source": "data/entities/items/item_armor_drift_visor_helmet.json",
   "strings": {
     "description": {
-      "en": "A long-range scout helmet with a gold heads-up visor, scuffed from a hundred surface runs. Tier III. Not issued yet.",
-      "es": "Un casco de explorador de largo alcance con visor dorado de HUD, rayado por cien salidas a la superficie. Tier III. Todavía no se entrega."
+      "en": "A long-range scout helmet with a gold heads-up visor, scuffed from a hundred surface runs. Tier III, medium (the Survey Hardsuit's helm). Fuse keeps one a run at Haul Level 140; VDI caches hold more.",
+      "es": "Un casco de explorador de largo alcance con visor dorado de HUD, rayado por cien salidas a la superficie. Tier III, medio (el casco del Traje de Relevamiento). Fuse guarda uno por ronda en el Nivel de Acarreo 140; las cajas de VDI tienen más."
     },
     "display_name": {
       "en": "Pathfinder Visor",

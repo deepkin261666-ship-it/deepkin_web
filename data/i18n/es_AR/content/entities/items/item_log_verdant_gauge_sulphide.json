@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_verdant_gauge_sulphide.json",
+  "strings": {
+    "description": {
+      "en": "A brass gauge plate on the Rootfall's east spring. Provisional lore.",
+      "es": "Una placa de medidor de bronce en el manantial este de la Caída de Raíces. Lore provisional."
+    },
+    "display_name": {
+      "en": "Spring Gauge 2: Sulphide",
+      "es": "Medidor de manantial 2: sulfuro"
+    },
+    "log/text": {
+      "en": "Week 1: 0.8 mg/l. Week 2: 0.8. Week 3: 0.9. Week 4: 0.8.\n\nSteady. Rotten eggs, nothing worse. The bailers drink worse every day. - T.W.",
+      "es": "Semana 1: 0,8 mg/l. Semana 2: 0,8. Semana 3: 0,9. Semana 4: 0,8.\n\nEstable. Huevo podrido, nada peor. Los bailers toman algo peor todos los días. - G.E."
+    },
+    "log/title": {
+      "en": "SPRING GAUGE 2 · EAST SPRING · SULPHIDE",
+      "es": "MEDIDOR DE MANANTIAL 2 · MANANTIAL ESTE · SULFURO"
+    }
+  }
+}

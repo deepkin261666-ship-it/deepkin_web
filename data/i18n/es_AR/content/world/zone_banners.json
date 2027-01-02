@@ -3,7 +3,7 @@
   "strings": {
     "zones/zone.c3_bore_foot/objective": {
       "en": "PICKET WALKERS HOLD THE LONG HALL · TUNNEL EAST TO HAUL LEVEL 140",
-      "es": "LOS PICKET WALKERS CUIDAN EL SALÓN LARGO · TÚNEL AL ESTE A HAUL LEVEL 140"
+      "es": "LOS PICKET WALKERS CUIDAN EL SALÓN LARGO · TÚNEL AL ESTE AL NIVEL DE ACARREO 140"
     },
     "zones/zone.c3_bore_foot/subtitle": {
       "en": "EXCAVATION C-3 · -2 · 140 M DOWN",
@@ -11,7 +11,7 @@
     },
     "zones/zone.c3_bore_foot/title": {
       "en": "BORE FOOT",
-      "es": "BORE FOOT"
+      "es": "PIE DEL POZO"
     },
     "zones/zone.c3_bore_station/objective": {
       "en": "CRAWLERS RAM · ANDROIDS SHOOT IN PAIRS · PODS EXPLODE",
@@ -23,7 +23,7 @@
     },
     "zones/zone.c3_bore_station/title": {
       "en": "BORE STATION",
-      "es": "BORE STATION"
+      "es": "ESTACIÓN DEL POZO"
     },
     "zones/zone.c3_site/objective": {
       "en": "THE SPIRAL HAUL ROAD DOWN TO THE RIG · BREAKER 3 AT THE SUBSTATION EAST · RUINS GATE SEALED",
@@ -83,7 +83,7 @@
     },
     "zones/zone.castoff_hideout_f1/title": {
       "en": "CASTOFF HIDEOUT",
-      "es": "CASTOFF HIDEOUT"
+      "es": "AGUANTADERO CASTOFF"
     },
     "zones/zone.castoff_hideout_f2/objective": {
       "en": "GUNNERS HOLD THE SCRAP HALL · STAIRS DOWN PAST IT",
@@ -95,7 +95,7 @@
     },
     "zones/zone.castoff_hideout_f2/title": {
       "en": "CASTOFF HIDEOUT",
-      "es": "CASTOFF HIDEOUT"
+      "es": "AGUANTADERO CASTOFF"
     },
     "zones/zone.castoff_hideout_f3/objective": {
       "en": "TROOPERS LOB CHARGES · MIND THE RED RINGS",
@@ -107,7 +107,7 @@
     },
     "zones/zone.castoff_hideout_f3/title": {
       "en": "CASTOFF HIDEOUT",
-      "es": "CASTOFF HIDEOUT"
+      "es": "AGUANTADERO CASTOFF"
     },
     "zones/zone.castoff_hideout_f4/objective": {
       "en": "CUT THE HEAD OFF THE HIDEOUT · HIS STRONGBOX OPENS ONCE FOR YOU",
@@ -115,7 +115,7 @@
     },
     "zones/zone.castoff_hideout_f4/subtitle": {
       "en": "CASTOFF HIDEOUT · FLOOR 4",
-      "es": "CASTOFF HIDEOUT · PISO 4"
+      "es": "AGUANTADERO CASTOFF · PISO 4"
     },
     "zones/zone.castoff_hideout_f4/title": {
       "en": "THE WARLORD'S HALL",
@@ -131,11 +131,11 @@
     },
     "zones/zone.dragon_lair/title": {
       "en": "THE CINDER DEEP",
-      "es": "THE CINDER DEEP"
+      "es": "LA FOSA DE BRASAS"
     },
     "zones/zone.dustline/objective": {
       "en": "MARKET · EXCHANGE · SCRAPPER'S ROW",
-      "es": "MERCADO · EXCHANGE · SCRAPPER'S ROW"
+      "es": "MERCADO · BOLSA · CUADRA DE LOS CHATARREROS"
     },
     "zones/zone.dustline/subtitle": {
       "en": "CITY · SAFE",
@@ -159,7 +159,7 @@
     },
     "zones/zone.dustline_warrens/objective": {
       "en": "TRADE ON THE PLATFORM · THE DRAIN HUNTS T2 · STAIRS UP TO DUSTLINE",
-      "es": "COMERCIÁ EN EL ANDÉN · EN EL DRAIN SE CAZA T2 · ESCALERA ARRIBA A DUSTLINE"
+      "es": "COMERCIÁ EN EL ANDÉN · EN EL DESAGÜE SE CAZA T2 · ESCALERA ARRIBA A DUSTLINE"
     },
     "zones/zone.dustline_warrens/subtitle": {
       "en": "DUSTLINE −1 · UNDERCITY MARKET",
@@ -167,11 +167,11 @@
     },
     "zones/zone.dustline_warrens/title": {
       "en": "THE LOWER WARRENS",
-      "es": "THE LOWER WARRENS"
+      "es": "LAS MADRIGUERAS BAJAS"
     },
     "zones/zone.excavation_c3/objective": {
       "en": "DRILL THE DEEP SEAL · THE SURVEY SHAFT GOES DOWN · BEWARE ENFORCERS",
-      "es": "PERFORÁ EL DEEP SEAL · EL POZO DEL RELEVAMIENTO BAJA · CUIDADO CON LOS EJECUTORES"
+      "es": "PERFORÁ EL SELLO PROFUNDO · EL POZO DEL RELEVAMIENTO BAJA · CUIDADO CON LOS EJECUTORES"
     },
     "zones/zone.excavation_c3/subtitle": {
       "en": "FLOOR 1",
@@ -179,7 +179,7 @@
     },
     "zones/zone.excavation_c3/title": {
       "en": "THE DEEP SURVEY",
-      "es": "THE DEEP SURVEY"
+      "es": "LA PROSPECCIÓN PROFUNDA"
     },
     "zones/zone.excavation_c3_f2/objective": {
       "en": "MIND THE VENT · STAIRS DOWN PAST THE RAIL DRIFT · LIFT BACK UP",
@@ -187,11 +187,11 @@
     },
     "zones/zone.excavation_c3_f2/subtitle": {
       "en": "DEEP SURVEY · FLOOR 2",
-      "es": "DEEP SURVEY · PISO 2"
+      "es": "PROSPECCIÓN PROFUNDA · PISO 2"
     },
     "zones/zone.excavation_c3_f2/title": {
       "en": "THE DARK STRATUM",
-      "es": "THE DARK STRATUM"
+      "es": "EL ESTRATO OSCURO"
     },
     "zones/zone.excavation_c3_f3/objective": {
       "en": "SECURE THE RELIC IN THE VAULT · EXTRACTION TUBE TO FLOOR 1",
@@ -199,11 +199,11 @@
     },
     "zones/zone.excavation_c3_f3/subtitle": {
       "en": "DEEP SURVEY · FLOOR 3",
-      "es": "DEEP SURVEY · PISO 3"
+      "es": "PROSPECCIÓN PROFUNDA · PISO 3"
     },
     "zones/zone.excavation_c3_f3/title": {
       "en": "THE RELIC CHAMBER",
-      "es": "THE RELIC CHAMBER"
+      "es": "LA CÁMARA DE LAS RELIQUIAS"
     },
     "zones/zone.expedition_breach/objective": {
       "en": "DRILL THROUGH BASALT",
@@ -227,7 +227,7 @@
     },
     "zones/zone.floodlands/title": {
       "en": "THE FLOODLANDS",
-      "es": "THE FLOODLANDS"
+      "es": "LOS BAÑADOS"
     },
     "zones/zone.floodlands_cellar/objective": {
       "en": "CLEAR THE NEST · STAIRS BACK UP",
@@ -239,7 +239,7 @@
     },
     "zones/zone.floodlands_cellar/title": {
       "en": "THE DROWNED CELLAR",
-      "es": "THE DROWNED CELLAR"
+      "es": "EL SÓTANO AHOGADO"
     },
     "zones/zone.frontier_road_east/objective": {
       "en": "FOLLOW THE ROAD NORTH TO DUSTLINE · MIND THE WRECKS",
@@ -251,11 +251,11 @@
     },
     "zones/zone.frontier_road_east/title": {
       "en": "FRONTIER ROAD",
-      "es": "FRONTIER ROAD"
+      "es": "RUTA DE LA FRONTERA"
     },
     "zones/zone.fungal_depths/objective": {
       "en": "HUNT T4 · THE FUNGAL GOLEM WAITS IN THE HEART · STAIRS UP TO THE SUMP",
-      "es": "CAZA T4 · EL GÓLEM FÚNGICO ESPERA EN EL CORAZÓN · ESCALERA ARRIBA AL SUMP"
+      "es": "CAZA T4 · EL GÓLEM FÚNGICO ESPERA EN EL CORAZÓN · ESCALERA ARRIBA AL SUMIDERO"
     },
     "zones/zone.fungal_depths/subtitle": {
       "en": "220 M DOWN · FLOOR 1 · THE BLOOM",
@@ -263,7 +263,19 @@
     },
     "zones/zone.fungal_depths/title": {
       "en": "THE FUNGAL DEPTHS",
-      "es": "THE FUNGAL DEPTHS"
+      "es": "LAS PROFUNDIDADES FÚNGICAS"
+    },
+    "zones/zone.fungal_depths_f2/objective": {
+      "en": "HUNT T4 · THE ROT QUEEN SITS IN THE CRADLE · STAIRS UP TO FLOOR 1",
+      "es": "CAZA T4 · LA REINA PODRIDA ESPERA EN LA CUNA · ESCALERA ARRIBA AL PISO 1"
+    },
+    "zones/zone.fungal_depths_f2/subtitle": {
+      "en": "260 M DOWN · FLOOR 2 · THE QUEEN'S BROOD",
+      "es": "260 M ABAJO · PISO 2 · LA CRÍA DE LA REINA"
+    },
+    "zones/zone.fungal_depths_f2/title": {
+      "en": "THE ROT NURSERY",
+      "es": "EL CRIADERO PODRIDO"
     },
     "zones/zone.haul_level_140/objective": {
       "en": "THE STATION IS SAFE · RUSTBOUND WEST · HOLLOW MEN EAST",
@@ -275,11 +287,23 @@
     },
     "zones/zone.haul_level_140/title": {
       "en": "HAUL LEVEL 140",
-      "es": "HAUL LEVEL 140"
+      "es": "NIVEL DE ACARREO 140"
+    },
+    "zones/zone.ironhaven_gate_terraces/objective": {
+      "en": "SAFE · SHOW YOUR WARRANT AT THE WEIGHHOUSE · THE GREAT LIFT IS SEALED · THE WESTGATE DOOR LEADS BACK UP",
+      "es": "ZONA SEGURA · MOSTRÁ TU SALVOCONDUCTO EN LA CASA DE PESAJE · EL GRAN ELEVADOR ESTÁ SELLADO · LA PUERTA DE WESTGATE LLEVA DE VUELTA ARRIBA"
+    },
+    "zones/zone.ironhaven_gate_terraces/subtitle": {
+      "en": "60 M DOWN · IRONHAVEN",
+      "es": "60 M ABAJO · IRONHAVEN"
+    },
+    "zones/zone.ironhaven_gate_terraces/title": {
+      "en": "THE GATE TERRACES",
+      "es": "LAS TERRAZAS DE LA PUERTA"
     },
     "zones/zone.old_metro/objective": {
-      "en": "HUNT T3 · CASTOFFS ON PLATFORM 4 · THE SIGNAL BOX IS SAFE · EAST LINE BACK TO THE SHALLOWS",
-      "es": "CAZA T3 · CASTOFFS EN EL ANDÉN 4 · LA CABINA DE SEÑALES ES SEGURA · LÍNEA ESTE DE VUELTA A LOS SHALLOWS"
+      "en": "HUNT T3 · THE SIGNAL BOX IS SAFE · THE DISPATCHER HOLDS THE ROUNDHOUSE · EAST LINE BACK TO THE SHALLOWS",
+      "es": "CAZA T3 · LA CABINA DE SEÑALES ES SEGURA · EL DESPACHADOR DOMINA LA ROTONDA · LÍNEA ESTE DE VUELTA A LOS BAJÍOS"
     },
     "zones/zone.old_metro/subtitle": {
       "en": "80 M DOWN · WESTGATE JUNCTION",
@@ -287,11 +311,11 @@
     },
     "zones/zone.old_metro/title": {
       "en": "THE OLD TUNNELS",
-      "es": "THE OLD TUNNELS"
+      "es": "LOS TÚNELES VIEJOS"
     },
     "zones/zone.outpost/objective": {
       "en": "THE SHAFT 3 ELEVATOR GOES DOWN · WHAT LIES BELOW",
-      "es": "EL ELEVADOR DEL SHAFT 3 BAJA · LO QUE HAY ABAJO"
+      "es": "EL ELEVADOR DEL POZO 3 BAJA · LO QUE HAY ABAJO"
     },
     "zones/zone.outpost/subtitle": {
       "en": "SETTLEMENT",
@@ -299,7 +323,7 @@
     },
     "zones/zone.outpost/title": {
       "en": "THE OUTPOST",
-      "es": "THE OUTPOST"
+      "es": "EL PUESTO"
     },
     "zones/zone.prototype_outpost/objective": {
       "en": "PREPARE FOR DESCENT",
@@ -311,7 +335,7 @@
     },
     "zones/zone.prototype_outpost/title": {
       "en": "PROTOTYPE OUTPOST",
-      "es": "OUTPOST PROTOTIPO"
+      "es": "PUESTO PROTOTIPO"
     },
     "zones/zone.robot_hideout_f1/objective": {
       "en": "MINERS PATROL THE HALL · STAIRS DOWN EAST",
@@ -319,11 +343,11 @@
     },
     "zones/zone.robot_hideout_f1/subtitle": {
       "en": "INTAKE HALL · FLOOR 1",
-      "es": "INTAKE HALL · PISO 1"
+      "es": "SALA DE TOMA · PISO 1"
     },
     "zones/zone.robot_hideout_f1/title": {
       "en": "THE PUMP WORKS",
-      "es": "THE PUMP WORKS"
+      "es": "LA PLANTA DE BOMBEO"
     },
     "zones/zone.robot_hideout_f2/objective": {
       "en": "TURRETS HOLD THE GALLERY · WATCH THE FLOOR PLATES",
@@ -331,11 +355,11 @@
     },
     "zones/zone.robot_hideout_f2/subtitle": {
       "en": "RELAY GALLERY · FLOOR 2",
-      "es": "RELAY GALLERY · PISO 2"
+      "es": "GALERÍA DE RELÉS · PISO 2"
     },
     "zones/zone.robot_hideout_f2/title": {
       "en": "THE PUMP WORKS",
-      "es": "THE PUMP WORKS"
+      "es": "LA PLANTA DE BOMBEO"
     },
     "zones/zone.robot_hideout_f3/objective": {
       "en": "MIND THE PELTER'S CIRCLES · STAIRS DOWN EAST",
@@ -343,11 +367,11 @@
     },
     "zones/zone.robot_hideout_f3/subtitle": {
       "en": "ASSEMBLY LINE · FLOOR 3",
-      "es": "ASSEMBLY LINE · PISO 3"
+      "es": "LÍNEA DE MONTAJE · PISO 3"
     },
     "zones/zone.robot_hideout_f3/title": {
       "en": "THE PUMP WORKS",
-      "es": "THE PUMP WORKS"
+      "es": "LA PLANTA DE BOMBEO"
     },
     "zones/zone.robot_hideout_f4/objective": {
       "en": "THE GRID DROPS EVERY 30 S · PUSH IN THE DARK",
@@ -355,11 +379,19 @@
     },
     "zones/zone.robot_hideout_f4/subtitle": {
       "en": "SWITCHYARD · FLOOR 4",
-      "es": "SWITCHYARD · PISO 4"
+      "es": "PLAYA DE MANIOBRAS · PISO 4"
     },
     "zones/zone.robot_hideout_f4/title": {
       "en": "THE PUMP WORKS",
-      "es": "THE PUMP WORKS"
+      "es": "LA PLANTA DE BOMBEO"
+    },
+    "zones/zone.salt_coast/objective": {
+      "en": "HUNT T2-T3 · THE WRECKERS' CAMP IS SAFE · CASTOFFS HOLD THE LIGHTHOUSE",
+      "es": "CAZÁ T2-T3 · EL CAMPAMENTO DE LOS RAQUEROS ES SEGURO · LOS CASTOFFS TIENEN EL FARO"
+    },
+    "zones/zone.salt_coast/title": {
+      "en": "THE SALT COAST",
+      "es": "LA COSTA DE SAL"
     },
     "zones/zone.salt_pit/objective": {
       "en": "THE HAUL ROAD GOES DOWN FROM THE WEST RIM · CRUSHER EAST · BRINE PANS WEST",
@@ -371,11 +403,11 @@
     },
     "zones/zone.salt_pit/title": {
       "en": "THE SALT PIT",
-      "es": "THE SALT PIT"
+      "es": "LA CANTERA DE SAL"
     },
     "zones/zone.salt_pit_floor/objective": {
       "en": "THE LOADING POINT · ADIT 1 IS OPEN · THE OLD WORKINGS BELOW",
-      "es": "EL PUNTO DE CARGA · EL ADIT 1 ESTÁ ABIERTO · THE OLD WORKINGS ABAJO"
+      "es": "EL PUNTO DE CARGA · EL ADIT 1 ESTÁ ABIERTO · LAS GALERÍAS VIEJAS ABAJO"
     },
     "zones/zone.salt_pit_floor/subtitle": {
       "en": "30 M DOWN",
@@ -383,19 +415,19 @@
     },
     "zones/zone.salt_pit_floor/title": {
       "en": "THE SALT PIT · PIT FLOOR",
-      "es": "THE SALT PIT · FONDO"
+      "es": "LA CANTERA DE SAL · FONDO"
     },
     "zones/zone.salt_pit_haul_east/objective": {
       "en": "HOLLOW MEN HOLD THE DOCK · TUNNEL WEST TO HAUL LEVEL 140",
-      "es": "LOS HOLLOW MEN TIENEN EL MUELLE · TÚNEL AL OESTE A HAUL LEVEL 140"
+      "es": "LOS HOLLOW MEN TIENEN EL MUELLE · TÚNEL AL OESTE AL NIVEL DE ACARREO 140"
     },
     "zones/zone.salt_pit_haul_east/subtitle": {
       "en": "SALT PIT · -2 · 140 M DOWN",
-      "es": "SALT PIT · -2 · 140 M ABAJO"
+      "es": "CANTERA DE SAL · -2 · 140 M ABAJO"
     },
     "zones/zone.salt_pit_haul_east/title": {
       "en": "HAUL EAST",
-      "es": "HAUL EAST"
+      "es": "ACARREO ESTE"
     },
     "zones/zone.salt_pit_old_workings/objective": {
       "en": "BRINE GRUBS IN THE POOLS · THE WYRM'S LAIR IS NORTH-EAST",
@@ -403,11 +435,11 @@
     },
     "zones/zone.salt_pit_old_workings/subtitle": {
       "en": "SALT PIT · -1 · 100 M DOWN",
-      "es": "SALT PIT · -1 · 100 M ABAJO"
+      "es": "CANTERA DE SAL · -1 · 100 M ABAJO"
     },
     "zones/zone.salt_pit_old_workings/title": {
       "en": "THE OLD WORKINGS",
-      "es": "THE OLD WORKINGS"
+      "es": "LAS GALERÍAS VIEJAS"
     },
     "zones/zone.salt_pit_terraces/objective": {
       "en": "THE MACHINE GRAVEYARD NORTH · ON DOWN TO THE PIT FLOOR",
@@ -419,7 +451,7 @@
     },
     "zones/zone.salt_pit_terraces/title": {
       "en": "THE SALT PIT · TERRACES",
-      "es": "THE SALT PIT · TERRAZAS"
+      "es": "LA CANTERA DE SAL · TERRAZAS"
     },
     "zones/zone.shallows/objective": {
       "en": "GATHER ORE · CLEAR THE SCAVENGERS",
@@ -431,7 +463,7 @@
     },
     "zones/zone.shallows/title": {
       "en": "THE SHALLOWS",
-      "es": "THE SHALLOWS"
+      "es": "LOS BAJÍOS"
     },
     "zones/zone.surface_saltpan/objective": {
       "en": "SEARCH THE CONVOY · SALT WORKS EAST · MUTANTS HUNT THE EDGES",
@@ -443,11 +475,11 @@
     },
     "zones/zone.surface_saltpan/title": {
       "en": "THE SALTPAN",
-      "es": "THE SALTPAN"
+      "es": "EL SALAR"
     },
     "zones/zone.surface_scarp/objective": {
       "en": "OPEN SKY · SCAVENGER CAMP · SHAFT 3 ELEVATOR",
-      "es": "CIELO ABIERTO · CAMPAMENTO DE CARROÑEROS · ELEVADOR DEL SHAFT 3"
+      "es": "CIELO ABIERTO · CAMPAMENTO DE CARROÑEROS · ELEVADOR DEL POZO 3"
     },
     "zones/zone.surface_scarp/subtitle": {
       "en": "SURFACE",
@@ -455,7 +487,7 @@
     },
     "zones/zone.surface_scarp/title": {
       "en": "THE SCARP",
-      "es": "THE SCARP"
+      "es": "LA ESCARPA"
     },
     "zones/zone.the_sump/objective": {
       "en": "DRONES OVER THE PUMP STATION · ITS HATCH GOES DOWN",
@@ -467,11 +499,11 @@
     },
     "zones/zone.the_sump/title": {
       "en": "THE SUMP",
-      "es": "THE SUMP"
+      "es": "EL SUMIDERO"
     },
     "zones/zone.threshold/objective": {
       "en": "EAST TO THE SHALLOWS · ELEVATOR BACK UP",
-      "es": "AL ESTE, THE SHALLOWS · EL ELEVADOR VUELVE A SUBIR"
+      "es": "AL ESTE, LOS BAJÍOS · EL ELEVADOR VUELVE A SUBIR"
     },
     "zones/zone.threshold/subtitle": {
       "en": "SHELTER",
@@ -479,7 +511,39 @@
     },
     "zones/zone.threshold/title": {
       "en": "THE THRESHOLD",
-      "es": "THE THRESHOLD"
+      "es": "EL UMBRAL"
+    },
+    "zones/zone.verdant_canopy_terraces/objective": {
+      "en": "SAFE · THE REGISTRY · THE DISPENSARY · THE SPECIMEN EXCHANGE · THE SEED VAULT · BANK AT THE TERMINAL",
+      "es": "ZONA SEGURA · EL REGISTRO · EL DISPENSARIO · LA BOLSA DE ESPECÍMENES · LA BÓVEDA DE SEMILLAS · BANCO EN LA TERMINAL"
+    },
+    "zones/zone.verdant_canopy_terraces/subtitle": {
+      "en": "60 M DOWN · VERDANT REACH",
+      "es": "60 M ABAJO · VERDANT REACH"
+    },
+    "zones/zone.verdant_canopy_terraces/title": {
+      "en": "THE CANOPY TERRACES",
+      "es": "LAS TERRAZAS DEL DOSEL"
+    },
+    "zones/zone.verdant_spillway_locks/objective": {
+      "en": "SAFE · WALK THE DECON CASCADE · STAND ON THE SCANNER · THE ROOT LIFT GOES DOWN TO THE CITY",
+      "es": "ZONA SEGURA · CRUZÁ LA CASCADA DE DESCONTAMINACIÓN · PARATE EN EL ESCÁNER · EL ASCENSOR DE RAÍCES BAJA A LA CIUDAD"
+    },
+    "zones/zone.verdant_spillway_locks/subtitle": {
+      "en": "20 M DOWN · VERDANT REACH",
+      "es": "20 M ABAJO · VERDANT REACH"
+    },
+    "zones/zone.verdant_spillway_locks/title": {
+      "en": "THE SPILLWAY LOCKS",
+      "es": "LAS ESCLUSAS DEL ALIVIADERO"
+    },
+    "zones/zone.westgate_canyons/objective": {
+      "en": "HUNT T2-T3 · THE WAYSTATION IS SAFE · THE SKYLIGHT CAGE GOES DOWN · IRONHAVEN'S GATE IS SEALED",
+      "es": "CAZÁ T2-T3 · LA POSTA ES SEGURA · LA JAULA DEL TRAGALUZ BAJA · LA PUERTA DE IRONHAVEN ESTÁ SELLADA"
+    },
+    "zones/zone.westgate_canyons/title": {
+      "en": "THE WESTGATE CANYONS",
+      "es": "LOS CAÑONES DE WESTGATE"
     }
   }
 }

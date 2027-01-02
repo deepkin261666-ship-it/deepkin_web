@@ -1,0 +1,195 @@
+{
+  "id": "npc.lineworks_tunnel_weaver",
+  "display_name": "Tunnel Weaver",
+  "max_health": 950,
+  "movement_speed": 3.0,
+  "detection_range": 10.0,
+  "attack_range": 2.4,
+  "attack_damage": 16,
+  "attack_cooldown": 1.3,
+  "faction": "faction.lineworks",
+  "species": "Tunnel Weaver",
+  "role": "ambusher",
+  "archetype": "brute",
+  "tier": "elite",
+  "hunt_tier": 3,
+  "threat": 14,
+  "xp": 900,
+  "coins": [
+    35,
+    80
+  ],
+  "body_radius": 1.4,
+  "habitat": "The Old Tunnels: the Crossover, under the cables",
+  "lore": "PROVISIONAL. Something grew fat on the Rail Rats and moved into the vault where the lines cross. It strings the old catenary with web and waits under it, very still, for whatever walks the tubes.",
+  "verbs": [
+    "WAIT",
+    "WEB",
+    "DROP",
+    "BITE"
+  ],
+  "rules": [
+    "It waits under the Crossover's cables and does not move until you come close.",
+    "At range it spits a web down a red lane: whoever it catches is slowed hard for a moment. Step off the lane.",
+    "Close in, it drops its whole weight: a red ring fills round it. Step out before it fills.",
+    "It holds the vault and will not follow you far down the tubes."
+  ],
+  "perception": {
+    "aggro_radius": 7.0,
+    "memory_seconds": 6.0,
+    "call_radius": 0.0
+  },
+  "movement": {
+    "preferred_range": [
+      0.0,
+      2.2
+    ],
+    "leash_radius": 14.0,
+    "lure": "territorial",
+    "retreat_health": 0.0,
+    "retreat_seconds": 0.0
+  },
+  "abilities": [
+    {
+      "id": "web_lane",
+      "name": "Web Lane",
+      "shape": "line",
+      "damage": 18,
+      "windup": 1.0,
+      "range": 11.0,
+      "width": 1.2,
+      "min_range": 3.0,
+      "trigger_range": 11.0,
+      "los": true,
+      "cooldown": 8.0,
+      "recovery": 0.5,
+      "slow": 0.45,
+      "slow_seconds": 2.5
+    },
+    {
+      "id": "drop",
+      "name": "Drop",
+      "damage": 34,
+      "windup": 0.9,
+      "radius": 3.4,
+      "reach": 0.0,
+      "cooldown": 7.0,
+      "trigger_range": 2.8,
+      "target": "position",
+      "recovery": 0.7
+    }
+  ],
+  "loot": [
+    {
+      "item": "item.material.catenary_copper",
+      "quantity": [
+        2,
+        3
+      ],
+      "chance": 0.7
+    },
+    {
+      "item": "item.weapon.strata_katana",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.03
+    },
+    {
+      "item": "item.weapon.vantage_poleaxe",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.03
+    },
+    {
+      "item": "item.consumable.health_capsule",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.3
+    },
+    {
+      "item": "item.relic_fragment",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.06
+    },
+    {
+      "item": "item.armor.shade_coat",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.01
+    },
+    {
+      "item": "item.armor.shade_wraps",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.01
+    },
+    {
+      "item": "item.armor.shade_grips",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.01
+    },
+    {
+      "item": "item.armor.shade_treads",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.01
+    },
+    {
+      "item": "item.armor.relay_signal_helmet",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.04
+    }
+  ],
+  "visual": {
+    "model": "res://assets/game/mobs/lineworks/tunnel_weaver.glb",
+    "rig": "animated",
+    "size": 4.2,
+    "yaw": 0,
+    "tint": "b8aca0",
+    "albedo_boost": 1.6,
+    "roughness": 0.55,
+    "clips": {
+      "idle": {
+        "animation": "Armature|Armature|ArmatureAction",
+        "from": 0.0,
+        "to": 0.08,
+        "speed": 0.2
+      },
+      "walk": {
+        "animation": "Armature|Armature|ArmatureAction",
+        "speed": 1.4
+      },
+      "rear": {
+        "animation": "Armature|Armature|ArmatureAction",
+        "speed": 0.6
+      }
+    },
+    "glow": {
+      "color": "ff4a2a",
+      "energy": 0.7,
+      "range": 3.5,
+      "height": 0.9
+    }
+  }
+}

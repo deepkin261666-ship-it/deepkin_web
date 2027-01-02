@@ -1,0 +1,60 @@
+{
+ "comment": "Ambient life overlay for the Shallows (tools/author_ambient_life.py, docs/design/AMBIENT_LIFE.md). Generated: edit the tool, not this file.",
+ "ambient": [
+  {
+   "k": "bats",
+   "p": [
+    7.2,
+    4.0,
+    -0.8
+   ],
+   "n": 5,
+   "radius": 3.0,
+   "lap": 3.6
+  },
+  {
+   "k": "rats",
+   "p": [
+    -1.81,
+    0.0,
+    -8.13
+   ],
+   "to": [
+    0.96,
+    0.0,
+    -9.73
+   ],
+   "n": 2,
+   "cycle": 11
+  },
+  {
+   "k": "rats",
+   "p": [
+    -18.6,
+    0.0,
+    -1.72
+   ],
+   "to": [
+    -15.4,
+    0.0,
+    -1.72
+   ],
+   "cycle": 13
+  },
+  {
+   "k": "rats",
+   "p": [
+    -4.94,
+    0.0,
+    11.6
+   ],
+   "to": [
+    -4.94,
+    0.0,
+    8.4
+   ],
+   "cycle": 9
+  }
+ ],
+ "boxes": []
+}

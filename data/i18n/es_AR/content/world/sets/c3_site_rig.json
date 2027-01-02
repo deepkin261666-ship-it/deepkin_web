@@ -1,0 +1,37 @@
+{
+  "source": "data/world/sets/c3_site_rig.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "G · -1 bore station · -2 bore foot",
+      "es": "G · -1 estación del pozo · -2 pie del pozo"
+    },
+    "signs/1/sub": {
+      "en": "VDI · contract site 3",
+      "es": "VDI · sitio contratado 3"
+    },
+    "signs/2/sub": {
+      "en": "HAUL ROAD · ^ spiral 3 up to the lower benches",
+      "es": "CAMINO DE ACARREO · ^ espiral 3 sube a las bancadas inferiores"
+    },
+    "signs/2/text": {
+      "en": "THE RIG · −60 m",
+      "es": "LA TORRE · −60 m"
+    },
+    "signs/3/sub": {
+      "en": "bore 1 · cores 1 to 412 · do not mix",
+      "es": "pozo 1 · testigos 1 a 412 · no mezclar"
+    },
+    "signs/3/text": {
+      "en": "CORE RACKS",
+      "es": "ESTANTES DE TESTIGOS"
+    },
+    "signs/4/sub": {
+      "en": "pump offline · things in the water",
+      "es": "bomba fuera de servicio · hay cosas en el agua"
+    },
+    "signs/4/text": {
+      "en": "SUMP 1",
+      "es": "SUMIDERO 1"
+    }
+  }
+}

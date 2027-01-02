@@ -1,0 +1,29 @@
+{
+  "source": "data/world/sets/floodlands.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "west gate · the trading city",
+      "es": "puerta oeste · la ciudad mercado"
+    },
+    "signs/1/sub": {
+      "en": "^  church · quay\n>  the cellar ruin",
+      "es": "^  iglesia · muelle\n>  la ruina del sótano"
+    },
+    "signs/2/sub": {
+      "en": "loading suspended",
+      "es": "carga suspendida"
+    },
+    "signs/2/text": {
+      "en": "QUAY 4",
+      "es": "MUELLE 4"
+    },
+    "signs/3/sub": {
+      "en": "flooded · not yet surveyed",
+      "es": "inundado · sin relevar"
+    },
+    "signs/4/sub": {
+      "en": "flooded · not yet surveyed",
+      "es": "inundado · sin relevar"
+    }
+  }
+}

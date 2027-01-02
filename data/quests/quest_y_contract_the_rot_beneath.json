@@ -1,0 +1,77 @@
+{
+  "id": "quest.contract_rot_beneath",
+  "version": 1,
+  "title": "THE ROT BENEATH",
+  "giver": "npc.dustline_board_keeper",
+  "requires": ["quest.contract_switchyard"],
+  "offer": {
+    "text": "Old paper, this one. Never got paid out, so it never came down. A glowcap crew worked the Fungal Depths, under the Sump sinkhole: Rook, Tesh, Ama. Picked caps, sold them to the noodle stalls, paid their board fee to me every week. Then they stopped paying. Nobody stops paying me. Their camp's still under the sinkhole. Find out where they went. Their buyers want to know, and so do I.",
+    "accept": "I'll find the pickers.",
+    "decline": "Not my crew."
+  },
+  "reward": {
+    "xp": 1200
+  },
+  "steps": [
+    {
+      "id": "logbook",
+      "objective": "Read the pickers' logbook at their camp under the Sump sinkhole",
+      "goal": {
+        "type": "read_item",
+        "target": "item.log.pickers_logbook"
+      },
+      "lines": "Frontier Road east, through the floodgate into the Sump, down the sinkhole in its north-east corner. Level twenty country. Their camp's right at the foot of the stairs, two lamps on poles. They kept a tally book; pickers always do. Read it."
+    },
+    {
+      "id": "heart",
+      "objective": "Kill the Fungal Golem in the Heart of the Bloom",
+      "goal": {
+        "type": "kill",
+        "target": "npc.bloom_fungal_golem"
+      },
+      "radio": "Lister here. A shaft behind the Heart, roots that only open once the big one's dead? I've heard worse reasons to kill something. Put the Golem down, then look for the shaft. Bring friends.",
+      "lines": "A shaft behind the Heart, roots that only open once the big one's dead? I've heard worse reasons to kill something. Put the Golem down, then look for the shaft. Bring friends."
+    },
+    {
+      "id": "beneath",
+      "objective": "Take the stairs down the torn shaft beside the Heart (level 25)",
+      "goal": {
+        "type": "enter_zone",
+        "target": "zone.fungal_depths_f2"
+      },
+      "radio": "Lister. You got it? Then the roots are open for you. The shaft's in the alcove off the Heart, past the ledge. It goes deeper than the crew's maps. Level twenty-five or don't bother.",
+      "lines": "You got it? Then the roots are open for you. The shaft's in the alcove off the Heart, past the ledge. It goes deeper than the crew's maps. Level twenty-five or don't bother."
+    },
+    {
+      "id": "last_note",
+      "objective": "Find the pickers' last camp at the foot of the root stair",
+      "goal": {
+        "type": "read_item",
+        "target": "item.log.last_picker_note"
+      },
+      "radio": "Lister. If they made it down there, they made camp near the stairs. Pickers never go far from the way out. Look round the lamps.",
+      "lines": "If they made it down there, they made camp near the stairs. Pickers never go far from the way out. Look round the lamps."
+    },
+    {
+      "id": "report",
+      "objective": "Tell Lister at the contract board what happened to the pickers",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.dustline_board_keeper"
+      },
+      "highlight": {
+        "npc": "npc.dustline_board_keeper"
+      },
+      "lines": "Ama. She always paid on time. Their buyers left a deposit for the next delivery that never came; it's yours, on a drive: BANK app, INSERT DRIVE. And that thing at the back of the cave, the mother. If she's what makes the Bloom, somebody will pay to have her put down. Every day, probably. I'll pin the paper.",
+      "grant": {
+        "items": [
+          {
+            "item": "item.contract.drive_1500",
+            "quantity": 1
+          }
+        ]
+      },
+      "reply": "They're not coming back."
+    }
+  ]
+}

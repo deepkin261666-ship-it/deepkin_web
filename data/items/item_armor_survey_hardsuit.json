@@ -1,0 +1,16 @@
+{
+  "id": "item.armor.survey_hardsuit",
+  "display_name": "Survey Hardsuit",
+  "equipment_slot": "chest",
+  "description": "The VDI survey crews' hardsuit: white shell plates with teal seams over a padded jacket. Medium armour. Tier III (Company): level 15.",
+  "visual_id": "visual.armor.survey_hardsuit",
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_level": 15
+  },
+  "properties": {
+    "armor_defense": 11,
+    "resistance_bonus": 2
+  },
+  "weight": 5.0
+}

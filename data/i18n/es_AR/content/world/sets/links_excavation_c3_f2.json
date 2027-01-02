@@ -1,0 +1,17 @@
+{
+  "source": "data/world/sets/links_excavation_c3_f2.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "up · 140 m",
+      "es": "arriba · 140 m"
+    },
+    "signs/0/text": {
+      "en": "TUBE · FLOOR 1",
+      "es": "TUBO · PISO 1"
+    },
+    "signs/1/sub": {
+      "en": "stairs down · 520 m",
+      "es": "escalera abajo · 520 m"
+    }
+  }
+}

@@ -39,7 +39,7 @@
     },
     "zones/zone.dustline/note": {
       "en": "Trading city. Neutral ground, armed gates. The Exchange booths reach 261.6.66 over the ring. This unit cannot.",
-      "es": "Ciudad de comercio. Terreno neutral, puertas armadas. Las cabinas del Exchange llegan a 261.6.66 por el anillo. Esta unidad no puede."
+      "es": "Ciudad de comercio. Terreno neutral, puertas armadas. Las cabinas de la Bolsa llegan a 261.6.66 por el anillo. Esta unidad no puede."
     },
     "zones/zone.dustline_warrens/air": {
       "en": "STALE · DAMP",
@@ -47,7 +47,7 @@
     },
     "zones/zone.dustline_warrens/note": {
       "en": "Old Concourse platform. Departure board reads CANCELLED. Market lives on the platform; the Drain past the gate does not pay rent.",
-      "es": "Andén del Old Concourse. El tablero de salidas dice CANCELADO. El mercado vive en el andén; el Drain, pasando la puerta, no paga alquiler."
+      "es": "Andén del Hall Viejo. El tablero de salidas dice CANCELADO. El mercado vive en el andén; el Desagüe, pasando la puerta, no paga alquiler."
     },
     "zones/zone.excavation_c3/note": {
       "en": "VDI survey workings. Guards still wear the badge and still follow the last order they got. Seal at the east end.",
@@ -87,11 +87,31 @@
     },
     "zones/zone.fungal_depths/note": {
       "en": "Mycelium cave under the Sump sinkhole. The light is the fungus; it breathes. Spore count off the scale: keep your filter on and your distance from anything that swells.",
-      "es": "Cueva de micelio bajo la dolina del Sump. La luz es el hongo; respira. Conteo de esporas fuera de escala: dejá el filtro puesto y guardá distancia de todo lo que se hinche."
+      "es": "Cueva de micelio bajo la dolina del Sumidero. La luz es el hongo; respira. Conteo de esporas fuera de escala: dejá el filtro puesto y guardá distancia de todo lo que se hinche."
+    },
+    "zones/zone.fungal_depths_f2/air": {
+      "en": "HUMID · ROT",
+      "es": "HÚMEDO · PODREDUMBRE"
+    },
+    "zones/zone.fungal_depths_f2/note": {
+      "en": "The Bloom's nursery, under floor 1. Sacs on the floor, larvae under the sacs, and something big breathing in the dark. Spore count off the scale, the pools burn: keep your filter on.",
+      "es": "El criadero del Bloom, bajo el piso 1. Sacos en el piso, larvas bajo los sacos y algo grande respirando en la oscuridad. El conteo de esporas se va de escala y los estanques queman: no te saqués el filtro."
     },
     "zones/zone.haul_level_140/note": {
       "en": "VDI haul tunnel, 140 M. Pump Station 9 is lit and dry. Everything either side of it is neither.",
       "es": "Túnel de acarreo de VDI, 140 M. La Estación de Bombeo 9 está iluminada y seca. Lo que hay a los costados, ni una cosa ni la otra."
+    },
+    "zones/zone.ironhaven_gate_terraces/air": {
+      "en": "HOT · SOOT",
+      "es": "CALOR · HOLLÍN"
+    },
+    "zones/zone.ironhaven_gate_terraces/light": {
+      "en": "FURNACE GLOW",
+      "es": "RESPLANDOR DE HORNO"
+    },
+    "zones/zone.ironhaven_gate_terraces/note": {
+      "en": "A shelf of brick and iron over a cavern full of fire. Everything here is weighed, written and timed. The guards do not blink; some of them cannot.",
+      "es": "Una cornisa de ladrillo y hierro sobre una caverna llena de fuego. Acá todo se pesa, se anota y se cronometra. Los guardias no parpadean; algunos no pueden."
     },
     "zones/zone.old_metro/air": {
       "en": "STALE · DAMP",
@@ -103,11 +123,11 @@
     },
     "zones/zone.old_metro/note": {
       "en": "Westgate Junction, the old lines' western hub. The trains are gone; the timetable is not. Signals still change for nothing. The Signal Box keeps a lamp lit.",
-      "es": "Westgate Junction, el nudo oeste de las viejas líneas. Los trenes no están; el horario sí. Las señales siguen cambiando para nada. La cabina de señales mantiene un farol prendido."
+      "es": "Westgate Junction, el nudo oeste de las viejas líneas. Los trenes no están; el horario sí. Las señales siguen cambiando para nada. La Cabina de Señales mantiene un farol prendido."
     },
     "zones/zone.outpost/note": {
       "en": "Settlement. Walls hold. Shaft 3 lift on the east side is the way down; the cage runs when Brannock says it runs.",
-      "es": "Asentamiento. Los muros aguantan. El elevador del Shaft 3, del lado este, es la bajada; la jaula anda cuando Brannock dice que anda."
+      "es": "Asentamiento. Los muros aguantan. El elevador del Pozo 3, del lado este, es la bajada; la jaula anda cuando Brannock dice que anda."
     },
     "zones/zone.robot_hideout_f1/note": {
       "en": "Under the pump station hatch. Settling tanks, a patrol that still keeps time. Drones in the side bay.",
@@ -124,6 +144,14 @@
     "zones/zone.robot_hideout_f4/note": {
       "en": "The core and its breakers. The grid drops every thirty seconds. Count it.",
       "es": "El núcleo y sus disyuntores. La red se cae cada treinta segundos. Contalo."
+    },
+    "zones/zone.salt_coast/air": {
+      "en": "SALT · WIND",
+      "es": "SAL · VIENTO"
+    },
+    "zones/zone.salt_coast/note": {
+      "en": "The dried shore of the Bitter Sea. Boats lie where the water left them. The wreckers' camp buys what you strip; the lighthouse has been dark for years.",
+      "es": "La orilla seca del Mar Amargo. Los barcos quedaron donde los dejó el agua. El Campamento de los Raqueros compra lo que desarmes; el faro está apagado hace años."
     },
     "zones/zone.salt_pit/note": {
       "en": "Open-cast pit, rust-red terraces, haul road to the floor. Adit 1 on the floor goes where the salt goes.",
@@ -147,7 +175,7 @@
     },
     "zones/zone.surface_scarp/note": {
       "en": "Open sky. Mud cracks and hoodoos. Scavenger camp near the crater; the shaft drops to the Threshold.",
-      "es": "Cielo abierto. Barro agrietado y columnas de roca. Campamento de carroñeros cerca del cráter; el pozo baja al Threshold."
+      "es": "Cielo abierto. Barro agrietado y columnas de roca. Campamento de carroñeros cerca del cráter; el pozo baja al Umbral."
     },
     "zones/zone.the_sump/note": {
       "en": "Drained reservoir gone back to marsh. Peat holds your boots; the standing water holds worse.",
@@ -156,6 +184,34 @@
     "zones/zone.threshold/note": {
       "en": "Painted arrows on every wall: somebody wanted the way out found in the dark. Lift west, tunnel east.",
       "es": "Flechas pintadas en cada pared: alguien quería que la salida se encontrara a oscuras. Elevador al oeste, túnel al este."
+    },
+    "zones/zone.verdant_canopy_terraces/light": {
+      "en": "GROW LAMPS",
+      "es": "LÁMPARAS DE CULTIVO"
+    },
+    "zones/zone.verdant_canopy_terraces/note": {
+      "en": "Warm green light through a canopy of grown trees, the smell of wet soil and disinfectant. Labels on everything, even the benches.",
+      "es": "Luz verde y tibia entre un dosel de árboles cultivados, olor a tierra húmeda y a desinfectante. Etiquetas en todo, hasta en los bancos."
+    },
+    "zones/zone.verdant_spillway_locks/air": {
+      "en": "HUMID · FILTERED",
+      "es": "HÚMEDO · FILTRADO"
+    },
+    "zones/zone.verdant_spillway_locks/light": {
+      "en": "CONTAINMENT GREEN",
+      "es": "VERDE CONTENCIÓN"
+    },
+    "zones/zone.verdant_spillway_locks/note": {
+      "en": "White tile, green lamps and the sound of water everywhere. The air smells of bleach and moss. Someone is always writing something down.",
+      "es": "Azulejo blanco, lámparas verdes y ruido de agua por todos lados. El aire huele a lavandina y a musgo. Siempre hay alguien anotando algo."
+    },
+    "zones/zone.westgate_canyons/air": {
+      "en": "DRY · DUST",
+      "es": "SECO · POLVO"
+    },
+    "zones/zone.westgate_canyons/note": {
+      "en": "Red canyons on the old drove road. The drovers still stop at the waystation. Something huge breathes steam at the west end; the rock hums when the wind drops.",
+      "es": "Cañones rojos sobre la vieja ruta de arreo. Los arrieros todavía paran en la posta. Algo enorme larga vapor en el extremo oeste; la roca zumba cuando para el viento."
     }
   }
 }

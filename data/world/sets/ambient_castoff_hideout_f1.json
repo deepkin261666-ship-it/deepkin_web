@@ -1,0 +1,60 @@
+{
+ "comment": "Ambient life overlay for the Castoff hideout's Yard (tools/author_ambient_life.py, docs/design/AMBIENT_LIFE.md). Generated: edit the tool, not this file.",
+ "ambient": [
+  {
+   "k": "bats",
+   "p": [
+    2.75,
+    5.2,
+    8.15
+   ],
+   "n": 5,
+   "radius": 3.2,
+   "lap": 3.8
+  },
+  {
+   "k": "rats",
+   "p": [
+    -18.06,
+    0.0,
+    30.35
+   ],
+   "to": [
+    -15.29,
+    0.0,
+    28.75
+   ],
+   "n": 2,
+   "cycle": 10
+  },
+  {
+   "k": "rats",
+   "p": [
+    -13.47,
+    0.0,
+    15.88
+   ],
+   "to": [
+    -15.07,
+    0.0,
+    13.11
+   ],
+   "cycle": 12
+  },
+  {
+   "k": "rats",
+   "p": [
+    -7.69,
+    0.0,
+    -17.8
+   ],
+   "to": [
+    -4.92,
+    0.0,
+    -19.4
+   ],
+   "cycle": 11
+  }
+ ],
+ "boxes": []
+}

@@ -18,6 +18,8 @@ CATS = {  # orden de las categorias de objetos
     "keepsake": L("Keepsakes", "Recuerdos"),
     # Fungal Depths (0.14): Mycel Thread, the tier-4 crafting material
     "material": L("Crafting materials", "Materiales de fabricación"),
+    # 0.17.0: the Seed Token, the intake valve key, the caravan freight
+    "quest": L("Quest items", "Objetos de misión"),
 }
 
 ROLES = {  # role / archetype de los mobs
@@ -617,7 +619,7 @@ W = {
     "v_pass_lead": L("What each kind of passage allows with the bike (the server checks the same rule):", "Qué permite cada tipo de pasaje con la moto (el servidor aplica la misma regla):"),
     "ride_yes": L("Ride through", "Se cruza montado"), "ride_no": L("On foot only", "Sólo a pie"),
     "passage": L("Passage", "Pasaje"), "with_bike": L("With the bike", "Con la moto"), "examples": L("Examples", "Ejemplos"),
-    "pr_road": L("open road", "camino abierto"), "pr_door": L("door", "puerta de casa"),
+    "pr_road": L("open road", "camino abierto"), "pr_door": L("door", "puerta de casa"), "pr_rail": L("handcar line", "zorra sobre rieles"),
     "pump_computer": L("Pump computer", "Computadora del surtidor"), "fuel_station": L("Gas station", "Estación de servicio"),
     "bank_booth": L("Depot & bank terminal", "Terminal de depósito y banco"),
     "one_way": L("one way", "sólo ida"), "locked_until": L("locked until the Deep Seal is drilled through", "cerrado hasta perforar el Sello Profundo"),
@@ -667,6 +669,10 @@ W = {
     "rad_skill": L("The second non-combat skill: it levels by listening. The first lock of each radio station gives Radio XP, once. It is never lost on death. For now the level has no effect.",
                    "La segunda habilidad que no es de combate: sube escuchando. El primer enganche de cada estación de radio da XP de Radio, una sola vez. Nunca se pierde al morir. Por ahora el nivel no tiene efecto."),
     "d_noncombat": L("<b>Geology and Radio</b> are never lost.", "<b>Geología y Radio</b> nunca se pierden."),
+    # 0.17.0 goals: reach a point, read a log, equip from the quickbar, reach a level, one of several options.
+    "g_reach": L("Go to", "Andá a"), "g_hours": L("between {a}:00 and {b}:00", "entre las {a}:00 y las {b}:00"),
+    "g_read": L("Read", "Leé"), "g_equip_bar": L("Swap weapons from the quickbar:", "Cambiá de arma desde la barra rápida:"),
+    "g_level": L("Reach level {n}", "Llegá al nivel {n}"), "g_any": L("Do one of these:", "Hacé una de estas:"),
     "g_assay": L("Split a rock at an <a href=\"{url}\">assay bench</a>", "Partí una roca en un <a href=\"{url}\">banco de ensayo</a>"),
     "repeats": L("Repeats", "Se repite"), "every_h": L("every {h} h", "cada {h} h"),
     "repeat_line": L("Repeatable: the giver offers it again {h} hours after you finish it. Your tally starts over each time.",

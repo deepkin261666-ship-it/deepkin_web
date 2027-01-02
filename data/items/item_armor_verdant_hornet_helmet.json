@@ -2,16 +2,15 @@
   "id": "item.armor.verdant_hornet_helmet",
   "display_name": "Hornet Helmet",
   "equipment_slot": "head",
-  "description": "A hex-plated shell grown over a rebreather, the Verdant canopy crews' climbing helmet. Tier III. Not issued yet.",
+  "description": "A hex-plated shell grown over a rebreather, the Verdant canopy crews' climbing helmet. Tier III. The Faculty issues one to every visitor cleared by CLEAN WATER.",
   "visual_id": "visual.armor.verdant_hornet_helmet",
   "gear_tier": 3,
   "requirements": {
     "minimum_level": 15
   },
   "properties": {
-    "armor_defense": 9,
+    "armor_defense": 3,
     "resistance_bonus": 6
   },
-  "weight": 2.3,
-  "planned": true
+  "weight": 2.3
 }

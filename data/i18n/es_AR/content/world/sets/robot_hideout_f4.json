@@ -1,0 +1,21 @@
+{
+  "source": "data/world/sets/robot_hideout_f4.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "floor 3",
+      "es": "piso 3"
+    },
+    "signs/0/text": {
+      "en": "STAIRS UP",
+      "es": "ESCALERA ARRIBA"
+    },
+    "signs/1/sub": {
+      "en": "the Pump Works · floor 4 · 120 m",
+      "es": "la Planta de Bombeo · piso 4 · 120 m"
+    },
+    "signs/1/text": {
+      "en": "THE SWITCHYARD",
+      "es": "LA PLAYA DE MANIOBRAS"
+    }
+  }
+}

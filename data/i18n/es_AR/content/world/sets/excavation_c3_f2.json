@@ -1,0 +1,25 @@
+{
+  "source": "data/world/sets/excavation_c3_f2.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "340 m · basalt series · lamps out past the hall",
+      "es": "340 m · serie basáltica · sin luces pasando la sala"
+    },
+    "signs/1/sub": {
+      "en": "deep survey · last shift logged out",
+      "es": "prospección profunda · el último turno fichó la salida"
+    },
+    "signs/1/text": {
+      "en": "SURVEY CAMP 4",
+      "es": "CAMPAMENTO DE PROSPECCIÓN 4"
+    },
+    "signs/2/sub": {
+      "en": "drillable · core it if you need samples",
+      "es": "perforable · sacá testigos si necesitás muestras"
+    },
+    "signs/2/text": {
+      "en": "SOFT SEAM",
+      "es": "VETA BLANDA"
+    }
+  }
+}

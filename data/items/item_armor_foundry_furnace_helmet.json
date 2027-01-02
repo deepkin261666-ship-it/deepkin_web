@@ -2,16 +2,15 @@
   "id": "item.armor.foundry_furnace_helmet",
   "display_name": "Furnace Helm",
   "equipment_slot": "head",
-  "description": "Black pressed-steel helm with a breathing grille, built for the heat at the Foundry's pour floors. Tier III. Not issued yet.",
+  "description": "Black pressed-steel helm with a breathing grille, built for the heat at the Foundry's pour floors. Tier III, heavy (the Furnace Plate's helm). Castoff Vanguards wear them; the Warlord's strongbox may hold one.",
   "visual_id": "visual.armor.foundry_furnace_helmet",
   "gear_tier": 3,
   "requirements": {
     "minimum_level": 15
   },
   "properties": {
-    "armor_defense": 12,
-    "resistance_bonus": 3
+    "armor_defense": 9,
+    "resistance_bonus": 2
   },
-  "weight": 3.0,
-  "planned": true
+  "weight": 3.0
 }

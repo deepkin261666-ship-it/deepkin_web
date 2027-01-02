@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/dustline_house.json",
+  "strings": {
+    "signs/1/sub": {
+      "en": "sintoniza · 24 h",
+      "es": "sintonizá · 24 h"
+    },
+    "signs/1/text": {
+      "en": "DUSTLINE RADIO",
+      "es": "DUSTLINE RADIO"
+    }
+  }
+}

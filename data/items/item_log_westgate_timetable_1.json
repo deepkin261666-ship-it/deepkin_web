@@ -1,0 +1,15 @@
+{
+  "id": "item.log.westgate_timetable_1",
+  "display_name": "Westgate Timetable, Sheet 1",
+  "description": "A timetable sheet from Westgate's ticket kiosk, the paper brittle, a coffee ring over the West Line. Provisional lore.",
+  "visual_id": "visual.log.tablet",
+  "category": "log",
+  "log": {
+    "title": "TIMETABLE · SHEET 1 OF 4 · PLATFORM 4",
+    "text": "WESTGATE JUNCTION · WEEKDAY TIMETABLE · SHEET 1 OF 4\nPLATFORM 4 · WEST LINE AND IRONHAVEN\n\n05:52  WEST LINE TO DUSTLINE (ALL STATIONS)\n06:04  IRONHAVEN SHUTTLE (EMPTY STOCK)\n06:16  WEST LINE TO DUSTLINE\n06:40  IRONHAVEN · NORTH INCLINE · NON-STOP\n06:58  WEST LINE TO DUSTLINE\n\n(pencil, in the margin, a clerk's hand)\n06:40 is full again. Third day running. They're not commuters; nobody brings a whole family to work. Asked the guard. He says Ironhaven called the shift in early. All of it. Wives and kids too.\n\n(under it, another hand)\nDon't write on the timetable, Pell."
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.3
+}

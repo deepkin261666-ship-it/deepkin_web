@@ -1,0 +1,44 @@
+{
+  "comment": "Ironhaven's people at its gate (2026-12-31, docs/design/IRONHAVEN.md \"The Gate Terraces\"): the speaking tube at the Westgate door (the canyons; THE WARRANT's bell, freight and warrant steps), and in the Gate Terraces the Clerk of the Weighhouse, the Gatewarden captain at the posts and the warden at the Great Lift. NpcTalkData: one random line per conversation when no quest leads the dialog.",
+  "speakers": {
+    "npc.ironhaven_speaking_tube": {
+      "name": "SPEAKING TUBE  ·  WESTGATE POST",
+      "talk_sound": "tube_bell",
+      "lines": [
+        "The brass mouth hisses. Somewhere far below, a hammer keeps time.",
+        "You lean in. Warm air, soot, and a voice counting under its breath. It does not count to you.",
+        "\"Westgate post. Petitions by rail.\" The tube clacks shut.",
+        "A bell rope hangs beside the tube, its tassel black with forty years of hands."
+      ]
+    },
+    "npc.ironhaven_weighhouse_clerk": {
+      "name": "CLERK OF THE WEIGHHOUSE",
+      "lines": [
+        "Name, freight, debts. In that order. The book does not do conversation.",
+        "Every crate that comes through that door is weighed twice. Once by the scale, once by me.",
+        "The Great Lift runs when the Keeper says. The Keeper says on the strike. The strike is not today.",
+        "Standing Order 1 is on the wall. A copy is in the case. Reading it is not optional, merely unchecked.",
+        "You are late. Everyone is late. That is why there is a Clock."
+      ]
+    },
+    "npc.ironhaven_gate_captain": {
+      "name": "GATEWARDEN CAPTAIN",
+      "lines": [
+        "Keep to the brass line. The Sentries count anyone who steps off it.",
+        "No, the mask stays on. The furnaces breathe up the cavern wall, and so would you.",
+        "Forty-one years we held this post with the door shut. Holding it open is harder.",
+        "The Sentries do not sleep, do not bargain and do not laugh. I recommend all three to you.",
+        "Weighhouse is straight on. Parapet is to the right. The lift is not for you."
+      ]
+    },
+    "npc.ironhaven_lift_warden": {
+      "name": "GATEWARDEN  ·  THE GREAT LIFT",
+      "lines": [
+        "The Great Lift. Four hundred metres of chain to Clock Square. Not today.",
+        "When the Keeper strikes the shift open, you'll hear it from here. Everyone will.",
+        "Stand back from the gate. It bites when it closes, and it closes on the strike.",
+        "That gear has turned every minute for longer than you've been alive. Don't touch it."
+      ]
+    }
+  }
+}

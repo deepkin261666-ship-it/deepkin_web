@@ -1,0 +1,15 @@
+{
+  "id": "item.log.ironhaven_kroll_surety",
+  "display_name": "Kroll's Surety",
+  "description": "A transit company surety form, signed and stamped by Ines Kroll, signalwoman at Westgate Junction, answering to the Clock of Ironhaven for its bearer. Provisional lore.",
+  "visual_id": "visual.log.tablet",
+  "category": "log",
+  "log": {
+    "title": "SURETY · WESTGATE JUNCTION · FORM 7",
+    "text": "NORTHERN LINES TRANSIT COMPANY · FORM 7 · SURETY\nTo the Clerks of the Clock, Ironhaven.\n\nI, INES KROLL, signalwoman, Westgate Junction, badge 0419, whose name stands in your book since the 06:40, answer for the bearer of this form: for their conduct, their debts and their timekeeping.\n\nShould they be late, I am late.\nShould they owe, I owe.\n\nSigned at the Signal Box by the light of the last lamp on the junction.\nI. KROLL\n\n(stamped in red)\nPETITION LOGGED · 06:40 · LINE LIVE"
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.1
+}

@@ -2,8 +2,8 @@
   "source": "data/entities/items/item_armor_relay_signal_helmet.json",
   "strings": {
     "description": {
-      "en": "A Relay field helm with a sealed visor and a red signal band; the mask carries the squad net. Tier III. Not issued yet.",
-      "es": "Un casco de campo de La Red con visor sellado y una banda roja de señal; la máscara lleva la red del escuadrón. Tier III. Todavía no se entrega."
+      "en": "A Relay field helm with a sealed visor and a red signal band; the mask carries the squad net. Tier III, light (the Shade set's helm). The Dispatcher kept one; Ossa Vane at the Westgate Waystation sells them, and Tunnel Weavers carry them.",
+      "es": "Un casco de campo de La Red con visor sellado y una banda roja de señal; la máscara lleva la red del escuadrón. Tier III, liviano (el casco del juego Sombra). El Despachador guardaba uno; Ossa Vane lo vende en la Posta de Westgate, y las Tejedoras de Túneles los llevan encima."
     },
     "display_name": {
       "en": "Signal Helm",

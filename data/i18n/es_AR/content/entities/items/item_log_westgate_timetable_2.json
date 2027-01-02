@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_westgate_timetable_2.json",
+  "strings": {
+    "description": {
+      "en": "A timetable sheet found in the sunk carriage 4012, swollen with water: the engineering possessions for the week. Provisional lore.",
+      "es": "Una hoja del horario encontrada en el vagón hundido 4012, hinchada de agua: las obras de mantenimiento de la semana. Lore provisional."
+    },
+    "display_name": {
+      "en": "Westgate Timetable, Sheet 2",
+      "es": "Horario de Westgate, hoja 2"
+    },
+    "log/text": {
+      "en": "WESTGATE JUNCTION · ENGINEERING POSSESSIONS · SHEET 2 OF 4\n\nMON  NORTH INCLINE · TRACKBED SURVEY · 01:00-05:00\nTUE  NORTH INCLINE · TRACKBED SURVEY · 01:00-05:00\nWED  NORTH INCLINE · TRACKBED SURVEY · CANCELLED (CREW REFUSED)\nTHU  SOUTH LINE · TUNNEL END · INSPECT DOOR (SEE NOTE)\nFRI  ALL LINES · NO WORKS\n\nNOTE (THU): Crews report a door at the South Line's dead end. There is no door on the drawings. The South Line ends in rock and has done since it was cut. Inspection team to photograph and report. Do not open.\n\n(stamped across the note, red)\nINSPECTION NOT CARRIED OUT · STAFF ABSENT",
+      "es": "WESTGATE JUNCTION · OBRAS DE MANTENIMIENTO · HOJA 2 DE 4\n\nLUN  NORTH INCLINE · RELEVAMIENTO DE LA VÍA · 01:00-05:00\nMAR  NORTH INCLINE · RELEVAMIENTO DE LA VÍA · 01:00-05:00\nMIÉ  NORTH INCLINE · RELEVAMIENTO DE LA VÍA · CANCELADO (LA CUADRILLA SE NEGÓ)\nJUE  LÍNEA SUR · FINAL DEL TÚNEL · INSPECCIONAR PUERTA (VER NOTA)\nVIE  TODAS LAS LÍNEAS · SIN OBRAS\n\nNOTA (JUE): Las cuadrillas reportan una puerta en el fondo ciego de la Línea Sur. No hay ninguna puerta en los planos. La Línea Sur termina en roca desde que se excavó. Equipo de inspección: fotografiar e informar. No abrir.\n\n(sellado encima de la nota, en rojo)\nINSPECCIÓN NO REALIZADA · PERSONAL AUSENTE"
+    },
+    "log/title": {
+      "en": "TIMETABLE · SHEET 2 OF 4 · ENGINEERING",
+      "es": "HORARIO · HOJA 2 DE 4 · MANTENIMIENTO"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "item.armor.shade_grips",
+  "display_name": "Shade Grips",
+  "equipment_slot": "arms",
+  "description": "The Shade set's gloves: thin dyed work gloves with rubbed palms. Light armour. Tier III (Company): level 15.",
+  "visual_id": "visual.armor.shade",
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_level": 15
+  },
+  "properties": {
+    "armor_defense": 2,
+    "resistance_bonus": 0
+  },
+  "weight": 0.4
+}

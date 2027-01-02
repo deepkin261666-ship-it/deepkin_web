@@ -1,0 +1,25 @@
+{
+  "source": "data/world/sets/robot_hideout_f3.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "floor 2",
+      "es": "piso 2"
+    },
+    "signs/0/text": {
+      "en": "STAIRS UP",
+      "es": "ESCALERA ARRIBA"
+    },
+    "signs/1/sub": {
+      "en": "stairs down · 120 m",
+      "es": "escalera abajo · 120 m"
+    },
+    "signs/2/sub": {
+      "en": "the Pump Works · floor 3 · 90 m",
+      "es": "la Planta de Bombeo · piso 3 · 90 m"
+    },
+    "signs/2/text": {
+      "en": "THE ASSEMBLY LINE",
+      "es": "LA LÍNEA DE MONTAJE"
+    }
+  }
+}

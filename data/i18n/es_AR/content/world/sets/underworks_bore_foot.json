@@ -1,0 +1,57 @@
+{
+  "source": "data/world/sets/underworks_bore_foot.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "cage terminus · level -2 · 140 m",
+      "es": "terminal de la jaula · nivel -2 · 140 m"
+    },
+    "signs/1/sub": {
+      "en": "cage terminus · 140 m",
+      "es": "terminal de la jaula · 140 m"
+    },
+    "signs/1/text": {
+      "en": "LEVEL -2",
+      "es": "NIVEL -2"
+    },
+    "signs/2/sub": {
+      "en": "bore 1 · level -2 · vdi",
+      "es": "pozo 1 · nivel -2 · vdi"
+    },
+    "signs/2/text": {
+      "en": "DRILL GALLERY",
+      "es": "GALERÍA DE PERFORACIÓN"
+    },
+    "signs/3/sub": {
+      "en": "hall 3 · keep low · vdi",
+      "es": "sala 3 · agachate · vdi"
+    },
+    "signs/3/text": {
+      "en": "LONG HALL",
+      "es": "SALA LARGA"
+    },
+    "signs/4/sub": {
+      "en": "no swimming · vdi",
+      "es": "prohibido nadar · vdi"
+    },
+    "signs/4/text": {
+      "en": "BORE SUMP",
+      "es": "SUMIDERO DEL POZO"
+    },
+    "signs/5/sub": {
+      "en": "G · rig · -1 · -2",
+      "es": "G · torre · -1 · -2"
+    },
+    "signs/6/sub": {
+      "en": "stairs up · level -1",
+      "es": "escalera arriba · nivel -1"
+    },
+    "signs/7/text": {
+      "en": "TO HAUL LEVEL 140",
+      "es": "AL NIVEL DE ACARREO 140"
+    },
+    "signs/8/text": {
+      "en": "TO HAUL LEVEL 140",
+      "es": "AL NIVEL DE ACARREO 140"
+    }
+  }
+}

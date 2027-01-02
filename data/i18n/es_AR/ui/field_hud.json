@@ -62,7 +62,11 @@
     "Rounds": "Balas",
     "Spores": "Esporas",
     "Synapse": "Sinapsis",
-    "Energy": "Energía"
+    "Energy": "Energía",
+    "NEW AREA": "ZONA NUEVA",
+    "LEVEL %d": "NIVEL %d",
+    "HEALTH +%d · CARRY +%d KG · DAMAGE +%.1f %%": "VIDA +%d · CARGA +%d KG · DAÑO +%.1f %%",
+    " · GEAR TIER T%d": " · EQUIPO RANGO T%d"
   },
   "ignore": [
     "DEEPKIN",

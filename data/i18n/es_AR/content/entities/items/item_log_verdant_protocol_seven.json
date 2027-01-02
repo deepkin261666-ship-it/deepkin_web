@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_verdant_protocol_seven.json",
+  "strings": {
+    "description": {
+      "en": "An enamel protocol plate's full text, in its Document Case at the Notice Court of the Canopy Terraces. Provisional lore.",
+      "es": "El texto completo de una placa de protocolo esmaltada, en su Caja de Documentos del Patio de Avisos de las Terrazas del Dosel. Lore provisional."
+    },
+    "display_name": {
+      "en": "Protocol 7",
+      "es": "Protocolo 7"
+    },
+    "log/text": {
+      "en": "No culture crosses a threshold unlabelled.\n\n1. Every living sample carries its label: species, source, date, bearer.\n2. An unlabelled sample is treated as the Lab 9 strain until proven otherwise.\n3. Sealers may stop any bearer at any door.\n4. The Faculty thanks you for your patience.\n\nAdopted after the Lab 9 breach, on the motion of the Chair of Containment. Carried five to one. The sixth chair was already empty.\n\nObserve. Record. Contain.",
+      "es": "Ningún cultivo cruza un umbral sin etiqueta.\n\n1. Toda muestra viva lleva su etiqueta: especie, origen, fecha, portador.\n2. Una muestra sin etiqueta se trata como la cepa del Lab 9 hasta que se demuestre lo contrario.\n3. Los Selladores pueden detener a cualquier portador en cualquier puerta.\n4. La Facultad te agradece la paciencia.\n\nAprobado después de la brecha del Lab 9, a moción de la titular de Contención. Cinco votos contra uno. La sexta silla ya estaba vacía.\n\nObservar. Registrar. Contener."
+    },
+    "log/title": {
+      "en": "PROTOCOL 7 · THRESHOLDS",
+      "es": "PROTOCOLO 7 · UMBRALES"
+    }
+  }
+}

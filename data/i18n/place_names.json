@@ -1,54 +1,551 @@
 {
-  "comment": "Place names stay in English in every language (owner decision 2026-12-30, docs/LOCALIZATION.md 'Place names'). Each place: its English name as it appears inside sentences (without a leading 'The'), the Spanish article it takes (empty = none), and Spanish renderings that must not come back. tools/i18n_status.py warns when an English string names a place and its translation does not keep the name, or when a translation uses a listed rendering. 'not_places' lists English strings where the word is not the place.",
+  "comment": "Place names in Spanish (owner decision 2026-12-31, replaces 2026-12-30's 'all English'; docs/LOCALIZATION.md 'Place names'). Ordinary descriptive names get one Argentine Spanish name with one article; proper or coined names stay English. tools/i18n_status.py warns when a translation of an English string naming a place does not use the listed Spanish name (or, for kept names, drops the English). 'not_places': English strings where the word is not the place.",
   "places": [
-    {"en": "Outpost", "es_article": "el"},
-    {"en": "Threshold", "es_article": "el"},
-    {"en": "Shallows", "es_article": "los"},
-    {"en": "Deep Survey", "es_article": "el", "renderings": ["Prospección Profunda"]},
-    {"en": "Excavation C-3", "es_article": "", "renderings": ["Excavación C-3"]},
-    {"en": "C-3 Bore Station", "es_article": "la", "renderings": ["Estación del Pozo"]},
-    {"en": "C-3 Bore Foot", "es_article": "el", "renderings": ["Pie del Pozo"]},
-    {"en": "Bore Station", "es_article": "la"},
-    {"en": "Bore Foot", "es_article": "el"},
-    {"en": "Shaft 3", "es_article": "el", "renderings": ["Pozo 3"]},
-    {"en": "Scarp", "es_article": "el"},
-    {"en": "Saltpan", "es_article": "el"},
-    {"en": "Salt Pit", "es_article": "el"},
-    {"en": "Old Workings", "es_article": "los"},
-    {"en": "Haul East", "es_article": "el"},
-    {"en": "Haul Level 140", "es_article": "el", "renderings": ["Nivel de Acarreo"]},
-    {"en": "Frontier Road", "es_article": "el"},
-    {"en": "Castoff Hideout", "es_article": "el", "renderings": ["Escondite Castoff"]},
-    {"en": "Dustline", "es_article": ""},
-    {"en": "Lower Warrens", "es_article": "los"},
-    {"en": "Sump", "es_article": "el"},
-    {"en": "Drain", "es_article": "el", "renderings": ["Desagüe"]},
-    {"en": "Pump Works", "es_article": "las"},
-    {"en": "Intake Hall", "es_article": "el"},
-    {"en": "Relay Gallery", "es_article": "la"},
-    {"en": "Assembly Line", "es_article": "la"},
-    {"en": "Switchyard", "es_article": "el"},
-    {"en": "Old Tunnels", "es_article": "los"},
-    {"en": "Old Concourse", "es_article": "el"},
-    {"en": "Westgate Junction", "es_article": "el"},
-    {"en": "Keystone", "es_article": "el", "renderings": ["Piedra Clave"]},
-    {"en": "Verdant Reach", "es_article": "el"},
-    {"en": "Relay Nine", "es_article": ""},
-    {"en": "Ironhaven", "es_article": ""},
-    {"en": "Glasslands", "es_article": "los"},
-    {"en": "Pale", "es_article": "el"},
-    {"en": "Ash Wastes", "es_article": "los"},
-    {"en": "Rustbelt", "es_article": "el"},
-    {"en": "Crags", "es_article": "los"},
-    {"en": "Ancient Ruins", "es_article": "las"},
-    {"en": "Abyss", "es_article": "el", "renderings": ["El Abismo"]},
-    {"en": "Fungal Depths", "es_article": "las"},
-    {"en": "Floodlands", "es_article": "los"},
-    {"en": "Drowned Cellar", "es_article": "el", "renderings": ["Sótano Ahogado"]},
-    {"en": "Cinder Deep", "es_article": "el"}
+    {
+      "en": "Outpost",
+      "es": "Puesto",
+      "es_article": "el"
+    },
+    {
+      "en": "Threshold",
+      "es": "Umbral",
+      "es_article": "el"
+    },
+    {
+      "en": "Shallows",
+      "es": "Bajíos",
+      "es_article": "los"
+    },
+    {
+      "en": "Deep Survey",
+      "es": "Prospección Profunda",
+      "es_article": "la"
+    },
+    {
+      "en": "C-3 Bore Station",
+      "es": "Estación del Pozo C-3",
+      "es_article": "la"
+    },
+    {
+      "en": "Bore Station",
+      "es": "Estación del Pozo",
+      "es_article": "la"
+    },
+    {
+      "en": "C-3 Bore Foot",
+      "es": "Pie del Pozo C-3",
+      "es_article": "el"
+    },
+    {
+      "en": "Bore Foot",
+      "es": "Pie del Pozo",
+      "es_article": "el"
+    },
+    {
+      "en": "Shaft 3",
+      "es": "Pozo 3",
+      "es_article": "el",
+      "note": "the number reads fine in Spanish"
+    },
+    {
+      "en": "Deep Seal",
+      "es": "Sello Profundo",
+      "es_article": "el"
+    },
+    {
+      "en": "Dark Stratum",
+      "es": "Estrato Oscuro",
+      "es_article": "el"
+    },
+    {
+      "en": "Relic Chamber",
+      "es": "Cámara de las Reliquias",
+      "es_article": "la"
+    },
+    {
+      "en": "Scarp",
+      "es": "Escarpa",
+      "es_article": "la"
+    },
+    {
+      "en": "Saltpan",
+      "es": "Salar",
+      "es_article": "el"
+    },
+    {
+      "en": "Salt Pit",
+      "es": "Cantera de Sal",
+      "es_article": "la"
+    },
+    {
+      "en": "Old Workings",
+      "es": "Galerías Viejas",
+      "es_article": "las"
+    },
+    {
+      "en": "Haul East",
+      "es": "Acarreo Este",
+      "es_article": "el"
+    },
+    {
+      "en": "Haul Level 140",
+      "es": "Nivel de Acarreo 140",
+      "es_article": "el"
+    },
+    {
+      "en": "Haul Level",
+      "es": "Nivel de Acarreo",
+      "es_article": "el"
+    },
+    {
+      "en": "Underworks",
+      "es": "Bajofondo",
+      "es_article": "el"
+    },
+    {
+      "en": "Frontier Road",
+      "es": "Ruta de la Frontera",
+      "es_article": "la"
+    },
+    {
+      "en": "Castoff Hideout",
+      "es": "Aguantadero Castoff",
+      "es_article": "el",
+      "note": "Castoffs (faction) stays English"
+    },
+    {
+      "en": "Lower Warrens",
+      "es": "Madrigueras Bajas",
+      "es_article": "las"
+    },
+    {
+      "en": "Warrens",
+      "es": "Madrigueras",
+      "es_article": "las"
+    },
+    {
+      "en": "Sump",
+      "es": "Sumidero",
+      "es_article": "el"
+    },
+    {
+      "en": "Drain",
+      "es": "Desagüe",
+      "es_article": "el"
+    },
+    {
+      "en": "Pump Works",
+      "es": "Planta de Bombeo",
+      "es_article": "la"
+    },
+    {
+      "en": "Intake Hall",
+      "es": "Sala de Toma",
+      "es_article": "la"
+    },
+    {
+      "en": "Relay Gallery",
+      "es": "Galería de Relés",
+      "es_article": "la"
+    },
+    {
+      "en": "Assembly Line",
+      "es": "Línea de Montaje",
+      "es_article": "la"
+    },
+    {
+      "en": "Switchyard",
+      "es": "Playa de Maniobras",
+      "es_article": "la"
+    },
+    {
+      "en": "Old Tunnels",
+      "es": "Túneles Viejos",
+      "es_article": "los"
+    },
+    {
+      "en": "Old Concourse",
+      "es": "Hall Viejo",
+      "es_article": "el"
+    },
+    {
+      "en": "West Line",
+      "es": "Línea Oeste",
+      "es_article": "la"
+    },
+    {
+      "en": "North Line",
+      "es": "Línea Norte",
+      "es_article": "la"
+    },
+    {
+      "en": "South Line",
+      "es": "Línea Sur",
+      "es_article": "la"
+    },
+    {
+      "en": "East Spur",
+      "es": "Ramal Este",
+      "es_article": "el"
+    },
+    {
+      "en": "Signal Box",
+      "es": "Cabina de Señales",
+      "es_article": "la"
+    },
+    {
+      "en": "Running Tunnels",
+      "es": "Túneles de Vía",
+      "es_article": "los"
+    },
+    {
+      "en": "Flooded Cutting",
+      "es": "Trinchera Inundada",
+      "es_article": "la"
+    },
+    {
+      "en": "Crossover",
+      "es": "Cruce",
+      "es_article": "el"
+    },
+    {
+      "en": "Roundhouse",
+      "es": "Rotonda",
+      "es_article": "la"
+    },
+    {
+      "en": "Keystone",
+      "es": "Piedra Clave",
+      "es_article": "la"
+    },
+    {
+      "en": "Abyss",
+      "es": "Abismo",
+      "es_article": "el"
+    },
+    {
+      "en": "Fungal Depths",
+      "es": "Profundidades Fúngicas",
+      "es_article": "las"
+    },
+    {
+      "en": "Glowcap Hollow",
+      "es": "Hondonada Luminosa",
+      "es_article": "la"
+    },
+    {
+      "en": "Rot Gallery",
+      "es": "Galería Podrida",
+      "es_article": "la"
+    },
+    {
+      "en": "Rot Nursery",
+      "es": "Criadero Podrido",
+      "es_article": "el"
+    },
+    {
+      "en": "Egg Fields",
+      "es": "Campos de Huevos",
+      "es_article": "los"
+    },
+    {
+      "en": "Nurse Pools",
+      "es": "Estanques Nodriza",
+      "es_article": "los"
+    },
+    {
+      "en": "Mantle Ledges",
+      "es": "Cornisas del Manto",
+      "es_article": "las"
+    },
+    {
+      "en": "Warden Gate",
+      "es": "Puerta del Guardián",
+      "es_article": "la"
+    },
+    {
+      "en": "Cradle",
+      "es": "Cuna",
+      "es_article": "la"
+    },
+    {
+      "en": "Sinkfall",
+      "es": "Dolina",
+      "es_article": "la"
+    },
+    {
+      "en": "Floodlands",
+      "es": "Bañados",
+      "es_article": "los"
+    },
+    {
+      "en": "Drowned Cellar",
+      "es": "Sótano Ahogado",
+      "es_article": "el"
+    },
+    {
+      "en": "Cinder Deep",
+      "es": "Fosa de Brasas",
+      "es_article": "la"
+    },
+    {
+      "en": "Glasslands",
+      "es": "Vidriales",
+      "es_article": "los"
+    },
+    {
+      "en": "Ash Wastes",
+      "es": "Páramos de Ceniza",
+      "es_article": "los"
+    },
+    {
+      "en": "Rustbelt",
+      "es": "Cordón Oxidado",
+      "es_article": "el"
+    },
+    {
+      "en": "Crags",
+      "es": "Peñascos",
+      "es_article": "los"
+    },
+    {
+      "en": "Ancient Ruins",
+      "es": "Ruinas Antiguas",
+      "es_article": "las"
+    },
+    {
+      "en": "Central Market",
+      "es": "Mercado Central",
+      "es_article": "el"
+    },
+    {
+      "en": "Caravan Yard",
+      "es": "Patio de Caravanas",
+      "es_article": "el"
+    },
+    {
+      "en": "Scrapper's Row",
+      "es": "Cuadra de los Chatarreros",
+      "es_article": "la"
+    },
+    {
+      "en": "Exchange Tower",
+      "es": "Torre de la Bolsa",
+      "es_article": "la"
+    },
+    {
+      "en": "Exchange Steps",
+      "es": "Escalinata de la Bolsa",
+      "es_article": "la"
+    },
+    {
+      "en": "Exchange",
+      "es": "Bolsa",
+      "es_article": "la",
+      "note": "Dustline's market house"
+    },
+    {
+      "en": "Gate Road",
+      "es": "Calle de la Puerta",
+      "es_article": "la"
+    },
+    {
+      "en": "Frontier Gate",
+      "es": "Puerta de la Frontera",
+      "es_article": "la"
+    },
+    {
+      "en": "Westgate Canyons",
+      "es": "Cañones de Westgate",
+      "es_article": "los"
+    },
+    {
+      "en": "Westgate Waystation",
+      "es": "Posta de Westgate",
+      "es_article": "la"
+    },
+    {
+      "en": "Skylight",
+      "es": "Tragaluz",
+      "es_article": "el"
+    },
+    {
+      "en": "Dry Falls",
+      "es": "Cascada Seca",
+      "es_article": "la"
+    },
+    {
+      "en": "Forge City",
+      "es": "Ciudad Forja",
+      "es_article": "la"
+    },
+    {
+      "en": "Rootfall",
+      "es": "Caída de Raíces",
+      "es_article": "la"
+    },
+    {
+      "en": "Mast Field",
+      "es": "Campo de Mástiles",
+      "es_article": "el"
+    },
+    {
+      "en": "No-Man's Water",
+      "es": "Agua de Nadie",
+      "es_article": "el"
+    },
+    {
+      "en": "Signal Gate",
+      "es": "Puerta de la Señal",
+      "es_article": "la"
+    },
+    {
+      "en": "Spillway Gate",
+      "es": "Puerta del Aliviadero",
+      "es_article": "la"
+    },
+    {
+      "en": "Salt Coast",
+      "es": "Costa de Sal",
+      "es_article": "la"
+    },
+    {
+      "en": "Bitter Sea",
+      "es": "Mar Amargo",
+      "es_article": "el"
+    },
+    {
+      "en": "Saltworks",
+      "es": "Salinas",
+      "es_article": "las"
+    },
+    {
+      "en": "Wreckers' Camp",
+      "es": "Campamento de los Raqueros",
+      "es_article": "el"
+    },
+    {
+      "en": "Ship Graveyard",
+      "es": "Cementerio de Barcos",
+      "es_article": "el"
+    },
+    {
+      "en": "Tide Flats",
+      "es": "Marismas",
+      "es_article": "las"
+    },
+    {
+      "en": "Old Harbour",
+      "es": "Puerto Viejo",
+      "es_article": "el"
+    },
+    {
+      "en": "Gate Terraces",
+      "es": "Terrazas de la Puerta",
+      "es_article": "las"
+    },
+    {
+      "en": "Gate Tunnel",
+      "es": "Túnel de la Puerta",
+      "es_article": "el"
+    },
+    {
+      "en": "Weighhouse",
+      "es": "Casa de Pesaje",
+      "es_article": "la"
+    },
+    {
+      "en": "Parapet",
+      "es": "Parapeto",
+      "es_article": "el"
+    },
+    {
+      "en": "Great Lift",
+      "es": "Gran Elevador",
+      "es_article": "el"
+    },
+    {
+      "en": "Clock Gate",
+      "es": "Puerta del Reloj",
+      "es_article": "la"
+    },
+    {
+      "en": "Clock Square",
+      "es": "Plaza del Reloj",
+      "es_article": "la"
+    },
+    {
+      "en": "Rift",
+      "es": "Grieta",
+      "es_article": "la"
+    }
+  ],
+  "kept": [
+    {
+      "en": "Dustline",
+      "reason": "coined city name"
+    },
+    {
+      "en": "Excavation C-3",
+      "reason": "VDI site code"
+    },
+    {
+      "en": "Westgate Junction",
+      "reason": "proper name of the rail hub"
+    },
+    {
+      "en": "Westgate",
+      "reason": "proper name"
+    },
+    {
+      "en": "Verdant Reach",
+      "reason": "city name"
+    },
+    {
+      "en": "Relay Nine",
+      "reason": "city name"
+    },
+    {
+      "en": "Bailers' Rest",
+      "reason": "proper name of the bailers' camp (the Sump, docs/design/SUMP_EXPANSION.md)"
+    },
+    {
+      "en": "Ironhaven",
+      "reason": "city name"
+    },
+    {
+      "en": "Pale",
+      "reason": "coined region name; a literal 'la Palidez' reads odd"
+    },
+    {
+      "en": "Undergrid",
+      "reason": "coined name of the sealed grid"
+    },
+    {
+      "en": "Lineworks",
+      "reason": "faction"
+    },
+    {
+      "en": "Gatewardens",
+      "reason": "Ironhaven's gate guard (faction)"
+    }
   ],
   "terms": [
-    {"en": "Dash", "es_article": "el", "renderings": ["Esquive", "Envión"]}
+    {
+      "en": "Dash",
+      "es": "Dash",
+      "es_article": "el",
+      "renderings": [
+        "Esquive",
+        "Envión"
+      ]
+    }
   ],
-  "not_places": ["DRAIN", "Sump Level", "Haulage Level"]
+  "not_places": [
+    "DRAIN",
+    "Sump Level",
+    "Haulage Level",
+    "DIALING EXCHANGE NODE 261.6.66.14 ...",
+    "FIRST RING SAVINGS & EXCHANGE  ·  NODE 261.6.66.20"
+  ]
 }

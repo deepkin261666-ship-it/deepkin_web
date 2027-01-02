@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_backpack_survey_pack.json",
+  "strings": {
+    "description": {
+      "en": "A VDI survey frame pack with side tubes and a teal-white shell: 36 cells and 42 kg more carry, a little slower on the move. Tier III (Company): level 15.",
+      "es": "Una mochila de armazón de relevamiento de VDI con tubos laterales y carcasa blanca y verde azulada: 36 celdas y 42 kg más de carga, un poco más lenta en marcha. Tier III (Compañía): nivel 15."
+    },
+    "display_name": {
+      "en": "Survey Pack",
+      "es": "Mochila de relevamiento"
+    }
+  }
+}

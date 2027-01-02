@@ -1,0 +1,53 @@
+{
+  "source": "data/entities/npcs/npc_lineworks_tunnel_weaver.json",
+  "strings": {
+    "abilities/drop/name": {
+      "en": "Drop",
+      "es": "Caída"
+    },
+    "abilities/web_lane/name": {
+      "en": "Web Lane",
+      "es": "Carril de tela"
+    },
+    "display_name": {
+      "en": "Tunnel Weaver",
+      "es": "Tejedora de Túneles"
+    },
+    "habitat": {
+      "en": "The Old Tunnels: the Crossover, under the cables",
+      "es": "Los Túneles Viejos: el Cruce, bajo los cables"
+    },
+    "lore": {
+      "en": "PROVISIONAL. Something grew fat on the Rail Rats and moved into the vault where the lines cross. It strings the old catenary with web and waits under it, very still, for whatever walks the tubes.",
+      "es": "PROVISIONAL. Algo engordó a fuerza de Ratas de vía y se mudó a la bóveda donde se cruzan las líneas. Enreda la vieja catenaria con tela y espera abajo, quietísima, a lo que sea que camine por los tubos."
+    },
+    "rules/0": {
+      "en": "It waits under the Crossover's cables and does not move until you come close.",
+      "es": "Espera bajo los cables del Cruce y no se mueve hasta que te acercás."
+    },
+    "rules/1": {
+      "en": "At range it spits a web down a red lane: whoever it catches is slowed hard for a moment. Step off the lane.",
+      "es": "A distancia escupe tela por un carril rojo: al que agarra lo frena fuerte un rato. Salí del carril."
+    },
+    "rules/2": {
+      "en": "Close in, it drops its whole weight: a red ring fills round it. Step out before it fills.",
+      "es": "De cerca se deja caer con todo su peso: un anillo rojo se llena a su alrededor. Salí antes de que se llene."
+    },
+    "rules/3": {
+      "en": "It holds the vault and will not follow you far down the tubes.",
+      "es": "Defiende la bóveda y no te sigue lejos por los tubos."
+    },
+    "species": {
+      "en": "Tunnel Weaver",
+      "es": "Tejedora de Túneles"
+    },
+    "verbs/0": {
+      "en": "WAIT",
+      "es": "ACECHO"
+    },
+    "verbs/1": {
+      "en": "WEB",
+      "es": "TELA"
+    }
+  }
+}

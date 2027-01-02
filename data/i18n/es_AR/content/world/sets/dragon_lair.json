@@ -1,0 +1,9 @@
+{
+  "source": "data/world/sets/dragon_lair.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "dragons hunt past the gate",
+      "es": "pasando el portón cazan dragones"
+    }
+  }
+}

@@ -34,6 +34,19 @@
     "low": "bajo",
     "medium": "medio",
     "high": "alto",
-    "deadly": "mortal"
-  }
+    "deadly": "mortal",
+    "(W)": "(O)",
+    "(NW)": "(NO)",
+    "(SW)": "(SO)",
+    "(stair)": "(escalera)",
+    "(climb)": "(trepada)",
+    "(cleft)": "(grieta)",
+    "(pit)": "(pozo)",
+    "(down)": "(abajo)",
+    "(up)": "(arriba)",
+    "(ruin)": "(ruinas)"
+  },
+  "ignore": [
+    "(%s)"
+  ]
 }

@@ -1,0 +1,73 @@
+{
+  "source": "data/dialog/salt_coast_people.json",
+  "strings": {
+    "speakers/npc.salt_coast_lookout/lines/0": {
+      "en": "Three Castoffs on the headland today. Two yesterday. They're getting comfortable.",
+      "es": "Hoy hay tres Castoffs en el cabo. Ayer eran dos. Se están poniendo cómodos."
+    },
+    "speakers/npc.salt_coast_lookout/lines/1": {
+      "en": "I can see the tide gauge from here. The number on it only goes one way.",
+      "es": "Desde acá veo el mareógrafo. El número va para un solo lado."
+    },
+    "speakers/npc.salt_coast_lookout/lines/2": {
+      "en": "Gulls know where the scorpions are. Follow the gulls, then walk the other way.",
+      "es": "Las gaviotas saben dónde están los escorpiones. Seguí a las gaviotas y después andá para el otro lado."
+    },
+    "speakers/npc.salt_coast_lookout/lines/3": {
+      "en": "At night you can see a light far out on the water. Maren says it's nothing. It moves.",
+      "es": "De noche se ve una luz lejos, sobre el agua. Maren dice que no es nada. Se mueve."
+    },
+    "speakers/npc.salt_coast_lookout/name": {
+      "en": "PIP  ·  LOOKOUT",
+      "es": "PIP  ·  VIGÍA"
+    },
+    "speakers/npc.salt_coast_old_captain/lines/0": {
+      "en": "When I was a boy the water came up to that wall. We fished off the top of it.",
+      "es": "Cuando yo era pibe el agua llegaba hasta ese malecón. Pescábamos parados arriba."
+    },
+    "speakers/npc.salt_coast_old_captain/lines/1": {
+      "en": "I took the last boat out of this harbour. She's the one by the mole, belly up.",
+      "es": "Yo saqué el último barco de este puerto. Es el que está panza arriba al lado de la escollera."
+    },
+    "speakers/npc.salt_coast_old_captain/lines/2": {
+      "en": "Somebody ought to light that lamp again. Not for ships. For us.",
+      "es": "Alguien tendría que volver a prender esa lámpara. No por los barcos. Por nosotros."
+    },
+    "speakers/npc.salt_coast_old_captain/lines/3": {
+      "en": "The sea doesn't die all at once. It just walks away a little every year.",
+      "es": "El mar no se muere de golpe. Se va yendo un poco cada año."
+    },
+    "speakers/npc.salt_coast_old_captain/lines/4": {
+      "en": "The keeper was my friend. The Castoffs took his tower and he walked into the flats one night.",
+      "es": "El farero era mi amigo. Los Castoffs le sacaron la torre y una noche se fue caminando hacia los bajos."
+    },
+    "speakers/npc.salt_coast_old_captain/name": {
+      "en": "OLD CAPTAIN ODE  ·  SAILOR",
+      "es": "EL VIEJO CAPITÁN ODE  ·  MARINERO"
+    },
+    "speakers/npc.salt_coast_wreck_boss/lines/0": {
+      "en": "Everything on this shore is ours to strip. Bring me copper and I'll pay you in water.",
+      "es": "Todo lo que hay en esta orilla es nuestro para desarmar. Traeme cobre y te pago en agua."
+    },
+    "speakers/npc.salt_coast_wreck_boss/lines/1": {
+      "en": "The Dustline caravans come once a month. They take the metal, we keep the bones.",
+      "es": "Las caravanas de Dustline vienen una vez por mes. Se llevan el metal, nosotros nos quedamos con los huesos."
+    },
+    "speakers/npc.salt_coast_wreck_boss/lines/2": {
+      "en": "VDI wants the whole graveyard. They can have it when the sea's gone. Then they can have the sea too.",
+      "es": "VDI quiere todo el cementerio. Que se lo quede cuando se vaya el mar. Ahí que se quede con el mar también."
+    },
+    "speakers/npc.salt_coast_wreck_boss/lines/3": {
+      "en": "No fighting in camp. The wall's at our backs and I'd like it to stay standing.",
+      "es": "Nada de peleas en el campamento. Tenemos el malecón a la espalda y me gustaría que siga en pie."
+    },
+    "speakers/npc.salt_coast_wreck_boss/lines/4": {
+      "en": "Scorpions sleep in the big hull by day. Go in the morning, never at dusk.",
+      "es": "Los escorpiones duermen de día en el casco grande. Andá a la mañana, nunca al atardecer."
+    },
+    "speakers/npc.salt_coast_wreck_boss/name": {
+      "en": "MAREN HOLT  ·  WRECK BOSS",
+      "es": "MAREN HOLT  ·  JEFA DE LOS RAQUEROS"
+    }
+  }
+}

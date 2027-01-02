@@ -1,0 +1,21 @@
+{
+  "source": "data/world/sets/scarp_west_trail.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "the Westgate Canyons",
+      "es": "los Cañones de Westgate"
+    },
+    "signs/0/text": {
+      "en": "WEST TRAIL",
+      "es": "SENDERO OESTE"
+    },
+    "signs/1/sub": {
+      "en": "drovers' waystation · hunting T2-T3 · the Ironhaven gate",
+      "es": "posta de arrieros · caza T2-T3 · la puerta de Ironhaven"
+    },
+    "signs/1/text": {
+      "en": "< THE WESTGATE CANYONS",
+      "es": "< LOS CAÑONES DE WESTGATE"
+    }
+  }
+}

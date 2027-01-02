@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_survey_legguards.json",
+  "strings": {
+    "description": {
+      "en": "The Survey set's legguards: white knee and thigh plates on a strap harness. Medium armour. Tier III (Company): level 15.",
+      "es": "Las perneras del juego de Relevamiento: placas blancas de rodilla y muslo sobre un arnés de correas. Armadura media. Tier III (Compañía): nivel 15."
+    },
+    "display_name": {
+      "en": "Survey Legguards",
+      "es": "Perneras de relevamiento"
+    }
+  }
+}

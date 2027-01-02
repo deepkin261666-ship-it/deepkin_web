@@ -2,8 +2,8 @@
   "source": "data/entities/items/item_armor_drift_tactical_helmet.json",
   "strings": {
     "description": {
-      "en": "A cut-down ballistic helmet with night optics, comms and a cloth cover; insignia removed. Tier IV. Not issued yet.",
-      "es": "Un casco balístico recortado con óptica nocturna, comunicaciones y funda de tela; sin insignias. Tier IV. Todavía no se entrega."
+      "en": "A cut-down ballistic helmet with night optics, comms and a cloth cover; insignia removed. Tier IV, medium. Haul East's Brutes wear them; deep VDI caches hold more.",
+      "es": "Un casco balístico recortado con óptica nocturna, comunicaciones y funda de tela; sin insignias. Tier IV, medio. Los Brutos del Acarreo Este lo usan; las cajas profundas de VDI tienen más."
     },
     "display_name": {
       "en": "Tactical Helmet",

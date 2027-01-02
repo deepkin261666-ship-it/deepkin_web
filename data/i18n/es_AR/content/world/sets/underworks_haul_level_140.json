@@ -1,0 +1,109 @@
+{
+  "source": "data/world/sets/underworks_haul_level_140.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "east · pump station 9 · salt workings",
+      "es": "este · estación de bombeo 9 · galerías de sal"
+    },
+    "signs/1/sub": {
+      "en": "west · pump station 9 · bore 1",
+      "es": "oeste · estación de bombeo 9 · pozo 1"
+    },
+    "signs/10/sub": {
+      "en": "crawler bays · vdi",
+      "es": "boxes de reptadores · vdi"
+    },
+    "signs/10/text": {
+      "en": "SIDING 2",
+      "es": "DESVÍO 2"
+    },
+    "signs/11/sub": {
+      "en": "vdi · no naked lights",
+      "es": "vdi · prohibido el fuego abierto"
+    },
+    "signs/11/text": {
+      "en": "BLASTING STORE",
+      "es": "POLVORÍN"
+    },
+    "signs/12/text": {
+      "en": "TO THE BORE FOOT",
+      "es": "AL PIE DEL POZO"
+    },
+    "signs/13/text": {
+      "en": "TO THE BORE FOOT",
+      "es": "AL PIE DEL POZO"
+    },
+    "signs/14/text": {
+      "en": "TO HAUL EAST",
+      "es": "AL ACARREO ESTE"
+    },
+    "signs/15/text": {
+      "en": "TO HAUL EAST",
+      "es": "AL ACARREO ESTE"
+    },
+    "signs/2/sub": {
+      "en": "haul 140 · from bore 1",
+      "es": "acarreo 140 · desde el pozo 1"
+    },
+    "signs/2/text": {
+      "en": "KM 0.43",
+      "es": "KM 0,43"
+    },
+    "signs/3/sub": {
+      "en": "haul 140 · from bore 1",
+      "es": "acarreo 140 · desde el pozo 1"
+    },
+    "signs/3/text": {
+      "en": "KM 0.48",
+      "es": "KM 0,48"
+    },
+    "signs/4/sub": {
+      "en": "haul 140 · from bore 1",
+      "es": "acarreo 140 · desde el pozo 1"
+    },
+    "signs/4/text": {
+      "en": "KM 0.55",
+      "es": "KM 0,55"
+    },
+    "signs/5/sub": {
+      "en": "haul 140 · from bore 1",
+      "es": "acarreo 140 · desde el pozo 1"
+    },
+    "signs/5/text": {
+      "en": "KM 0.60",
+      "es": "KM 0,60"
+    },
+    "signs/6/sub": {
+      "en": "pump station 9 · haul level 140 · 0.43 km west · 0.18 km east",
+      "es": "estación de bombeo 9 · nivel de acarreo 140 · 0,43 km oeste · 0,18 km este"
+    },
+    "signs/6/text": {
+      "en": "C-3 BORE  <     >  SALT PIT",
+      "es": "POZO C-3  <     >  CANTERA DE SAL"
+    },
+    "signs/7/sub": {
+      "en": "dry room · keep the pumps turning",
+      "es": "sala seca · que las bombas no paren"
+    },
+    "signs/7/text": {
+      "en": "PUMP STATION 9",
+      "es": "ESTACIÓN DE BOMBEO 9"
+    },
+    "signs/8/sub": {
+      "en": "trade · the bank pays",
+      "es": "comercio · paga el banco"
+    },
+    "signs/8/text": {
+      "en": "FUSE",
+      "es": "FUSE"
+    },
+    "signs/9/sub": {
+      "en": "capsules · advice",
+      "es": "cápsulas · consejos"
+    },
+    "signs/9/text": {
+      "en": "DOC AMARI",
+      "es": "DOC AMARI"
+    }
+  }
+}

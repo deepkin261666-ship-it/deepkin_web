@@ -1,0 +1,20 @@
+{
+  "id": "item.backpack.survey_pack",
+  "display_name": "Survey Pack",
+  "equipment_slot": "backpack",
+  "description": "A VDI survey frame pack with side tubes and a teal-white shell: 36 cells and 42 kg more carry, a little slower on the move. Tier III (Company): level 15.",
+  "visual_id": "visual.backpack.survey_pack",
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_level": 15
+  },
+  "properties": {
+    "capacity_modifier": 36,
+    "carry_bonus": 42.0,
+    "speed_modifier": -0.04
+  },
+  "container": {
+    "cells": 36
+  },
+  "weight": 4.5
+}

@@ -91,8 +91,9 @@
       "objective": "Pick up your ore and bring it to Old Brannock",
       "goal": {"type": "deliver", "target": "npc.miner_guide", "items": ["item.ore.limonite", "item.ore.hematite", "item.ore.magnetite"], "count": 1},
       "highlight": {"npc": "npc.miner_guide", "pickup": true, "points": [{"point": [-12.4, 0.5, 104.4], "zone": "zone.threshold", "label": "LIFT UP"}]},
-      "radio": "Breathe. Lights are back. Pick up your ore and ride up. Show me what you dug.",
-      "lines": "You came back up. Most do, the first time. Give that here: first ore goes on my wall, every one of them. Here's your pay, and my old lantern tag. Kept me lucky thirty years. And this: your map tablet. It has a GPS. Let's set it.",
+      "hint": "lantern_off",
+      "radio": "Breathe. Lights are back. Kill that lantern, it eats your charge. Pick up your ore and ride up. Show me what you dug.",
+      "lines": "You came back up. Most do, the first time. Give that here: first ore goes on my wall, every one of them. Here's your pay, and my old lantern tag. Kept me lucky thirty years. And this: your map tablet, with GPS. The old satellites are dead, but VDI got one of its own up there. Works most days. Let's set it.",
       "grant": {"items": [{"item": "item.currency.metal_coin", "quantity": 80}, {"item": "item.keepsake.brannock_lantern_tag", "quantity": 1}], "devices": ["device.map_tablet"]},
       "reply": "Thanks, Brannock."
     },

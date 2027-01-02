@@ -10,7 +10,8 @@
         {"item": "item.ore.limonite", "sell": 3},
         {"item": "item.ore.hematite", "sell": 3},
         {"item": "item.ammunition.field_round", "buy": 3, "sell": 1, "stock": 80},
-        {"item": "item.ammunition.hardened_round", "buy": 7, "sell": 2, "stock": 60}
+        {"item": "item.ammunition.hardened_round", "buy": 7, "sell": 2, "stock": 60},
+        {"item": "item.weapon.cutter_saw", "buy": 380, "sell": 95}
       ]
     },
     "npc.warrens_medic": {

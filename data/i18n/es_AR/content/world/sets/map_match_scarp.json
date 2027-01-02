@@ -1,0 +1,17 @@
+{
+  "source": "data/world/sets/map_match_scarp.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "north-east trail · the wetland",
+      "es": "sendero noreste · el humedal"
+    },
+    "signs/1/sub": {
+      "en": "wetland · war drones (hunting T1-T2)",
+      "es": "humedal · drones de guerra (caza T1-T2)"
+    },
+    "signs/1/text": {
+      "en": "THE SUMP  >",
+      "es": "EL SUMIDERO  >"
+    }
+  }
+}

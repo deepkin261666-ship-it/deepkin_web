@@ -1,0 +1,35 @@
+{
+  "comment": "Verdant Reach's Canopy Terraces (2027-01-02, docs/design/VERDANT_REACH.md). The Dispensary (the Infirmary's counter: capsules, spore cartridges and synapse darts, a little above Dustline's), the Specimen Exchange (the Faculty buys specimens and the Bloom's pearls a little above Vesko's prices, sells nothing) and the Seed Vault's Deposit Window (the seed vow, a cover offer sold only after CLEAN WATER; its price is CoverRules.price, data/progression/cover.json). Bank shops like every seeded trader. Provisional balance.",
+  "shops": {
+    "npc.verdant_dispensary": {
+      "bank": true,
+      "goods": [
+        {"item": "item.consumable.health_capsule", "buy": 28, "stock": 12},
+        {"item": "item.ammunition.spore_cartridge", "buy": 5, "sell": 1},
+        {"item": "item.ammunition.synapse_dart", "buy": 6, "sell": 2},
+        {"item": "item.ammunition.synapse_surge", "buy": 12, "sell": 4, "stock": 40}
+      ]
+    },
+    "npc.verdant_specimen_buyer": {
+      "bank": true,
+      "goods": [
+        {"item": "item.specimen.bog_pearl", "sell": 14},
+        {"item": "item.specimen.redvein_ribbon", "sell": 14},
+        {"item": "item.specimen.salt_rose", "sell": 14},
+        {"item": "item.specimen.kidney_ore", "sell": 40},
+        {"item": "item.specimen.compass_stone", "sell": 40},
+        {"item": "item.specimen.breach_glass", "sell": 40},
+        {"item": "item.specimen.bore_trilobite", "sell": 125},
+        {"item": "item.specimen.lumen_heart", "sell": 125},
+        {"item": "item.specimen.cold_choir", "sell": 125},
+        {"item": "item.specimen.black_order_core", "sell": 390},
+        {"item": "item.specimen.lattice_261", "sell": 390}
+      ]
+    },
+    "npc.verdant_vault_clerk": {
+      "bank": true,
+      "goods": [],
+      "cover": ["cover.seed_vow"]
+    }
+  }
+}

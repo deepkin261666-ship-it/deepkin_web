@@ -1,0 +1,21 @@
+{
+  "source": "data/world/sets/visual_pass_robot_hideout_f4.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "11 kV · keep clear of the core",
+      "es": "11 kV · alejate del núcleo"
+    },
+    "signs/0/text": {
+      "en": "SWITCHYARD 7",
+      "es": "PLAYA DE MANIOBRAS 7"
+    },
+    "signs/1/text": {
+      "en": "SIDE WORKS 4",
+      "es": "TALLER LATERAL 4"
+    },
+    "signs/2/text": {
+      "en": "LIVE SERVOS",
+      "es": "SERVOS ACTIVOS"
+    }
+  }
+}

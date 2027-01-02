@@ -2,16 +2,15 @@
   "id": "item.armor.drift_tactical_helmet",
   "display_name": "Tactical Helmet",
   "equipment_slot": "head",
-  "description": "A cut-down ballistic helmet with night optics, comms and a cloth cover; insignia removed. Tier IV. Not issued yet.",
+  "description": "A cut-down ballistic helmet with night optics, comms and a cloth cover; insignia removed. Tier IV, medium. Haul East's Brutes wear them; deep VDI caches hold more.",
   "visual_id": "visual.armor.drift_tactical_helmet",
   "gear_tier": 4,
   "requirements": {
     "minimum_level": 22
   },
   "properties": {
-    "armor_defense": 13,
-    "resistance_bonus": 6
+    "armor_defense": 8,
+    "resistance_bonus": 2
   },
-  "weight": 2.6,
-  "planned": true
+  "weight": 2.6
 }

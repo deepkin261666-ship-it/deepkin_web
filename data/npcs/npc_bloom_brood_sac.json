@@ -1,0 +1,98 @@
+{
+  "id": "npc.bloom_brood_sac",
+  "display_name": "Brood Sac",
+  "max_health": 300,
+  "movement_speed": 0.5,
+  "detection_range": 9.0,
+  "attack_range": 1.8,
+  "attack_damage": 10,
+  "attack_cooldown": 1.0,
+  "faction": "faction.bloom",
+  "species": "Brood Sac",
+  "role": "bomber",
+  "archetype": "controller",
+  "tier": "normal",
+  "hunt_tier": 4,
+  "threat": 5,
+  "xp": 380,
+  "coins": [
+    6,
+    14
+  ],
+  "body_radius": 0.6,
+  "habitat": "The Rot Nursery: in clutches over the Egg Fields; the Rot Queen grows more round her",
+  "lore": "PROVISIONAL. An egg the size of a stove, rooted to the floor. Something inside is almost ready. Get close and it decides it is.",
+  "verbs": [
+    "ROOT",
+    "SWELL",
+    "BURST",
+    "SLOW"
+  ],
+  "rules": [
+    "It never moves. Come close and it swells: a violet ring fills round it, then it bursts. The spores burn and slow.",
+    "A sac that bursts is gone, and it gives nothing: kill it from range before it swells.",
+    "The Rot Larvae of its clutch come when one is hurt."
+  ],
+  "perception": {
+    "aggro_radius": 6.0,
+    "memory_seconds": 4.0,
+    "call_radius": 10.0
+  },
+  "movement": {
+    "preferred_range": [
+      0.0,
+      9.0
+    ],
+    "leash_radius": 10.0,
+    "lure": "territorial",
+    "retreat_health": 0.0,
+    "retreat_seconds": 0.0,
+    "anchored": true
+  },
+  "abilities": [
+    {
+      "id": "burst",
+      "name": "Burst",
+      "damage": 30,
+      "damage_type": "acid",
+      "windup": 1.2,
+      "radius": 3.0,
+      "reach": 0.0,
+      "cooldown": 6.0,
+      "trigger_range": 2.6,
+      "target": "position",
+      "recovery": 0.2,
+      "slow": 0.5,
+      "slow_seconds": 2.5,
+      "self_destruct": true
+    }
+  ],
+  "visual": {
+    "model": "res://assets/game/props/fungal/boletus_lo.glb",
+    "size": 1.3,
+    "fit": "height",
+    "yaw": 0,
+    "tint": "c8a8e8",
+    "roughness": 0.45,
+    "emit": "9a6aff",
+    "emit_energy": 0.6
+  },
+  "loot": [
+    {
+      "item": "item.material.mycel_thread",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.15
+    },
+    {
+      "item": "item.ammunition.spore_cartridge",
+      "quantity": [
+        2,
+        6
+      ],
+      "chance": 0.2
+    }
+  ]
+}

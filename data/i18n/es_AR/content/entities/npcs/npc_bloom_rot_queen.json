@@ -1,0 +1,77 @@
+{
+  "source": "data/entities/npcs/npc_bloom_rot_queen.json",
+  "strings": {
+    "abilities/feed/name": {
+      "en": "Feed",
+      "es": "Alimentarse"
+    },
+    "abilities/root_lash/name": {
+      "en": "Root Lash",
+      "es": "Azote de raíz"
+    },
+    "abilities/rot_rain/name": {
+      "en": "Rot Rain",
+      "es": "Lluvia podrida"
+    },
+    "abilities/spore_bloom/name": {
+      "en": "Spore Bloom",
+      "es": "Floración de esporas"
+    },
+    "boss/title": {
+      "en": "MOTHER OF THE BLOOM",
+      "es": "MADRE DEL BLOOM"
+    },
+    "display_name": {
+      "en": "The Rot Queen",
+      "es": "La Reina Podrida"
+    },
+    "habitat": {
+      "en": "The Rot Nursery: rooted in the middle of the Cradle, the round chamber at the floor's far end",
+      "es": "El Criadero Podrido: enraizada en el medio de la Cuna, la cámara redonda en el fondo del piso"
+    },
+    "lore": {
+      "en": "PROVISIONAL. The Bloom's breeding organ: a weeping cap grown as tall as a house, its roots in the whole floor, sacs swelling on its stem. It never moves. Everything it makes does.",
+      "es": "PROVISIONAL. El órgano de cría del Bloom: un sombrero llorón que creció tan alto como una casa, con raíces en todo el piso y sacos que se hinchan en su tallo. Nunca se mueve. Todo lo que pare, sí."
+    },
+    "rules/0": {
+      "en": "She sleeps as a bowed cap in her roots: come within 12 m and she wakes. Nothing hurts her until she is up.",
+      "es": "Duerme como un sombrero agachado entre sus raíces: acercate a menos de 12 m y se despierta. Nada la daña hasta que se levanta."
+    },
+    "rules/1": {
+      "en": "She never moves, but her Rot Rain reaches across the whole Cradle: three lanes of violet circles walk out from her at you. Step sideways, or stay close (they start 5 m out). Shooting her from the door does not work; going further than 18 m puts her back to sleep, healed.",
+      "es": "Nunca se mueve, pero su Lluvia podrida cruza toda la Cuna: tres carriles de círculos violetas salen de ella hacia vos. Correte de costado, o quedate cerca (arrancan a 5 m). Tirarle desde la entrada no sirve: si te alejás más de 18 m se vuelve a dormir, curada."
+    },
+    "rules/2": {
+      "en": "When her sacs swell a wide ring fills all round her: run out, then come back and hit. The spores burn and slow; after a bloom she is spent for two seconds and takes a quarter more damage.",
+      "es": "Cuando se le hinchan los sacos, se llena un anillo ancho a su alrededor: salí corriendo y después volvé a pegarle. Las esporas queman y frenan; después de una floración queda agotada dos segundos y recibe un cuarto más de daño."
+    },
+    "rules/3": {
+      "en": "Up close her root arms whip across a wedge in front of her: dodge to the side. A lash that hits nobody sticks her roots in the floor: she is stuck for over two seconds and takes half again as much damage.",
+      "es": "De cerca, sus brazos de raíz azotan una cuña delante de ella: esquivá hacia el costado. Si el azote no le pega a nadie, se le clavan las raíces en el piso: queda trabada más de dos segundos y recibe la mitad más de daño."
+    },
+    "rules/4": {
+      "en": "Below 75 % the brood comes to help her (Rot Larvae, more for a group); below 50 % two Brood Sacs grow round her (pop them from range) and she can Feed: hit her to break it. Below 25 % she rots: everything comes faster, and more larvae.",
+      "es": "Por debajo del 75 % la cría viene a ayudarla (Larvas podridas, más si van en grupo); por debajo del 50 % le crecen dos Sacos de cría alrededor (reventalos de lejos) y puede Alimentarse: pegale para cortarlo. Por debajo del 25 % se pudre: todo llega más rápido, y más larvas."
+    },
+    "rules/5": {
+      "en": "Resistance stops her spores and rain; Armour stops her roots.",
+      "es": "La Resistencia frena sus esporas y su lluvia; la Armadura frena sus raíces."
+    },
+    "species": {
+      "en": "Rot Queen",
+      "es": "Reina Podrida"
+    },
+    "verbs/1": {
+      "en": "RAIN",
+      "es": "LLUVIA"
+    },
+    "verbs/4": {
+      "en": "FEED",
+      "es": "ALIMENTARSE"
+    },
+    "verbs/5": {
+      "en": "BREED",
+      "es": "CRIAR"
+    }
+  }
+}

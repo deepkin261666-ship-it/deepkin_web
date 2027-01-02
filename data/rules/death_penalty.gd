@@ -11,6 +11,9 @@ extends RefCounted
 #     from the worn items in EXTRA_DROP_SLOTS and the non-empty, non-bag pouch cells (a whole stack). The battery and
 #     the tool (drill) never drop: they are what gets an operator back on their feet. Nor does the worn power chip
 #     (MOD I; MOD II is locked) since 2026-12-26 (docs/design/OPERATORS.md §4.3); spare chips in the bag drop with it.
+#   - Cover (2027-01-01, docs/design/DEATH_INSURANCE.md): apply() takes the death's terms (CoverRules.death_terms):
+#     policies cut the XP / skill loss fractions (never to zero), a salvage tag stops the extra drops (the rng is
+#     still drawn, so what it would have dropped is counted as kept). The backpack drops whatever the cover.
 
 const XP_LOSS_FRACTION := 0.10
 const SKILL_XP_LOSS_FRACTION := 0.05
@@ -27,21 +30,26 @@ const CORPSE_DECAY_SECONDS := 1800.0
 const RESPAWN_DELAY_SECONDS := 4.0
 const REMAINS_ITEM_ID := "item.container.operator_remains"
 
-static func xp_after_death(total_xp: int) -> int:
+static func xp_after_death(total_xp: int, fraction: float = XP_LOSS_FRACTION) -> int:
 	var xp := maxi(0, total_xp)
-	return maxi(0, xp - floori(float(xp) * XP_LOSS_FRACTION))
+	return maxi(0, xp - floori(float(xp) * fraction))
 
-static func skills_after_death(skills: Dictionary) -> Dictionary:
+static func skills_after_death(skills: Dictionary, fraction: float = SKILL_XP_LOSS_FRACTION) -> Dictionary:
 	var result := {}
 	for family in skills:
 		var xp := maxi(0, int(skills[family]))
-		result[family] = maxi(0, xp - floori(float(xp) * SKILL_XP_LOSS_FRACTION))
+		result[family] = maxi(0, xp - floori(float(xp) * fraction))
 	return result
 
 ## The character after a death, built on copies: {inventory, equipment, experience, skills, corpse_cells, items,
-## skill_losses, xp_lost}. corpse_cells go into the remains (the backpack first, as a bag cell with its contents);
-## items/skill_losses feed the DeathReport. rng decides the extra drops (seed it for tests).
-static func apply(inventory: PlayerInventory, equipment: EquipmentLoadout, total_xp: int, skills: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
+## skill_losses, xp_lost, xp_saved, skill_xp_saved, items_kept}. corpse_cells go into the remains (the backpack first,
+## as a bag cell with its contents); items/skill_losses feed the DeathReport. rng decides the extra drops (seed it for
+## tests). terms: the cover (CoverRules.death_terms: "xp_loss", "skill_loss", "tag"); {} = no cover.
+static func apply(inventory: PlayerInventory, equipment: EquipmentLoadout, total_xp: int, skills: Dictionary, rng: RandomNumberGenerator, terms: Dictionary = {}) -> Dictionary:
+	var xp_fraction := clampf(float(terms.get("xp_loss", XP_LOSS_FRACTION)), 0.0, XP_LOSS_FRACTION)
+	var skill_fraction := clampf(float(terms.get("skill_loss", SKILL_XP_LOSS_FRACTION)), 0.0, SKILL_XP_LOSS_FRACTION)
+	var tagged := bool(terms.get("tag", false))
+	var items_kept := 0
 	var next_inventory := inventory.copy()
 	var next_equipment := equipment.copy()
 	var corpse_cells: Array = []
@@ -69,6 +77,11 @@ static func apply(inventory: PlayerInventory, equipment: EquipmentLoadout, total
 	for _drop in extra:
 		if candidates.is_empty():
 			break
+		if tagged:
+			# The salvage tag: the roll happened, nothing is taken (the same draws, so a tagged death is comparable).
+			candidates.pop_at(rng.randi_range(0, candidates.size() - 1))
+			items_kept += 1
+			continue
 		var picked: Dictionary = candidates.pop_at(rng.randi_range(0, candidates.size() - 1))
 		var cell: Dictionary
 		if picked.has("slot"):
@@ -79,8 +92,8 @@ static func apply(inventory: PlayerInventory, equipment: EquipmentLoadout, total
 			next_inventory.slots[picked.cell] = {}
 		corpse_cells.append(cell)
 		items.append({"item_id": str(cell.item_id), "quantity": int(cell.quantity), "contents": 0, "worn": picked.has("slot")})
-	var next_xp := xp_after_death(total_xp)
-	var next_skills := skills_after_death(skills)
+	var next_xp := xp_after_death(total_xp, xp_fraction)
+	var next_skills := skills_after_death(skills, skill_fraction)
 	# Worn gear the operator no longer qualifies for after losing a level or skill level comes off (saves require
 	# a valid loadout): into a free pouch cell, else into the remains with the rest.
 	var next_level := RpgRules.level_for_total_xp(next_xp)
@@ -108,4 +121,13 @@ static func apply(inventory: PlayerInventory, equipment: EquipmentLoadout, total
 		"skill_losses": skill_losses,
 		"corpse_cells": corpse_cells,
 		"items": items,
+		"xp_saved": maxi(0, next_xp - xp_after_death(total_xp)),
+		"skill_xp_saved": _total(next_skills) - _total(skills_after_death(skills)),
+		"items_kept": items_kept,
 	}
+
+static func _total(skills: Dictionary) -> int:
+	var sum := 0
+	for family in skills:
+		sum += int(skills[family])
+	return sum

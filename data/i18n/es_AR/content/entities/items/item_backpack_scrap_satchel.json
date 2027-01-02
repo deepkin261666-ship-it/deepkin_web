@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_backpack_scrap_satchel.json",
+  "strings": {
+    "description": {
+      "en": "A patched canvas satchel stitched from old pack scraps: ten cells that travel with it (drop it and its contents go with it) and 8 kg more carry capacity. Cheap enough to replace after a bad run.",
+      "es": "Un morral de lona remendado, cosido con retazos de mochilas viejas: diez casillas que viajan con él (si lo tirás, lo que tiene adentro se va con él) y 8 kg más de capacidad. Lo bastante barato para reponerlo después de una mala salida."
+    },
+    "display_name": {
+      "en": "Scrap Satchel",
+      "es": "Morral de retazos"
+    }
+  }
+}

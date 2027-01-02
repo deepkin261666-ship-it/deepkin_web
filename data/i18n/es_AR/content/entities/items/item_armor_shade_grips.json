@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_shade_grips.json",
+  "strings": {
+    "description": {
+      "en": "The Shade set's gloves: thin dyed work gloves with rubbed palms. Light armour. Tier III (Company): level 15.",
+      "es": "Los guantes del juego Sombra: guantes de trabajo finos, teñidos, con las palmas gastadas. Armadura liviana. Tier III (Compañía): nivel 15."
+    },
+    "display_name": {
+      "en": "Shade Grips",
+      "es": "Guantes de Sombra"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "source": "data/quests/quest_z_bounty_brood_cull.json",
+  "strings": {
+    "offer/accept": {
+      "en": "I'll cull the brood.",
+      "es": "Voy a limpiar la cría."
+    },
+    "offer/text": {
+      "en": "The glowcap buyers want the Bloom's nursery thinned before it spills up into floor one. Brood Sacs and Rot Larvae on the Rot Nursery's egg fields: twelve of either, and their kitty pays a small drive and some coin. A sac that bursts on its own doesn't count; pop it first. Anyone with you when one drops counts it. The kitty fills again every day.",
+      "es": "Los compradores de hongos luminosos quieren raleado el criadero del Bloom antes de que se desborde al piso uno. Sacos de cría y Larvas podridas en los campos de huevos del Criadero Podrido: doce, de cualquiera, y su vaquita paga un pendrive chico y algunas monedas. Un saco que revienta solo no cuenta; reventalo vos primero. Le cuenta a cualquiera que esté con vos cuando cae uno. La vaquita se llena de nuevo todos los días."
+    },
+    "steps/cull/lines": {
+      "en": "Floor two of the Fungal Depths, the egg fields past the throat. Kill the sacs from range before they swell; the larvae come running when one's hurt. Twelve.",
+      "es": "Piso dos de las Profundidades Fúngicas, los campos de huevos pasando la garganta. Matá los sacos de lejos antes de que se hinchen; las larvas vienen corriendo cuando lastimás a uno. Doce."
+    },
+    "steps/cull/objective": {
+      "en": "Kill Brood Sacs or Rot Larvae in the Rot Nursery",
+      "es": "Matá Sacos de cría o Larvas podridas en el Criadero Podrido"
+    },
+    "steps/redeem/lines": {
+      "en": "Thinned out. The buyers will sleep better. Small drive: BANK app, INSERT DRIVE, and the coin's in your hand. Come back tomorrow.",
+      "es": "Raleado. Los compradores van a dormir mejor. Pendrive chico: app BANK, INSERT DRIVE, y las monedas ya las tenés en la mano. Volvé mañana."
+    },
+    "steps/redeem/objective": {
+      "en": "Collect the buyers' kitty from Lister at the contract board",
+      "es": "Cobrale a Lister la vaquita de los compradores en el tablero de contratos"
+    },
+    "title": {
+      "en": "BROOD CULL",
+      "es": "LIMPIEZA DE CRÍA"
+    }
+  }
+}

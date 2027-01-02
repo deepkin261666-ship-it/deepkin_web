@@ -1,0 +1,29 @@
+{
+  "id": "item.container.rot_queen_box",
+  "display_name": "The Pickers' Locker",
+  "description": "A glowcap pickers' tool locker the Rot Queen's roots grew round. Each operator gets to open it once: the first thing you take claims it, and it stays empty for you after that.",
+  "visual_id": "visual.container.warlord_strongbox",
+  "container": {
+    "cells": 4
+  },
+  "fixed": true,
+  "crate_loot": [
+    {
+      "one_of": [
+        "item.armor.hydraulic_shell_iv",
+        "item.armor.hydraulic_shell_legs",
+        "item.armor.hydraulic_shell_boots",
+        "item.armor.foundry_pressure_helmet"
+      ]
+    },
+    {
+      "item": "item.mineral.lumenita",
+      "quantity": 2
+    },
+    {
+      "item": "item.consumable.health_capsule",
+      "quantity": 2
+    }
+  ],
+  "weight": 0.0
+}

@@ -104,6 +104,7 @@
     }
   ],
   "visual": {
+    "feel": {"tilt": {"length": 1.1, "width": 0.8}, "splat": "salt"},
     "model": "res://assets/game/mobs/burrowborn/brine_scorpion.glb",
     "size": 1.7,
     "gait": "skitter",

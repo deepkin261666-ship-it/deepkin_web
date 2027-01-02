@@ -1,0 +1,57 @@
+{
+  "source": "data/world/sets/underworks_old_workings.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "VDI salt concession · level -1 · flooded",
+      "es": "concesión de sal VDI · nivel -1 · inundado"
+    },
+    "signs/0/text": {
+      "en": "OLD WORKINGS",
+      "es": "GALERÍAS VIEJAS"
+    },
+    "signs/1/sub": {
+      "en": "grubs in the pools · keep to the rails",
+      "es": "larvas en los charcos · no te salgas de las vías"
+    },
+    "signs/1/text": {
+      "en": "BRINE BELOW",
+      "es": "SALMUERA ABAJO"
+    },
+    "signs/2/sub": {
+      "en": "brine cavern · unstable · shift B lost here",
+      "es": "caverna de salmuera · inestable · acá se perdió el turno B"
+    },
+    "signs/2/text": {
+      "en": "NO ENTRY",
+      "es": "PROHIBIDO PASAR"
+    },
+    "signs/3/sub": {
+      "en": "he listens in the brine",
+      "es": "él escucha en la salmuera"
+    },
+    "signs/3/text": {
+      "en": "KEEP OUT",
+      "es": "NO PASAR"
+    },
+    "signs/4/sub": {
+      "en": "stairs up · the salt pit floor",
+      "es": "escalera arriba · el fondo de la cantera de sal"
+    },
+    "signs/4/text": {
+      "en": "ADIT 1",
+      "es": "ADIT 1"
+    },
+    "signs/5/sub": {
+      "en": "stairs down · level -2 · 140 m",
+      "es": "escalera abajo · nivel -2 · 140 m"
+    },
+    "signs/6/sub": {
+      "en": "from haul east · one way",
+      "es": "desde el acarreo este · sentido único"
+    },
+    "signs/6/text": {
+      "en": "BRINE LIFT",
+      "es": "ELEVADOR DE SALMUERA"
+    }
+  }
+}

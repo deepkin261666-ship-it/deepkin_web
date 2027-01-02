@@ -1,0 +1,25 @@
+{
+  "source": "data/world/sets/castoff_hideout_f1.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "past this line you pay",
+      "es": "pasando esta línea, pagás"
+    },
+    "signs/0/text": {
+      "en": "NO OPERATORS",
+      "es": "NO SE ADMITEN OPERADORES"
+    },
+    "signs/1/sub": {
+      "en": "frontier road · surface",
+      "es": "ruta de la frontera · superficie"
+    },
+    "signs/1/text": {
+      "en": "STAIRS UP",
+      "es": "ESCALERA ARRIBA"
+    },
+    "signs/2/sub": {
+      "en": "stairs down · the works",
+      "es": "escalera abajo · el taller"
+    }
+  }
+}

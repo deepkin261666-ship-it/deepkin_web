@@ -49,8 +49,9 @@ static func stamina_for() -> int:
 
 # Carry cap in kg (2026-12-26, docs/design/OPERATORS.md §3.1): 60 kg + 2 kg per level past 1 for every operator;
 # equipped items with carry_bonus (backpacks) add to it.
-static func carry_capacity_for(level: int = 1, equipment: EquipmentLoadout = null) -> float:
-	return CARRY_BASE + CARRY_PER_LEVEL * float(maxi(level, 1) - 1) + _equipment_property_total(equipment, "carry_bonus")
+## bonus_fraction (2026-12-31, the Pack Frame perk, PerkRules.carry_bonus) raises the whole cap by that fraction.
+static func carry_capacity_for(level: int = 1, equipment: EquipmentLoadout = null, bonus_fraction: float = 0.0) -> float:
+	return (CARRY_BASE + CARRY_PER_LEVEL * float(maxi(level, 1) - 1) + _equipment_property_total(equipment, "carry_bonus")) * (1.0 + maxf(bonus_fraction, 0.0))
 
 ## Weight carried in the inventory plus everything equipped (kg).
 static func carried_weight(inventory: PlayerInventory, equipment: EquipmentLoadout) -> float:

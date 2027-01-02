@@ -1,0 +1,16 @@
+{
+  "id": "item.armor.survey_legguards",
+  "display_name": "Survey Legguards",
+  "equipment_slot": "legs",
+  "description": "The Survey set's legguards: white knee and thigh plates on a strap harness. Medium armour. Tier III (Company): level 15.",
+  "visual_id": "visual.armor.survey_hardsuit",
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_level": 15
+  },
+  "properties": {
+    "armor_defense": 8,
+    "resistance_bonus": 2
+  },
+  "weight": 3.2
+}

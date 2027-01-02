@@ -1,0 +1,266 @@
+{
+  "id": "npc.bloom_rot_queen",
+  "display_name": "The Rot Queen",
+  "max_health": 4600,
+  "movement_speed": 0.5,
+  "detection_range": 18.0,
+  "attack_range": 4.0,
+  "attack_damage": 24,
+  "attack_cooldown": 2.0,
+  "faction": "faction.bloom",
+  "species": "Rot Queen",
+  "role": "boss",
+  "archetype": "controller",
+  "tier": "boss",
+  "hunt_tier": 4,
+  "threat": 45,
+  "xp": 5000,
+  "coins": [
+    280,
+    520
+  ],
+  "body_radius": 1.6,
+  "habitat": "The Rot Nursery: rooted in the middle of the Cradle, the round chamber at the floor's far end",
+  "lore": "PROVISIONAL. The Bloom's breeding organ: a weeping cap grown as tall as a house, its roots in the whole floor, sacs swelling on its stem. It never moves. Everything it makes does.",
+  "verbs": [
+    "ROOT",
+    "RAIN",
+    "BLOOM",
+    "LASH",
+    "FEED",
+    "BREED"
+  ],
+  "rules": [
+    "She sleeps as a bowed cap in her roots: come within 12 m and she wakes. Nothing hurts her until she is up.",
+    "She never moves, but her Rot Rain reaches across the whole Cradle: three lanes of violet circles walk out from her at you. Step sideways, or stay close (they start 5 m out). Shooting her from the door does not work; going further than 18 m puts her back to sleep, healed.",
+    "When her sacs swell a wide ring fills all round her: run out, then come back and hit. The spores burn and slow; after a bloom she is spent for two seconds and takes a quarter more damage.",
+    "Up close her root arms whip across a wedge in front of her: dodge to the side. A lash that hits nobody sticks her roots in the floor: she is stuck for over two seconds and takes half again as much damage.",
+    "Below 75 % the brood comes to help her (Rot Larvae, more for a group); below 50 % two Brood Sacs grow round her (pop them from range) and she can Feed: hit her to break it. Below 25 % she rots: everything comes faster, and more larvae.",
+    "Resistance stops her spores and rain; Armour stops her roots."
+  ],
+  "perception": {
+    "aggro_radius": 12.0,
+    "memory_seconds": 10.0,
+    "call_radius": 0.0
+  },
+  "movement": {
+    "preferred_range": [
+      0.0,
+      18.0
+    ],
+    "leash_radius": 18.0,
+    "lure": "territorial",
+    "retreat_health": 0.0,
+    "retreat_seconds": 0.0,
+    "anchored": true
+  },
+  "abilities": [
+    {
+      "id": "feed",
+      "name": "Feed",
+      "shape": "heal",
+      "heal": 0.08,
+      "windup": 2.5,
+      "cooldown": 20.0,
+      "below_health": 0.5,
+      "quiet_seconds": 3.0,
+      "interruptible": true,
+      "recovery": 0.3
+    },
+    {
+      "id": "spore_bloom",
+      "name": "Spore Bloom",
+      "damage": 44,
+      "damage_type": "acid",
+      "windup": 1.6,
+      "radius": 7.0,
+      "reach": 0.0,
+      "cooldown": 12.0,
+      "trigger_range": 6.0,
+      "target": "position",
+      "recovery": 1.4,
+      "slow": 0.55,
+      "slow_seconds": 2.5
+    },
+    {
+      "id": "root_lash",
+      "name": "Root Lash",
+      "shape": "cone",
+      "damage": 46,
+      "windup": 1.0,
+      "radius": 6.0,
+      "half_angle": 35.0,
+      "cooldown": 6.0,
+      "trigger_range": 6.0,
+      "los": true,
+      "recovery": 1.0
+    },
+    {
+      "id": "rot_rain",
+      "name": "Rot Rain",
+      "shape": "barrage",
+      "damage": 34,
+      "damage_type": "acid",
+      "windup": 1.3,
+      "radius": 1.6,
+      "ring": [
+        5.0,
+        9.0,
+        13.0,
+        17.0
+      ],
+      "angles": [
+        -20.0,
+        0.0,
+        20.0
+      ],
+      "cooldown": 9.0,
+      "trigger_range": 18.0,
+      "recovery": 0.8
+    }
+  ],
+  "visual": {
+    "model": "res://assets/game/props/fungal/weeping_cap.glb",
+    "size": 4.6,
+    "fit": "height",
+    "yaw": 180,
+    "roughness": 0.7,
+    "glow": {
+      "color": "9a6aff",
+      "energy": 2.0,
+      "range": 7.5,
+      "height": 2.4
+    },
+    "parts": {
+      "model": "res://assets/game/props/fungal/weeping_cap.glb",
+      "rig": "rot_queen"
+    }
+  },
+  "loot": [
+    {
+      "item": "item.weapon.mycel_sporecaster",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.07
+    },
+    {
+      "item": "item.armor.hydraulic_shell_legs",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.08
+    },
+    {
+      "item": "item.armor.hydraulic_shell_boots",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.1
+    },
+    {
+      "item": "item.material.mycel_thread",
+      "quantity": [
+        6,
+        8
+      ],
+      "chance": 1.0
+    },
+    {
+      "item": "item.mineral.lumenita",
+      "quantity": [
+        2,
+        3
+      ],
+      "chance": 0.8
+    },
+    {
+      "item": "item.relic_fragment",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.5
+    },
+    {
+      "item": "item.consumable.health_capsule",
+      "quantity": [
+        1,
+        2
+      ],
+      "chance": 0.6
+    },
+    {
+      "item": "item.armor.foundry_pressure_helmet",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.06
+    }
+  ],
+  "boss": {
+    "title": "MOTHER OF THE BLOOM",
+    "dormant": true,
+    "intro_seconds": 2.4,
+    "death_seconds": 3.2,
+    "phases": [
+      {
+        "below_health": 0.75,
+        "transition_seconds": 1.2,
+        "summon": {
+          "content_id": "npc.bloom_rot_larva",
+          "count": 2,
+          "per_extra_player": 1.0,
+          "max_alive": 3,
+          "distance": 9.0
+        }
+      },
+      {
+        "below_health": 0.5,
+        "transition_seconds": 1.4,
+        "summon": {
+          "content_id": "npc.bloom_brood_sac",
+          "count": 2,
+          "per_extra_player": 0.5,
+          "max_alive": 3,
+          "distance": 8.0
+        }
+      },
+      {
+        "below_health": 0.25,
+        "transition_seconds": 1.4,
+        "cooldown_scale": 0.8,
+        "summon": {
+          "content_id": "npc.bloom_rot_larva",
+          "count": 2,
+          "per_extra_player": 1.0,
+          "max_alive": 4,
+          "distance": 9.0
+        }
+      }
+    ],
+    "scaling": {
+      "health_per_extra_player": 0.45,
+      "max_players": 4,
+      "radius": 30.0
+    },
+    "staggers": [
+      {
+        "ability": "root_lash",
+        "when": "miss",
+        "seconds": 2.4,
+        "damage_scale": 1.5
+      },
+      {
+        "ability": "spore_bloom",
+        "when": "always",
+        "seconds": 2.0,
+        "damage_scale": 1.25
+      }
+    ]
+  }
+}

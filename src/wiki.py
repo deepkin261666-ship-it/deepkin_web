@@ -197,6 +197,10 @@ for _sid, _sp in SPEAKERS.items():
     p["raw_name"] = _sp.get("name", p.get("raw_name", ""))
     p["lines"] = _sp.get("lines", [])
     p["own_services"] = _sp.get("services", [])
+# Silent figures (0.17.0: the Verdant Reach sealers at the Iris and the hall doors): workers the game places with no lines
+# and no dialog. They are scenery, not people you talk to, so they get no page.
+for _pid in [k for k, v in PEOPLE.items() if v["kind"] == "worker" and not v.get("lines") and not v.get("dialog")]:
+    del PEOPLE[_pid]
 for _pid, _p in PEOPLE.items():
     _p["name"], _p["role"] = split_name(_p.get("raw_name") or _pid.split(".")[-1].replace("_", " ").upper())
     if not _p.get("lines") and not _p.get("dialog"):
@@ -1922,6 +1926,19 @@ def goal_html(goal, lang):
         return t("g_tune", lang, url="radio.html#stations") + " " + (e(f'{st["name"]} · {n(st["khz"] / 1000, lang, 2)} MHz') if st else e(goal.get("target", "")))
     if gt == "assay":
         return t("g_assay", lang, url="assay.html")
+    if gt == "reach":
+        hrs = goal.get("hours")
+        return (t("g_reach", lang) + " " + lk(goal.get("zone"))
+                + (" " + e(t("g_hours", lang, a=hrs[0], b=hrs[1])) if hrs else ""))
+    if gt == "read_item":
+        return t("g_read", lang) + " " + lk(goal.get("target"))
+    if gt == "equip":
+        return t("g_equip_bar", lang) + " " + ", ".join(e(SLOTS.get(s, {}).get(lang, s)) for s in goal.get("slots", []))
+    if gt == "level":
+        return e(t("g_level", lang, n=n(goal.get("min", 1), lang)))
+    if gt == "any_of":
+        return t("g_any", lang) + " " + " · ".join(f'<b>{e(o.get("label", ""))}</b> ({goal_html(o.get("goal", {}), lang)})'
+                                                  for o in goal.get("options", []))
     return e(gt or "—")
 
 

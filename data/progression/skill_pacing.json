@@ -1,0 +1,10 @@
+{
+  "comment": "Skill pacing (2027-01-02, docs/PROGRESSION.md \"Skill pacing\"; the approved progression-gaps plan, recommendations 1-5). Read by shared/gameplay/skill_pacing.gd (SkillPacing) on the server; the client's Skills screen reads it only to show the catch-up label. kill_share: every operator who gets character XP from a kill also gets floor(kill_share x that XP) weapon-skill XP, split between the weapon families by the damage they dealt to that mob with each (drone damage counts as Tech; no damage = the held weapon's family). Quest XP never trains a skill; Shielding, Geology and Radio get no kill training. catch_up: the skill level a character level expects is a straight line through the targets, then beyond_per_level more per level past the last one; every weapon-skill XP gain (Shielding included) is multiplied by min(max, 1 + per_level_behind x levels behind that target). The perk training boost (x2) applies after this and stacks (up to x6). PROVISIONAL: tune by playing.",
+  "kill_share": 0.5,
+  "catch_up": {
+    "targets": [[1, 1], [8, 10], [15, 20], [22, 35], [29, 45], [36, 55]],
+    "beyond_per_level": 1.43,
+    "per_level_behind": 1.0,
+    "max": 3.0
+  }
+}

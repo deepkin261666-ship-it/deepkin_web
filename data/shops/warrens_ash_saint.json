@@ -1,0 +1,10 @@
+{
+  "comment": "The Ash Saint's shrine (2027-01-01, docs/design/DEATH_INSURANCE.md): the Castoffs' shrine on the Lower Warrens trackbed. One blessing at a time, counted as one Cover policy, cheaper than a policy; it lapses after a day of play time or on death. A bank shop like every seeded trader (tests/trade_tests.gd): carried coins first, then the bank (the Castoffs send the rest of the offering up the stairs).",
+  "shops": {
+    "npc.warrens_ash_saint": {
+      "bank": true,
+      "goods": [],
+      "cover": ["cover.ash_blessing"]
+    }
+  }
+}

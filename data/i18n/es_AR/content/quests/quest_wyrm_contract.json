@@ -11,15 +11,15 @@
     },
     "offer/text": {
       "en": "New paper, and it's a wet one. ADIT 1 on the Salt Pit floor is open again, and the old salt workings behind it have a tenant: the Pit Wyrm, a worm the size of a haul truck that comes up out of the brine to feed. The salt syndicate wants it dead before they send crews back down. 1,500 on a drive. It doesn't show itself every day, so bring patience as well as rounds.",
-      "es": "Papel nuevo, y viene mojado. El ADIT 1, en el fondo del Salt Pit, está abierto otra vez, y las viejas galerías de sal de atrás tienen inquilino: el Pit Wyrm, un gusano del tamaño de un camión de acarreo que sale de la salmuera a comer. El sindicato de la sal lo quiere muerto antes de mandar cuadrillas de nuevo. 1,500 en un pendrive. No se muestra todos los días, así que traé paciencia además de balas."
+      "es": "Papel nuevo, y viene mojado. El ADIT 1, en el fondo de la Cantera de Sal, está abierto otra vez, y las viejas galerías de sal de atrás tienen inquilino: el Pit Wyrm, un gusano del tamaño de un camión de acarreo que sale de la salmuera a comer. El sindicato de la sal lo quiere muerto antes de mandar cuadrillas de nuevo. 1,500 en un pendrive. No se muestra todos los días, así que traé paciencia además de balas."
     },
     "steps/kill/lines": {
       "en": "Down the Salt Pit's haul road to the floor, then through ADIT 1 into the Old Workings. Its lair is the north-east gallery, where the grubs nest. Thin the grubs and wait. When the brine starts to heave, it's coming up. Old Tamsin at Pump Station 9 knows those galleries better than anyone; ask her.",
-      "es": "Bajá por el camino de acarreo del Salt Pit hasta el fondo, y después por el ADIT 1 a los Old Workings. Su guarida es la galería noreste, donde anidan las larvas. Raleá las larvas y esperá. Cuando la salmuera empieza a agitarse, está subiendo. La vieja Tamsin, en la Estación de Bombeo 9, conoce esas galerías mejor que nadie; preguntale."
+      "es": "Bajá por el camino de acarreo de la Cantera de Sal hasta el fondo, y después por el ADIT 1 a las Galerías Viejas. Su guarida es la galería noreste, donde anidan las larvas. Raleá las larvas y esperá. Cuando la salmuera empieza a agitarse, está subiendo. La vieja Tamsin, en la Estación de Bombeo 9, conoce esas galerías mejor que nadie; preguntale."
     },
     "steps/kill/objective": {
       "en": "Kill the Pit Wyrm in the Old Workings, behind ADIT 1",
-      "es": "Matá al Pit Wyrm en los Old Workings, detrás del ADIT 1"
+      "es": "Matá al Pit Wyrm en las Galerías Viejas, detrás del ADIT 1"
     },
     "steps/redeem/lines": {
       "en": "You smell like a pickling vat, which I'll take as proof. The syndicate's paid, and it's on a drive like always: BANK app, INSERT DRIVE. They're already talking about sending crews down the adit. If the deeper levels open, I'll have bigger paper for you.",

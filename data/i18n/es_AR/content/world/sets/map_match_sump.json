@@ -1,0 +1,17 @@
+{
+  "source": "data/world/sets/map_match_sump.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "west trail · the open basin",
+      "es": "sendero oeste · la cuenca abierta"
+    },
+    "signs/1/sub": {
+      "en": "west trail · Shaft 3 · the Outpost lift",
+      "es": "sendero oeste · el Pozo 3 · el elevador del Puesto"
+    },
+    "signs/1/text": {
+      "en": "< THE SCARP",
+      "es": "< LA ESCARPA"
+    }
+  }
+}

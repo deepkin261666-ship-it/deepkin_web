@@ -197,6 +197,14 @@
         5
       ],
       "chance": 1.0
+    },
+    {
+      "item": "item.shield.choppers_bulwark",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.1
     }
   ],
   "boss": {

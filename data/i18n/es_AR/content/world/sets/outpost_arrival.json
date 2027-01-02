@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/outpost_arrival.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "arrivals · line from the surface",
+      "es": "llegadas · línea desde la superficie"
+    },
+    "signs/0/text": {
+      "en": "CABLE CAR",
+      "es": "TELEFÉRICO"
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "source": "data/quests/quest_ironhaven_warrant.json",
+  "strings": {
+    "offer/accept": {
+      "en": "Walk me through it.",
+      "es": "Explicame cómo."
+    },
+    "offer/decline": {
+      "en": "Another time, Tam.",
+      "es": "Otro día, Tam."
+    },
+    "offer/text": {
+      "en": "You want in. I can see it on you, same as I saw it on every drover's kid who stared at that door. Forty years I drove the road to Ironhaven, and the gate was never shut. Now it is. You'll need a warrant, and nobody up here has seen one in years. But I know what one costs: a name in the Clock's book, somebody to answer for you, and the city's debt paid. I'll walk you through it, if you've the boots for it.",
+      "es": "Querés entrar. Se te nota, igual que se le notaba a cada pibe de arriero que se quedaba mirando esa puerta. Cuarenta años manejé el camino a Ironhaven, y la puerta nunca estuvo trancada. Ahora sí. Vas a necesitar un salvoconducto, y acá arriba nadie vio uno en años. Pero sé lo que cuesta: un nombre en el libro del Reloj, alguien que responda por vos y la deuda de la ciudad pagada. Te explico cómo, si te dan las botas."
+    },
+    "steps/bell/goal/early": {
+      "en": "You pull the bell rope. Somewhere behind the iron a bell answers, then nothing. Only the tube's hiss. The Gatewardens keep the night shift: come back after ten.",
+      "es": "Tirás de la cuerda de la campana. En algún lugar detrás del hierro contesta una campana, y después nada. Solo el siseo del tubo. Los Gatewardens hacen el turno noche: volvé después de las diez."
+    },
+    "steps/bell/lines": {
+      "en": "A bell answers deep in the rock. A long breath through the brass, then a voice, flat as a ledger: \"Westgate post. State your business.\" You state it. \"Petitions to the Clock are received by rail. The rail is dead. Mend it.\" The tube shuts with a clack.",
+      "es": "Una campana contesta en lo hondo de la roca. Un resoplido largo por el bronce y después una voz, chata como un libro de cuentas: \"Puesto de Westgate. Diga a qué viene.\" Se lo decís. \"Las peticiones al Reloj se reciben por vía férrea. La vía está muerta. Arréglela.\" El tubo se cierra con un clac."
+    },
+    "steps/bell/objective": {
+      "en": "Ring the bell rope at the Ironhaven gate on the night shift (22:00-04:00)",
+      "es": "Tocá la campana en la puerta de Ironhaven en el turno noche (22:00-04:00)"
+    },
+    "steps/bell/radio": {
+      "en": "Hal rang the bell rope and left the mail. He rang it by day. Ring it on the night shift, after ten, when the Gatewardens change. There's a speaking tube beside the doors. Somebody's always listening to a tube.",
+      "es": "Hal tiró de la cuerda de la campana y dejó el correo. La tocó de día. Tocala en el turno noche, después de las diez, cuando cambian los Gatewardens. Al lado de las puertas hay un tubo parlante. Siempre hay alguien escuchando un tubo."
+    },
+    "steps/bell/reply": {
+      "en": "Pull the bell rope.",
+      "es": "Tirar de la cuerda de la campana."
+    },
+    "steps/book/lines": {
+      "en": "Warrant. Surety, Kroll, signalwoman, still good. Debt, Caravan 9, paid. Heat, received. Sign here. Not there: here. Welcome to Ironhaven, petitioner. The Great Lift stays shut until the Keeper opens the shift, but the Weighhouse knows you now, and that is the first step of every road in this city. Mind the Clock.",
+      "es": "Salvoconducto. Aval, Kroll, guardavías, vigente. Deuda, Caravana 9, pagada. Calor, recibido. Firme acá. No ahí: acá. Bienvenido a Ironhaven, peticionario. El Gran Elevador sigue cerrado hasta que el Guardián abra el turno, pero la Casa de Pesaje ya lo conoce, y ese es el primer paso de cualquier camino en esta ciudad. Cuidado con el Reloj."
+    },
+    "steps/book/objective": {
+      "en": "Sign the Clock's book with the Clerk of the Weighhouse",
+      "es": "Firmá el libro del Reloj con el Empleado de la Casa de Pesaje"
+    },
+    "steps/book/radio": {
+      "en": "You're in. Ha! Find the Weighhouse. They'll want your name in the book before you so much as sneeze.",
+      "es": "Entraste. ¡Ja! Buscá la Casa de Pesaje. Van a querer tu nombre en el libro antes de que llegues a estornudar."
+    },
+    "steps/book/reply": {
+      "en": "Sign the book.",
+      "es": "Firmar el libro."
+    },
+    "steps/debt/lines": {
+      "en": "Caravan 9. Forty-one years and somebody finally asks. Hal Orr turned back at a shut door, and the yard kept his load: lamp oil, salt and sealed seed, paid for by the Clock and never delivered, because the Clock doesn't forget and neither do I. Here, packed into one crate. It's heavy, it's theirs, and if you die on the road the scavengers will have it. Don't die on the road.",
+      "es": "Caravana 9. Cuarenta y un años y por fin alguien pregunta. Hal Orr se volvió ante una puerta trancada, y el patio se quedó con su carga: aceite para lámparas, sal y semilla sellada, pagadas por el Reloj y nunca entregadas, porque el Reloj no se olvida y yo tampoco. Tomá, todo en un cajón. Pesa, es de ellos, y si te morís en el camino se la llevan los carroñeros. No te mueras en el camino."
+    },
+    "steps/debt/objective": {
+      "en": "Ask Old Tallow, Dustline's caravan master, about Caravan 9's freight",
+      "es": "Preguntale al Viejo Tallow, jefe de caravanas de Dustline, por la carga de la Caravana 9"
+    },
+    "steps/debt/radio": {
+      "en": "A surety from Ines? Then you've done more than I ever did. Now the debt. Caravan 9 was paid for in advance by the Clock, and it never arrived. Dustline's caravan master, Old Tallow, kept the yard's books in those days. If anyone still has what Ironhaven paid for, it's him.",
+      "es": "¿Un aval de Ines? Entonces hiciste más que yo en toda mi vida. Ahora, la deuda. El Reloj pagó la Caravana 9 por adelantado y nunca le llegó. El jefe de caravanas de Dustline, el Viejo Tallow, llevaba los libros del patio en esa época. Si alguien todavía tiene lo que pagó Ironhaven, es él."
+    },
+    "steps/debt/reply": {
+      "en": "I'll carry it.",
+      "es": "La llevo yo."
+    },
+    "steps/descent/lines": {
+      "en": "A warrant. I never thought I'd see one. The door will open for you from the twenty-fifth shift. Go on through. Show it to whoever asks, and don't stare at the Sentries: they don't like it.",
+      "es": "Un salvoconducto. Nunca pensé que iba a ver uno. La puerta se te abre desde el turno veinticinco. Pasá nomás. Mostráselo a quien te lo pida, y no te quedes mirando a los Centinelas: no les gusta."
+    },
+    "steps/descent/objective": {
+      "en": "Go through the Westgate door into the Gate Terraces (level 25)",
+      "es": "Pasá la puerta de Westgate a las Terrazas de la Puerta (nivel 25)"
+    },
+    "steps/hatch/lines": {
+      "en": "A hatch drops open beside the doors and the crate rides in on chains. You hear it weighed: the clank of the scale, a pencil on paper. \"Caravan 9. Received. Forty-one years late. The debt is entered as paid.\" A pause. \"Number three furnace is cold. A warrant is paid in heat. Bring heat.\"",
+      "es": "Al lado de las puertas se abre una escotilla y el cajón entra colgado de cadenas. Lo oís pesar: el golpe de la balanza, un lápiz sobre el papel. \"Caravana 9. Recibida. Cuarenta y un años tarde. La deuda queda asentada como pagada.\" Una pausa. \"El horno número tres está frío. Un salvoconducto se paga en calor. Traiga calor.\""
+    },
+    "steps/hatch/objective": {
+      "en": "Carry Caravan 9's freight to the Ironhaven gate and hand it in at the speaking tube",
+      "es": "Llevá la carga de la Caravana 9 a la puerta de Ironhaven y entregala en el tubo parlante"
+    },
+    "steps/hatch/radio": {
+      "en": "Frontier Road, the Saltpan, the Scarp, the canyons. Long road with weight on your back. If you go down on the way, the freight goes down with you: go back for it. At the gate, ring and tell the tube you've brought Caravan 9.",
+      "es": "La Ruta de la Frontera, el Salar, la Escarpa, los cañones. Camino largo con peso en la espalda. Si caés en el camino, la carga cae con vos: volvé a buscarla. En la puerta, tocá la campana y decile al tubo que traés la Caravana 9."
+    },
+    "steps/hatch/reply": {
+      "en": "Caravan 9, delivered.",
+      "es": "La Caravana 9, entregada."
+    },
+    "steps/heat/lines": {
+      "en": "Heat. They mean a heat-stone, the kind that never cools. You get one out of the Greater Dragon in the Cinder Deep, or out of the old Golem in the Fungal Depths, where the Bloom runs hot. Pick your fight. Neither one is a stroll.",
+      "es": "Calor. Quieren decir una piedra de calor, de esas que nunca se enfrían. Le sacás una al Gran Dragón en la Fosa de Brasas, o al viejo Gólem de las Profundidades Fúngicas, donde el Bloom corre caliente. Elegí tu pelea. Ninguna es un paseo."
+    },
+    "steps/heat/objective": {
+      "en": "Kill the Greater Dragon in the Cinder Deep or the Fungal Golem for a heat-stone",
+      "es": "Matá al Gran Dragón en la Fosa de Brasas o al Gólem Fúngico para conseguir una piedra de calor"
+    },
+    "steps/manifest/lines": {
+      "en": "Saw it, didn't you? That's a city that never stopped working, behind a door that stopped opening. Now Hal's manifest: the wrecked caravan south of the road, the tin wallet in the cab. Read what the last man to knock on that door wrote.",
+      "es": "La viste, ¿no? Es una ciudad que nunca dejó de trabajar, detrás de una puerta que dejó de abrirse. Ahora, el manifiesto de Hal: la caravana destrozada al sur del camino, la cartera de lata en la cabina. Leé lo que escribió el último que golpeó esa puerta."
+    },
+    "steps/manifest/objective": {
+      "en": "Read the Caravan 9 Manifest in the wrecked caravan",
+      "es": "Leé el Manifiesto de la Caravana 9 en la caravana destrozada"
+    },
+    "steps/pour/lines": {
+      "en": "Before I put my name to anything, see what you're asking to walk into. Go to the Rift by the gate at six in the evening and stand at the edge. That's the Pour: every furnace in the upper works tapped at once. The whole rock goes orange. Watch it till the light settles, then read what Hal Orr left in his cab.",
+      "es": "Antes de poner mi nombre en algo, mirá bien dónde te querés meter. Andá a la Grieta junto a la puerta a las seis de la tarde y parate en el borde. Eso es la Colada: todos los hornos de los talleres altos sangrados a la vez. Toda la roca se pone naranja. Mirala hasta que la luz se asiente, y después leé lo que Hal Orr dejó en su cabina."
+    },
+    "steps/pour/objective": {
+      "en": "Watch the Pour from the Rift's edge by the Ironhaven gate (18:00-21:00)",
+      "es": "Mirá la Colada desde el borde de la Grieta junto a la puerta de Ironhaven (18:00-21:00)"
+    },
+    "steps/shift/lines": {
+      "en": "You've the stone. One more thing, and it's not mine to change. The Clock enrols no one below the twenty-third shift. Their words. Get some more hours on you, and come back to the door.",
+      "es": "Ya tenés la piedra. Una cosa más, y no depende de mí. El Reloj no anota a nadie por debajo del turno veintitrés. Palabras de ellos. Juntá unas horas más encima y volvé a la puerta."
+    },
+    "steps/shift/objective": {
+      "en": "Reach level 23: the Clock enrols no one below the twenty-third shift",
+      "es": "Llegá al nivel 23: el Reloj no anota a nadie por debajo del turno veintitrés"
+    },
+    "steps/six_forty/goal/early": {
+      "en": "Not yet. The Incline only goes live for the 06:40, like it always did. Come back in the morning, between five and nine, and we'll send your petition up with the train that never comes.",
+      "es": "Todavía no. La Rampa solo se activa para el de las 06:40, como siempre. Volvé a la mañana, entre las cinco y las nueve, y mandamos tu petición con el tren que nunca llega."
+    },
+    "steps/six_forty/lines": {
+      "en": "Six-forty. There, the needle moved. I've sent it: your name, your business, a petition to the Clock. Listen to DISPATCH's printer... \"PETITION LOGGED. SURETY REQUIRED. DEBT OUTSTANDING: CARAVAN 9.\" Surety. They want somebody in their book to answer for you. Well. Kroll's name is still in their book; the company kept it there forty-one years. I'll stand for you. Take this, signed and stamped. Don't make me regret it.",
+      "es": "Las seis y cuarenta. Ahí, se movió la aguja. Ya la mandé: tu nombre, a qué vas, una petición al Reloj. Escuchá la impresora de DISPATCH... \"PETICIÓN REGISTRADA. SE REQUIERE AVAL. DEUDA PENDIENTE: CARAVANA 9.\" Aval. Quieren que alguien de su libro responda por vos. Bueno. El nombre de Kroll sigue en su libro; la compañía lo dejó ahí cuarenta y un años. Respondo yo. Tomá, firmado y sellado. No me hagas arrepentir."
+    },
+    "steps/six_forty/objective": {
+      "en": "Be at the Signal Box for the 06:40 (05:00-09:00)",
+      "es": "Estate en la Cabina de Señales para el de las 06:40 (05:00-09:00)"
+    },
+    "steps/six_forty/radio": {
+      "en": "Ines radioed down the junction's wire: the telegraph's spliced. The Incline goes live for the 06:40 and not a minute else. Be in her box in the morning, between five and nine.",
+      "es": "Ines avisó por el cable del empalme: el telégrafo está empalmado. La Rampa se activa para el de las 06:40 y ni un minuto más. Estate en su cabina a la mañana, entre las cinco y las nueve."
+    },
+    "steps/six_forty/reply": {
+      "en": "Send it up.",
+      "es": "Mandala para arriba."
+    },
+    "steps/telegraph/lines": {
+      "en": "Twelve lengths. Good copper, too. You took it off the machines that stripped it, I suppose: there's a kind of justice in that. The Incline telegraph runs straight up to the Ironhaven post. Give me tonight to splice it. And mind: the line only carries when it's live, and it's only live for one train.",
+      "es": "Doce tramos. Y buen cobre. Se lo sacaste a las máquinas que lo robaron, me imagino: hay cierta justicia en eso. El telégrafo de la Rampa sube derecho al puesto de Ironhaven. Dame esta noche para empalmarlo. Y ojo: la línea solo transmite cuando está activa, y solo está activa para un tren."
+    },
+    "steps/telegraph/objective": {
+      "en": "Bring Ines Kroll 12 Catenary Copper to rewire the North Incline telegraph",
+      "es": "Llevale a Ines Kroll 12 de Cobre de Catenaria para recablear el telégrafo de la Rampa Norte"
+    },
+    "steps/telegraph/radio": {
+      "en": "\"By rail.\" Ha. The only rail left to Ironhaven is the North Incline, under the junction, and the only one who still works its telegraph is Ines in the Signal Box. The wire's been stripped. She'll want copper, the green kind the Lineworks drop. A dozen, I'd say.",
+      "es": "\"Por vía férrea.\" Ja. La única vía que queda a Ironhaven es la Rampa Norte, debajo del empalme, y la única que todavía maneja su telégrafo es Ines, en la Cabina de Señales. Le robaron el cable. Va a querer cobre, del verde que sueltan los Lineworks. Una docena, diría yo."
+    },
+    "steps/telegraph/reply": {
+      "en": "Twelve lengths, as asked.",
+      "es": "Doce tramos, como pediste."
+    },
+    "steps/warrant/lines": {
+      "en": "The surety goes in through the slot. Steam, a long silence, then the shutter beside the doors rolls up for the first time in forty-one years. A masked Gatewarden looks at you through brass lenses and pushes a stamped card across the sill. \"Works Warrant. Name entered, surety held, debt paid, heat received. The door opens to the twenty-fifth shift. Report to the Weighhouse. Mind the Clock.\"",
+      "es": "El aval entra por la ranura. Vapor, un silencio largo, y la persiana al lado de las puertas sube por primera vez en cuarenta y un años. Un Gatewarden enmascarado te mira a través de lentes de bronce y empuja una tarjeta sellada por el alféizar. \"Salvoconducto de los Talleres. Nombre asentado, aval vigente, deuda pagada, calor recibido. La puerta se abre desde el turno veinticinco. Preséntese en la Casa de Pesaje. Cuidado con el Reloj.\""
+    },
+    "steps/warrant/objective": {
+      "en": "Hand Ines' surety in at the Ironhaven gate's speaking tube",
+      "es": "Entregá el aval de Ines en el tubo parlante de la puerta de Ironhaven"
+    },
+    "steps/warrant/radio": {
+      "en": "Twenty-three shifts. Now go and hand them the surety. Ring, and give it to the tube.",
+      "es": "Veintitrés turnos. Ahora andá y entregales el aval. Tocá la campana y dáselo al tubo."
+    },
+    "steps/warrant/reply": {
+      "en": "Here is my surety.",
+      "es": "Acá está mi aval."
+    },
+    "title": {
+      "en": "THE WARRANT",
+      "es": "EL SALVOCONDUCTO"
+    }
+  }
+}

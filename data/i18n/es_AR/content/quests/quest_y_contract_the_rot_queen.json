@@ -1,0 +1,37 @@
+{
+  "source": "data/quests/quest_y_contract_the_rot_queen.json",
+  "strings": {
+    "offer/accept": {
+      "en": "I'll put her down.",
+      "es": "La voy a bajar."
+    },
+    "offer/text": {
+      "en": "Told you somebody would pay. The noodle stalls want their glowcaps back and the Bloom keeps eating the pickers' routes; the stall owners put a kitty together to have the Rot Queen put down. She grows back, of course. Everything down there does. So they pay every time. Floor two of the Fungal Depths, the Cradle at the back.",
+      "es": "Te dije que alguien iba a pagar. Los puestos de fideos quieren de vuelta sus hongos luminosos y el Bloom se sigue comiendo las rutas de los recolectores; los dueños de los puestos hicieron una vaquita para que bajen a la Reina Podrida. Vuelve a crecer, obvio. Todo ahí abajo vuelve. Así que pagan cada vez. Piso dos de las Profundidades Fúngicas, la Cuna al fondo."
+    },
+    "steps/kill/lines": {
+      "en": "Down the torn shaft by the Heart, through the egg fields, past the two Rootwardens at the gate. She doesn't move; her rain does. Step sideways, run when she swells, hit her when she drinks. Anyone with you when she falls counts it.",
+      "es": "Bajando por el pozo desgarrado junto al Corazón, por los campos de huevos, pasando los dos Guardarraíces de la puerta. Ella no se mueve; su lluvia sí. Correte de costado, corré cuando se hincha, pegale cuando bebe. Le cuenta a cualquiera que esté con vos cuando cae."
+    },
+    "steps/kill/objective": {
+      "en": "Kill the Rot Queen in the Cradle, the Rot Nursery's far chamber",
+      "es": "Matá a la Reina Podrida en la Cuna, la cámara del fondo del Criadero Podrido"
+    },
+    "steps/redeem/lines": {
+      "en": "Down again? The stalls will be glad. Kitty's on a drive: BANK app, INSERT DRIVE. Come back tomorrow; she will.",
+      "es": "¿Otra vez abajo? Los puestos van a estar contentos. La vaquita está en un pendrive: app BANK, INSERT DRIVE. Volvé mañana; ella va a volver."
+    },
+    "steps/redeem/objective": {
+      "en": "Collect the stall owners' kitty from Lister at the contract board",
+      "es": "Cobrale a Lister la vaquita de los dueños de los puestos en el tablero de contratos"
+    },
+    "steps/redeem/reply": {
+      "en": "She's down.",
+      "es": "Está abajo."
+    },
+    "title": {
+      "en": "MOTHER OF THE BLOOM",
+      "es": "MADRE DEL BLOOM"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "source": "data/world/sets/sump_verdant_iris.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "Verdant Reach · the Faculty · no culture crosses unlabelled",
+      "es": "Verdant Reach · la Facultad · ningún cultivo pasa sin etiqueta"
+    },
+    "signs/0/text": {
+      "en": "QUARANTINE · CLEARANCE REQUIRED",
+      "es": "CUARENTENA · SE REQUIERE AUTORIZACIÓN"
+    },
+    "signs/1/sub": {
+      "en": "Verdant Reach · the Spillway Locks",
+      "es": "Verdant Reach · las Esclusas del Aliviadero"
+    },
+    "signs/1/text": {
+      "en": "THE IRIS",
+      "es": "EL IRIS"
+    },
+    "signs/2/sub": {
+      "en": "Thornwardens · field samples · after dark",
+      "es": "Guardaespinas · muestras de campo · de noche"
+    },
+    "signs/2/text": {
+      "en": "SEED STATION",
+      "es": "ESTACIÓN DE SEMILLAS"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "item.armor.survey_gloves",
+  "display_name": "Survey Gloves",
+  "equipment_slot": "arms",
+  "description": "The Survey set's gloves: armoured knuckles and a teal cuff. Medium armour. Tier III (Company): level 15.",
+  "visual_id": "visual.armor.survey_hardsuit",
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_level": 15
+  },
+  "properties": {
+    "armor_defense": 3,
+    "resistance_bonus": 1
+  },
+  "weight": 0.7
+}

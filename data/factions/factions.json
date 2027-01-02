@@ -147,8 +147,8 @@
     "not VDI: enamel, brass and signal red"
    ],
    "communication": "DISPATCH, the old timetable machine at Westgate Junction, sends them out over the signal circuits; the tannoy reads their orders.",
-   "hierarchy": "Rail Rats (feral, tolerated) \u2192 Lamp Eyes and Linesmen \u2192 the Tunnel Weaver (planned) \u2192 the Dispatcher (planned)",
-   "territory": "The Old Tunnels, Westgate Junction, 80 m under the north-west: the Running Tunnels and the Flooded Cutting.",
+   "hierarchy": "Rail Rats (feral, tolerated) \u2192 Lamp Eyes and Linesmen \u2192 the Tunnel Weaver \u2192 the Dispatcher",
+   "territory": "The Old Tunnels, Westgate Junction, 80 m under the north-west: the Running Tunnels, the Crossover, the Flooded Cutting and the Roundhouse.",
    "visual": "Line green and brass walkers, red signal lenses, sparking cutters; huge grease-black rats.",
    "status": "active"
   }

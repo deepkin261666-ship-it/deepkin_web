@@ -1,0 +1,10 @@
+{
+  "id": "item.quest.verdant_seed_token",
+  "display_name": "Seed Token",
+  "description": "A glass bead holding a live green culture. The Faculty's scanners read it: it is your name in the Registry of Entry. Nobody buys it.",
+  "visual_id": "visual.container.gear_crate",
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.05
+}

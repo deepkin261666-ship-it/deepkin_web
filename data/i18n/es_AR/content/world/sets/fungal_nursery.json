@@ -1,0 +1,41 @@
+{
+  "source": "data/world/sets/fungal_nursery.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "the Queen's brood · hunting T4 · past the throat >",
+      "es": "la cría de la Reina · caza T4 · pasando la garganta >"
+    },
+    "signs/0/text": {
+      "en": "THE ROT NURSERY",
+      "es": "EL CRIADERO PODRIDO"
+    },
+    "signs/1/sub": {
+      "en": "they burn · walk round",
+      "es": "queman · rodealos"
+    },
+    "signs/1/text": {
+      "en": "ROT POOLS",
+      "es": "ESTANQUES PODRIDOS"
+    },
+    "signs/2/sub": {
+      "en": "the Cradle beyond · two elites",
+      "es": "la Cuna más allá · dos élites"
+    },
+    "signs/2/text": {
+      "en": "THE WARDEN GATE",
+      "es": "LA PUERTA DEL GUARDIÁN"
+    },
+    "signs/3/sub": {
+      "en": "the Rot Queen · boss · bring friends",
+      "es": "la Reina Podrida · jefa · traé amigos"
+    },
+    "signs/3/text": {
+      "en": "THE CRADLE",
+      "es": "LA CUNA"
+    },
+    "signs/4/sub": {
+      "en": "to Relay Nine · SEALED",
+      "es": "a Relay Nine · SELLADO"
+    }
+  }
+}

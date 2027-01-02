@@ -1,0 +1,51 @@
+{
+  "id": "quest.bounty_copper_thieves",
+  "version": 1,
+  "title": "COPPER THIEVES",
+  "giver": "npc.dustline_board_keeper",
+  "offer": {
+    "text": "The forge pays for Catenary Copper and the copper comes out of the Old Tunnels, under the West Line. The Lineworks don't like sharing it: Linesmen walk the tubes, Rail Rats nest in the Cutting. Thin them out, ten of either, and the forge's kitty pays you a small drive. Anyone with you when one drops counts it. The kitty fills again every day.",
+    "accept": "I'll take the copper paper.",
+    "decline": "Not today."
+  },
+  "reward": {
+    "xp": 250
+  },
+  "reward_items": [
+    {
+      "item": "item.contract.drive_300",
+      "quantity": 1
+    }
+  ],
+  "repeatable": {
+    "cooldown_seconds": 72000
+  },
+  "steps": [
+    {
+      "id": "cull",
+      "objective": "Kill Linesmen or Rail Rats in the Old Tunnels",
+      "goal": {
+        "type": "kill",
+        "targets": [
+          "npc.lineworks_linesman",
+          "npc.lineworks_rail_rat"
+        ],
+        "count": 10
+      },
+      "lines": "The Old Tunnels: down to the Shallows, the West Line tube, level fifteen or better. Linesmen on their beat in the tubes, Rail Rats in the Flooded Cutting. Ten. Party up if you like."
+    },
+    {
+      "id": "redeem",
+      "objective": "Collect the forge's kitty from Lister at the contract board",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.dustline_board_keeper"
+      },
+      "highlight": {
+        "npc": "npc.dustline_board_keeper"
+      },
+      "lines": "Copper's flowing again. Small drive: BANK app, INSERT DRIVE. Come back tomorrow.",
+      "reply": "Pay up."
+    }
+  ]
+}

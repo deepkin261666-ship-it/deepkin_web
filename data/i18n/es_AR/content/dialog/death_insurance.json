@@ -1,0 +1,61 @@
+{
+  "source": "data/dialog/death_insurance.json",
+  "strings": {
+    "speakers/npc.dustline_vantage_clerk/lines/0": {
+      "en": "Vantage Assurance, claims office. When you die, we pay out in the only currency that matters down here: what you get to keep.",
+      "es": "Vantage Assurance, oficina de siniestros. Cuando te morís, pagamos en la única moneda que vale acá abajo: lo que te dejan conservar."
+    },
+    "speakers/npc.dustline_vantage_clerk/lines/1": {
+      "en": "Full cover: a death costs you four parts in a hundred of your experience instead of ten, and your weapon skills two instead of five.",
+      "es": "Cobertura total: una muerte te cuesta cuatro de cada cien de tu experiencia en vez de diez, y de tus habilidades con armas dos en vez de cinco."
+    },
+    "speakers/npc.dustline_vantage_clerk/lines/2": {
+      "en": "Your backpack still stays where you fell. We insure the operator, not the luggage.",
+      "es": "La mochila igual se queda donde caíste. Aseguramos al operador, no el equipaje."
+    },
+    "speakers/npc.dustline_vantage_clerk/lines/3": {
+      "en": "Every policy lapses the moment you do. Die, come back, buy again. Company policy. Literally.",
+      "es": "Toda póliza vence en el momento en que vencés vos. Te morís, volvés, comprás de nuevo. Política de la Compañía. Literal."
+    },
+    "speakers/npc.dustline_vantage_clerk/lines/4": {
+      "en": "A salvage tag is one use: nothing you wear or carry loose is shaken off you, and your remains are yours and your party's alone for ten minutes.",
+      "es": "Una etiqueta de rescate sirve una vez: no se te cae nada de lo que llevás puesto o suelto, y tus restos son solo tuyos y de tu grupo durante diez minutos."
+    },
+    "speakers/npc.dustline_vantage_clerk/lines/5": {
+      "en": "Under level eight you're on the Company's newcomer scheme: fully covered, nothing to pay. After that, premiums follow your level.",
+      "es": "Por debajo del nivel ocho estás en el plan para nuevos de la Compañía: cobertura total, sin pagar nada. Después, la prima sigue a tu nivel."
+    },
+    "speakers/npc.dustline_vantage_clerk/name": {
+      "en": "IVETTE  ·  VANTAGE ASSURANCE",
+      "es": "IVETTE  ·  VANTAGE ASSURANCE"
+    },
+    "speakers/npc.warrens_ash_saint/lines/0": {
+      "en": "Ash on the plinth, coin in the bowl. The Castoffs say the Saint walked out of the fire on this platform and never stopped smelling of it.",
+      "es": "Ceniza en el pedestal, moneda en el cuenco. Los Castoffs dicen que la Santa salió del fuego en este andén y nunca dejó de oler a humo."
+    },
+    "speakers/npc.warrens_ash_saint/lines/1": {
+      "en": "Nobody remembers her name. They remember she went back in for the others.",
+      "es": "Nadie se acuerda de su nombre. Se acuerdan de que volvió a entrar por los demás."
+    },
+    "speakers/npc.warrens_ash_saint/lines/2": {
+      "en": "One blessing at a time. It counts as one policy, and it costs less, because the Saint keeps no office.",
+      "es": "Una bendición por vez. Cuenta como una póliza, y sale menos, porque la Santa no tiene oficina."
+    },
+    "speakers/npc.warrens_ash_saint/lines/3": {
+      "en": "The blessing holds for a day of your own time, logged in above ground or below. Die and it goes back to ash, like everything else.",
+      "es": "La bendición dura un día de tu propio tiempo, conectado arriba o abajo. Te morís y vuelve a ser ceniza, como todo lo demás."
+    },
+    "speakers/npc.warrens_ash_saint/lines/4": {
+      "en": "Carved in the plinth: WHAT FALLS IS NOT LOST. WHAT IS LOST WAS NEVER YOURS.",
+      "es": "Tallado en el pedestal: LO QUE CAE NO SE PIERDE. LO QUE SE PIERDE NUNCA FUE TUYO."
+    },
+    "speakers/npc.warrens_ash_saint/lines/5": {
+      "en": "Coin in the bowl, or a word sent up to your bank. The Saint is not proud about where it comes from.",
+      "es": "Moneda en el cuenco, o un aviso mandado a tu banco. A la Santa no le importa de dónde viene."
+    },
+    "speakers/npc.warrens_ash_saint/name": {
+      "en": "THE ASH SAINT  ·  SHRINE",
+      "es": "LA SANTA DE LA CENIZA  ·  ALTAR"
+    }
+  }
+}

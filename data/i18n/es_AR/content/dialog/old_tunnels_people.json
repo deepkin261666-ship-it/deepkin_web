@@ -1,0 +1,29 @@
+{
+  "source": "data/dialog/old_tunnels_people.json",
+  "strings": {
+    "speakers/npc.old_tunnels_signalwoman/lines/0": {
+      "en": "Sit by the stove if you like. The box is the only warm place on the junction.",
+      "es": "Sentate junto a la estufa si querés. La cabina es el único lugar calentito del nudo."
+    },
+    "speakers/npc.old_tunnels_signalwoman/lines/1": {
+      "en": "Red is stop, green is go, and blinking means DISPATCH is thinking. Don't stand on the tracks while it thinks.",
+      "es": "Rojo es pare, verde es siga, y parpadeando quiere decir que DISPATCH está pensando. No te pares en las vías mientras piensa."
+    },
+    "speakers/npc.old_tunnels_signalwoman/lines/2": {
+      "en": "The tannoy reads the same five lines. I've stopped answering it. Mostly.",
+      "es": "La megafonía lee las mismas cinco frases. Dejé de contestarle. Casi siempre."
+    },
+    "speakers/npc.old_tunnels_signalwoman/lines/3": {
+      "en": "I keep the lamp lit. Somebody should, in case anyone else is coming home.",
+      "es": "Mantengo el farol prendido. Alguien tiene que hacerlo, por si alguien más vuelve a casa."
+    },
+    "speakers/npc.old_tunnels_signalwoman/lines/4": {
+      "en": "The Castoffs on Platform 4 leave me alone. I tell them which tunnels the Linesmen walk. Fair trade.",
+      "es": "Los Castoffs del Andén 4 me dejan tranquila. Les digo por qué túneles caminan los Guardalíneas. Trato justo."
+    },
+    "speakers/npc.old_tunnels_signalwoman/name": {
+      "en": "INES KROLL  ·  SIGNALWOMAN",
+      "es": "INES KROLL  ·  SEÑALERA"
+    }
+  }
+}

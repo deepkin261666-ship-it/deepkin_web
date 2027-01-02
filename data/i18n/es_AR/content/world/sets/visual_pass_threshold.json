@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/visual_pass_threshold.json",
+  "strings": {
+    "signs/0/text": {
+      "en": "FIRST AID",
+      "es": "PRIMEROS AUXILIOS"
+    },
+    "signs/2/text": {
+      "en": "NEW HANDS DRILL HERE",
+      "es": "LOS NUEVOS PRACTICAN ACÁ"
+    }
+  }
+}

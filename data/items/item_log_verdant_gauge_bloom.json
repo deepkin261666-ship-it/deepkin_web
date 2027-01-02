@@ -1,0 +1,15 @@
+{
+  "id": "item.log.verdant_gauge_bloom",
+  "display_name": "Spring Gauge 3: Bloom Index",
+  "description": "A brass gauge plate at the grotto spring, its needle pinned past the last mark. Provisional lore.",
+  "visual_id": "visual.log.tablet",
+  "category": "log",
+  "log": {
+    "title": "SPRING GAUGE 3 · GROTTO SPRING · BLOOM INDEX",
+    "text": "Week 1: 6. Week 2: 9. Week 3: off the scale. Week 4: off the scale.\n\nThe Bloom is coming up from the Fungal Depths with the water the Sluice Maw pumps. Containment will not hear it from me. They might hear it from a stranger with jars. - T.W."
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.1
+}

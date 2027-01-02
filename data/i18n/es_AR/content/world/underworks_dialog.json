@@ -27,7 +27,7 @@
     },
     "people/npc.underworks_doc_amari/dialog/nodes/armour/text": {
       "en": "Salt Pit side, wear something with Resistance: the brine burns. C-3 side it's rifles, rams and charges, so it's plain physical damage and plating's what you want. If you only own one suit, pick a side and stick to it.",
-      "es": "Del lado del Salt Pit, ponete algo con Resistencia: la salmuera quema. Del lado de C-3 son rifles, embestidas y cargas, o sea daño físico liso, y lo que querés es blindaje. Si tenés un solo traje, elegí un lado y no te muevas de ahí."
+      "es": "Del lado de la Cantera de Sal, ponete algo con Resistencia: la salmuera quema. Del lado de C-3 son rifles, embestidas y cargas, o sea daño físico liso, y lo que querés es blindaje. Si tenés un solo traje, elegí un lado y no te muevas de ahí."
     },
     "people/npc.underworks_doc_amari/dialog/nodes/heal/options/0/0": {
       "en": "Thanks, Doc.",
@@ -83,7 +83,7 @@
     },
     "people/npc.underworks_fuse/dialog/nodes/bank/text": {
       "en": "There's a VDI data line in the tunnel roof that still reaches the surface. I spliced it. Don't tell the Exchange how. They know, and they let me, because a shop down here makes them money on everything you can't carry back up.",
-      "es": "En el techo del túnel hay una línea de datos de VDI que todavía llega a la superficie. Le hice un empalme. No le cuentes al Exchange cómo. Saben, y me dejan, porque un negocio acá abajo les hace ganar plata con todo lo que no podés subir cargando."
+      "es": "En el techo del túnel hay una línea de datos de VDI que todavía llega a la superficie. Le hice un empalme. No le cuentes a la Bolsa cómo. Saben, y me dejan, porque un negocio acá abajo les hace ganar plata con todo lo que no podés subir cargando."
     },
     "people/npc.underworks_fuse/dialog/nodes/buy/options/0/0": {
       "en": "Why 'Fuse'?",
@@ -135,7 +135,7 @@
     },
     "people/npc.underworks_fuse/dialog/nodes/sapper/text": {
       "en": "Bore Station's walking charges. Little pods on stubby legs, red eyes. When the eyes start flickering fast, it's about to blow, so you get out of the ring, not into it. Shoot it before it reaches you and it pays like anything else. If it blows itself up, all you get is the noise.",
-      "es": "Las cargas caminantes de la Bore Station. Módulos chiquitos con patitas cortas y ojos rojos. Cuando los ojos empiezan a titilar rápido, está por volar, así que salí del anillo, no te metas. Bajalo antes de que te llegue y paga como cualquier otro. Si vuela solo, lo único que te llevás es el ruido."
+      "es": "Las cargas caminantes de la Estación del Pozo. Módulos chiquitos con patitas cortas y ojos rojos. Cuando los ojos empiezan a titilar rápido, está por volar, así que salí del anillo, no te metas. Bajalo antes de que te llegue y paga como cualquier otro. Si vuela solo, lo único que te llevás es el ruido."
     },
     "people/npc.underworks_fuse/name": {
       "en": "FUSE  ·  QUARTERMASTER",
@@ -267,7 +267,7 @@
     },
     "people/npc.underworks_ilsa/dialog/nodes/pumps/text": {
       "en": "The Salt Pit side sits under a lake of brine. Stop the pumps and the Haul Level floods to the roof in three days, and everything in the Old Workings comes swimming through here looking for air. So I don't stop them.",
-      "es": "El lado del Salt Pit está bajo un lago de salmuera. Parás las bombas y en tres días el Haul Level se inunda hasta el techo, y todo lo que hay en los Old Workings viene nadando por acá buscando aire. Así que no las paro."
+      "es": "El lado de la Cantera de Sal está bajo un lago de salmuera. Parás las bombas y en tres días el Nivel de Acarreo se inunda hasta el techo, y todo lo que hay en las Galerías Viejas viene nadando por acá buscando aire. Así que no las paro."
     },
     "people/npc.underworks_ilsa/dialog/nodes/station/options/0/0": {
       "en": "Why keep the pumps going?",
@@ -283,7 +283,7 @@
     },
     "people/npc.underworks_ilsa/dialog/nodes/station/text": {
       "en": "Haul Level 140. VDI cut it to run ore from the bore under C-3 across to the salt workings, and salt back the other way. Eleven pump stations on the line once. Nine is the one that still turns.",
-      "es": "Haul Level 140. VDI lo abrió para llevar mineral desde el pozo bajo C-3 hasta las galerías de sal, y sal para el otro lado. Antes había once estaciones de bombeo en la línea. La Nueve es la que todavía gira."
+      "es": "Nivel de Acarreo 140. VDI lo abrió para llevar mineral desde el pozo bajo C-3 hasta las galerías de sal, y sal para el otro lado. Antes había once estaciones de bombeo en la línea. La Nueve es la que todavía gira."
     },
     "people/npc.underworks_ilsa/dialog/nodes/vdi/options/0/0": {
       "en": "What happened to the haulers?",
@@ -315,7 +315,7 @@
     },
     "people/npc.underworks_tamsin/dialog/nodes/bore_foot/text": {
       "en": "Bore Foot is the cage's old terminus. Picket Walkers stand at the back of the long hall and don't move. They don't have to, the rifle reaches twenty metres. When the red line is drawn on you, get behind something solid or step off it. Kill the Crawlers in front first, or they pin you in the line.",
-      "es": "El Bore Foot es la vieja terminal de la jaula. Los Caminantes de guardia se paran al fondo del salón largo y no se mueven. No les hace falta: el rifle llega a veinte metros. Cuando te marcan con la línea roja, ponete atrás de algo sólido o salite de ella. Matá primero a los Reptadores de adelante, o te clavan en la línea."
+      "es": "El Pie del Pozo es la vieja terminal de la jaula. Los Caminantes de guardia se paran al fondo del salón largo y no se mueven. No les hace falta: el rifle llega a veinte metros. Cuando te marcan con la línea roja, ponete atrás de algo sólido o salite de ella. Matá primero a los Reptadores de adelante, o te clavan en la línea."
     },
     "people/npc.underworks_tamsin/dialog/nodes/bore_foot_hint/options/0/0": {
       "en": "Another floor.",
@@ -339,7 +339,7 @@
     },
     "people/npc.underworks_tamsin/dialog/nodes/bore_station/text": {
       "en": "Bore Station is the first stop down from C-3's rig, VDI's maintenance deck. Haul Crawlers ram down a straight lane, so step out of it and hit them while they stand there. Line Androids shoot in pairs, two shots, the second where you went. Sapper Pods blow up. Blunt weapons crack Rustbound plating.",
-      "es": "La Bore Station es la primera parada bajando desde la perforadora de C-3, la cubierta de mantenimiento de VDI. Los Reptadores de acarreo embisten por un carril derecho, así que salite y pegales mientras se quedan ahí parados. Los Androides de línea tiran de a dos, dos tiros, el segundo adonde te moviste. Los Módulos zapadores explotan. Las armas contundentes rajan el blindaje de los Rustbound."
+      "es": "La Estación del Pozo es la primera parada bajando desde la perforadora de C-3, la cubierta de mantenimiento de VDI. Los Reptadores de acarreo embisten por un carril derecho, así que salite y pegales mientras se quedan ahí parados. Los Androides de línea tiran de a dos, dos tiros, el segundo adonde te moviste. Los Módulos zapadores explotan. Las armas contundentes rajan el blindaje de los Rustbound."
     },
     "people/npc.underworks_tamsin/dialog/nodes/bore_station_hint/options/0/0": {
       "en": "Another floor.",
@@ -391,7 +391,7 @@
     },
     "people/npc.underworks_tamsin/dialog/nodes/deeper/text": {
       "en": "There's a furnace deck under the Bore Foot and spider caves under Haul East. Below those, things I won't name in front of Ilsa. Nobody's mapped them since VDI left, and I'm too old to go and look. When the stairs down open, come back and ask me again.",
-      "es": "Hay una cubierta de hornos bajo el Bore Foot y cuevas de arañas bajo Haul East. Más abajo, cosas que no voy a nombrar delante de Ilsa. Nadie las mapeó desde que se fue VDI, y yo estoy muy vieja para ir a mirar. Cuando abran las escaleras para abajo, volvé y preguntame de nuevo."
+      "es": "Hay una cubierta de hornos bajo el Pie del Pozo y cuevas de arañas bajo el Acarreo Este. Más abajo, cosas que no voy a nombrar delante de Ilsa. Nadie las mapeó desde que se fue VDI, y yo estoy muy vieja para ir a mirar. Cuando abran las escaleras para abajo, volvé y preguntame de nuevo."
     },
     "people/npc.underworks_tamsin/dialog/nodes/haul_east/options/0/0": {
       "en": "The shortcut?",
@@ -403,7 +403,7 @@
     },
     "people/npc.underworks_tamsin/dialog/nodes/haul_east/text": {
       "en": "Haul East is where the haulers lived, and where some of them still do. Hollow Men in the dock and the barracks, Brutes in the ore bunkers. Brutes charge, so get out of the lane. Then they slam the ground round themselves, so don't stay close after you dodge. The east nests are full of grubs again.",
-      "es": "En Haul East vivían los acarreadores, y algunos todavía viven. Hollow Men en el muelle y en las barracas, Brutos en las tolvas de mineral. Los Brutos embisten, así que salite del carril. Después golpean el piso alrededor, así que no te quedes cerca después de esquivar. Los nidos del este están llenos de larvas otra vez."
+      "es": "En el Acarreo Este vivían los acarreadores, y algunos todavía viven. Hollow Men en el muelle y en las barracas, Brutos en las tolvas de mineral. Los Brutos embisten, así que salite del carril. Después golpean el piso alrededor, así que no te quedes cerca después de esquivar. Los nidos del este están llenos de larvas otra vez."
     },
     "people/npc.underworks_tamsin/dialog/nodes/haul_east_hint/options/0/0": {
       "en": "Another floor.",
@@ -415,7 +415,7 @@
     },
     "people/npc.underworks_tamsin/dialog/nodes/haul_east_hint/text": {
       "en": "There's an old brine lift behind the rail yard, a capsule now, that runs back up to the Old Workings. One way only. It's quicker than the stairs if your cargo's full and your nerve isn't.",
-      "es": "Detrás del patio de vías hay un viejo elevador de salmuera, ahora una cápsula, que sube de vuelta a los Old Workings. Solo de ida. Es más rápido que las escaleras si tenés la carga llena y los nervios no."
+      "es": "Detrás del patio de vías hay un viejo elevador de salmuera, ahora una cápsula, que sube de vuelta a las Galerías Viejas. Solo de ida. Es más rápido que las escaleras si tenés la carga llena y los nervios no."
     },
     "people/npc.underworks_tamsin/dialog/nodes/haul_level/options/0/0": {
       "en": "Another floor.",
@@ -427,23 +427,23 @@
     },
     "people/npc.underworks_tamsin/dialog/nodes/haul_level/text": {
       "en": "This is Haul Level 140. West of the station it's Rustbound country, Crawlers and Pods along the sidings. East of us the Hollow Men come down from their barracks and the grubs come in with the floodwater. The old drainage drifts make loops round the sidings, so you can hunt one and come back by the other.",
-      "es": "Esto es el Haul Level 140. Al oeste de la estación es tierra de Rustbound, Reptadores y Módulos a lo largo de los apartaderos. Al este, los Hollow Men bajan de sus barracas y las larvas entran con el agua de la inundación. Los viejos socavones de drenaje dan la vuelta alrededor de los apartaderos, así que podés cazar por uno y volver por el otro."
+      "es": "Esto es el Nivel de Acarreo 140. Al oeste de la estación es tierra de Rustbound, Reptadores y Módulos a lo largo de los apartaderos. Al este, los Hollow Men bajan de sus barracas y las larvas entran con el agua de la inundación. Los viejos socavones de drenaje dan la vuelta alrededor de los apartaderos, así que podés cazar por uno y volver por el otro."
     },
     "people/npc.underworks_tamsin/dialog/nodes/hello/options/0/0": {
       "en": "The Old Workings.",
-      "es": "Los Old Workings."
+      "es": "Las Galerías Viejas."
     },
     "people/npc.underworks_tamsin/dialog/nodes/hello/options/1/0": {
       "en": "Haul East.",
-      "es": "Haul East."
+      "es": "Acarreo Este."
     },
     "people/npc.underworks_tamsin/dialog/nodes/hello/options/2/0": {
       "en": "The Bore Station.",
-      "es": "La Bore Station."
+      "es": "La Estación del Pozo."
     },
     "people/npc.underworks_tamsin/dialog/nodes/hello/options/3/0": {
       "en": "The Bore Foot.",
-      "es": "El Bore Foot."
+      "es": "El Pie del Pozo."
     },
     "people/npc.underworks_tamsin/dialog/nodes/hello/options/4/0": {
       "en": "This tunnel.",
@@ -491,7 +491,7 @@
     },
     "people/npc.underworks_tamsin/dialog/nodes/workings/text": {
       "en": "Old Workings, behind ADIT 1 on the Salt Pit floor. Salt galleries half under brine. Brine Grubs come up out of the water in packs, and Saltback Beetles hunt in threes and spray salt that slows your legs. Anything that hits hard and fast does well there. Don't stand in the wet when the ground starts cracking, because a Grub is coming up under you.",
-      "es": "Los Old Workings, detrás del ADIT 1, en el fondo del Salt Pit. Galerías de sal medio bajo salmuera. Las Larvas de salmuera salen del agua en manada, y los Escarabajos de sal cazan de a tres y escupen sal que te pone pesadas las piernas. Ahí rinde todo lo que pega fuerte y rápido. No te quedes en lo mojado cuando el piso se empieza a rajar, porque viene una Larva subiendo debajo tuyo."
+      "es": "Las Galerías Viejas, detrás del ADIT 1, en el fondo de la Cantera de Sal. Galerías de sal medio bajo salmuera. Las Larvas de salmuera salen del agua en manada, y los Escarabajos de sal cazan de a tres y escupen sal que te pone pesadas las piernas. Ahí rinde todo lo que pega fuerte y rápido. No te quedes en lo mojado cuando el piso se empieza a rajar, porque viene una Larva subiendo debajo tuyo."
     },
     "people/npc.underworks_tamsin/dialog/nodes/workings_hint/options/0/0": {
       "en": "Another floor.",
@@ -503,7 +503,7 @@
     },
     "people/npc.underworks_tamsin/dialog/nodes/workings_hint/text": {
       "en": "When the miners got tired of the stairs they cut a crack through the salt behind the pillar gallery, going north. It's dark, it's narrow, and at the end there's something that goes straight up to the Saltpan. Feel for the draught.",
-      "es": "Cuando los mineros se hartaron de las escaleras, abrieron una grieta en la sal detrás de la galería de los pilares, hacia el norte. Es oscura, es angosta, y al final hay algo que sube derecho al Saltpan. Buscá la corriente de aire."
+      "es": "Cuando los mineros se hartaron de las escaleras, abrieron una grieta en la sal detrás de la galería de los pilares, hacia el norte. Es oscura, es angosta, y al final hay algo que sube derecho al Salar. Buscá la corriente de aire."
     },
     "people/npc.underworks_tamsin/name": {
       "en": "OLD TAMSIN  ·  SURVEYOR",
@@ -515,7 +515,7 @@
     },
     "people/npc.underworks_vdi_android/dialog/nodes/cage/text": {
       "en": "BORE CAGE STOPS: RIG, LEVEL 0. BORE STATION, LEVEL MINUS 1. BORE FOOT, LEVEL MINUS 2. LOWER STOPS ARE SEALED PENDING SURVEY. THE SURVEY TEAM DID NOT RETURN. HAVE A PRODUCTIVE SHIFT.",
-      "es": "PARADAS DE LA JAULA DEL POZO: PERFORADORA, NIVEL 0. BORE STATION, NIVEL MENOS 1. BORE FOOT, NIVEL MENOS 2. LAS PARADAS INFERIORES ESTÁN SELLADAS HASTA EL RELEVAMIENTO. EL EQUIPO DE RELEVAMIENTO NO VOLVIÓ. QUE TENGA UN TURNO PRODUCTIVO."
+      "es": "PARADAS DE LA JAULA DEL POZO: PERFORADORA, NIVEL 0. ESTACIÓN DEL POZO, NIVEL MENOS 1. PIE DEL POZO, NIVEL MENOS 2. LAS PARADAS INFERIORES ESTÁN SELLADAS HASTA EL RELEVAMIENTO. EL EQUIPO DE RELEVAMIENTO NO VOLVIÓ. QUE TENGA UN TURNO PRODUCTIVO."
     },
     "people/npc.underworks_vdi_android/dialog/nodes/hello/options/0/0": {
       "en": "What happened here?",
@@ -547,7 +547,7 @@
     },
     "people/npc.underworks_vdi_android/dialog/nodes/log/text": {
       "en": "LOG, DAY 1: BORE 1 REACHES 140 M. HAUL LEVEL OPEN. LOG, DAY 412: WATER INGRESS, SALT SIDE. LOG, DAY 413: EVACUATION ORDER, MANAGEMENT ONLY. LOG, DAY 414: SHIFT CONTINUES. LOG, DAY 414: SHIFT CONTINUES. LOG, DAY 414...",
-      "es": "REGISTRO, DÍA 1: EL POZO 1 LLEGA A 140 M. HAUL LEVEL ABIERTO. REGISTRO, DÍA 412: INGRESO DE AGUA, LADO SAL. REGISTRO, DÍA 413: ORDEN DE EVACUACIÓN, SOLO GERENCIA. REGISTRO, DÍA 414: EL TURNO CONTINÚA. REGISTRO, DÍA 414: EL TURNO CONTINÚA. REGISTRO, DÍA 414..."
+      "es": "REGISTRO, DÍA 1: EL POZO 1 LLEGA A 140 M. NIVEL DE ACARREO ABIERTO. REGISTRO, DÍA 412: INGRESO DE AGUA, LADO SAL. REGISTRO, DÍA 413: ORDEN DE EVACUACIÓN, SOLO GERENCIA. REGISTRO, DÍA 414: EL TURNO CONTINÚA. REGISTRO, DÍA 414: EL TURNO CONTINÚA. REGISTRO, DÍA 414..."
     },
     "people/npc.underworks_vdi_android/dialog/nodes/orders/options/0/0": {
       "en": "Where does the cage go?",

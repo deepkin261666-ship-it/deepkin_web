@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_ironhaven_works_warrant.json",
+  "strings": {
+    "description": {
+      "en": "A stamped brass-edged card from the Gatewardens of Ironhaven: leave to pass the Westgate door and report to the Weighhouse. Provisional lore.",
+      "es": "Una tarjeta sellada con borde de bronce de los Gatewardens de Ironhaven: permiso para pasar la puerta de Westgate y presentarse en la Casa de Pesaje. Lore provisional."
+    },
+    "display_name": {
+      "en": "Works Warrant",
+      "es": "Salvoconducto de los Talleres"
+    },
+    "log/text": {
+      "en": "BY ORDER OF THE CLOCK · WORKS WARRANT\nISSUED AT THE WESTGATE POST, NIGHT SHIFT\n\nNAME: entered in the book\nSURETY: I. Kroll, Westgate Junction (held)\nDEBT: Caravan 9 (paid, forty-one years late)\nHEAT: one stone (received, No. 3 furnace)\n\nThe bearer may pass the Westgate door from the twenty-fifth shift and shall report to the Weighhouse without delay.\nThe bearer shall not stare at the Sentries.\n\nEverything runs on time. Be on time, or be ballast.",
+      "es": "POR ORDEN DEL RELOJ · SALVOCONDUCTO DE LOS TALLERES\nEXPEDIDO EN EL PUESTO DE WESTGATE, TURNO NOCHE\n\nNOMBRE: asentado en el libro\nAVAL: I. Kroll, Westgate Junction (vigente)\nDEUDA: Caravana 9 (pagada, cuarenta y un años tarde)\nCALOR: una piedra (recibida, horno N.º 3)\n\nEl portador puede pasar la puerta de Westgate desde el turno veinticinco y debe presentarse sin demora en la Casa de Pesaje.\nEl portador no se quedará mirando a los Centinelas.\n\nTodo funciona a horario. Llegá a horario, o sos lastre."
+    },
+    "log/title": {
+      "en": "IRONHAVEN · WORKS WARRANT · WESTGATE POST",
+      "es": "IRONHAVEN · SALVOCONDUCTO DE LOS TALLERES · PUESTO DE WESTGATE"
+    }
+  }
+}

@@ -2,8 +2,8 @@
   "source": "data/entities/items/item_armor_foundry_furnace_helmet.json",
   "strings": {
     "description": {
-      "en": "Black pressed-steel helm with a breathing grille, built for the heat at the Foundry's pour floors. Tier III. Not issued yet.",
-      "es": "Casco negro de acero prensado con rejilla para respirar, hecho para el calor de las playas de colada de La Forja. Tier III. Todavía no se entrega."
+      "en": "Black pressed-steel helm with a breathing grille, built for the heat at the Foundry's pour floors. Tier III, heavy (the Furnace Plate's helm). Castoff Vanguards wear them; the Warlord's strongbox may hold one.",
+      "es": "Casco negro de acero prensado con rejilla para respirar, hecho para el calor de las playas de colada de La Forja. Tier III, pesado (el casco de la Placa de Horno). Las Vanguardias Castoff lo usan; la caja fuerte del Warlord puede tener uno."
     },
     "display_name": {
       "en": "Furnace Helm",

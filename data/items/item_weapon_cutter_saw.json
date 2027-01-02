@@ -1,0 +1,26 @@
+{
+  "id": "item.weapon.cutter_saw",
+  "display_name": "Cutter Saw",
+  "equipment_slot": "primary_weapon",
+  "description": "A safety-orange one-hand saw from the Warrens' salvage crews: fast, loud and light enough to keep a shield up. Burns gas like any saw. Tier II (Field): level 8, Blades 10.",
+  "visual_id": "visual.weapon.cutter_saw",
+  "weapon_type": "melee",
+  "weapon_family": "skill.edge",
+  "hands": 1,
+  "gear_tier": 2,
+  "requirements": {
+    "minimum_skills": {
+      "skill.edge": 10
+    }
+  },
+  "properties": {
+    "base_damage": 14,
+    "attack_range": 2.2,
+    "attack_interval": 0.6,
+    "fuel_per_attack": 0.1,
+    "unpowered_damage": 6,
+    "unpowered_attack_interval": 0.75
+  },
+  "weight": 4.5,
+  "sound": "saw"
+}

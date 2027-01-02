@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/sump_bailers_rest.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "the valve crews · keep your boots dry",
+      "es": "las cuadrillas de las válvulas · mantené las botas secas"
+    },
+    "signs/0/text": {
+      "en": "BAILERS' REST",
+      "es": "BAILERS' REST"
+    }
+  }
+}

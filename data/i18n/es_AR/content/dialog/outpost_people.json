@@ -11,11 +11,11 @@
     },
     "speakers/npc.outpost_driller_east/lines/2": {
       "en": "Somebody swore they saw Lumenita glowing past the Shallows. Blue, like a lamp left on. Nobody's brought any back yet.",
-      "es": "Uno juró que vio Lumenita brillando pasando los Shallows. Azul, como una lámpara que alguien se olvidó prendida. Nadie trajo nada todavía."
+      "es": "Uno juró que vio Lumenita brillando pasando los Bajíos. Azul, como una lámpara que alguien se olvidó prendida. Nadie trajo nada todavía."
     },
     "speakers/npc.outpost_driller_east/lines/3": {
       "en": "The Threshold's the only floor with honest light. Past it you bring your own.",
-      "es": "El Threshold es el único piso con luz honesta. De ahí para abajo, la luz la ponés vos."
+      "es": "El Umbral es el único piso con luz honesta. De ahí para abajo, la luz la ponés vos."
     },
     "speakers/npc.outpost_driller_east/lines/4": {
       "en": "I mark the tunnels I come back from. The ones I don't, somebody else can mark.",
@@ -27,7 +27,7 @@
     },
     "speakers/npc.outpost_driller_west/lines/0": {
       "en": "Basalt here is soft as bread next to what's under the Threshold. Enjoy it.",
-      "es": "El basalto de acá es pan blando al lado de lo que hay bajo el Threshold. Disfrutalo."
+      "es": "El basalto de acá es pan blando al lado de lo que hay bajo el Umbral. Disfrutalo."
     },
     "speakers/npc.outpost_driller_west/lines/1": {
       "en": "Foundry built half this place. Pumps, winch, the lift car. The other half is held up by hope and rivets.",
@@ -59,7 +59,7 @@
     },
     "speakers/npc.outpost_gate_guard/lines/2": {
       "en": "Nobody gets past this street without the Outpost knowing. Including you, newcomer.",
-      "es": "Nadie pasa por esta calle sin que el Outpost se entere. Vos tampoco, nuevo."
+      "es": "Nadie pasa por esta calle sin que el Puesto se entere. Vos tampoco, nuevo."
     },
     "speakers/npc.outpost_gate_guard/lines/3": {
       "en": "Surface fell a long time ago. Up there's wind and salt and scavengers. Down here's work. I know which I'd pick.",
@@ -71,7 +71,7 @@
     },
     "speakers/npc.outpost_gate_guard/lines/5": {
       "en": "Lift's the only way down that the Outpost keeps. The rest are holes somebody else dug.",
-      "es": "El elevador es la única bajada que mantiene el Outpost. Lo demás son agujeros que cavó otro."
+      "es": "El elevador es la única bajada que mantiene el Puesto. Lo demás son agujeros que cavó otro."
     },
     "speakers/npc.outpost_gate_guard/name": {
       "en": "KORVIN  ·  GATE GUARD",
@@ -83,7 +83,7 @@
     },
     "speakers/npc.outpost_hauler/lines/1": {
       "en": "Burrowborn don't see you. They feel you. Walk soft in the Shallows and you might pass a nest without waking it.",
-      "es": "Los Burrowborn no te ven. Te sienten. Pisá suave en los Shallows y capaz que pasás al lado de un nido sin despertarlo."
+      "es": "Los Burrowborn no te ven. Te sienten. Pisá suave en los Bajíos y capaz que pasás al lado de un nido sin despertarlo."
     },
     "speakers/npc.outpost_hauler/lines/2": {
       "en": "Hit one Burrowborn and the rock carries it. The rest come running from every tunnel near.",
@@ -91,7 +91,7 @@
     },
     "speakers/npc.outpost_hauler/lines/3": {
       "en": "Cargo pods run day and night, yard to rim. If one stops, the whole Outpost goes hungry by week's end.",
-      "es": "Las cápsulas de carga andan día y noche, del patio al borde. Si una se para, para fin de semana el Outpost entero está pasando hambre."
+      "es": "Las cápsulas de carga andan día y noche, del patio al borde. Si una se para, para fin de semana el Puesto entero está pasando hambre."
     },
     "speakers/npc.outpost_hauler/lines/4": {
       "en": "Spores in the deep tunnels aren't all bad. Some heal. Ask before you lick anything.",
@@ -103,7 +103,7 @@
     },
     "speakers/npc.outpost_signal_west/lines/0": {
       "en": "Relay keeps the consoles breathing. Half those machines were here before the Outpost was. We just learned which buttons don't bite.",
-      "es": "Relay mantiene las consolas respirando. La mitad de esas máquinas estaban acá antes que el Outpost. Nosotros nomás aprendimos qué botones no muerden."
+      "es": "Relay mantiene las consolas respirando. La mitad de esas máquinas estaban acá antes que el Puesto. Nosotros nomás aprendimos qué botones no muerden."
     },
     "speakers/npc.outpost_signal_west/lines/1": {
       "en": "There's a hum under the floor at night. Not ours. Not the generators. I log it and nobody reads the log.",
@@ -115,7 +115,7 @@
     },
     "speakers/npc.outpost_signal_west/lines/3": {
       "en": "Four peoples down here: Foundry forges, Drift wanders, Verdant grows things, Relay talks to machines. The Outpost needs all of us, and we argue about it daily.",
-      "es": "Acá abajo hay cuatro pueblos: la Foundry forja, la Drift deambula, Verdant hace crecer cosas, Relay les habla a las máquinas. El Outpost nos necesita a todos, y nos peleamos por eso todos los días."
+      "es": "Acá abajo hay cuatro pueblos: la Foundry forja, la Drift deambula, Verdant hace crecer cosas, Relay les habla a las máquinas. El Puesto nos necesita a todos, y nos peleamos por eso todos los días."
     },
     "speakers/npc.outpost_signal_west/lines/4": {
       "en": "Your battery's a Relay cell. Treat it kindly. There's no charging rig past the lift.",

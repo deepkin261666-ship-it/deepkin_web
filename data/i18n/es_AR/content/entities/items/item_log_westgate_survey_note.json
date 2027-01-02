@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_westgate_survey_note.json",
+  "strings": {
+    "description": {
+      "en": "A Vantage Deep Industries survey card in a waxed sleeve, left at benchmark WG-07 by the Skylight. Provisional lore.",
+      "es": "Una ficha de relevamiento de Vantage Deep Industries en una funda encerada, dejada en el mojón WG-07 junto al Tragaluz. Lore provisional."
+    },
+    "display_name": {
+      "en": "VDI Survey Note WG-07",
+      "es": "Nota de relevamiento VDI WG-07"
+    },
+    "log/text": {
+      "en": "VANTAGE DEEP INDUSTRIES · SURFACE SURVEY · WESTGATE SHEET\nBENCHMARK WG-07 · EDGE OF COLLAPSE FEATURE (\"THE SKYLIGHT\")\n\nCollapse over the old Lineworks cutting, 18 m to water. Brick vault under 4 m of sandstone; the vault failed first, the rock followed. Daylight reaches the track bed. Cold draught rising: the junction still breathes.\n\nWest of here the ground HUMS. Geophone picks up a beat, 1 per 60 seconds, steady as a clock, strongest at the rift by the Ironhaven gate. Not seismic. Mechanical.\n\nRecommendation: do not drill within 400 m of the gate. Do not file this sheet with the Relay.\n\n(added in grease pencil)\nThe Castoffs rigged a winch over the hole. They charge nothing to go down. Coming back up is your problem.",
+      "es": "VANTAGE DEEP INDUSTRIES · RELEVAMIENTO DE SUPERFICIE · HOJA WESTGATE\nMOJÓN WG-07 · BORDE DEL HUNDIMIENTO (\"EL TRAGALUZ\")\n\nHundimiento sobre la vieja trinchera de Lineworks, 18 m hasta el agua. Bóveda de ladrillo bajo 4 m de arenisca; primero cedió la bóveda, después la roca. La luz del día llega al lecho de vías. Sube una corriente fría: el empalme todavía respira.\n\nAl oeste de acá el suelo ZUMBA. El geófono capta un golpe, 1 cada 60 segundos, parejo como un reloj, más fuerte en la grieta junto a la puerta de Ironhaven. No es sísmico. Es mecánico.\n\nRecomendación: no perforar a menos de 400 m de la puerta. No archivar esta hoja en el Relay.\n\n(agregado con lápiz graso)\nLos Castoffs armaron un malacate sobre el agujero. Bajar no cobran. Subir de vuelta es problema tuyo."
+    },
+    "log/title": {
+      "en": "VDI SURVEY · WESTGATE CANYONS · BENCHMARK WG-07",
+      "es": "RELEVAMIENTO VDI · LOS CAÑONES DE WESTGATE · MOJÓN WG-07"
+    }
+  }
+}

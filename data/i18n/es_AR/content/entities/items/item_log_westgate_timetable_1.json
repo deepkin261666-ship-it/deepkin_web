@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_westgate_timetable_1.json",
+  "strings": {
+    "description": {
+      "en": "A timetable sheet from Westgate's ticket kiosk, the paper brittle, a coffee ring over the West Line. Provisional lore.",
+      "es": "Una hoja del horario de la boletería de Westgate, el papel quebradizo, una mancha de café sobre la Línea Oeste. Lore provisional."
+    },
+    "display_name": {
+      "en": "Westgate Timetable, Sheet 1",
+      "es": "Horario de Westgate, hoja 1"
+    },
+    "log/text": {
+      "en": "WESTGATE JUNCTION · WEEKDAY TIMETABLE · SHEET 1 OF 4\nPLATFORM 4 · WEST LINE AND IRONHAVEN\n\n05:52  WEST LINE TO DUSTLINE (ALL STATIONS)\n06:04  IRONHAVEN SHUTTLE (EMPTY STOCK)\n06:16  WEST LINE TO DUSTLINE\n06:40  IRONHAVEN · NORTH INCLINE · NON-STOP\n06:58  WEST LINE TO DUSTLINE\n\n(pencil, in the margin, a clerk's hand)\n06:40 is full again. Third day running. They're not commuters; nobody brings a whole family to work. Asked the guard. He says Ironhaven called the shift in early. All of it. Wives and kids too.\n\n(under it, another hand)\nDon't write on the timetable, Pell.",
+      "es": "WESTGATE JUNCTION · HORARIO DE DÍAS HÁBILES · HOJA 1 DE 4\nANDÉN 4 · LÍNEA OESTE E IRONHAVEN\n\n05:52  LÍNEA OESTE A DUSTLINE (TODAS LAS ESTACIONES)\n06:04  LANZADERA A IRONHAVEN (VACÍO)\n06:16  LÍNEA OESTE A DUSTLINE\n06:40  IRONHAVEN · NORTH INCLINE · DIRECTO\n06:58  LÍNEA OESTE A DUSTLINE\n\n(en lápiz, en el margen, letra de empleado)\nEl de las 06:40 va lleno otra vez. Tercer día seguido. No son trabajadores; nadie lleva a toda la familia al laburo. Le pregunté al guarda. Dice que Ironhaven adelantó el turno. Todo. Mujeres y chicos también.\n\n(abajo, otra letra)\nNo escribas en el horario, Pell."
+    },
+    "log/title": {
+      "en": "TIMETABLE · SHEET 1 OF 4 · PLATFORM 4",
+      "es": "HORARIO · HOJA 1 DE 4 · ANDÉN 4"
+    }
+  }
+}

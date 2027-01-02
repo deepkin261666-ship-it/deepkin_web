@@ -18,6 +18,18 @@
     "Your remains lie where you fell for %d min. Anyone can loot them.": "Tus restos quedan donde caíste por %d min. Cualquiera los puede saquear.",
     "BACK ON YOUR FEET AT %s  ·  ENTER TO CLOSE": "DE PIE OTRA VEZ EN %s  ·  ENTER PARA CERRAR",
     "RESPAWNING AT %s IN %d": "REAPARECÉS EN %s EN %d",
-    "RESPAWNING AT %s…": "REAPARECIENDO EN %s…"
+    "RESPAWNING AT %s…": "REAPARECIENDO EN %s…",
+    "COVER USED": "COBERTURA USADA",
+    "Newcomer cover (free below level 8)": "Cobertura de novato (gratis bajo nivel 8)",
+    "Full cover": "Cobertura total",
+    "%d of %d policies": "%d de %d pólizas",
+    "salvage tag": "etiqueta",
+    "%d skill XP": "%d XP de habilidad",
+    "%d item kept": "%d objeto conservado",
+    "%d items kept": "%d objetos conservados",
+    "Your remains lie where you fell for %d min; the tag keeps them for you and your party for %d min.": "Tus restos quedan %d min donde caíste; la etiqueta los guarda para vos y tu grupo %d min.",
+    "SAVED": "SALVADO",
+    "Ash Saint's blessing": "bendición",
+    "seed vow": "voto de semilla"
   }
 }

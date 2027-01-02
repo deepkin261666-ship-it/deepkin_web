@@ -1,0 +1,34 @@
+{
+  "comment": "The Salt Coast's people (2026-12-31, docs/design/SALT_COAST.md): the Wreckers' Camp's boss, the last sailor of the Bitter Sea and the camp's lookout. NpcTalkData: one random line per conversation. The sailor and the lookout are the lighthouse hooks (the plan's phase 3 quest).",
+  "speakers": {
+    "npc.salt_coast_wreck_boss": {
+      "name": "MAREN HOLT  ·  WRECK BOSS",
+      "lines": [
+        "Everything on this shore is ours to strip. Bring me copper and I'll pay you in water.",
+        "The Dustline caravans come once a month. They take the metal, we keep the bones.",
+        "VDI wants the whole graveyard. They can have it when the sea's gone. Then they can have the sea too.",
+        "No fighting in camp. The wall's at our backs and I'd like it to stay standing.",
+        "Scorpions sleep in the big hull by day. Go in the morning, never at dusk."
+      ]
+    },
+    "npc.salt_coast_old_captain": {
+      "name": "OLD CAPTAIN ODE  ·  SAILOR",
+      "lines": [
+        "When I was a boy the water came up to that wall. We fished off the top of it.",
+        "I took the last boat out of this harbour. She's the one by the mole, belly up.",
+        "Somebody ought to light that lamp again. Not for ships. For us.",
+        "The sea doesn't die all at once. It just walks away a little every year.",
+        "The keeper was my friend. The Castoffs took his tower and he walked into the flats one night."
+      ]
+    },
+    "npc.salt_coast_lookout": {
+      "name": "PIP  ·  LOOKOUT",
+      "lines": [
+        "Three Castoffs on the headland today. Two yesterday. They're getting comfortable.",
+        "I can see the tide gauge from here. The number on it only goes one way.",
+        "Gulls know where the scorpions are. Follow the gulls, then walk the other way.",
+        "At night you can see a light far out on the water. Maren says it's nothing. It moves."
+      ]
+    }
+  }
+}

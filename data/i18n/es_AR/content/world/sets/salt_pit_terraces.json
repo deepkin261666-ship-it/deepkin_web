@@ -1,0 +1,37 @@
+{
+  "source": "data/world/sets/salt_pit_terraces.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "OPEN · the old workings · stairs down",
+      "es": "ABIERTO · las Galerías Viejas · escalera abajo"
+    },
+    "signs/0/text": {
+      "en": "ADIT 1",
+      "es": "ADIT 1"
+    },
+    "signs/1/sub": {
+      "en": "^ up to the rim",
+      "es": "^ sube al borde"
+    },
+    "signs/1/text": {
+      "en": "HAUL ROAD",
+      "es": "CAMINO DE ACARREO"
+    },
+    "signs/2/sub": {
+      "en": "v down to the pit floor",
+      "es": "v baja al fondo del tajo"
+    },
+    "signs/2/text": {
+      "en": "HAUL ROAD",
+      "es": "CAMINO DE ACARREO"
+    },
+    "signs/3/sub": {
+      "en": "left mid-shift · salvage at your risk",
+      "es": "abandonadas a mitad de turno · chatarreá bajo tu riesgo"
+    },
+    "signs/3/text": {
+      "en": "MACHINE GRAVEYARD",
+      "es": "CEMENTERIO DE MÁQUINAS"
+    }
+  }
+}

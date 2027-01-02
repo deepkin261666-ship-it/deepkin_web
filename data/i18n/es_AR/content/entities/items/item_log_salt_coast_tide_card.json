@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_salt_coast_tide_card.json",
+  "strings": {
+    "description": {
+      "en": "A Vantage Deep Industries gauge card in a waxed sleeve, left in the recorder hut at tide gauge TG-2 on the Salt Coast. Provisional lore.",
+      "es": "Una ficha de mareógrafo de Vantage Deep Industries en una funda encerada, dejada en la casilla del registrador del mareógrafo TG-2, en la Costa de Sal. Lore provisional."
+    },
+    "display_name": {
+      "en": "VDI Tide Gauge Card TG-2",
+      "es": "Ficha del mareógrafo VDI TG-2"
+    },
+    "log/text": {
+      "en": "VANTAGE DEEP INDUSTRIES · HYDROGRAPHIC SURVEY · BITTER SEA SHEET\nGAUGE TG-2 · DATUM: THE SEA WALL, 1961\n\nMean water level below datum:\n1961  0.0 m\n1975  -4.1 m\n1990  -10.6 m\n2005  -16.9 m\nLast reading  -21.4 m\n\nLoss runs at about 1.8 m a year and is not slowing. Inflow from the north rivers is nil; the Salt Pit draws the rest down through the old workings.\n\nThe seabed under the shelf is the same salt and ore body as the Pit, unbroken. When the water is gone, we dig.\n\nRecommendation: keep the gauge running. Do not repair the lighthouse. No ships need it.",
+      "es": "VANTAGE DEEP INDUSTRIES · RELEVAMIENTO HIDROGRÁFICO · HOJA MAR AMARGO\nMAREÓGRAFO TG-2 · COTA: EL MALECÓN, 1961\n\nNivel medio del agua bajo la cota:\n1961  0.0 m\n1975  -4.1 m\n1990  -10.6 m\n2005  -16.9 m\nÚltima lectura  -21.4 m\n\nLa pérdida es de unos 1.8 m por año y no afloja. El aporte de los ríos del norte es nulo; la Cantera de Sal chupa el resto por las galerías viejas.\n\nEl lecho bajo la plataforma es el mismo cuerpo de sal y mineral que la Cantera, sin cortes. Cuando no quede agua, cavamos.\n\nRecomendación: mantener el mareógrafo andando. No reparar el faro. Ningún barco lo necesita."
+    },
+    "log/title": {
+      "en": "VDI · TIDE GAUGE TG-2 · THE BITTER SEA",
+      "es": "VDI · MAREÓGRAFO TG-2 · EL MAR AMARGO"
+    }
+  }
+}

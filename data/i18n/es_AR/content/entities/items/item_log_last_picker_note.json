@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_last_picker_note.json",
+  "strings": {
+    "description": {
+      "en": "A note pinned under a stone in the pickers' last camp, below the root stair. Provisional lore.",
+      "es": "Una nota sujeta bajo una piedra en el último campamento de los recolectores, al pie de la escalera de raíces. Lore provisional."
+    },
+    "display_name": {
+      "en": "The Last Picker's Note",
+      "es": "La Nota de la Última Recolectora"
+    },
+    "log/text": {
+      "en": "If you got this far you killed the big one up top. Good. That's what opens the roots. It was holding them shut, or they were holding it up. Same thing down here.\n\nRook's dead. Tesh walked into the egg fields and sat down and didn't get up. The sacs sing if you listen. Don't listen.\n\nThere's a mother. Back of the cave, past the two big ones at the gate. Everything here comes out of her. She doesn't move. She doesn't have to. When she rains, step sideways. When she swells, run. When she drinks from the floor, hit her.\n\nThere's a way up by her roots, if you live. Our locker's back there too. Take what's in it.\n\nTell Lister on the board the crew's not coming back for its pay.\n\n- Ama",
+      "es": "Si llegaste hasta acá, mataste al grande de arriba. Bien. Eso es lo que abre las raíces. Él las tenía cerradas, o ellas lo tenían parado. Ahí abajo es lo mismo.\n\nRook está muerto. Tesh se metió en los campos de huevos, se sentó y no se levantó más. Los sacos cantan si los escuchás. No los escuches.\n\nHay una madre. Al fondo de la cueva, pasando los dos grandes de la puerta. Todo lo de acá sale de ella. No se mueve. No le hace falta. Cuando llueve, correte de costado. Cuando se hincha, corré. Cuando bebe del piso, pegale.\n\nHay una salida para arriba por sus raíces, si vivís. Nuestro casillero también está allá atrás. Llevate lo que haya.\n\nDecile a Lister, el del tablero, que la cuadrilla no vuelve a cobrar.\n\n- Ama"
+    },
+    "log/title": {
+      "en": "PINNED UNDER A STONE",
+      "es": "SUJETA BAJO UNA PIEDRA"
+    }
+  }
+}

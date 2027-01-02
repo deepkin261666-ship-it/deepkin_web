@@ -31,7 +31,7 @@
     },
     "zones/zone.dustline/pa/lines/2": {
       "en": "The Exchange holds banked Metal. Coins in your pocket are a gift to whoever finds you.",
-      "es": "El Exchange guarda el Metal en el banco. Las monedas en el bolsillo son un regalo para el que te encuentre."
+      "es": "La Bolsa guarda el Metal en el banco. Las monedas en el bolsillo son un regalo para el que te encuentre."
     },
     "zones/zone.dustline/pa/lines/3": {
       "en": "Contracts board updated. Read before you sign. Nobody reads after.",
@@ -59,7 +59,7 @@
     },
     "zones/zone.dustline_warrens/pa/lines/2": {
       "en": "Passengers are reminded that the Drain is not an exit.",
-      "es": "Se recuerda a los pasajeros que el Drain no es una salida."
+      "es": "Se recuerda a los pasajeros que el Desagüe no es una salida."
     },
     "zones/zone.dustline_warrens/pa/lines/3": {
       "en": "Lost property is now the property of whoever found it.",
@@ -89,6 +89,26 @@
       "en": "STATION 9 INTERCOM",
       "es": "INTERCOMUNICADOR DE LA ESTACIÓN 9"
     },
+    "zones/zone.ironhaven_gate_terraces/pa/lines/0": {
+      "en": "Shift two ends at the strike. Be on time, or be ballast.",
+      "es": "El turno dos termina con la campanada. Llegá a horario, o sos lastre."
+    },
+    "zones/zone.ironhaven_gate_terraces/pa/lines/1": {
+      "en": "All freight to the scale. All persons to the desk. All debts to the book.",
+      "es": "Toda carga a la balanza. Toda persona al mostrador. Toda deuda al libro."
+    },
+    "zones/zone.ironhaven_gate_terraces/pa/lines/2": {
+      "en": "The Great Lift is closed by order of the Keeper. The shift remains closed.",
+      "es": "El Gran Elevador está cerrado por orden del Guardián. El turno sigue cerrado."
+    },
+    "zones/zone.ironhaven_gate_terraces/pa/lines/3": {
+      "en": "Petitioners will wait behind the brass line. The brass line is not a suggestion.",
+      "es": "Los peticionarios esperan detrás de la línea de bronce. La línea de bronce no es una sugerencia."
+    },
+    "zones/zone.ironhaven_gate_terraces/pa/speaker": {
+      "en": "WEIGHHOUSE BELL",
+      "es": "CAMPANA DE LA CASA DE PESAJE"
+    },
     "zones/zone.old_metro/pa/lines/0": {
       "en": "The 06:40 to Ironhaven is delayed. Delay: forty-one years.",
       "es": "El de las 06:40 a Ironhaven viene demorado. Demora: cuarenta y un años."
@@ -115,7 +135,7 @@
     },
     "zones/zone.outpost/pa/lines/0": {
       "en": "Shaft 3 lift cycling. Keep clear of the gate until the car is parked.",
-      "es": "Elevador del Shaft 3 en ciclo. Alejarse del portón hasta que la cabina esté detenida."
+      "es": "Elevador del Pozo 3 en ciclo. Alejarse del portón hasta que la cabina esté detenida."
     },
     "zones/zone.outpost/pa/lines/1": {
       "en": "Shift change in ten. Drillers, log your metres before you log off.",
@@ -139,7 +159,7 @@
     },
     "zones/zone.outpost/pa/speaker": {
       "en": "OUTPOST PA",
-      "es": "ALTOPARLANTE DEL OUTPOST"
+      "es": "ALTOPARLANTE DEL PUESTO"
     },
     "zones/zone.salt_pit/pa/lines/0": {
       "en": "Shift ended. Shift ended. Shift ended.",
@@ -160,6 +180,46 @@
     "zones/zone.salt_pit/pa/speaker": {
       "en": "CRUSHER 2 PA",
       "es": "ALTOPARLANTE DE LA TRITURADORA 2"
+    },
+    "zones/zone.verdant_canopy_terraces/pa/lines/0": {
+      "en": "The Hearing on the Sealed Wing remains adjourned. Minutes are posted in the Notice Court.",
+      "es": "La Audiencia sobre el Ala Sellada sigue en cuarto intermedio. Las actas están en el Patio de Avisos."
+    },
+    "zones/zone.verdant_canopy_terraces/pa/lines/1": {
+      "en": "Visitors are reminded that the trial beds are experiments, not gardens.",
+      "es": "Se recuerda a los visitantes que los canteros de prueba son experimentos, no jardines."
+    },
+    "zones/zone.verdant_canopy_terraces/pa/lines/2": {
+      "en": "The Seed Vault's Deposit Window is open to cleared visitors.",
+      "es": "La Ventanilla de Depósito de la Bóveda de Semillas atiende a visitantes habilitados."
+    },
+    "zones/zone.verdant_canopy_terraces/pa/lines/3": {
+      "en": "Observe. Record. Contain.",
+      "es": "Observar. Registrar. Contener."
+    },
+    "zones/zone.verdant_canopy_terraces/pa/speaker": {
+      "en": "FACULTY PA",
+      "es": "PARLANTES DE LA FACULTAD"
+    },
+    "zones/zone.verdant_spillway_locks/pa/lines/0": {
+      "en": "Protocol seven. No culture crosses a threshold unlabelled.",
+      "es": "Protocolo siete. Ningún cultivo cruza un umbral sin etiqueta."
+    },
+    "zones/zone.verdant_spillway_locks/pa/lines/1": {
+      "en": "Visitors will stand on the scanner plate and breathe normally.",
+      "es": "Los visitantes se pararán en la placa del escáner y respirarán normalmente."
+    },
+    "zones/zone.verdant_spillway_locks/pa/lines/2": {
+      "en": "The Root Lift runs to the Canopy Terraces only. Floors two and three remain closed.",
+      "es": "El Ascensor de Raíces va solamente a las Terrazas del Dosel. Los pisos dos y tres siguen cerrados."
+    },
+    "zones/zone.verdant_spillway_locks/pa/lines/3": {
+      "en": "Observe. Record. Contain. Thank you for your cooperation.",
+      "es": "Observar. Registrar. Contener. Gracias por su cooperación."
+    },
+    "zones/zone.verdant_spillway_locks/pa/speaker": {
+      "en": "QUARANTINE PA",
+      "es": "ALTAVOZ DE CUARENTENA"
     }
   }
 }

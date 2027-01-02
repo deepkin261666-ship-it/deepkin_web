@@ -1,0 +1,17 @@
+{
+  "source": "data/world/sets/c3_site_salt_pit_gate.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "west haul road · VDI site 3",
+      "es": "camino de acarreo oeste · sitio VDI 3"
+    },
+    "signs/1/sub": {
+      "en": "< west · Excavation C-3",
+      "es": "< oeste · Excavation C-3"
+    },
+    "signs/1/text": {
+      "en": "HAUL ROAD",
+      "es": "CAMINO DE ACARREO"
+    }
+  }
+}

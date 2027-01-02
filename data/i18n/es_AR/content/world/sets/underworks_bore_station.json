@@ -1,0 +1,53 @@
+{
+  "source": "data/world/sets/underworks_bore_station.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "VDI maintenance deck · level -1 · 100 m",
+      "es": "plataforma de mantenimiento VDI · nivel -1 · 100 m"
+    },
+    "signs/1/sub": {
+      "en": "cage landing · 100 m",
+      "es": "parada de la jaula · 100 m"
+    },
+    "signs/1/text": {
+      "en": "LEVEL -1",
+      "es": "NIVEL -1"
+    },
+    "signs/2/sub": {
+      "en": "crawler maintenance · vdi",
+      "es": "mantenimiento de reptadores · vdi"
+    },
+    "signs/2/text": {
+      "en": "WORKSHOP 2",
+      "es": "TALLER 2"
+    },
+    "signs/3/sub": {
+      "en": "sapper pods · keep clear · vdi",
+      "es": "módulos zapadores · no obstruir · vdi"
+    },
+    "signs/3/text": {
+      "en": "CHARGING BAY",
+      "es": "BAHÍA DE CARGA"
+    },
+    "signs/4/sub": {
+      "en": "bore 1 · level -1 · vdi",
+      "es": "pozo 1 · nivel -1 · vdi"
+    },
+    "signs/5/sub": {
+      "en": "dump only · vdi",
+      "es": "solo descarga · vdi"
+    },
+    "signs/5/text": {
+      "en": "SPOIL 4",
+      "es": "ESCOMBRERA 4"
+    },
+    "signs/6/sub": {
+      "en": "G · rig · -1 · -2",
+      "es": "G · torre · -1 · -2"
+    },
+    "signs/7/sub": {
+      "en": "stairs down · level -2 · 140 m",
+      "es": "escalera abajo · nivel -2 · 140 m"
+    }
+  }
+}

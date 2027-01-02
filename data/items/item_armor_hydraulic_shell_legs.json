@@ -1,0 +1,17 @@
+{
+  "id": "item.armor.hydraulic_shell_legs",
+  "display_name": "Hydraulic Shell IV Legs",
+  "equipment_slot": "legs",
+  "description": "The Hydraulic Load-Bearing Shell's leg frames: plated thighs and shins on load-bearing struts, sealed at the knee. Heavy; they take the hits a frontliner takes and keep the spores out of the joints.",
+  "visual_id": "visual.armor.hydraulic_shell",
+  "gear_tier": 4,
+  "requirements": {
+    "minimum_level": 22
+  },
+  "properties": {
+    "armor_defense": 16,
+    "resistance_bonus": 3,
+    "speed_modifier": -0.05
+  },
+  "weight": 7.0
+}

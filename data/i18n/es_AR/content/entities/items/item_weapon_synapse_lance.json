@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_synapse_lance.json",
+  "strings": {
+    "description": {
+      "en": "A longer Synapse rifle in bone-white housing: its darts wound enemies and mend the operators they strike. Tier II (Field): level 8, Vitalism 10.",
+      "es": "Un rifle sináptico más largo con carcasa blanco hueso: sus dardos hieren enemigos y curan a los operarios que tocan. Tier II (Campo): nivel 8, Vitalismo 10."
+    },
+    "display_name": {
+      "en": "Synapse Lance",
+      "es": "Lanza sináptica"
+    }
+  }
+}

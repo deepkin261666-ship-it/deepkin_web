@@ -1,0 +1,73 @@
+{
+  "source": "data/world/sets/salt_pit.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "north road · the salt works",
+      "es": "camino norte · la salinera"
+    },
+    "signs/1/sub": {
+      "en": "north track · Dustline 3 km",
+      "es": "huella norte · Dustline 3 km"
+    },
+    "signs/2/sub": {
+      "en": "OPEN · the old workings · stairs down",
+      "es": "ABIERTO · las Galerías Viejas · escalera abajo"
+    },
+    "signs/2/text": {
+      "en": "ADIT 1",
+      "es": "ADIT 1"
+    },
+    "signs/3/sub": {
+      "en": "v  haul road west rim\n>  crusher · east rim",
+      "es": "v  camino de acarreo borde oeste\n>  trituradora · borde este"
+    },
+    "signs/4/sub": {
+      "en": "8 % · 20 km/h · trucks have way",
+      "es": "8 % · 20 km/h · los camiones tienen paso"
+    },
+    "signs/4/text": {
+      "en": "HAUL ROAD",
+      "es": "CAMINO DE ACARREO"
+    },
+    "signs/5/sub": {
+      "en": "castoff salvage crew · keep off",
+      "es": "cuadrilla castoff de chatarreo · no te acerques"
+    },
+    "signs/5/text": {
+      "en": "LOOKOUT",
+      "es": "MIRADOR"
+    },
+    "signs/6/sub": {
+      "en": "VDI salt & ore · shift ended 61 yrs ago",
+      "es": "sal y mineral VDI · el turno terminó hace 61 años"
+    },
+    "signs/6/text": {
+      "en": "CRUSHER 2",
+      "es": "TRITURADORA 2"
+    },
+    "signs/7/sub": {
+      "en": "do not drink · do not swim",
+      "es": "no tomar · no nadar"
+    },
+    "signs/7/text": {
+      "en": "BRINE PANS 1-6",
+      "es": "PILETAS DE SALMUERA 1-6"
+    },
+    "signs/8/sub": {
+      "en": "the sea was here",
+      "es": "acá estaba el mar"
+    },
+    "signs/8/text": {
+      "en": "MALPAS",
+      "es": "MALPAS"
+    },
+    "signs/9/sub": {
+      "en": "offline · VDI will return to dig",
+      "es": "fuera de servicio · VDI volverá a cavar"
+    },
+    "signs/9/text": {
+      "en": "VDI SURVEY MAST 7",
+      "es": "MÁSTIL DE PROSPECCIÓN VDI 7"
+    }
+  }
+}

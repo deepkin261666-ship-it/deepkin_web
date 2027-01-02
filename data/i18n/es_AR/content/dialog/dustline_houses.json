@@ -3,7 +3,7 @@
   "strings": {
     "speakers/npc.dustline_house_agent/lines/0": {
       "en": "Unit seven. Four walls, a lock that answers to you and nobody else. Ten thousand, and the Exchange never asks where you sleep.",
-      "es": "La unidad siete. Cuatro paredes y una cerradura que te responde a vos y a nadie más. Diez mil, y la Exchange nunca pregunta dónde dormís."
+      "es": "La unidad siete. Cuatro paredes y una cerradura que te responde a vos y a nadie más. Diez mil, y la Bolsa nunca pregunta dónde dormís."
     },
     "speakers/npc.dustline_house_agent/lines/1": {
       "en": "Hang your trophies on the walls. What you leave in there stays yours, even when the deep takes everything else.",
@@ -11,7 +11,7 @@
     },
     "speakers/npc.dustline_house_agent/lines/2": {
       "en": "Five thousand more and I wire you a 261.6.66 line. Bank and depot from your own desk. No queue at the Exchange.",
-      "es": "Con cinco mil más te conecto una línea 261.6.66. Banco y depósito desde tu propio escritorio, sin hacer fila en la Exchange."
+      "es": "Con cinco mil más te conecto una línea 261.6.66. Banco y depósito desde tu propio escritorio, sin hacer fila en la Bolsa."
     },
     "speakers/npc.dustline_house_agent/lines/3": {
       "en": "Everything has a price. Privacy is the only thing in this city worth paying twice for.",

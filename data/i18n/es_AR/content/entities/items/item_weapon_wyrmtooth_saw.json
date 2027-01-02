@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_weapon_wyrmtooth_saw.json",
+  "strings": {
+    "description": {
+      "en": "MARKED. A saw whose chain is a row of the Pit Wyrm's teeth: it runs on nothing, and every cut leaves the wyrm's venom in the wound (2 a second for 3 s). Tier III (Company): level 15, Blades 20.",
+      "es": "MARCADA. Una sierra cuya cadena es una hilera de dientes del Gusano del Pozo: no quema nada, y cada corte deja el veneno del gusano en la herida (2 por segundo durante 3 s). Tier III (Compañía): nivel 15, Hojas 20."
+    },
+    "display_name": {
+      "en": "Wyrmtooth Saw",
+      "es": "Sierra Colmillo de Sierpe"
+    }
+  }
+}

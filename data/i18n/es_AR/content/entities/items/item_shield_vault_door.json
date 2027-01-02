@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_shield_vault_door.json",
+  "strings": {
+    "description": {
+      "en": "Brack cut a vault door down to an arm's width and riveted a grip to the back. Slow, heavy, and almost nothing gets through. Tier III (Company): level 15, Shielding 20.",
+      "es": "Brack recortó una puerta de bóveda al ancho de un brazo y le remachó una manija atrás. Lenta, pesada, y casi nada pasa. Tier III (Compañía): nivel 15, Escudos 20."
+    },
+    "display_name": {
+      "en": "Vault Door",
+      "es": "Puerta de bóveda"
+    }
+  }
+}

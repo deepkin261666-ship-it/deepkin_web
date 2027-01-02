@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_container_dispatcher_strongbox.json",
+  "strings": {
+    "description": {
+      "en": "The depot's cash box, welded into the Dispatcher's stall at the Roundhouse. Each operator gets to open it once: the first thing you take claims it, and it stays empty for you after that.",
+      "es": "La caja del depósito, soldada en la cochera del Despachador en la Rotonda. Cada operador la puede abrir una vez: lo primero que sacás la reclama, y después queda vacía para vos."
+    },
+    "display_name": {
+      "en": "Dispatcher's Strongbox",
+      "es": "Caja fuerte del Despachador"
+    }
+  }
+}

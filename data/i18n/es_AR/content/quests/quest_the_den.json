@@ -11,23 +11,23 @@
     },
     "offer/text": {
       "en": "You got your boots, then. Good. Now earn the gate. There's a Ravager denned in the Shallows' east chamber, the big Burrowborn with the slam. It's been taking haulers' carts on the way back up. Kill it. Not a sweep, not a patrol, one animal. Come back and tell me, and the Outpost pays a small drive.",
-      "es": "Así que conseguiste las botas. Bien. Ahora ganate el portón. Hay un Devastador metido en la cámara este de los Shallows, el Burrowborn grandote del golpe. Se viene quedando con los carros de los acarreadores cuando vuelven para arriba. Matalo. No es un barrido ni una patrulla, es un animal. Volvé a contarme y el Outpost paga un pendrive chico."
+      "es": "Así que conseguiste las botas. Bien. Ahora ganate el portón. Hay un Devastador metido en la cámara este de los Bajíos, el Burrowborn grandote del golpe. Se viene quedando con los carros de los acarreadores cuando vuelven para arriba. Matalo. No es un barrido ni una patrulla, es un animal. Volvé a contarme y el Puesto paga un pendrive chico."
     },
     "steps/kill/lines": {
       "en": "Shaft lift down to the Threshold, into the Shallows, then east past the nest. When it rears and the dust lifts in a ring, that's the slam coming: get out of the ring. Its hide is thick; a blade won't win a trade with it. There's another one in the Drowned Cellar under the Floodlands, if you find that one first. It counts.",
-      "es": "Bajá por el elevador del pozo al Threshold, entrá a los Shallows y después al este pasando el nido. Cuando se para en dos patas y el polvo se levanta en un anillo, viene el golpe: salite del anillo. Tiene el cuero grueso; con una hoja no le ganás el cambio. Hay otro en el Drowned Cellar, abajo de los Floodlands, si ese lo encontrás primero. También cuenta."
+      "es": "Bajá por el elevador del pozo al Umbral, entrá a los Bajíos y después al este pasando el nido. Cuando se para en dos patas y el polvo se levanta en un anillo, viene el golpe: salite del anillo. Tiene el cuero grueso; con una hoja no le ganás el cambio. Hay otro en el Sótano Ahogado, abajo de los Bañados, si ese lo encontrás primero. También cuenta."
     },
     "steps/kill/objective": {
       "en": "Kill the Ravager in the Shallows' east chamber",
-      "es": "Matá al Devastador en la cámara este de los Shallows"
+      "es": "Matá al Devastador en la cámara este de los Bajíos"
     },
     "steps/report/lines": {
       "en": "Dead? Good. The haulers will stop asking me for an escort. Here, the Outpost pays on a drive like everyone else: the BANK app on any terminal, INSERT DRIVE. And if you want steady work, I've got a standing paper on the Castoff scavengers.",
-      "es": "¿Muerto? Bien. Los acarreadores van a dejar de pedirme escolta. Tomá, el Outpost paga en pendrive como todo el mundo: la app BANK en cualquier terminal, INSERT DRIVE. Y si querés laburo fijo, tengo un papel permanente por los carroñeros Castoffs."
+      "es": "¿Muerto? Bien. Los acarreadores van a dejar de pedirme escolta. Tomá, el Puesto paga en pendrive como todo el mundo: la app BANK en cualquier terminal, INSERT DRIVE. Y si querés laburo fijo, tengo un papel permanente por los carroñeros Castoffs."
     },
     "steps/report/objective": {
       "en": "Report to Korvin at the Outpost gate",
-      "es": "Volvé con Korvin al portón del Outpost"
+      "es": "Volvé con Korvin al portón del Puesto"
     },
     "steps/report/reply": {
       "en": "It's dead.",

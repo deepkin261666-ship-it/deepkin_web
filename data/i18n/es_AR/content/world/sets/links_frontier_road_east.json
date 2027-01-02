@@ -1,0 +1,17 @@
+{
+  "source": "data/world/sets/links_frontier_road_east.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "stairs down · dragons below",
+      "es": "escalera abajo · dragones abajo"
+    },
+    "signs/1/sub": {
+      "en": "castoff ground · stairs down",
+      "es": "territorio castoff · escalera abajo"
+    },
+    "signs/1/text": {
+      "en": "KEEP OUT",
+      "es": "NO PASAR"
+    }
+  }
+}

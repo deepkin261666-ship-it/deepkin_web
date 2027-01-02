@@ -9,7 +9,7 @@
     "minimum_level": 22
   },
   "properties": {
-    "armor_defense": 12,
+    "armor_defense": 3,
     "resistance_bonus": 8
   },
   "weight": 2.6,

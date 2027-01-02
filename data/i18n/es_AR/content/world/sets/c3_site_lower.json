@@ -1,0 +1,45 @@
+{
+  "source": "data/world/sets/c3_site_lower.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "G · -1 bore station · -2 bore foot",
+      "es": "G · -1 estación del pozo · -2 pie del pozo"
+    },
+    "signs/1/sub": {
+      "en": "VDI · contract site 3",
+      "es": "VDI · sitio contratado 3"
+    },
+    "signs/2/sub": {
+      "en": "BORE ZONE · AUTHORISED MACHINES ONLY",
+      "es": "ZONA DE PERFORACIÓN · SOLO MÁQUINAS AUTORIZADAS"
+    },
+    "signs/2/text": {
+      "en": "BENCH 6 · −45 m",
+      "es": "BANCADA 6 · −45 m"
+    },
+    "signs/3/sub": {
+      "en": "borers at work · do not stand in the line",
+      "es": "perforadoras trabajando · no te pares en la línea"
+    },
+    "signs/3/text": {
+      "en": "SURVEY LINE 4",
+      "es": "LÍNEA DE PROSPECCIÓN 4"
+    },
+    "signs/4/sub": {
+      "en": "ore to the rim · keep clear of the belt",
+      "es": "mineral al borde · alejate de la cinta"
+    },
+    "signs/4/text": {
+      "en": "CONVEYOR HEAD 2",
+      "es": "CABEZAL DE CINTA 2"
+    },
+    "signs/5/sub": {
+      "en": "v down to the rig floor · Bore 1 · bore crews only",
+      "es": "v baja al piso de la torre · Pozo 1 · solo cuadrillas del pozo"
+    },
+    "signs/5/text": {
+      "en": "HAUL ROAD · SPIRAL 3",
+      "es": "CAMINO DE ACARREO · ESPIRAL 3"
+    }
+  }
+}

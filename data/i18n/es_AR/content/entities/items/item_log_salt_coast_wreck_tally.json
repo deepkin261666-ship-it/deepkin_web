@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_salt_coast_wreck_tally.json",
+  "strings": {
+    "description": {
+      "en": "The Wreckers' Camp's tally sheet, pinned under the scrap scale. Provisional lore.",
+      "es": "La hoja de cuentas del Campamento de los Raqueros, clavada bajo la balanza de chatarra. Lore provisional."
+    },
+    "display_name": {
+      "en": "The Wreckers' Tally",
+      "es": "Las cuentas de los raqueros"
+    },
+    "log/text": {
+      "en": "WRECKERS' CAMP · WHAT WE SOLD THIS SEASON\n\nCopper wire, stripped ........ 410 kg\nCable, steel, by the drum .... 22 drums\nEngine blocks ................ 3 (the Malpas II's went to the bike shop)\nBrass fittings ............... 2 crates\nPlate, cut to sheet .......... 9 tonnes\n\nPaid out by the Dustline caravans, less the road tax: enough for water and rounds till spring.\n\nNOTES (Maren)\n- Stay off the headland. The Castoffs shoot at anything that climbs it.\n- The scorpions sleep in the big hull by day. Cut in the morning, never at dusk.\n- Old Ode says the last ship left before the wall was dry. He says a lot of things.\n- VDI asked to buy the whole graveyard. We said no. They said they can wait.",
+      "es": "CAMPAMENTO DE LOS RAQUEROS · LO QUE VENDIMOS ESTA TEMPORADA\n\nAlambre de cobre, pelado ...... 410 kg\nCable de acero, por bobina .... 22 bobinas\nBloques de motor .............. 3 (el del Malpas II fue para el taller de motos)\nAccesorios de bronce .......... 2 cajones\nChapa, cortada en planchas .... 9 toneladas\n\nLo que pagaron las caravanas de Dustline, menos el peaje del camino: alcanza para agua y balas hasta la primavera.\n\nNOTAS (Maren)\n- No suban al cabo. Los Castoffs le tiran a todo lo que trepe.\n- Los escorpiones duermen de día en el casco grande. Entren a la mañana, nunca al atardecer.\n- El viejo Ode dice que el último barco salió antes de que se secara el malecón. Dice muchas cosas.\n- VDI quiso comprar todo el cementerio. Le dijimos que no. Dijo que puede esperar."
+    },
+    "log/title": {
+      "en": "WRECKERS' CAMP · TALLY · SOLD TO THE DUSTLINE CARAVANS",
+      "es": "CAMPAMENTO DE LOS RAQUEROS · CUENTAS · VENDIDO A LAS CARAVANAS DE DUSTLINE"
+    }
+  }
+}

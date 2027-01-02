@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_westgate_timetable_3.json",
+  "strings": {
+    "description": {
+      "en": "A timetable sheet from a cable locker in the Running Tunnels: DISPATCH's own copy, its margins punched with machine notes. Provisional lore.",
+      "es": "Una hoja del horario de un armario de cables en los Túneles de Vía: la copia del propio DISPATCH, con notas de máquina perforadas en los márgenes. Lore provisional."
+    },
+    "display_name": {
+      "en": "Westgate Timetable, Sheet 3",
+      "es": "Horario de Westgate, hoja 3"
+    },
+    "log/text": {
+      "en": "WESTGATE JUNCTION · DISPATCH CONTROL COPY · SHEET 3 OF 4\n\nTIMETABLE AUTHORITY: DISPATCH (AUTOMATIC)\nSTAFF OVERRIDE: SIGNAL BOX ONLY\n\n(punched in the margin, machine type)\nSTAFF OVERRIDE REQUESTED 06:34. SIGNAL BOX: KROLL.\nREQUEST: HOLD THE 06:40.\nREASON GIVEN: \"DON'T SEND IT UP THERE.\"\nREQUEST REFUSED. NO REASON CODE MATCHES.\nTHE 06:40 IS A TIMETABLED SERVICE. TIMETABLED SERVICES RUN.\n\n(the last line, punched later and crooked)\nTHE 06:40 DID NOT RUN. REASON CODE: NONE. WAITING.",
+      "es": "WESTGATE JUNCTION · COPIA DE CONTROL DE DISPATCH · HOJA 3 DE 4\n\nAUTORIDAD DEL HORARIO: DISPATCH (AUTOMÁTICO)\nANULACIÓN MANUAL: SOLO CABINA DE SEÑALES\n\n(perforado en el margen, letra de máquina)\nANULACIÓN MANUAL SOLICITADA 06:34. CABINA DE SEÑALES: KROLL.\nSOLICITUD: RETENER EL DE LAS 06:40.\nMOTIVO: \"NO LO MANDES PARA ALLÁ ARRIBA.\"\nSOLICITUD RECHAZADA. NINGÚN CÓDIGO DE MOTIVO COINCIDE.\nEL DE LAS 06:40 ES UN SERVICIO DEL HORARIO. LOS SERVICIOS DEL HORARIO CORREN.\n\n(la última línea, perforada después y torcida)\nEL DE LAS 06:40 NO CORRIÓ. CÓDIGO DE MOTIVO: NINGUNO. ESPERANDO."
+    },
+    "log/title": {
+      "en": "TIMETABLE · SHEET 3 OF 4 · DISPATCH",
+      "es": "HORARIO · HOJA 3 DE 4 · DISPATCH"
+    }
+  }
+}

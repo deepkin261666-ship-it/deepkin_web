@@ -1,0 +1,15 @@
+{
+  "id": "item.log.westgate_caravan_manifest",
+  "display_name": "Caravan 9 Manifest",
+  "description": "A drovers' manifest in a tin wallet, found in the cab of a wrecked caravan in the Westgate Canyons. Provisional lore.",
+  "visual_id": "visual.log.tablet",
+  "category": "log",
+  "log": {
+    "title": "CARAVAN 9 · IRONHAVEN RUN · MANIFEST",
+    "text": "CARAVAN 9 · DUSTLINE TO IRONHAVEN · THE OLD DROVE ROAD\nDROVER: H. ORR · TWO TRUCKS · SIX HANDS\n\nOUT: 40 drums lamp oil · 12 crates salt · 3 crates seed (sealed) · mail\nBACK (promised): 200 m copper wire · 60 bearings · 1 clock movement for the Waystation\n\nDAY 3. Westgate gate shut. Not closed: SHUT. No Gatewardens on the post, no lamp in the booth, a new plate on the door. Steam still coming out of the tanks. Somebody is home.\n\nDAY 4. Knocked. Rang the bell rope. Left the mail in the box. The box was full of other people's mail.\n\nDAY 5. Turning back by the canyon road. The splinter crew from the ledge have been following since the falls. If you read this, Ossa, the clock movement isn't coming. Don't wait up."
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.3
+}

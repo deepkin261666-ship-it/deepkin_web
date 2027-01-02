@@ -1,0 +1,15 @@
+{
+  "id": "item.log.verdant_gauge_sulphide",
+  "display_name": "Spring Gauge 2: Sulphide",
+  "description": "A brass gauge plate on the Rootfall's east spring. Provisional lore.",
+  "visual_id": "visual.log.tablet",
+  "category": "log",
+  "log": {
+    "title": "SPRING GAUGE 2 · EAST SPRING · SULPHIDE",
+    "text": "Week 1: 0.8 mg/l. Week 2: 0.8. Week 3: 0.9. Week 4: 0.8.\n\nSteady. Rotten eggs, nothing worse. The bailers drink worse every day. - T.W."
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.1
+}

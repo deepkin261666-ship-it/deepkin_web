@@ -1,0 +1,36 @@
+{
+  "comment": "The Westgate Canyons' people (2026-12-31, docs/design/WESTGATE_CANYONS.md): the Westgate Waystation's trader, an old drover and the camp's guard. NpcTalkData: one random line per conversation. The drover is the Ironhaven rumour hook (docs/design/IRONHAVEN.md).",
+  "speakers": {
+    "npc.westgate_waystation_trader": {
+      "name": "OSSA VANE  ·  WAYSTATION TRADER",
+      "lines": [
+        "Water's free if you can carry it. Everything else, we talk.",
+        "Caravan 9 was due a month back. Hal Orr never misses a month.",
+        "I sell what the drovers leave and buy what the canyons cough up.",
+        "The splinter crew on the ledge used to buy from me. Now they just take from the road.",
+        "No fighting in camp. The guard means it, and so do I."
+      ]
+    },
+    "npc.westgate_waystation_drover": {
+      "name": "OLD TAM  ·  DROVER",
+      "lines": [
+        "Forty years I drove that road to Ironhaven. Gate was never shut. Not once.",
+        "Listen when the wind drops. That's the city's clock. Once a minute, under your boots.",
+        "The Gatewardens wear brass beaks and never take them off. My father swore there were no faces under them.",
+        "Ironhaven pulled every hand off the line in one morning. The 06:40 went down full and never came back up.",
+        "You want in? You'll need a warrant, and nobody up here has seen one in years.",
+        "That rift by the gate goes down to the upper works. Watch the stacks at night. Somebody's still stoking."
+      ]
+    },
+    "npc.westgate_waystation_guard": {
+      "name": "BREK  ·  WAYSTATION GUARD",
+      "lines": [
+        "Weapons stay holstered in camp.",
+        "Spitters at the dry falls. Boil the water, don't drink from the pool.",
+        "The rats come up the Skylight at dusk. The cage is the Castoffs'. Ride it at your own risk.",
+        "Ledge crew's been quiet two days. That's never good.",
+        "Road east goes back to the Scarp. Road west goes to a door that doesn't open."
+      ]
+    }
+  }
+}

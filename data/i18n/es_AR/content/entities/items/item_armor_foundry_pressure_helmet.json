@@ -2,8 +2,8 @@
   "source": "data/entities/items/item_armor_foundry_pressure_helmet.json",
   "strings": {
     "description": {
-      "en": "A sealed deep-pressure helm with a hose-fed mask; the Foundry's answer to the lower galleries. Tier IV. Not issued yet.",
-      "es": "Un casco sellado para presión profunda, con máscara alimentada por manguera; la respuesta de La Forja a las galerías bajas. Tier IV. Todavía no se entrega."
+      "en": "A sealed deep-pressure helm with a hose-fed mask; the Foundry's answer to the lower galleries. Tier IV, heavy: the Hydraulic Shell IV's helm. The Rot Queen and the pickers' locker in the Cradle give it up.",
+      "es": "Un casco sellado para presión profunda, con máscara alimentada por manguera; la respuesta de La Forja a las galerías bajas. Tier IV, pesado: el casco de la Coraza Hidráulica IV. La Reina Podrida y el casillero de los recolectores en la Cuna lo sueltan."
     },
     "display_name": {
       "en": "Pressure Helm",

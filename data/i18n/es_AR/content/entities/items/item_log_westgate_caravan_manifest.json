@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_westgate_caravan_manifest.json",
+  "strings": {
+    "description": {
+      "en": "A drovers' manifest in a tin wallet, found in the cab of a wrecked caravan in the Westgate Canyons. Provisional lore.",
+      "es": "Un manifiesto de arrieros en una cartera de lata, encontrado en la cabina de una caravana destrozada en los Cañones de Westgate. Lore provisional."
+    },
+    "display_name": {
+      "en": "Caravan 9 Manifest",
+      "es": "Manifiesto de la Caravana 9"
+    },
+    "log/text": {
+      "en": "CARAVAN 9 · DUSTLINE TO IRONHAVEN · THE OLD DROVE ROAD\nDROVER: H. ORR · TWO TRUCKS · SIX HANDS\n\nOUT: 40 drums lamp oil · 12 crates salt · 3 crates seed (sealed) · mail\nBACK (promised): 200 m copper wire · 60 bearings · 1 clock movement for the Waystation\n\nDAY 3. Westgate gate shut. Not closed: SHUT. No Gatewardens on the post, no lamp in the booth, a new plate on the door. Steam still coming out of the tanks. Somebody is home.\n\nDAY 4. Knocked. Rang the bell rope. Left the mail in the box. The box was full of other people's mail.\n\nDAY 5. Turning back by the canyon road. The splinter crew from the ledge have been following since the falls. If you read this, Ossa, the clock movement isn't coming. Don't wait up.",
+      "es": "CARAVANA 9 · DUSTLINE A IRONHAVEN · LA VIEJA RUTA DE ARREO\nARRIERO: H. ORR · DOS CAMIONES · SEIS PEONES\n\nIDA: 40 tambores de aceite de lámpara · 12 cajones de sal · 3 cajones de semilla (sellados) · correo\nVUELTA (prometido): 200 m de cable de cobre · 60 rulemanes · 1 máquina de reloj para la Posta\n\nDÍA 3. La puerta de Westgate, trancada. No cerrada: TRANCADA. Ni un guardia de los Gatewardens en el puesto, ninguna lámpara en la garita, una chapa nueva en la puerta. Todavía sale vapor de los tanques. Hay alguien en casa.\n\nDÍA 4. Golpeé. Tiré de la cuerda de la campana. Dejé el correo en el buzón. El buzón estaba lleno del correo de otros.\n\nDÍA 5. Volvemos por el camino de los cañones. La banda disidente de la cornisa nos viene siguiendo desde la cascada. Si leés esto, Ossa, la máquina del reloj no llega. No me esperes despierta."
+    },
+    "log/title": {
+      "en": "CARAVAN 9 · IRONHAVEN RUN · MANIFEST",
+      "es": "CARAVANA 9 · VIAJE A IRONHAVEN · MANIFIESTO"
+    }
+  }
+}

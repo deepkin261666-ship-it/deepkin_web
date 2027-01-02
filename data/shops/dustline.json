@@ -36,7 +36,8 @@
         {"item": "item.specimen.lumen_heart", "sell": 110},
         {"item": "item.specimen.cold_choir", "sell": 110},
         {"item": "item.specimen.black_order_core", "sell": 350},
-        {"item": "item.specimen.lattice_261", "sell": 350}
+        {"item": "item.specimen.lattice_261", "sell": 350},
+        {"item": "item.weapon.thorn_projector", "buy": 480, "sell": 120}
       ],
       "recharge": {"price": 30, "reagent": "item.mineral.lumenita", "reagent_quantity": 1, "empty_below": 0.5, "reagent_value": 18}
     },
@@ -66,6 +67,7 @@
         {"item": "item.light.storm_lantern", "buy": 180, "sell": 60},
         {"item": "item.light.brass_lantern", "buy": 260, "sell": 85},
         {"item": "item.backpack.provisional_drift_pack", "buy": 150, "sell": 50},
+        {"item": "item.backpack.scrap_satchel", "buy": 40, "sell": 10},
         {"item": "item.light.power_cell_lantern", "buy": 340, "sell": 85},
         {"item": "item.armor.runner_boots", "buy": 180, "sell": 45},
         {"item": "item.armor.runner_jacket", "buy": 240, "sell": 60},
@@ -123,7 +125,8 @@
         {"item": "item.drone.scan_fpv", "buy": 1400, "sell": 350},
         {"item": "item.drone.scan_light", "buy": 2200, "sell": 550},
         {"item": "item.drone.kamikaze", "buy": 1200, "sell": 300},
-        {"item": "item.drone.kamikaze_heavy", "buy": 2400, "sell": 600}
+        {"item": "item.drone.kamikaze_heavy", "buy": 2400, "sell": 600},
+        {"item": "item.drone.kestrel_ii", "buy": 4500, "sell": 1125}
       ]
     }
   }

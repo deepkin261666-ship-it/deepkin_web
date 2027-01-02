@@ -1,0 +1,17 @@
+{
+  "id": "item.armor.furnace_greaves",
+  "display_name": "Furnace Greaves",
+  "equipment_slot": "legs",
+  "description": "The Furnace Plate's greaves: riveted thigh and shin plates that ring when struck. Heavy armour. Tier III (Company): level 15.",
+  "visual_id": "visual.armor.furnace_plate",
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_level": 15
+  },
+  "properties": {
+    "armor_defense": 12,
+    "resistance_bonus": 2,
+    "speed_modifier": -0.05
+  },
+  "weight": 7.0
+}

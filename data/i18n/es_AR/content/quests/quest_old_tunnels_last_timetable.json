@@ -1,0 +1,105 @@
+{
+  "source": "data/quests/quest_old_tunnels_last_timetable.json",
+  "strings": {
+    "offer/accept": {
+      "en": "I'll clear the line.",
+      "es": "Te despejo la vía."
+    },
+    "offer/decline": {
+      "en": "Another time, Ines.",
+      "es": "En otro momento, Ines."
+    },
+    "offer/text": {
+      "en": "Mind the step, it's the only one that's level. Kettle's on. You came down the West Line tube, so you've met DISPATCH's little helpers. It still thinks there's a train coming, and everything that breathes on its tracks is in the way. I can't shut it down from this box any more. But I can teach you how it thinks, if you'll clear the line for an old woman first.",
+      "es": "Cuidado con el escalón, es el único que está derecho. La pava está puesta. Bajaste por el túnel de la Línea Oeste, así que ya conociste a los ayudantes de DISPATCH. Todavía cree que viene un tren, y todo lo que respira sobre sus vías le estorba. Desde esta cabina ya no lo puedo apagar. Pero te puedo enseñar cómo piensa, si primero le despejás la vía a una vieja."
+    },
+    "steps/cleared/lines": {
+      "en": "Clear. Listen to that: the tannoy's stopped calling engineers. First time in years. Here, for your trouble. Now, DISPATCH. It runs on the timetable, and the timetable's in pieces all over this junction. Find me three sheets: one by the ticket kiosk on Platform 4, one in the old 4012 down in the Cutting, one in the cable locker at the west cross-passage. Read them. Then you'll know what I know.",
+      "es": "Despejada. Escuchá: la megafonía dejó de llamar a los técnicos. Primera vez en años. Tomá, por la molestia. Ahora, DISPATCH. Funciona con el horario, y el horario está en pedazos por todo el nudo. Traeme tres hojas: una junto a la boletería del Andén 4, una en el viejo 4012 allá abajo en el Cutting, una en el armario de cables del pasaje cruzado oeste. Leelas. Después vas a saber lo que sé yo."
+    },
+    "steps/cleared/objective": {
+      "en": "Tell Ines in the Signal Box the line is clear",
+      "es": "Avisale a Ines en la Cabina de Señales que la vía está despejada"
+    },
+    "steps/cleared/reply": {
+      "en": "The line's clear, Ines.",
+      "es": "La vía está despejada, Ines."
+    },
+    "steps/last_call/lines": {
+      "en": "The Roundhouse is west, down the south tube past the open shutter, or round by the depot yard from the Cutting. It sleeps on the turntable until you're close. Make it miss its stamp, and lure it into the buffer stops. Bring friends if you have any.",
+      "es": "La Rotonda está al oeste, por el tubo sur pasando la persiana abierta, o dando la vuelta por el patio del depósito desde el Cutting. Duerme sobre la plataforma giratoria hasta que te acercás. Hacé que erre el pisotón y llevalo contra los paragolpes. Traé amigos si tenés."
+    },
+    "steps/last_call/objective": {
+      "en": "Stop the Dispatcher in the Roundhouse",
+      "es": "Pará al Despachador en la Rotonda"
+    },
+    "steps/machines/lines": {
+      "en": "North door, into the tubes. The Linesmen walk a beat round both of them, the Lamp Eyes hang about the east end. Six of them. The pillars are cover from the Eyes; a Linesman that charges into a wall stands there like a fool for a moment. Use it.",
+      "es": "Puerta norte, a los tubos. Los Guardalíneas hacen la ronda por los dos, los Ojos de farol rondan el extremo este. Seis. Los pilares te cubren de los Ojos; un Guardalíneas que embiste contra una pared se queda ahí como un tonto un momento. Aprovechalo."
+    },
+    "steps/machines/objective": {
+      "en": "Put down Linesmen or Lamp Eyes in the Running Tunnels",
+      "es": "Bajá Guardalíneas u Ojos de farol en los Túneles de Vía"
+    },
+    "steps/pages/lines": {
+      "en": "So now you know. Kroll, that's me. I was nineteen, and I asked it to hold the 06:40, and it said no. The power went at 06:40 and it's been waiting for that train ever since. There's a fourth sheet: DISPATCH's own log, in the strongbox in the Roundhouse. It keeps the box. It keeps everything. Go and switch it off. Please. And I've set the West Line's points for you: the handcar under Dustline, at the Lower Warrens' West Line, will bring you here now, whenever you like. The one in our bay off the south tube always ran home.",
+      "es": "Así que ya sabés. Kroll soy yo. Tenía diecinueve años, le pedí que retuviera el de las 06:40 y me dijo que no. La energía se cortó a las 06:40 y desde entonces está esperando ese tren. Hay una cuarta hoja: el registro del propio DISPATCH, en la caja fuerte de la Rotonda. Él cuida la caja. Cuida todo. Andá y apagalo. Por favor. Y te puse las agujas de la Línea Oeste: el handcar de abajo de Dustline, en la Línea Oeste de las Madrigueras Bajas, ahora te trae acá cuando quieras. El de nuestra bahía junto al tubo sur siempre volvió a casa."
+    },
+    "steps/pages/objective": {
+      "en": "Bring what you read back to Ines",
+      "es": "Contale a Ines lo que leíste"
+    },
+    "steps/pages/reply": {
+      "en": "You tried to stop the train.",
+      "es": "Intentaste parar el tren."
+    },
+    "steps/rats/lines": {
+      "en": "Now the rats. Two nests in the Cutting, one each end, past the platform and down the ramp. Hit one and it screams for the rest, so pull them one nest at a time. Eight will do. They'll be back; they always are.",
+      "es": "Ahora las ratas. Dos nidos en el Cutting, uno en cada punta, pasando el andén y bajando la rampa. Le pegás a una y les grita a las demás, así que tiralas de a un nido por vez. Con ocho alcanza. Van a volver; siempre vuelven."
+    },
+    "steps/rats/objective": {
+      "en": "Thin the Rail Rat nests in the Flooded Cutting",
+      "es": "Raleá los nidos de Ratas de vía en la Trinchera Inundada"
+    },
+    "steps/report/lines": {
+      "en": "It's quiet. Forty-one years, and it's quiet. Thank you. Take these: the company paid me in drives once, I never spent them, and the transit guard's carbine from the box locker; I never learned to shoot it. Read its log, if you found it. Then let an old woman sit with the kettle a while.",
+      "es": "Se calló. Cuarenta y un años, y se calló. Gracias. Tomá esto: la compañía me pagaba en drives, nunca los gasté, y la carabina del guarda del armario de la cabina; nunca aprendí a dispararla. Leé su registro, si lo encontraste. Después dejá que una vieja se quede un rato con la pava."
+    },
+    "steps/report/objective": {
+      "en": "Tell Ines in the Signal Box that DISPATCH is quiet",
+      "es": "Avisale a Ines en la Cabina de Señales que DISPATCH se calló"
+    },
+    "steps/report/reply": {
+      "en": "It's over, Ines.",
+      "es": "Se terminó, Ines."
+    },
+    "steps/sheet_1/lines": {
+      "en": "The kiosk's at the east end of the platform, past the Castoffs. They don't read, so it'll still be there.",
+      "es": "La boletería está en la punta este del andén, pasando a los Castoffs. No leen, así que va a seguir ahí."
+    },
+    "steps/sheet_1/objective": {
+      "en": "Find and read the timetable sheet at Platform 4's ticket kiosk",
+      "es": "Encontrá y leé la hoja del horario en la boletería del Andén 4"
+    },
+    "steps/sheet_2/lines": {
+      "en": "The 4012's half under the water in the Cutting. Engineering kept their sheets in the guard's van. Mind the rats.",
+      "es": "El 4012 está medio bajo el agua en el Cutting. Los de mantenimiento guardaban sus hojas en el furgón del guarda. Ojo con las ratas."
+    },
+    "steps/sheet_2/objective": {
+      "en": "Find and read the timetable sheet in the sunk carriage 4012",
+      "es": "Encontrá y leé la hoja del horario en el vagón hundido 4012"
+    },
+    "steps/sheet_3/lines": {
+      "en": "Last one's DISPATCH's own copy, in the cable locker at the west cross-passage between the tubes. It writes in the margins. Read what it wrote.",
+      "es": "La última es la copia del propio DISPATCH, en el armario de cables del pasaje cruzado oeste entre los tubos. Escribe en los márgenes. Leé lo que escribió."
+    },
+    "steps/sheet_3/objective": {
+      "en": "Find and read DISPATCH's copy in the Running Tunnels' cable locker",
+      "es": "Encontrá y leé la copia de DISPATCH en el armario de cables de los Túneles de Vía"
+    },
+    "title": {
+      "en": "THE LAST TIMETABLE",
+      "es": "EL ÚLTIMO HORARIO"
+    }
+  }
+}

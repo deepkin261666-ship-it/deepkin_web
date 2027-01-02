@@ -1,0 +1,17 @@
+{
+  "id": "item.armor.shade_coat",
+  "display_name": "Shade Coat",
+  "equipment_slot": "chest",
+  "description": "The Shade set's coat: a charcoal-violet runner's coat with stitched pouches, light enough to run in. Light armour. Tier III (Company): level 15.",
+  "visual_id": "visual.armor.shade",
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_level": 15
+  },
+  "properties": {
+    "armor_defense": 7,
+    "resistance_bonus": 1,
+    "speed_modifier": 0.03
+  },
+  "weight": 2.0
+}

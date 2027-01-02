@@ -1,0 +1,15 @@
+{
+  "id": "item.log.dispatch_last_log",
+  "display_name": "DISPATCH's Last Log",
+  "description": "A punched paper roll from the Roundhouse's cash box: the last day DISPATCH logged before the Collapse. Provisional lore.",
+  "visual_id": "visual.log.tablet",
+  "category": "log",
+  "log": {
+    "title": "DISPATCH · DAILY LOG · WESTGATE",
+    "text": "(a paper roll, punched and printed, the ink gone brown)\n\n05:58  LINES CLEAR. ALL SIGNALS PROVEN.\n06:12  NORTH INCLINE: CREW REPORTS A NOISE UNDER THE TRACKBED. LOGGED.\n06:31  SOUTH LINE: DOOR AT THE TUNNEL'S END REPORTED OPEN. THERE IS NO DOOR AT THE TUNNEL'S END. LOGGED.\n06:39  06:40 TO IRONHAVEN AT PLATFORM 4. PASSENGERS 212.\n06:40  POWER LOST, ALL LINES.\n06:40  POWER LOST, ALL LINES.\n06:40  POWER LOST, ALL LINES.\n--:--  RUNNING ON RESERVE. STAFF ABSENT. INSTRUCTION: KEEP THE TIMETABLE.\n--:--  OBSTRUCTIONS ON THE LINE. DISPATCHING MAINTENANCE.\n--:--  06:40 TO IRONHAVEN DELAYED.\n--:--  06:40 TO IRONHAVEN DELAYED.\n\n(the rest of the roll is the same line, printed until the ribbon ran dry)"
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.3
+}

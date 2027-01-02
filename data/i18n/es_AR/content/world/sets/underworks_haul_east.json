@@ -1,0 +1,49 @@
+{
+  "source": "data/world/sets/underworks_haul_east.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "haulers' level · -2 · 140 m",
+      "es": "nivel de acarreadores · -2 · 140 m"
+    },
+    "signs/1/sub": {
+      "en": "load to the line · haul east",
+      "es": "cargar hasta la línea · acarreo este"
+    },
+    "signs/1/text": {
+      "en": "DOCK 2",
+      "es": "DÁRSENA 2"
+    },
+    "signs/2/sub": {
+      "en": "waiting for the cage",
+      "es": "esperando la jaula"
+    },
+    "signs/2/text": {
+      "en": "SHIFT B",
+      "es": "TURNO B"
+    },
+    "signs/3/sub": {
+      "en": "stairs up · level -1",
+      "es": "escalera arriba · nivel -1"
+    },
+    "signs/3/text": {
+      "en": "OLD WORKINGS",
+      "es": "GALERÍAS VIEJAS"
+    },
+    "signs/4/sub": {
+      "en": "up · old workings · one way",
+      "es": "arriba · galerías viejas · sentido único"
+    },
+    "signs/4/text": {
+      "en": "BRINE LIFT",
+      "es": "ELEVADOR DE SALMUERA"
+    },
+    "signs/5/text": {
+      "en": "TO HAUL LEVEL 140",
+      "es": "AL NIVEL DE ACARREO 140"
+    },
+    "signs/6/text": {
+      "en": "TO HAUL LEVEL 140",
+      "es": "AL NIVEL DE ACARREO 140"
+    }
+  }
+}

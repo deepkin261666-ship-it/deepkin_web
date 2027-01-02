@@ -1,0 +1,17 @@
+{
+  "source": "data/world/sets/sump_sinkhole.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "stairs down · the sinkhole · hunting T4",
+      "es": "escalera abajo · la dolina · caza T4"
+    },
+    "signs/1/sub": {
+      "en": "the Bloom grows below · hunting T4 · LV 20+",
+      "es": "abajo crece el Bloom · caza T4 · NV 20+"
+    },
+    "signs/1/text": {
+      "en": "SINKHOLE · THE FUNGAL DEPTHS",
+      "es": "DOLINA · LAS PROFUNDIDADES FÚNGICAS"
+    }
+  }
+}

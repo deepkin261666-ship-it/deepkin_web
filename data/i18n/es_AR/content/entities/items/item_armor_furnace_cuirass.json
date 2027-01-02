@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_furnace_cuirass.json",
+  "strings": {
+    "description": {
+      "en": "The Furnace Plate's cuirass: amber-lacquered plate blackened by the pour floors. Heavy armour. Tier III (Company): level 15.",
+      "es": "La coraza de la Placa de Horno: placa laqueada en ámbar y ennegrecida por los pisos de colada. Armadura pesada. Tier III (Compañía): nivel 15."
+    },
+    "display_name": {
+      "en": "Furnace Cuirass",
+      "es": "Coraza de horno"
+    }
+  }
+}

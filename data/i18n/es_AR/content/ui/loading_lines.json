@@ -11,11 +11,11 @@
     },
     "lines/en/10": {
       "en": "Castoff camp rule: nobody goes below the Threshold. Burrowborn don't bargain.",
-      "es": "Regla castoff: nadie baja del Threshold. Los Burrowborn no negocian."
+      "es": "Regla castoff: nadie baja del Umbral. Los Burrowborn no negocian."
     },
     "lines/en/11": {
       "en": "Castoff hideout: nobody comes down who didn't pay at the barricade.",
-      "es": "Castoff Hideout: nadie baja si no pagó en la barricada."
+      "es": "Aguantadero Castoff: nadie baja si no pagó en la barricada."
     },
     "lines/en/12": {
       "en": "The Warlord's plate came out of a sealed VDI crate. He doesn't say whose shaft.",
@@ -27,7 +27,7 @@
     },
     "lines/en/14": {
       "en": "Pump Works 7. Crew on site: 0. Instruction received: CONTINUE.",
-      "es": "Pump Works 7. Personal en el sitio: 0. Instrucción recibida: CONTINUAR."
+      "es": "Planta de Bombeo 7. Personal en el sitio: 0. Instrucción recibida: CONTINUAR."
     },
     "lines/en/15": {
       "en": "Blackout: the turrets go dark. The machines keep hunting by sensor.",
@@ -55,7 +55,7 @@
     },
     "lines/en/20": {
       "en": "The Deep Survey: VDI's side-bore from Shaft 3 toward C-3. Its guards stayed.",
-      "es": "El Deep Survey: el ramal de VDI del Shaft 3 hacia C-3. Sus guardias se quedaron."
+      "es": "La Prospección Profunda: el ramal de VDI del Pozo 3 hacia C-3. Sus guardias se quedaron."
     },
     "lines/en/21": {
       "en": "Priority BLACK isn't in the crew manual. Head office says the order is valid.",
@@ -67,7 +67,7 @@
     },
     "lines/en/23": {
       "en": "The Salt Pit: rust-red terraces in white flats. The haul road takes you down.",
-      "es": "The Salt Pit: terrazas rojo óxido entre salares. El camino de acarreo te baja."
+      "es": "La Cantera de Sal: terrazas rojo óxido entre salares. El camino de acarreo te baja."
     },
     "lines/en/24": {
       "en": "Lumenita glows on its own. Nobody has explained where the light comes from.",
@@ -79,7 +79,7 @@
     },
     "lines/en/3": {
       "en": "Traders take carried coins only. The Exchange won't pay for you.",
-      "es": "Los comerciantes solo aceptan monedas encima. El Exchange no paga por vos."
+      "es": "Los comerciantes solo aceptan monedas encima. La Bolsa no paga por vos."
     },
     "lines/en/4": {
       "en": "Dustline rule: everything has a price. The question is if you can afford it.",
@@ -87,15 +87,15 @@
     },
     "lines/en/5": {
       "en": "The Outpost keeps one way down: the lift. Every other hole someone else dug.",
-      "es": "El Outpost tiene una sola bajada: el elevador. Los otros agujeros los cavó otro."
+      "es": "El Puesto tiene una sola bajada: el elevador. Los otros agujeros los cavó otro."
     },
     "lines/en/6": {
       "en": "Past the Threshold you bring your own light. Keep the lantern charged.",
-      "es": "Pasando el Threshold, la luz la ponés vos. Tené el farol cargado."
+      "es": "Pasando el Umbral, la luz la ponés vos. Tené el farol cargado."
     },
     "lines/en/7": {
       "en": "Someone at the fire swears the Floodlands ring church bells under the water.",
-      "es": "Uno en el fogón jura que en los Floodlands suenan campanas bajo el agua."
+      "es": "Uno en el fogón jura que en los Bañados suenan campanas bajo el agua."
     },
     "lines/en/8": {
       "en": "Burrowborn hunt by vibration and heat. Walk soft past the nests.",

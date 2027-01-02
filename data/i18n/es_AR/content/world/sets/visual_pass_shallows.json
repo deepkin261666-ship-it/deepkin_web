@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/visual_pass_shallows.json",
+  "strings": {
+    "signs/1/text": {
+      "en": "BURROWS · KEEP CLEAR",
+      "es": "GUARIDAS · ALEJATE"
+    },
+    "signs/2/text": {
+      "en": "SURVEY LINE 4",
+      "es": "LÍNEA DE PROSPECCIÓN 4"
+    }
+  }
+}

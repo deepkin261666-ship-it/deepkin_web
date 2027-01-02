@@ -1,0 +1,25 @@
+{
+  "source": "data/world/sets/castoff_hideout_f3.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "below · ask first",
+      "es": "abajo · preguntá primero"
+    },
+    "signs/0/text": {
+      "en": "WARLORD",
+      "es": "CAUDILLO"
+    },
+    "signs/1/sub": {
+      "en": "floor 2 · the works",
+      "es": "piso 2 · el taller"
+    },
+    "signs/1/text": {
+      "en": "STAIRS UP",
+      "es": "ESCALERA ARRIBA"
+    },
+    "signs/2/sub": {
+      "en": "stairs down · the warlord",
+      "es": "escalera abajo · el caudillo"
+    }
+  }
+}

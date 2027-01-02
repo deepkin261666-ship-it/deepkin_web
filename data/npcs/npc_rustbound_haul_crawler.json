@@ -110,6 +110,7 @@
     }
   ],
   "visual": {
+    "feel": {"overlap": [{"bone": "head", "yaw": 8, "pitch": 5, "hz": 2.6, "damping": 0.4}]},
     "model": "res://assets/game/mobs/rustbound/haul_crawler.glb",
     "rig": "animated",
     "size": 1.7,

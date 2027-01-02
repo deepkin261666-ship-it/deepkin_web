@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/map_match_salt_pit.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "VDI · salt & ore · closed",
+      "es": "VDI · sal y mineral · cerrado"
+    },
+    "signs/0/text": {
+      "en": "SHAFT 2 HEAD",
+      "es": "BOCA DEL POZO 2"
+    }
+  }
+}

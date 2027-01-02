@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/underworks_saltpan_tube.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "sealed · from below only",
+      "es": "sellado · solo desde abajo"
+    },
+    "signs/0/text": {
+      "en": "VDI EMERGENCY TUBE",
+      "es": "TUBO DE EMERGENCIA VDI"
+    }
+  }
+}

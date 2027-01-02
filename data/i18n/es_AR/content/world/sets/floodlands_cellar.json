@@ -1,0 +1,9 @@
+{
+  "source": "data/world/sets/floodlands_cellar.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "burrowborn nest · keep the lamp lit",
+      "es": "nido de Burrowborn · mantené la lámpara prendida"
+    }
+  }
+}

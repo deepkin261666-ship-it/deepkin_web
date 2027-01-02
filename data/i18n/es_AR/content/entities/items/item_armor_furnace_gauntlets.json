@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_furnace_gauntlets.json",
+  "strings": {
+    "description": {
+      "en": "The Furnace Plate's gauntlets: plated cuffs made for handling hot metal. Heavy armour. Tier III (Company): level 15.",
+      "es": "Los guanteletes de la Placa de Horno: puños blindados hechos para agarrar metal caliente. Armadura pesada. Tier III (Compañía): nivel 15."
+    },
+    "display_name": {
+      "en": "Furnace Gauntlets",
+      "es": "Guanteletes de horno"
+    }
+  }
+}

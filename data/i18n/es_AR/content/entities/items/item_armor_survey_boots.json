@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_survey_boots.json",
+  "strings": {
+    "description": {
+      "en": "The Survey set's boots: steel caps painted VDI white. Medium armour. Tier III (Company): level 15.",
+      "es": "Las botas del juego de Relevamiento: punteras de acero pintadas de blanco VDI. Armadura media. Tier III (Compañía): nivel 15."
+    },
+    "display_name": {
+      "en": "Survey Boots",
+      "es": "Botas de relevamiento"
+    }
+  }
+}

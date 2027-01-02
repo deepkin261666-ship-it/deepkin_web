@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_container_rot_queen_box.json",
+  "strings": {
+    "description": {
+      "en": "A glowcap pickers' tool locker the Rot Queen's roots grew round. Each operator gets to open it once: the first thing you take claims it, and it stays empty for you after that.",
+      "es": "El casillero de herramientas de unos recolectores de hongos luminosos, envuelto por las raíces de la Reina Podrida. Cada operador puede abrirlo una vez: lo primero que sacás lo reclama, y después queda vacío para vos."
+    },
+    "display_name": {
+      "en": "The Pickers' Locker",
+      "es": "El Casillero de los Recolectores"
+    }
+  }
+}

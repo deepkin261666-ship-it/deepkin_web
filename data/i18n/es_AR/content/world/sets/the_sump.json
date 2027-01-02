@@ -1,0 +1,25 @@
+{
+  "source": "data/world/sets/the_sump.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "stairs down · VDI · machines below",
+      "es": "escalera abajo · VDI · máquinas abajo"
+    },
+    "signs/0/text": {
+      "en": "PUMP WORKS 7",
+      "es": "PLANTA DE BOMBEO 7"
+    },
+    "signs/1/sub": {
+      "en": "floodgate 2 · Dustline road",
+      "es": "compuerta 2 · camino a Dustline"
+    },
+    "signs/1/text": {
+      "en": "TO FRONTIER ROAD",
+      "es": "A LA RUTA DE LA FRONTERA"
+    },
+    "signs/2/sub": {
+      "en": "dry bank west · pump works north-east\nmind the drones",
+      "es": "orilla seca al oeste · planta de bombeo al noreste\ncuidado con los drones"
+    }
+  }
+}

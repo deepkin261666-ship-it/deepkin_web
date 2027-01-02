@@ -57,7 +57,14 @@
     " · DOWN": " · CAÍDO",
     "◇ PARTY · ": "◇ GRUPO · ",
     "none": "nada",
-    "[color=#%s]UNSURVEYED[/color]": "[color=#%s]SIN RELEVAR[/color]"
+    "[color=#%s]UNSURVEYED[/color]": "[color=#%s]SIN RELEVAR[/color]",
+    "◎ SET GPS": "◎ MARCAR GPS",
+    "◆ TRACKED · %s": "◆ SIGUIENDO · %s",
+    "AT %s": "EN %s",
+    "%s · EXIT": "%s · SALIDA",
+    "%s · UNEXPLORED": "%s · SIN EXPLORAR",
+    "QUEST · %s": "MISIÓN · %s",
+    "safe": "seguro"
   },
   "ignore": [
     "%s: %.1f kWh + %.1f L  ·  %s%s"

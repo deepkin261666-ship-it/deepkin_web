@@ -118,6 +118,22 @@
         1
       ],
       "chance": 0.04
+    },
+    {
+      "item": "item.weapon.arc_thrower",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.02
+    },
+    {
+      "item": "item.armor.relay_nightwire_helmet",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.02
     }
   ],
   "visual": {

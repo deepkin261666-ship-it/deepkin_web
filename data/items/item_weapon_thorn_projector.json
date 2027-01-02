@@ -1,0 +1,25 @@
+{
+  "id": "item.weapon.thorn_projector",
+  "display_name": "Thorn Projector",
+  "equipment_slot": "primary_weapon",
+  "description": "A one-handed spore sprayer with a thorned muzzle: it fires Spore Cartridges that poison what they hit and keeps the off hand free for a shield. Tier II (Field): level 8, Spores 10.",
+  "visual_id": "visual.weapon.thorn_projector",
+  "weapon_type": "ranged",
+  "weapon_family": "skill.spores",
+  "hands": 1,
+  "gear_tier": 2,
+  "requirements": {
+    "minimum_skills": {
+      "skill.spores": 10
+    }
+  },
+  "properties": {
+    "base_damage": 17,
+    "attack_range": 6.5,
+    "attack_interval": 0.9,
+    "aim_width": 1.4
+  },
+  "weight": 2.8,
+  "ammo_item_id": "item.ammunition.spore_cartridge",
+  "damage_type": "biological"
+}

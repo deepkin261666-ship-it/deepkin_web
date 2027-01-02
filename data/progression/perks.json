@@ -1,0 +1,15 @@
+{
+	"_comment": "Level perk points (2026-12-31, docs/PROGRESSION.md \"Perk points\"). Every character level above 1 gives one point, spent on a passive perk below or on a training boost. Effects are code-defined by their stable 'effect' id (PerkRules.EFFECTS); 'per_rank' is the size of one rank (a fraction, or HP per second for field_mending). PROVISIONAL numbers.",
+	"perks": [
+		{"id": "perk.pack_frame", "name": "Pack Frame", "description": "+3 % carry weight per rank.", "effect": "carry", "per_rank": 0.03, "max_rank": 3},
+		{"id": "perk.deep_cell", "name": "Deep Cell", "description": "+4 % energy pool per rank.", "effect": "energy_pool", "per_rank": 0.04, "max_rank": 3},
+		{"id": "perk.lean_burn", "name": "Lean Burn", "description": "Your vehicles use 5 % less fuel and charge per metre, per rank.", "effect": "vehicle_use", "per_rank": 0.05, "max_rank": 3},
+		{"id": "perk.low_glow", "name": "Low Glow", "description": "Your lantern draws 10 % less energy per rank.", "effect": "lantern_drain", "per_rank": 0.10, "max_rank": 3},
+		{"id": "perk.field_mending", "name": "Field Mending", "description": "Out of combat, heal 1 HP every 5 s per rank (5 / 2.5 / 1.7 s).", "effect": "field_mending", "per_rank": 0.2, "max_rank": 3},
+		{"id": "perk.haggler", "name": "Haggler", "description": "Traders pay 2 % more for what you sell, per rank (always below what they charge).", "effect": "sell_back", "per_rank": 0.02, "max_rank": 3}
+	],
+	"boost": {
+		"multiplier": 2,
+		"skills": ["skill.edge", "skill.blunt", "skill.blades", "skill.firearms", "skill.precision", "skill.spores", "skill.vitalism", "skill.tech", "skill.shielding", "skill.geology"]
+	}
+}

@@ -9,7 +9,7 @@
 	"turn_rate": 5.0,
 	"max_charge": 8.0,
 	"starting_charge": 5.5,
-	"charge_per_meter": 0.004,
+	"charge_per_meter": 0.0025,
 	"low_charge_fraction": 0.2,
 	"max_durability": 80,
 	"mount_range": 2.5,

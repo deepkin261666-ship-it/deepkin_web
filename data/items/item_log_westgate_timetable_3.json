@@ -1,0 +1,15 @@
+{
+  "id": "item.log.westgate_timetable_3",
+  "display_name": "Westgate Timetable, Sheet 3",
+  "description": "A timetable sheet from a cable locker in the Running Tunnels: DISPATCH's own copy, its margins punched with machine notes. Provisional lore.",
+  "visual_id": "visual.log.tablet",
+  "category": "log",
+  "log": {
+    "title": "TIMETABLE · SHEET 3 OF 4 · DISPATCH",
+    "text": "WESTGATE JUNCTION · DISPATCH CONTROL COPY · SHEET 3 OF 4\n\nTIMETABLE AUTHORITY: DISPATCH (AUTOMATIC)\nSTAFF OVERRIDE: SIGNAL BOX ONLY\n\n(punched in the margin, machine type)\nSTAFF OVERRIDE REQUESTED 06:34. SIGNAL BOX: KROLL.\nREQUEST: HOLD THE 06:40.\nREASON GIVEN: \"DON'T SEND IT UP THERE.\"\nREQUEST REFUSED. NO REASON CODE MATCHES.\nTHE 06:40 IS A TIMETABLED SERVICE. TIMETABLED SERVICES RUN.\n\n(the last line, punched later and crooked)\nTHE 06:40 DID NOT RUN. REASON CODE: NONE. WAITING."
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.3
+}

@@ -23,7 +23,7 @@
     },
     "speakers/npc.dustline_camp_guard_road/lines/0": {
       "en": "The Exchange guards the gate. We guard the people the gate won't let in.",
-      "es": "La Exchange cuida el portón. Nosotros cuidamos a los que el portón no deja pasar."
+      "es": "La Bolsa cuida el portón. Nosotros cuidamos a los que el portón no deja pasar."
     },
     "speakers/npc.dustline_camp_guard_road/lines/1": {
       "en": "Keep the road clear. Caravans don't brake for tents.",
@@ -91,7 +91,7 @@
     },
     "speakers/npc.dustline_camp_matriarch/lines/2": {
       "en": "Six wheels, four children, one stove. We've crossed the Saltpan eleven times. The Exchange still calls us visitors.",
-      "es": "Seis ruedas, cuatro pibes, una cocina. Cruzamos el Saltpan once veces. La Exchange igual nos dice visitas."
+      "es": "Seis ruedas, cuatro pibes, una cocina. Cruzamos el Salar once veces. La Bolsa igual nos dice visitas."
     },
     "speakers/npc.dustline_camp_matriarch/lines/3": {
       "en": "Rounds, yes, I sell rounds. A family on the road sleeps better armed.",
@@ -103,7 +103,7 @@
     },
     "speakers/npc.dustline_camp_pilgrim/lines/0": {
       "en": "I walked from the Outpost. My boots did not. These are someone else's.",
-      "es": "Vine caminando desde el Outpost. Mis botas no. Estas son de otro."
+      "es": "Vine caminando desde el Puesto. Mis botas no. Estas son de otro."
     },
     "speakers/npc.dustline_camp_pilgrim/lines/1": {
       "en": "The deeper you go, the more they pay. The more they pay, the fewer come back to collect.",
@@ -143,7 +143,7 @@
     },
     "speakers/npc.dustline_camp_traveller/lines/0": {
       "en": "Three days waiting for an escort to the Scarp. The fire's warm, the company's cheap.",
-      "es": "Tres días esperando escolta para el Scarp. El fuego calienta y la compañía sale barata."
+      "es": "Tres días esperando escolta para la Escarpa. El fuego calienta y la compañía sale barata."
     },
     "speakers/npc.dustline_camp_traveller/lines/1": {
       "en": "They wanted twenty Metal to sleep inside. I have a blanket and a knife. That's free.",
@@ -151,7 +151,7 @@
     },
     "speakers/npc.dustline_camp_traveller/lines/2": {
       "en": "Someone at the fire swears the Floodlands have church bells. Under the water.",
-      "es": "Uno del fogón jura que en los Floodlands suenan campanas de iglesia. Abajo del agua."
+      "es": "Uno del fogón jura que en los Bañados suenan campanas de iglesia. Abajo del agua."
     },
     "speakers/npc.dustline_camp_traveller/lines/3": {
       "en": "If you see a red caravan on the road, tell them Lenka's still here. Or don't. They owe me money.",

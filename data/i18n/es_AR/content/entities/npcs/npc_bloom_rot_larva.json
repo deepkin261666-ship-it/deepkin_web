@@ -1,0 +1,41 @@
+{
+  "source": "data/entities/npcs/npc_bloom_rot_larva.json",
+  "strings": {
+    "abilities/latch/name": {
+      "en": "Latch",
+      "es": "Prenderse"
+    },
+    "display_name": {
+      "en": "Rot Larva",
+      "es": "Larva podrida"
+    },
+    "habitat": {
+      "en": "The Rot Nursery: under the brood sacs of the Egg Fields, and wherever the Rot Queen calls them",
+      "es": "El Criadero Podrido: bajo los sacos de cría de los Campos de Huevos, y donde sea que la Reina Podrida las llame"
+    },
+    "lore": {
+      "en": "PROVISIONAL. What a Cap Crawler is before the Bloom gives it a cap: soft, fast, violet and hungry. They hatch knowing where you are.",
+      "es": "PROVISIONAL. Lo que es un Reptador de sombrero antes de que el Bloom le dé un sombrero: blanda, rápida, violeta y con hambre. Nacen sabiendo dónde estás."
+    },
+    "rules/0": {
+      "en": "Never alone: hurt one and every larva and sac within 10 m knows. Pull from the edge of a clutch.",
+      "es": "Nunca sola: lastimá a una y todas las larvas y sacos a 10 m se enteran. Tirá desde el borde de una nidada."
+    },
+    "rules/1": {
+      "en": "It latches on with a quick bite that slows you: step back out of the short red wedge.",
+      "es": "Se te prende con un mordisco rápido que te frena: retrocedé y salí de la cuña roja corta."
+    },
+    "rules/2": {
+      "en": "Small and soft: a wide swing or a spray takes several at once.",
+      "es": "Chica y blanda: un golpe amplio o una ráfaga se lleva varias de una."
+    },
+    "species": {
+      "en": "Rot Larva",
+      "es": "Larva podrida"
+    },
+    "verbs/2": {
+      "en": "LATCH",
+      "es": "PRENDERSE"
+    }
+  }
+}

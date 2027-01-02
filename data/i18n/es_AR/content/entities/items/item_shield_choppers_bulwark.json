@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_shield_choppers_bulwark.json",
+  "strings": {
+    "description": {
+      "en": "MARKED. The Chopper's own hazard-striped blade guard, balanced on its drive arm: a heavy shield that costs no speed. Tier IV (Deep): level 22, Shielding 35.",
+      "es": "MARCADA. La guarda de cuchilla a rayas de peligro del propio Chopper, balanceada sobre su brazo motor: un escudo pesado que no quita velocidad. Tier IV (Profundo): nivel 22, Escudos 35."
+    },
+    "display_name": {
+      "en": "Chopper's Bulwark",
+      "es": "Baluarte del Chopper"
+    }
+  }
+}

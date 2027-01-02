@@ -11,15 +11,15 @@
     },
     "offer/text": {
       "en": "Shh. You read, don't you? You've got reader's eyes. The company wrote everything down. Everything. On tablets, in cases, all over. Find me two. The foreman's log from Shaft 3, up on the Scarp. And the sealed memo from the bottom of the Deep Survey, the one they said not to open. Read them. Then come and tell me who they were talking to. I know. I want to hear someone else say it.",
-      "es": "Shh. Vos leés, ¿no? Tenés ojos de lector. La empresa anotaba todo. Todo. En tablets, en estuches, por todos lados. Conseguime dos. El registro del capataz del Shaft 3, arriba en el Scarp. Y el memo sellado del fondo del Deep Survey, el que dijeron que no se abriera. Leelos. Después vení y decime con quién hablaban. Yo sé. Quiero escucharlo de boca de otro."
+      "es": "Shh. Vos leés, ¿no? Tenés ojos de lector. La empresa anotaba todo. Todo. En tablets, en estuches, por todos lados. Conseguime dos. El registro del capataz del Pozo 3, arriba en la Escarpa. Y el memo sellado del fondo de la Prospección Profunda, el que dijeron que no se abriera. Leelos. Después vení y decime con quién hablaban. Yo sé. Quiero escucharlo de boca de otro."
     },
     "steps/low_sun/lines": {
       "en": "Now the deep one. Excavation C-3, the Deep Survey, floor three, by the survey terminal in the relic vault. It's still powered. Of course it is. Read it. Don't answer it.",
-      "es": "Ahora el profundo. Excavation C-3, el Deep Survey, piso tres, junto a la terminal de relevamiento en la bóveda de reliquias. Todavía tiene energía. Obvio que tiene. Leelo. No le contestes."
+      "es": "Ahora el profundo. Excavation C-3, la Prospección Profunda, piso tres, junto a la terminal de relevamiento en la bóveda de reliquias. Todavía tiene energía. Obvio que tiene. Leelo. No le contestes."
     },
     "steps/low_sun/objective": {
       "en": "Read the VDI memo LOW SUN from the Deep Survey's floor 3",
-      "es": "Leé el memo de VDI SOL BAJO del piso 3 del Deep Survey"
+      "es": "Leé el memo de VDI SOL BAJO del piso 3 de la Prospección Profunda"
     },
     "steps/report/lines": {
       "en": "Two-six-one, six, six-six. The number on every terminal. The bank, the company, the orders with no sender. Shift B waited for the cage and the cage was waiting for an order, and the order came from the number. It's listening. Down here, in the salt, it's always been listening. Now you know too. Walk quieter.",
@@ -31,11 +31,11 @@
     },
     "steps/shaft_3/lines": {
       "en": "Shaft 3's head, on the Scarp, beside the lift down. A case with a cold blue glow. The foreman's night log is in it. Read it all. Read the part about the order nobody gave.",
-      "es": "La boca del Shaft 3, en el Scarp, al lado del elevador que baja. Un estuche con un brillo azul frío. Adentro está el registro nocturno del capataz. Leelo entero. Leé la parte de la orden que nadie dio."
+      "es": "La boca del Pozo 3, en la Escarpa, al lado del elevador que baja. Un estuche con un brillo azul frío. Adentro está el registro nocturno del capataz. Leelo entero. Leé la parte de la orden que nadie dio."
     },
     "steps/shaft_3/objective": {
       "en": "Read the VDI Shift Log from the document case at Shaft 3 on the Scarp",
-      "es": "Leé el Registro de turno de VDI del estuche de documentos en el Shaft 3, en el Scarp"
+      "es": "Leé el Registro de turno de VDI del estuche de documentos en el Pozo 3, en la Escarpa"
     },
     "title": {
       "en": "IT'S LISTENING",

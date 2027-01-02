@@ -1,0 +1,17 @@
+{
+  "source": "data/world/sets/salt_pit_saltpan_gate.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "south road · open pit · danger",
+      "es": "camino sur · tajo abierto · peligro"
+    },
+    "signs/1/sub": {
+      "en": "< south-west · the old mine",
+      "es": "< suroeste · la mina vieja"
+    },
+    "signs/1/text": {
+      "en": "SALT PIT",
+      "es": "CANTERA DE SAL"
+    }
+  }
+}

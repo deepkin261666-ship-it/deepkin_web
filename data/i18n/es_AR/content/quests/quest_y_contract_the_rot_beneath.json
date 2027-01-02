@@ -1,0 +1,77 @@
+{
+  "source": "data/quests/quest_y_contract_the_rot_beneath.json",
+  "strings": {
+    "offer/accept": {
+      "en": "I'll find the pickers.",
+      "es": "Voy a encontrar a los recolectores."
+    },
+    "offer/decline": {
+      "en": "Not my crew.",
+      "es": "No es mi cuadrilla."
+    },
+    "offer/text": {
+      "en": "Old paper, this one. Never got paid out, so it never came down. A glowcap crew worked the Fungal Depths, under the Sump sinkhole: Rook, Tesh, Ama. Picked caps, sold them to the noodle stalls, paid their board fee to me every week. Then they stopped paying. Nobody stops paying me. Their camp's still under the sinkhole. Find out where they went. Their buyers want to know, and so do I.",
+      "es": "Papel viejo, este. Nunca se pagó, así que nunca lo bajé. Una cuadrilla de hongos luminosos trabajaba las Profundidades Fúngicas, bajo la dolina del Sumidero: Rook, Tesh, Ama. Juntaban sombreros, se los vendían a los puestos de fideos y me pagaban la cuota del tablero todas las semanas. Después dejaron de pagar. Nadie deja de pagarme. Su campamento sigue bajo la dolina. Averiguá adónde fueron. Sus compradores quieren saber, y yo también."
+    },
+    "steps/beneath/lines": {
+      "en": "You got it? Then the roots are open for you. The shaft's in the alcove off the Heart, past the ledge. It goes deeper than the crew's maps. Level twenty-five or don't bother.",
+      "es": "¿Lo bajaste? Entonces las raíces están abiertas para vos. El pozo está en el nicho al costado del Corazón, pasando la cornisa. Baja más hondo que los mapas de la cuadrilla. Nivel veinticinco o ni te molestes."
+    },
+    "steps/beneath/objective": {
+      "en": "Take the stairs down the torn shaft beside the Heart (level 25)",
+      "es": "Bajá por la escalera del pozo desgarrado junto al Corazón (nivel 25)"
+    },
+    "steps/beneath/radio": {
+      "en": "Lister. You got it? Then the roots are open for you. The shaft's in the alcove off the Heart, past the ledge. It goes deeper than the crew's maps. Level twenty-five or don't bother.",
+      "es": "Lister. ¿Lo bajaste? Entonces las raíces están abiertas para vos. El pozo está en el nicho al costado del Corazón, pasando la cornisa. Baja más hondo que los mapas de la cuadrilla. Nivel veinticinco o ni te molestes."
+    },
+    "steps/heart/lines": {
+      "en": "A shaft behind the Heart, roots that only open once the big one's dead? I've heard worse reasons to kill something. Put the Golem down, then look for the shaft. Bring friends.",
+      "es": "¿Un pozo detrás del Corazón, con raíces que solo se abren cuando el grandote está muerto? Escuché peores razones para matar algo. Bajá al Gólem y después buscá el pozo. Traé amigos."
+    },
+    "steps/heart/objective": {
+      "en": "Kill the Fungal Golem in the Heart of the Bloom",
+      "es": "Matá al Gólem Fúngico en el Corazón del Bloom"
+    },
+    "steps/heart/radio": {
+      "en": "Lister here. A shaft behind the Heart, roots that only open once the big one's dead? I've heard worse reasons to kill something. Put the Golem down, then look for the shaft. Bring friends.",
+      "es": "Habla Lister. ¿Un pozo detrás del Corazón, con raíces que solo se abren cuando el grandote está muerto? Escuché peores razones para matar algo. Bajá al Gólem y después buscá el pozo. Traé amigos."
+    },
+    "steps/last_note/lines": {
+      "en": "If they made it down there, they made camp near the stairs. Pickers never go far from the way out. Look round the lamps.",
+      "es": "Si llegaron hasta ahí abajo, acamparon cerca de la escalera. Los recolectores nunca se alejan de la salida. Buscá alrededor de los faroles."
+    },
+    "steps/last_note/objective": {
+      "en": "Find the pickers' last camp at the foot of the root stair",
+      "es": "Encontrá el último campamento de los recolectores al pie de la escalera de raíces"
+    },
+    "steps/last_note/radio": {
+      "en": "Lister. If they made it down there, they made camp near the stairs. Pickers never go far from the way out. Look round the lamps.",
+      "es": "Lister. Si llegaron hasta ahí abajo, acamparon cerca de la escalera. Los recolectores nunca se alejan de la salida. Buscá alrededor de los faroles."
+    },
+    "steps/logbook/lines": {
+      "en": "Frontier Road east, through the floodgate into the Sump, down the sinkhole in its north-east corner. Level twenty country. Their camp's right at the foot of the stairs, two lamps on poles. They kept a tally book; pickers always do. Read it.",
+      "es": "Ruta de la Frontera al este, por la compuerta al Sumidero, y bajando por la dolina de la esquina noreste. Zona de nivel veinte. Su campamento está al pie de la escalera, dos faroles en postes. Llevaban un libro de cuentas; los recolectores siempre llevan. Leelo."
+    },
+    "steps/logbook/objective": {
+      "en": "Read the pickers' logbook at their camp under the Sump sinkhole",
+      "es": "Leé el libro de los recolectores en su campamento bajo la dolina del Sumidero"
+    },
+    "steps/report/lines": {
+      "en": "Ama. She always paid on time. Their buyers left a deposit for the next delivery that never came; it's yours, on a drive: BANK app, INSERT DRIVE. And that thing at the back of the cave, the mother. If she's what makes the Bloom, somebody will pay to have her put down. Every day, probably. I'll pin the paper.",
+      "es": "Ama. Siempre pagaba a tiempo. Sus compradores dejaron una seña por la próxima entrega, que nunca llegó; es tuya, en un pendrive: app BANK, INSERT DRIVE. Y esa cosa al fondo de la cueva, la madre. Si es la que hace el Bloom, alguien va a pagar para que la bajen. Todos los días, seguramente. Voy a clavar el papel."
+    },
+    "steps/report/objective": {
+      "en": "Tell Lister at the contract board what happened to the pickers",
+      "es": "Contale a Lister, en el tablero de contratos, qué les pasó a los recolectores"
+    },
+    "steps/report/reply": {
+      "en": "They're not coming back.",
+      "es": "No van a volver."
+    },
+    "title": {
+      "en": "THE ROT BENEATH",
+      "es": "LA PODREDUMBRE DE ABAJO"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "source": "data/world/sets/frontier_road_east.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "Dustline 2 km >",
+      "es": "Dustline 2 km >"
+    },
+    "signs/1/sub": {
+      "en": "water · shade · news",
+      "es": "agua · sombra · noticias"
+    },
+    "signs/1/text": {
+      "en": "WAYSTATION",
+      "es": "POSTA"
+    },
+    "signs/2/sub": {
+      "en": "everything has a price",
+      "es": "todo tiene precio"
+    },
+    "signs/3/sub": {
+      "en": "trade · rest · resupply",
+      "es": "comercio · descanso · reabastecimiento"
+    },
+    "signs/3/text": {
+      "en": "FRONTIER GATE",
+      "es": "PUERTA DE LA FRONTERA"
+    }
+  }
+}

@@ -47,7 +47,7 @@
     },
     "factions/faction.bloom/territory": {
       "en": "The Fungal Depths under the Sump's north-east sinkhole, 220 m down; it grows toward the Floodlands and Verdant Reach.",
-      "es": "Las Fungal Depths bajo la dolina noreste del Sump, a 220 m; crece hacia los Floodlands y Verdant Reach."
+      "es": "Las Profundidades Fúngicas bajo la dolina noreste del Sumidero, a 220 m; crece hacia los Bañados y Verdant Reach."
     },
     "factions/faction.bloom/traits/0": {
       "en": "one network, many bodies",
@@ -83,7 +83,7 @@
     },
     "factions/faction.burrowborn/territory": {
       "en": "Nests and tunnels in the Shallows; they rarely chase far from home.",
-      "es": "Nidos y túneles en los Shallows; rara vez persiguen lejos de casa."
+      "es": "Nidos y túneles en los Bajíos; rara vez persiguen lejos de casa."
     },
     "factions/faction.burrowborn/traits/2": {
       "en": "perceives by vibration and heat",
@@ -111,7 +111,7 @@
     },
     "factions/faction.castoffs/territory": {
       "en": "Camps and wreck yards outside the Outpost, the old convoy roads and the first open shafts; their hideout is four floors under Frontier Road east. They never go deeper.",
-      "es": "Campamentos y depósitos de chatarra afuera del Outpost, las viejas rutas de los convoyes y los primeros pozos abiertos; su escondite está cuatro pisos bajo Frontier Road este. Nunca bajan más."
+      "es": "Campamentos y depósitos de chatarra afuera del Puesto, las viejas rutas de los convoyes y los primeros pozos abiertos; su escondite está cuatro pisos bajo la Ruta de la Frontera este. Nunca bajan más."
     },
     "factions/faction.castoffs/traits/1": {
       "en": "gang up on the lone operator",
@@ -158,8 +158,8 @@
       "es": "DISPATCH, la vieja máquina de horarios de Westgate Junction, los manda por los circuitos de señales; la megafonía lee sus órdenes."
     },
     "factions/faction.lineworks/hierarchy": {
-      "en": "Rail Rats (feral, tolerated) → Lamp Eyes and Linesmen → the Tunnel Weaver (planned) → the Dispatcher (planned)",
-      "es": "Ratas de vía (salvajes, toleradas) → Ojos de farol y Guardalíneas → la Tejedora de Túneles (planeada) → el Despachante (planeado)"
+      "en": "Rail Rats (feral, tolerated) → Lamp Eyes and Linesmen → the Tunnel Weaver → the Dispatcher",
+      "es": "Ratas de vía (salvajes, toleradas) → Ojos de farol y Guardalíneas → la Tejedora de Túneles → el Despachador"
     },
     "factions/faction.lineworks/identity": {
       "en": "Old-world transit maintenance machines (pre-VDI)",
@@ -170,8 +170,8 @@
       "es": "Los Lineworks"
     },
     "factions/faction.lineworks/territory": {
-      "en": "The Old Tunnels, Westgate Junction, 80 m under the north-west: the Running Tunnels and the Flooded Cutting.",
-      "es": "The Old Tunnels, Westgate Junction, 80 m bajo el noroeste: los Running Tunnels y el Flooded Cutting."
+      "en": "The Old Tunnels, Westgate Junction, 80 m under the north-west: the Running Tunnels, the Crossover, the Flooded Cutting and the Roundhouse.",
+      "es": "Los Túneles Viejos, Westgate Junction, 80 m bajo el noroeste: los Túneles de Vía, el Cruce, la Trinchera Inundada y la Rotonda."
     },
     "factions/faction.lineworks/traits/0": {
       "en": "still running the timetable",
@@ -207,7 +207,7 @@
     },
     "factions/faction.mutants/territory": {
       "en": "The Saltpan's edges: the north-west hoodoo hollow, the north rim and the south-west flats. They keep off the convoy road.",
-      "es": "Los bordes del Saltpan: la hondonada de columnas de roca del noroeste, el borde norte y los salares del suroeste. No se meten en la ruta de los convoyes."
+      "es": "Los bordes del Salar: la hondonada de columnas de roca del noroeste, el borde norte y los salares del suroeste. No se meten en la ruta de los convoyes."
     },
     "factions/faction.mutants/traits/0": {
       "en": "people and animals changed by what VDI's deepest shafts let out",
@@ -215,7 +215,7 @@
     },
     "factions/faction.mutants/traits/1": {
       "en": "surface at the Saltpan; the salt flats' edges are theirs",
-      "es": "salen a la superficie en el Saltpan; los bordes de los salares son suyos"
+      "es": "salen a la superficie en el Salar; los bordes de los salares son suyos"
     },
     "factions/faction.mutants/traits/2": {
       "en": "stronger than the Castoffs, weaker than the Wyrms",
@@ -247,7 +247,7 @@
     },
     "factions/faction.rustbound/territory": {
       "en": "The Pump Works: a drowned VDI pump station under the Sump, four floors down.",
-      "es": "Las Pump Works: una estación de bombeo de VDI ahogada bajo el Sump, cuatro pisos hacia abajo."
+      "es": "La Planta de Bombeo: una estación de bombeo de VDI ahogada bajo el Sumidero, cuatro pisos hacia abajo."
     },
     "factions/faction.rustbound/traits/0": {
       "en": "patrol fixed routes",
@@ -283,7 +283,7 @@
     },
     "factions/faction.wyrms/territory": {
       "en": "The Cinder Deep: ruined galleries of an older people, swallowed by rock, under the cleft off Frontier Road east.",
-      "es": "The Cinder Deep: galerías en ruinas de un pueblo más antiguo, tragadas por la roca, bajo la grieta al costado de Frontier Road este."
+      "es": "La Fosa de Brasas: galerías en ruinas de un pueblo más antiguo, tragadas por la roca, bajo la grieta al costado de la Ruta de la Frontera este."
     },
     "factions/faction.wyrms/traits/0": {
       "en": "solitary hunters that share one nest",

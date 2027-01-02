@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_quest_sump_intake_valve_key.json",
+  "strings": {
+    "description": {
+      "en": "A long brass key on a chain, worn smooth by forty years of bailers' hands. It opens the Sump's intake valves. The Sealers at the Iris will want to see it. It drops with you if you die.",
+      "es": "Una llave larga de bronce con cadena, gastada por cuarenta años de manos de bailers. Abre las válvulas de toma del Sumidero. Los Selladores del Iris van a querer verla. Se cae con vos si morís."
+    },
+    "display_name": {
+      "en": "Intake Valve Key",
+      "es": "Llave de la Válvula de Toma"
+    }
+  }
+}

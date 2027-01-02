@@ -1,0 +1,24 @@
+{
+  "id": "item.container.dispatcher_strongbox",
+  "display_name": "Dispatcher's Strongbox",
+  "description": "The depot's cash box, welded into the Dispatcher's stall at the Roundhouse. Each operator gets to open it once: the first thing you take claims it, and it stays empty for you after that.",
+  "visual_id": "visual.container.warlord_strongbox",
+  "container": {
+    "cells": 4
+  },
+  "fixed": true,
+  "crate_loot": [
+    "item.log.dispatch_last_log",
+    "item.armor.relay_signal_helmet",
+    {
+      "one_of": [
+        "item.weapon.vantage_autocarbine",
+        "item.weapon.vantage_marksman",
+        "item.weapon.vantage_poleaxe",
+        "item.weapon.strata_katana"
+      ],
+      "chance": 0.25
+    }
+  ],
+  "weight": 0.0
+}

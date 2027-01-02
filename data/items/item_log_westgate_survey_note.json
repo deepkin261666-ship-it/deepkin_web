@@ -1,0 +1,15 @@
+{
+  "id": "item.log.westgate_survey_note",
+  "display_name": "VDI Survey Note WG-07",
+  "description": "A Vantage Deep Industries survey card in a waxed sleeve, left at benchmark WG-07 by the Skylight. Provisional lore.",
+  "visual_id": "visual.log.tablet",
+  "category": "log",
+  "log": {
+    "title": "VDI SURVEY · WESTGATE CANYONS · BENCHMARK WG-07",
+    "text": "VANTAGE DEEP INDUSTRIES · SURFACE SURVEY · WESTGATE SHEET\nBENCHMARK WG-07 · EDGE OF COLLAPSE FEATURE (\"THE SKYLIGHT\")\n\nCollapse over the old Lineworks cutting, 18 m to water. Brick vault under 4 m of sandstone; the vault failed first, the rock followed. Daylight reaches the track bed. Cold draught rising: the junction still breathes.\n\nWest of here the ground HUMS. Geophone picks up a beat, 1 per 60 seconds, steady as a clock, strongest at the rift by the Ironhaven gate. Not seismic. Mechanical.\n\nRecommendation: do not drill within 400 m of the gate. Do not file this sheet with the Relay.\n\n(added in grease pencil)\nThe Castoffs rigged a winch over the hole. They charge nothing to go down. Coming back up is your problem."
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.3
+}

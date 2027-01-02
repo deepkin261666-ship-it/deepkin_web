@@ -1,0 +1,16 @@
+{
+	"_comment": "Death insurance (2027-01-01, owner-approved 2026-12-31, docs/design/DEATH_INSURANCE.md). Cover: up to max_policies policies (Vantage Assurance, the VDI claims office in Dustline) plus the Ash Saint's blessing (the Lower Warrens shrine), which counts as one policy. The death penalty's XP and weapon-skill loss fractions are read from xp_loss / skill_loss by the number of policies that count (index 0..3); never 0. Every policy and the blessing lapse on death. Below free_below_level every death counts as full cover with nothing bought (the newcomer scheme). policy_price: [level, Metal per policy] anchors, linear between them and past the last one along its last segment; calibrated to ~25 minutes of median hunting profit per full set (docs/ECONOMY.md 'Hunting economics'). Offers are priced as price_factor x one policy, rounded to 10 Metal. The salvage tag (one use) stops the death's random extra drops and locks the remains to their owner for tag_lock_seconds; the backpack always drops. The blessing lapses after blessing_play_seconds of time logged in, or on death. The seed vow (2027-01-02, Verdant Reach's Deposit Window) counts as one policy, survives the first death and lapses on the second, and is sold only after its requires_quest (CLEAN WATER). PROVISIONAL numbers.",
+	"max_policies": 3,
+	"free_below_level": 8,
+	"xp_loss": [0.10, 0.08, 0.06, 0.04],
+	"skill_loss": [0.05, 0.04, 0.03, 0.02],
+	"policy_price": [[8, 300], [11, 350], [18, 400], [25, 950], [40, 1800]],
+	"tag_lock_seconds": 600,
+	"blessing_play_seconds": 86400,
+	"offers": [
+		{"id": "cover.policy", "kind": "policy", "name": "Cover policy", "price_factor": 1.0},
+		{"id": "cover.salvage_tag", "kind": "tag", "name": "Salvage tag", "price_factor": 0.5},
+		{"id": "cover.ash_blessing", "kind": "blessing", "name": "Ash Saint's blessing", "price_factor": 0.6},
+		{"id": "cover.seed_vow", "kind": "vow", "name": "Seed vow", "price_factor": 1.5, "requires_quest": "quest.verdant_clean_water"}
+	]
+}

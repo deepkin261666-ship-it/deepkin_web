@@ -8,7 +8,7 @@
 	"turn_rate": 5.0,
 	"max_fuel": 100.0,
 	"starting_fuel": 80.0,
-	"fuel_per_meter": 0.04,
+	"fuel_per_meter": 0.02,
 	"low_fuel_fraction": 0.2,
 	"max_durability": 100,
 	"mount_range": 2.5,

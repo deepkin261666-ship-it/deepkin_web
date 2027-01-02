@@ -1,0 +1,81 @@
+{
+  "source": "data/dialog/westgate_canyons_people.json",
+  "strings": {
+    "speakers/npc.westgate_waystation_drover/lines/0": {
+      "en": "Forty years I drove that road to Ironhaven. Gate was never shut. Not once.",
+      "es": "Cuarenta años hice ese camino a Ironhaven. La puerta nunca estuvo trancada. Ni una vez."
+    },
+    "speakers/npc.westgate_waystation_drover/lines/1": {
+      "en": "Listen when the wind drops. That's the city's clock. Once a minute, under your boots.",
+      "es": "Escuchá cuando para el viento. Es el reloj de la ciudad. Una vez por minuto, bajo tus botas."
+    },
+    "speakers/npc.westgate_waystation_drover/lines/2": {
+      "en": "The Gatewardens wear brass beaks and never take them off. My father swore there were no faces under them.",
+      "es": "Los Gatewardens usan picos de bronce y nunca se los sacan. Mi viejo juraba que abajo no había caras."
+    },
+    "speakers/npc.westgate_waystation_drover/lines/3": {
+      "en": "Ironhaven pulled every hand off the line in one morning. The 06:40 went down full and never came back up.",
+      "es": "Ironhaven sacó a toda su gente de la línea en una sola mañana. El de las 06:40 bajó lleno y nunca volvió a subir."
+    },
+    "speakers/npc.westgate_waystation_drover/lines/4": {
+      "en": "You want in? You'll need a warrant, and nobody up here has seen one in years.",
+      "es": "¿Querés entrar? Vas a necesitar una orden, y acá arriba nadie vio una en años."
+    },
+    "speakers/npc.westgate_waystation_drover/lines/5": {
+      "en": "That rift by the gate goes down to the upper works. Watch the stacks at night. Somebody's still stoking.",
+      "es": "Esa grieta junto a la puerta baja a las obras altas. Mirá las chimeneas de noche. Alguien sigue echando carbón."
+    },
+    "speakers/npc.westgate_waystation_drover/name": {
+      "en": "OLD TAM  ·  DROVER",
+      "es": "EL VIEJO TAM  ·  ARRIERO"
+    },
+    "speakers/npc.westgate_waystation_guard/lines/0": {
+      "en": "Weapons stay holstered in camp.",
+      "es": "En el campamento, las armas enfundadas."
+    },
+    "speakers/npc.westgate_waystation_guard/lines/1": {
+      "en": "Spitters at the dry falls. Boil the water, don't drink from the pool.",
+      "es": "Hay Escupidores ácidos en la Cascada Seca. Herví el agua, no tomes del pozón."
+    },
+    "speakers/npc.westgate_waystation_guard/lines/2": {
+      "en": "The rats come up the Skylight at dusk. The cage is the Castoffs'. Ride it at your own risk.",
+      "es": "Las ratas suben por el Tragaluz al atardecer. La jaula es de los Castoffs. Subite bajo tu propio riesgo."
+    },
+    "speakers/npc.westgate_waystation_guard/lines/3": {
+      "en": "Ledge crew's been quiet two days. That's never good.",
+      "es": "La banda de la cornisa lleva dos días callada. Eso nunca es bueno."
+    },
+    "speakers/npc.westgate_waystation_guard/lines/4": {
+      "en": "Road east goes back to the Scarp. Road west goes to a door that doesn't open.",
+      "es": "El camino al este vuelve a la Escarpa. El camino al oeste va a una puerta que no se abre."
+    },
+    "speakers/npc.westgate_waystation_guard/name": {
+      "en": "BREK  ·  WAYSTATION GUARD",
+      "es": "BREK  ·  GUARDIA DE LA POSTA"
+    },
+    "speakers/npc.westgate_waystation_trader/lines/0": {
+      "en": "Water's free if you can carry it. Everything else, we talk.",
+      "es": "El agua es gratis si la podés cargar. Lo demás, lo hablamos."
+    },
+    "speakers/npc.westgate_waystation_trader/lines/1": {
+      "en": "Caravan 9 was due a month back. Hal Orr never misses a month.",
+      "es": "La Caravana 9 tenía que llegar hace un mes. Hal Orr nunca falta un mes."
+    },
+    "speakers/npc.westgate_waystation_trader/lines/2": {
+      "en": "I sell what the drovers leave and buy what the canyons cough up.",
+      "es": "Vendo lo que dejan los arrieros y compro lo que escupen los cañones."
+    },
+    "speakers/npc.westgate_waystation_trader/lines/3": {
+      "en": "The splinter crew on the ledge used to buy from me. Now they just take from the road.",
+      "es": "La banda de la cornisa me compraba a mí. Ahora directamente le roban al camino."
+    },
+    "speakers/npc.westgate_waystation_trader/lines/4": {
+      "en": "No fighting in camp. The guard means it, and so do I.",
+      "es": "Nada de peleas en el campamento. El guardia lo dice en serio, y yo también."
+    },
+    "speakers/npc.westgate_waystation_trader/name": {
+      "en": "OSSA VANE  ·  WAYSTATION TRADER",
+      "es": "OSSA VANE  ·  COMERCIANTE DE LA POSTA"
+    }
+  }
+}

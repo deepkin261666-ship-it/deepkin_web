@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/links_fungal_depths.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "The Sump · the sinkhole",
+      "es": "El Sumidero · la dolina"
+    },
+    "signs/0/text": {
+      "en": "STAIRS UP",
+      "es": "ESCALERA ARRIBA"
+    }
+  }
+}

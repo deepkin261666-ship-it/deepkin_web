@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_shield_bore_shield.json",
+  "strings": {
+    "description": {
+      "en": "A VDI bore-crew tactical shield, teal-striped and stencilled with the shaft number: the all-round shield of the Company levels. Tier III (Company): level 15, Shielding 20.",
+      "es": "Un escudo táctico de las cuadrillas de perforación de VDI, con franjas verde azuladas y el número del pozo estarcido: el escudo para todo de los niveles de la Compañía. Tier III (Compañía): nivel 15, Escudos 20."
+    },
+    "display_name": {
+      "en": "Bore Shield",
+      "es": "Escudo del Pozo"
+    }
+  }
+}

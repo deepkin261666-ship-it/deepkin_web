@@ -1,0 +1,13 @@
+{
+  "source": "data/world/sets/links_floodlands_cellar.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "the Floodlands",
+      "es": "los Bañados"
+    },
+    "signs/0/text": {
+      "en": "STAIRS UP",
+      "es": "ESCALERA ARRIBA"
+    }
+  }
+}

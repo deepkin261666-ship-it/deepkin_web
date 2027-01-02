@@ -1,0 +1,25 @@
+{
+  "id": "item.weapon.wyrmtooth_saw",
+  "display_name": "Wyrmtooth Saw",
+  "equipment_slot": "primary_weapon",
+  "description": "MARKED. A saw whose chain is a row of the Pit Wyrm's teeth: it runs on nothing, and every cut leaves the wyrm's venom in the wound (2 a second for 3 s). Tier III (Company): level 15, Blades 20.",
+  "visual_id": "visual.weapon.wyrmtooth_saw",
+  "weapon_type": "melee",
+  "weapon_family": "skill.edge",
+  "hands": 2,
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_skills": {
+      "skill.edge": 20
+    }
+  },
+  "properties": {
+    "base_damage": 13,
+    "attack_range": 2.5,
+    "attack_interval": 0.6,
+    "cut_poison_per_second": 2,
+    "cut_poison_seconds": 3.0
+  },
+  "weight": 6.5,
+  "marked": true
+}

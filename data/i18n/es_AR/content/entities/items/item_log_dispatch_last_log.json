@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_dispatch_last_log.json",
+  "strings": {
+    "description": {
+      "en": "A punched paper roll from the Roundhouse's cash box: the last day DISPATCH logged before the Collapse. Provisional lore.",
+      "es": "Un rollo de papel perforado de la caja de la Rotonda: el último día que DISPATCH registró antes del Colapso. Lore provisional."
+    },
+    "display_name": {
+      "en": "DISPATCH's Last Log",
+      "es": "El último registro de DISPATCH"
+    },
+    "log/text": {
+      "en": "(a paper roll, punched and printed, the ink gone brown)\n\n05:58  LINES CLEAR. ALL SIGNALS PROVEN.\n06:12  NORTH INCLINE: CREW REPORTS A NOISE UNDER THE TRACKBED. LOGGED.\n06:31  SOUTH LINE: DOOR AT THE TUNNEL'S END REPORTED OPEN. THERE IS NO DOOR AT THE TUNNEL'S END. LOGGED.\n06:39  06:40 TO IRONHAVEN AT PLATFORM 4. PASSENGERS 212.\n06:40  POWER LOST, ALL LINES.\n06:40  POWER LOST, ALL LINES.\n06:40  POWER LOST, ALL LINES.\n--:--  RUNNING ON RESERVE. STAFF ABSENT. INSTRUCTION: KEEP THE TIMETABLE.\n--:--  OBSTRUCTIONS ON THE LINE. DISPATCHING MAINTENANCE.\n--:--  06:40 TO IRONHAVEN DELAYED.\n--:--  06:40 TO IRONHAVEN DELAYED.\n\n(the rest of the roll is the same line, printed until the ribbon ran dry)",
+      "es": "(un rollo de papel, perforado e impreso, la tinta ya marrón)\n\n05:58  LÍNEAS DESPEJADAS. TODAS LAS SEÑALES PROBADAS.\n06:12  NORTH INCLINE: LA CUADRILLA REPORTA UN RUIDO BAJO LA PLATAFORMA DE VÍA. REGISTRADO.\n06:31  LÍNEA SUR: SE REPORTA ABIERTA LA PUERTA AL FONDO DEL TÚNEL. NO HAY PUERTA AL FONDO DEL TÚNEL. REGISTRADO.\n06:39  EL DE LAS 06:40 A IRONHAVEN EN EL ANDÉN 4. PASAJEROS 212.\n06:40  SIN ENERGÍA, TODAS LAS LÍNEAS.\n06:40  SIN ENERGÍA, TODAS LAS LÍNEAS.\n06:40  SIN ENERGÍA, TODAS LAS LÍNEAS.\n--:--  FUNCIONANDO CON RESERVA. PERSONAL AUSENTE. INSTRUCCIÓN: MANTENER EL HORARIO.\n--:--  OBSTRUCCIONES EN LA VÍA. DESPACHANDO MANTENIMIENTO.\n--:--  EL DE LAS 06:40 A IRONHAVEN DEMORADO.\n--:--  EL DE LAS 06:40 A IRONHAVEN DEMORADO.\n\n(el resto del rollo es la misma línea, impresa hasta que se secó la cinta)"
+    },
+    "log/title": {
+      "en": "DISPATCH · DAILY LOG · WESTGATE",
+      "es": "DISPATCH · REGISTRO DIARIO · WESTGATE"
+    }
+  }
+}

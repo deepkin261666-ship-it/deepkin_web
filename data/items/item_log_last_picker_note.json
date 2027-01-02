@@ -1,0 +1,15 @@
+{
+  "id": "item.log.last_picker_note",
+  "display_name": "The Last Picker's Note",
+  "description": "A note pinned under a stone in the pickers' last camp, below the root stair. Provisional lore.",
+  "visual_id": "visual.log.tablet",
+  "category": "log",
+  "log": {
+    "title": "PINNED UNDER A STONE",
+    "text": "If you got this far you killed the big one up top. Good. That's what opens the roots. It was holding them shut, or they were holding it up. Same thing down here.\n\nRook's dead. Tesh walked into the egg fields and sat down and didn't get up. The sacs sing if you listen. Don't listen.\n\nThere's a mother. Back of the cave, past the two big ones at the gate. Everything here comes out of her. She doesn't move. She doesn't have to. When she rains, step sideways. When she swells, run. When she drinks from the floor, hit her.\n\nThere's a way up by her roots, if you live. Our locker's back there too. Take what's in it.\n\nTell Lister on the board the crew's not coming back for its pay.\n\n- Ama"
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.3
+}

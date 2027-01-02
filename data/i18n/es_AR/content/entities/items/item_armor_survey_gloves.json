@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_armor_survey_gloves.json",
+  "strings": {
+    "description": {
+      "en": "The Survey set's gloves: armoured knuckles and a teal cuff. Medium armour. Tier III (Company): level 15.",
+      "es": "Los guantes del juego de Relevamiento: nudillos blindados y un puño verde azulado. Armadura media. Tier III (Compañía): nivel 15."
+    },
+    "display_name": {
+      "en": "Survey Gloves",
+      "es": "Guantes de relevamiento"
+    }
+  }
+}

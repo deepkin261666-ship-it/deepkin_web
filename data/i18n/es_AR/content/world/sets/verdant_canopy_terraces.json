@@ -1,0 +1,117 @@
+{
+  "source": "data/world/sets/verdant_canopy_terraces.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "UP · THE SPILLWAY LOCKS · F2 · F3 CLOSED",
+      "es": "ARRIBA · LAS ESCLUSAS DEL ALIVIADERO · F2 · F3 CERRADOS"
+    },
+    "signs/1/sub": {
+      "en": "the Faculty's station · Observe · Record · Contain",
+      "es": "la estación de la Facultad · Observar · Registrar · Contener"
+    },
+    "signs/1/text": {
+      "en": "VERDANT REACH",
+      "es": "VERDANT REACH"
+    },
+    "signs/10/sub": {
+      "en": "the Faculty brings its visitors back here",
+      "es": "la Facultad trae de vuelta a sus visitantes acá"
+    },
+    "signs/10/text": {
+      "en": "RECOVERY POD",
+      "es": "CÁPSULA DE RECUPERACIÓN"
+    },
+    "signs/11/sub": {
+      "en": "the seed vow · your record kept through one death",
+      "es": "el voto de semilla · tu registro sobrevive a una muerte"
+    },
+    "signs/11/text": {
+      "en": "THE SEED VAULT · DEPOSIT WINDOW",
+      "es": "LA BÓVEDA DE SEMILLAS · VENTANILLA DE DEPÓSITO"
+    },
+    "signs/12/sub": {
+      "en": "Ecology · do not touch · do not feed",
+      "es": "Ecología · no tocar · no alimentar"
+    },
+    "signs/12/text": {
+      "en": "TRIAL BEDS 1-6",
+      "es": "CANTEROS DE PRUEBA 1-6"
+    },
+    "signs/13/sub": {
+      "en": "to the Fellows' Quarter · by order of Containment",
+      "es": "al Barrio de los Becarios · por orden de Contención"
+    },
+    "signs/13/text": {
+      "en": "ROOT BRIDGE · CLOSED",
+      "es": "PUENTE DE RAÍCES · CERRADO"
+    },
+    "signs/14/sub": {
+      "en": "the Aula · hearings in session · visitors wait",
+      "es": "el Aula · audiencias en sesión · los visitantes esperan"
+    },
+    "signs/14/text": {
+      "en": "THE GREAT DOME",
+      "es": "LA GRAN CÚPULA"
+    },
+    "signs/2/sub": {
+      "en": "arrivals · clearance · the register",
+      "es": "llegadas · habilitación · el registro"
+    },
+    "signs/2/text": {
+      "en": "REGISTRY OF VISITORS",
+      "es": "REGISTRO DE VISITANTES"
+    },
+    "signs/3/sub": {
+      "en": "no culture crosses a threshold unlabelled",
+      "es": "ningún cultivo cruza un umbral sin etiqueta"
+    },
+    "signs/3/text": {
+      "en": "PROTOCOL 7",
+      "es": "PROTOCOLO 7"
+    },
+    "signs/4/sub": {
+      "en": "the Sealed Wing · adjourned",
+      "es": "el Ala Sellada · cuarto intermedio"
+    },
+    "signs/4/text": {
+      "en": "HEARING MINUTES",
+      "es": "ACTAS DE LA AUDIENCIA"
+    },
+    "signs/5/sub": {
+      "en": "struck: VESKO, Chair of Pharmacology",
+      "es": "tachado: VESKO, titular de Farmacología"
+    },
+    "signs/5/text": {
+      "en": "THE REGISTER",
+      "es": "EL REGISTRO"
+    },
+    "signs/6/sub": {
+      "en": "the Faculty answers to the record",
+      "es": "la Facultad responde ante el registro"
+    },
+    "signs/6/text": {
+      "en": "THE NOTICE COURT",
+      "es": "EL PATIO DE AVISOS"
+    },
+    "signs/7/sub": {
+      "en": "the Infirmary · capsules · wound moss",
+      "es": "la Enfermería · cápsulas · musgo de herida"
+    },
+    "signs/7/text": {
+      "en": "THE DISPENSARY",
+      "es": "EL DISPENSARIO"
+    },
+    "signs/8/sub": {
+      "en": "the Faculty buys what the deep grows",
+      "es": "la Facultad compra lo que crece en lo hondo"
+    },
+    "signs/8/text": {
+      "en": "SPECIMEN EXCHANGE",
+      "es": "BOLSA DE ESPECÍMENES"
+    },
+    "signs/9/sub": {
+      "en": "261.6.66 · BANK · DEPOT",
+      "es": "261.6.66 · BANCO · DEPÓSITO"
+    }
+  }
+}

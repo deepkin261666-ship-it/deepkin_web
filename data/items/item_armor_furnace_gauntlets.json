@@ -1,0 +1,16 @@
+{
+  "id": "item.armor.furnace_gauntlets",
+  "display_name": "Furnace Gauntlets",
+  "equipment_slot": "arms",
+  "description": "The Furnace Plate's gauntlets: plated cuffs made for handling hot metal. Heavy armour. Tier III (Company): level 15.",
+  "visual_id": "visual.armor.furnace_plate",
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_level": 15
+  },
+  "properties": {
+    "armor_defense": 5,
+    "resistance_bonus": 1
+  },
+  "weight": 1.8
+}

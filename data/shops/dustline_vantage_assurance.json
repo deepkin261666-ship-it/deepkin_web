@@ -1,0 +1,10 @@
+{
+  "comment": "Vantage Assurance (2027-01-01, docs/design/DEATH_INSURANCE.md): the VDI claims office in Dustline, beside the Expedition Service pad. It sells Cover policies (up to 3) and the one-use salvage tag through TradeCommand BUY_COVER; the price is CoverRules.price at the buyer's level (data/progression/cover.json), not a number here. A bank shop like the VDI agent: carried coins first, then the bank.",
+  "shops": {
+    "npc.dustline_vantage_clerk": {
+      "bank": true,
+      "goods": [],
+      "cover": ["cover.policy", "cover.salvage_tag"]
+    }
+  }
+}

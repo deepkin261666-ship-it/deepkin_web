@@ -1,0 +1,85 @@
+{
+  "source": "data/world/sets/ironhaven_gate_terraces.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "the Westgate Canyons · warrant holders only",
+      "es": "los Cañones de Westgate · solo con salvoconducto"
+    },
+    "signs/0/text": {
+      "en": "WESTGATE DOOR",
+      "es": "PUERTA DE WESTGATE"
+    },
+    "signs/1/text": {
+      "en": "POST 1",
+      "es": "PUESTO 1"
+    },
+    "signs/10/sub": {
+      "en": "no descent until the Clock strikes it open",
+      "es": "nadie baja hasta que el Reloj abra el turno"
+    },
+    "signs/10/text": {
+      "en": "SEALED · CLOSED SHIFT",
+      "es": "SELLADO · TURNO CERRADO"
+    },
+    "signs/2/text": {
+      "en": "POST 2",
+      "es": "PUESTO 2"
+    },
+    "signs/3/sub": {
+      "en": "by order of the Gatewardens",
+      "es": "por orden de los Gatewardens"
+    },
+    "signs/3/text": {
+      "en": "HALT · SHOW YOUR WARRANT",
+      "es": "ALTO · MUESTRE SU SALVOCONDUCTO"
+    },
+    "signs/4/sub": {
+      "en": "be on time, or be ballast",
+      "es": "llegá a horario, o sos lastre"
+    },
+    "signs/4/text": {
+      "en": "SHIFT ONE · 06:00",
+      "es": "TURNO UNO · 06:00"
+    },
+    "signs/5/sub": {
+      "en": "be on time, or be ballast",
+      "es": "llegá a horario, o sos lastre"
+    },
+    "signs/5/text": {
+      "en": "SHIFT TWO · 14:00",
+      "es": "TURNO DOS · 14:00"
+    },
+    "signs/6/sub": {
+      "en": "all persons and freight to be weighed and written",
+      "es": "toda persona y toda carga se pesa y se anota"
+    },
+    "signs/6/text": {
+      "en": "THE WEIGHHOUSE",
+      "es": "LA CASA DE PESAJE"
+    },
+    "signs/7/sub": {
+      "en": "debts settled by weight",
+      "es": "las deudas se saldan al peso"
+    },
+    "signs/7/text": {
+      "en": "FREIGHT HATCH",
+      "es": "ESCOTILLA DE CARGA"
+    },
+    "signs/8/sub": {
+      "en": "Ironhaven's upper works · the Great Clock · do not lean",
+      "es": "los talleres altos de Ironhaven · el Gran Reloj · no asomarse"
+    },
+    "signs/8/text": {
+      "en": "THE PARAPET",
+      "es": "EL PARAPETO"
+    },
+    "signs/9/sub": {
+      "en": "the Great Lift to Clock Square · by the Keeper's leave",
+      "es": "el Gran Elevador a la Plaza del Reloj · con permiso del Guardián"
+    },
+    "signs/9/text": {
+      "en": "THE CLOCK GATE",
+      "es": "LA PUERTA DEL RELOJ"
+    }
+  }
+}

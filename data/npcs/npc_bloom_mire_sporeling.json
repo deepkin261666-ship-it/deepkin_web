@@ -1,0 +1,104 @@
+{
+  "id": "npc.bloom_mire_sporeling",
+  "display_name": "Mire Sporeling",
+  "max_health": 230,
+  "movement_speed": 3.7,
+  "detection_range": 12.0,
+  "attack_range": 1.4,
+  "attack_damage": 8,
+  "attack_cooldown": 0.8,
+  "faction": "faction.bloom",
+  "species": "Mire Sporeling",
+  "role": "swarm",
+  "archetype": "skirmisher",
+  "tier": "normal",
+  "hunt_tier": 3,
+  "threat": 3,
+  "xp": 200,
+  "coins": [
+    5,
+    12
+  ],
+  "body_radius": 0.5,
+  "habitat": "The Sump: the Rootfall's wet terraces under the dam, where the Bloom leaks up from the Fungal Depths",
+  "lore": "PROVISIONAL. A Cap Crawler that came up the sinkhole and took to the marsh. The bog water dulled its cap to the colour of peat; the threads still carry every hurt to the whole cluster.",
+  "verbs": [
+    "SWARM",
+    "CALL",
+    "LEAP",
+    "FLEE"
+  ],
+  "rules": [
+    "Never alone: hit one and every Mire Sporeling within 12 m comes for you. Pull from the edge of a cluster.",
+    "From a few metres it crouches and leaps along a short red lane: step aside.",
+    "Badly hurt ones scuttle back into the reeds, then return."
+  ],
+  "perception": {
+    "aggro_radius": 8.0,
+    "memory_seconds": 6.0,
+    "call_radius": 12.0
+  },
+  "movement": {
+    "preferred_range": [
+      0.0,
+      1.3
+    ],
+    "leash_radius": 20.0,
+    "lure": "pack",
+    "retreat_health": 0.25,
+    "retreat_seconds": 3.0
+  },
+  "abilities": [
+    {
+      "id": "leap",
+      "name": "Spore Leap",
+      "shape": "charge",
+      "damage": 15,
+      "windup": 0.6,
+      "range": 5.5,
+      "width": 1.2,
+      "cooldown": 8.0,
+      "min_range": 2.5,
+      "trigger_range": 5.5,
+      "los": true,
+      "recovery": 0.6
+    }
+  ],
+  "visual": {
+    "model": "res://assets/game/mobs/burrowborn/crawler.glb",
+    "size": 1.8,
+    "gait": "skitter",
+    "yaw": 90,
+    "tint": "7e7454",
+    "glow": {
+      "color": "a8d860",
+      "energy": 0.6,
+      "range": 2.6,
+      "height": 0.6
+    },
+    "gait_legs": {
+      "height": 0.5,
+      "stride": 0.1,
+      "lift": 0.06,
+      "pattern": "tripod"
+    }
+  },
+  "loot": [
+    {
+      "item": "item.material.mycel_thread",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.12
+    },
+    {
+      "item": "item.consumable.health_capsule",
+      "quantity": [
+        1,
+        1
+      ],
+      "chance": 0.06
+    }
+  ]
+}

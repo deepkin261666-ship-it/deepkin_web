@@ -1,0 +1,25 @@
+{
+  "source": "data/world/sets/robot_hideout_f1.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "the Sump",
+      "es": "el Sumidero"
+    },
+    "signs/0/text": {
+      "en": "STAIRS UP",
+      "es": "ESCALERA ARRIBA"
+    },
+    "signs/1/sub": {
+      "en": "stairs down · 60 m",
+      "es": "escalera abajo · 60 m"
+    },
+    "signs/2/sub": {
+      "en": "the Pump Works · floor 1 · 30 m",
+      "es": "la Planta de Bombeo · piso 1 · 30 m"
+    },
+    "signs/2/text": {
+      "en": "THE INTAKE HALL",
+      "es": "LA SALA DE TOMA"
+    }
+  }
+}

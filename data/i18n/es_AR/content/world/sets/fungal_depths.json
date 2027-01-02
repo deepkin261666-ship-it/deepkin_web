@@ -1,0 +1,33 @@
+{
+  "source": "data/world/sets/fungal_depths.json",
+  "strings": {
+    "signs/0/sub": {
+      "en": "the Bloom · hunting T4 · past the roots >",
+      "es": "el Bloom · caza T4 · pasando las raíces >"
+    },
+    "signs/1/sub": {
+      "en": "it guards the Heart · elite",
+      "es": "custodia el Corazón · élite"
+    },
+    "signs/1/text": {
+      "en": "THE WARDEN'S ROOT",
+      "es": "LA RAÍZ DEL GUARDIÁN"
+    },
+    "signs/2/sub": {
+      "en": "the Fungal Golem · boss · bring friends",
+      "es": "el Gólem Fúngico · jefe · traé amigos"
+    },
+    "signs/2/text": {
+      "en": "THE HEART OF THE BLOOM",
+      "es": "EL CORAZÓN DEL BLOOM"
+    },
+    "signs/3/sub": {
+      "en": "the way down is grown shut · SEALED",
+      "es": "las raíces cerraron la bajada · SELLADO"
+    },
+    "signs/3/text": {
+      "en": "FLOOR 2 · THE ROT QUEEN",
+      "es": "PISO 2 · LA ROT QUEEN"
+    }
+  }
+}

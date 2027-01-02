@@ -1,0 +1,15 @@
+{
+  "id": "item.log.verdant_seed_charter",
+  "display_name": "The Seed Charter",
+  "description": "The Faculty's founding charter, under glass in the Quarantine Hall. Provisional lore.",
+  "visual_id": "visual.log.tablet",
+  "category": "log",
+  "log": {
+    "title": "THE SEED CHARTER OF VERDANT REACH",
+    "text": "We who kept the seed when the surface failed hold these to be our only law:\n\nI. Knowledge is kept. Nothing learned is thrown away.\nII. Every living thing is recorded.\nIII. Nothing is released untested.\nIV. The Faculty answers to the record, and the record is public.\n\nObserve. Record. Contain."
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.1
+}

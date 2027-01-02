@@ -1,0 +1,13 @@
+{
+  "source": "data/entities/items/item_drone_kestrel_ii.json",
+  "strings": {
+    "description": {
+      "en": "The Kestrel's field refit: a heavier carbine and a bigger cell. Deployed, it flies beside you for up to 50 seconds and fires at whatever you are fighting (8 a shot every 1.3 s), loading Field or Hardened rounds from your cargo (28 a flight at most) and drawing 0.6 energy a second from your worn cell. Tier II (Field): level 8, Tech 10. Rask sells it in Dustline.",
+      "es": "El reacondicionamiento de campo del Cernícalo: una carabina más pesada y una celda más grande. Desplegado, vuela a tu lado hasta 50 segundos y le tira a lo que sea que estés peleando (8 por tiro cada 1,3 s); carga balas de campaña o endurecidas de tu carga (28 por vuelo como máximo) y consume 0,6 de energía por segundo de la celda que llevás puesta. Tier II (Campo): nivel 8, Tecnología 10. Rask lo vende en Dustline."
+    },
+    "display_name": {
+      "en": "Kestrel II Assault Drone",
+      "es": "Dron de asalto Cernícalo II"
+    }
+  }
+}

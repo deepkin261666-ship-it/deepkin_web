@@ -1,0 +1,21 @@
+{
+  "source": "data/entities/items/item_log_verdant_gauge_bloom.json",
+  "strings": {
+    "description": {
+      "en": "A brass gauge plate at the grotto spring, its needle pinned past the last mark. Provisional lore.",
+      "es": "Una placa de medidor de bronce en el manantial de la gruta, con la aguja clavada más allá de la última marca. Lore provisional."
+    },
+    "display_name": {
+      "en": "Spring Gauge 3: Bloom Index",
+      "es": "Medidor de manantial 3: índice del Bloom"
+    },
+    "log/text": {
+      "en": "Week 1: 6. Week 2: 9. Week 3: off the scale. Week 4: off the scale.\n\nThe Bloom is coming up from the Fungal Depths with the water the Sluice Maw pumps. Containment will not hear it from me. They might hear it from a stranger with jars. - T.W.",
+      "es": "Semana 1: 6. Semana 2: 9. Semana 3: fuera de escala. Semana 4: fuera de escala.\n\nEl Bloom sube desde las Profundidades Fúngicas con el agua que bombean las Fauces de Esclusa. Contención no me lo va a escuchar a mí. Quizás se lo escuche a un desconocido con frascos. - G.E."
+    },
+    "log/title": {
+      "en": "SPRING GAUGE 3 · GROTTO SPRING · BLOOM INDEX",
+      "es": "MEDIDOR DE MANANTIAL 3 · MANANTIAL DE LA GRUTA · ÍNDICE DEL BLOOM"
+    }
+  }
+}

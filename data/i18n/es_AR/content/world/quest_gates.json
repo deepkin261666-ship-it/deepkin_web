@@ -1,0 +1,21 @@
+{
+  "source": "data/world/quest_gates.json",
+  "strings": {
+    "passages/0/locked_label": {
+      "en": "WEST LINE · NO SERVICE",
+      "es": "LÍNEA OESTE · SIN SERVICIO"
+    },
+    "passages/1/locked_label": {
+      "en": "WESTGATE DOOR · SEALED · NO WARRANT",
+      "es": "PUERTA DE WESTGATE · SELLADA · SIN SALVOCONDUCTO"
+    },
+    "passages/2/locked_label": {
+      "en": "SEALED · THE ROOTS HOLD",
+      "es": "SELLADO · LAS RAÍCES AGUANTAN"
+    },
+    "passages/3/locked_label": {
+      "en": "THE IRIS · SEALED · NO CLEARANCE",
+      "es": "EL IRIS · SELLADO · SIN AUTORIZACIÓN"
+    }
+  }
+}

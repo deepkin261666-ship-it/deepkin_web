@@ -1,0 +1,52 @@
+{
+  "id": "quest.contract_rot_queen",
+  "version": 1,
+  "title": "MOTHER OF THE BLOOM",
+  "giver": "npc.dustline_board_keeper",
+  "requires": [
+    "quest.contract_rot_beneath"
+  ],
+  "offer": {
+    "text": "Told you somebody would pay. The noodle stalls want their glowcaps back and the Bloom keeps eating the pickers' routes; the stall owners put a kitty together to have the Rot Queen put down. She grows back, of course. Everything down there does. So they pay every time. Floor two of the Fungal Depths, the Cradle at the back.",
+    "accept": "I'll put her down.",
+    "decline": "Not today."
+  },
+  "reward": {
+    "xp": 2000
+  },
+  "repeatable": {
+    "cooldown_seconds": 72000
+  },
+  "steps": [
+    {
+      "id": "kill",
+      "objective": "Kill the Rot Queen in the Cradle, the Rot Nursery's far chamber",
+      "goal": {
+        "type": "kill",
+        "target": "npc.bloom_rot_queen"
+      },
+      "lines": "Down the torn shaft by the Heart, through the egg fields, past the two Rootwardens at the gate. She doesn't move; her rain does. Step sideways, run when she swells, hit her when she drinks. Anyone with you when she falls counts it."
+    },
+    {
+      "id": "redeem",
+      "objective": "Collect the stall owners' kitty from Lister at the contract board",
+      "goal": {
+        "type": "talk_to",
+        "target": "npc.dustline_board_keeper"
+      },
+      "highlight": {
+        "npc": "npc.dustline_board_keeper"
+      },
+      "lines": "Down again? The stalls will be glad. Kitty's on a drive: BANK app, INSERT DRIVE. Come back tomorrow; she will.",
+      "grant": {
+        "items": [
+          {
+            "item": "item.contract.drive_500",
+            "quantity": 1
+          }
+        ]
+      },
+      "reply": "She's down."
+    }
+  ]
+}

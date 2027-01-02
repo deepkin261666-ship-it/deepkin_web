@@ -1,0 +1,69 @@
+{
+  "source": "data/entities/npcs/npc_lineworks_dispatcher.json",
+  "strings": {
+    "abilities/full_speed/name": {
+      "en": "Full Speed",
+      "es": "A toda máquina"
+    },
+    "abilities/points_sweep/name": {
+      "en": "Points Sweep",
+      "es": "Barrido de agujas"
+    },
+    "abilities/signal_stomp/name": {
+      "en": "Signal Stomp",
+      "es": "Pisotón de señal"
+    },
+    "abilities/train_call/name": {
+      "en": "Train Call",
+      "es": "Llamada del tren"
+    },
+    "boss/title": {
+      "en": "WESTGATE JUNCTION",
+      "es": "WESTGATE JUNCTION"
+    },
+    "display_name": {
+      "en": "Dispatcher",
+      "es": "Despachador"
+    },
+    "habitat": {
+      "en": "The Old Tunnels: the Roundhouse, on the turntable",
+      "es": "Los Túneles Viejos: la Rotonda, sobre la plataforma giratoria"
+    },
+    "lore": {
+      "en": "PROVISIONAL. DISPATCH's last working body: a transit-security walker that still guards the timetable. Every living thing in the depot is an obstruction on the line, and the line must be cleared before the 06:40 to Ironhaven.",
+      "es": "PROVISIONAL. El último cuerpo que le funciona a DISPATCH: un caminante de seguridad del transporte que todavía custodia el horario. Todo lo vivo en el depósito es un obstáculo en la vía, y la vía tiene que estar despejada antes del de las 06:40 a Ironhaven."
+    },
+    "rules/0": {
+      "en": "It stands parked on the turntable, lamps off, until you come close; waking takes it a moment, and nothing hurts it until its lamps come on.",
+      "es": "Está estacionado sobre la plataforma giratoria, con las luces apagadas, hasta que te acercás; despertarse le lleva un momento, y nada lo daña hasta que se le prenden las luces."
+    },
+    "rules/1": {
+      "en": "Up close it sweeps a wide red arc, or stamps: a red ring fills round its feet. A stamp that hits nobody leaves it stuck for two seconds, taking extra damage.",
+      "es": "De cerca barre un arco rojo ancho, o pisotea: un anillo rojo se llena alrededor de sus pies. Un pisotón que no le pega a nadie lo deja trabado dos segundos, recibiendo daño extra."
+    },
+    "rules/2": {
+      "en": "At range it runs at full speed down a red lane: step off. A run that ends in a buffer stop or a wall leaves it stuck for two seconds and taking half again as much damage.",
+      "es": "A distancia arranca a toda máquina por un carril rojo: correte. Una corrida que termina contra un paragolpes o una pared lo deja trabado dos segundos y recibiendo la mitad más de daño."
+    },
+    "rules/3": {
+      "en": "Below 70 % its panels fly off and it calls Lamp Eyes, and it calls a train: red circles light up along a line toward you, then burst. Step off the line.",
+      "es": "Por debajo del 70 % le vuelan los paneles y llama Ojos de farol, y llama un tren: se prenden círculos rojos en línea hacia vos y después revientan. Salí de la línea."
+    },
+    "rules/4": {
+      "en": "Below 35 % it overheats: faster, quicker to strike again, it runs twice in a row and leaves live, sparking rail where it stands.",
+      "es": "Por debajo del 35 % se recalienta: más rápido, vuelve a pegar antes, corre dos veces seguidas y deja riel vivo, echando chispas, donde se para."
+    },
+    "species": {
+      "en": "Dispatcher",
+      "es": "Despachador"
+    },
+    "verbs/3": {
+      "en": "FULL SPEED",
+      "es": "A TODA MÁQUINA"
+    },
+    "verbs/4": {
+      "en": "TRAIN CALL",
+      "es": "LLAMADA DEL TREN"
+    }
+  }
+}

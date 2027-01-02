@@ -1,0 +1,22 @@
+{
+  "id": "item.shield.vault_door",
+  "display_name": "Vault Door",
+  "equipment_slot": "secondary_weapon",
+  "description": "Brack cut a vault door down to an arm's width and riveted a grip to the back. Slow, heavy, and almost nothing gets through. Tier III (Company): level 15, Shielding 20.",
+  "visual_id": "visual.shield.vault_door",
+  "weapon_family": "skill.shielding",
+  "hands": 1,
+  "weight": 9.0,
+  "gear_tier": 3,
+  "requirements": {
+    "minimum_level": 15,
+    "minimum_skills": {
+      "skill.shielding": 20
+    }
+  },
+  "properties": {
+    "armor_defense": 23,
+    "resistance_bonus": 6,
+    "speed_modifier": -0.1
+  }
+}

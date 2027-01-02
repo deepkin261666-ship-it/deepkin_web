@@ -1,0 +1,15 @@
+{
+  "id": "item.log.ironhaven_works_warrant",
+  "display_name": "Works Warrant",
+  "description": "A stamped brass-edged card from the Gatewardens of Ironhaven: leave to pass the Westgate door and report to the Weighhouse. Provisional lore.",
+  "visual_id": "visual.log.tablet",
+  "category": "log",
+  "log": {
+    "title": "IRONHAVEN · WORKS WARRANT · WESTGATE POST",
+    "text": "BY ORDER OF THE CLOCK · WORKS WARRANT\nISSUED AT THE WESTGATE POST, NIGHT SHIFT\n\nNAME: entered in the book\nSURETY: I. Kroll, Westgate Junction (held)\nDEBT: Caravan 9 (paid, forty-one years late)\nHEAT: one stone (received, No. 3 furnace)\n\nThe bearer may pass the Westgate door from the twenty-fifth shift and shall report to the Weighhouse without delay.\nThe bearer shall not stare at the Sentries.\n\nEverything runs on time. Be on time, or be ballast."
+  },
+  "properties": {
+    "stack_size": 1
+  },
+  "weight": 0.1
+}

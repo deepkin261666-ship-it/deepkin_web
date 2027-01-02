@@ -9,9 +9,11 @@
     "LOCKED %s": "BLOQUEADO %s",
     "VIA %s": "POR %s",
     "· NO SIGNAL": "· SIN SEÑAL",
-    "THE DEEP SURVEY · F2": "THE DEEP SURVEY · P2",
-    "THE DEEP SURVEY · F3": "THE DEEP SURVEY · P3",
-    "THE DEEP SURVEY": "THE DEEP SURVEY"
+    "THE DEEP SURVEY · F2": "LA PROSPECCIÓN PROFUNDA · P2",
+    "THE DEEP SURVEY · F3": "LA PROSPECCIÓN PROFUNDA · P3",
+    "THE DEEP SURVEY": "LA PROSPECCIÓN PROFUNDA",
+    "QUEST %s": "MISIÓN %s",
+    "QUEST EXIT %s": "MISIÓN · SALIDA %s"
   },
   "ignore": [
     "radar mask"

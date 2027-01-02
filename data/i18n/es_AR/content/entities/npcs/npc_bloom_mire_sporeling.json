@@ -1,0 +1,29 @@
+{
+  "source": "data/entities/npcs/npc_bloom_mire_sporeling.json",
+  "strings": {
+    "display_name": {
+      "en": "Mire Sporeling",
+      "es": "Esporín del fango"
+    },
+    "habitat": {
+      "en": "The Sump: the Rootfall's wet terraces under the dam, where the Bloom leaks up from the Fungal Depths",
+      "es": "El Sumidero: las terrazas mojadas de la Caída de Raíces bajo la represa, donde el Bloom se filtra desde las Profundidades Fúngicas"
+    },
+    "lore": {
+      "en": "PROVISIONAL. A Cap Crawler that came up the sinkhole and took to the marsh. The bog water dulled its cap to the colour of peat; the threads still carry every hurt to the whole cluster.",
+      "es": "PROVISIONAL. Un Reptador de sombrero que subió por la dolina y se quedó en el pantano. El agua del fango le apagó el sombrero al color de la turba; los hilos todavía le llevan cada herida al grupo entero."
+    },
+    "rules/0": {
+      "en": "Never alone: hit one and every Mire Sporeling within 12 m comes for you. Pull from the edge of a cluster.",
+      "es": "Nunca anda solo: le pegás a uno y todos los Esporines del fango a 12 m vienen por vos. Sacalos desde el borde del grupo."
+    },
+    "rules/2": {
+      "en": "Badly hurt ones scuttle back into the reeds, then return.",
+      "es": "Los muy lastimados se escabullen entre los juncos y después vuelven."
+    },
+    "species": {
+      "en": "Mire Sporeling",
+      "es": "Esporín del fango"
+    }
+  }
+}
