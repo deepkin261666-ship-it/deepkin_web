@@ -2082,6 +2082,49 @@ def page_experience(lang):
     return mech_article(lang, "experience", t("xp_lead", lang), body)
 
 
+COVER_T = {
+    "t": L("Cover (death insurance)", "Cobertura (seguro ante la muerte)"),
+    "lead": L("From level {lv}, cover lowers what a death takes. Below level {lv}, every death counts as fully covered, free.",
+              "Desde el nivel {lv}, la cobertura baja lo que te quita una muerte. Debajo del nivel {lv}, toda muerte cuenta como cubierta, gratis."),
+    "lapse": L("Every policy and the blessing end when you die. Buy them again before the next hunt.",
+               "Cada póliza y la bendición se terminan al morir. Volvé a comprarlas antes de la próxima cacería."),
+    "n": L("Policies", "Pólizas"), "xp": L("XP lost", "XP perdida"), "sk": L("Weapon skill lost", "Habilidad de arma perdida"),
+    "policy": L("Cover policy: one of up to {n}. Sold by {who}.", "Póliza de cobertura: una de hasta {n}. La vende {who}."),
+    "tag": L("Salvage tag: one use. No random extra drops, and your remains stay yours for {m} minutes. The backpack still drops.",
+             "Etiqueta de rescate: un solo uso. Sin objetos extra al azar, y tus restos quedan para vos {m} minutos. La mochila igual cae."),
+    "bless": L("The Ash Saint's blessing: counts as one policy. Sold at the shrine by {who}. It ends after {h} hours played.",
+               "La bendición del Ash Saint: cuenta como una póliza. Se compra en el santuario, con {who}. Se termina a las {h} horas de juego."),
+    "vow": L("Seed vow: counts as one policy and survives your first death. Sold in Verdant Reach after {q}.",
+             "Voto de semilla: cuenta como una póliza y aguanta tu primera muerte. Se vende en Verdant Reach después de {q}."),
+    "price": L("A policy costs about {a} at level {la} and {b} at level {lb}. The others are priced from it.",
+               "Una póliza cuesta cerca de {a} al nivel {la} y {b} al nivel {lb}. Lo demás se calcula a partir de eso."),
+}
+
+
+def cover_section(lang):
+    """Death cover (0.17.0) from the synced data/progression/cover.json: Vantage Assurance's policies, the salvage tag,
+    the Ash Saint's blessing and the seed vow."""
+    c = jload("progression/cover.json")
+    if not c:
+        return ""
+    T_ = lambda k, **kw: COVER_T[k][lang].format(**kw) if kw else COVER_T[k][lang]  # noqa: E731
+    lv = c.get("free_below_level", 8)
+    rows = [[n(i, lang), pct(c["xp_loss"][i], lang), pct(c["skill_loss"][i], lang)] for i in range(len(c.get("xp_loss", [])))]
+    pr = c.get("policy_price", [])
+    items = [T_("policy", n=c.get("max_policies", 3), who=lk("npc.dustline_vantage_clerk")),
+             e(T_("tag", m=n(round(c.get("tag_lock_seconds", 600) / 60), lang))),
+             T_("bless", who=lk("npc.warrens_ash_saint"), h=n(round(c.get("blessing_play_seconds", 86400) / 3600), lang))]
+    vow = next((o for o in c.get("offers", []) if o.get("kind") == "vow"), None)
+    if vow and vow.get("requires_quest"):
+        items.append(T_("vow", q=lk(vow["requires_quest"])))
+    body = f'<p>{e(T_("lead", lv=lv))}</p>' + ul(items, "wk-list")
+    if len(pr) >= 2:
+        body += f'<p>{e(T_("price", a="$" + n(pr[0][1], lang), la=pr[0][0], b="$" + n(pr[-1][1], lang), lb=pr[-1][0]))}</p>'
+    body += table([(T_("n"), "num"), (T_("xp"), "num"), (T_("sk"), "num")], rows, sortable=False)
+    body += f'<p class="wk-note">{e(T_("lapse"))}</p>'
+    return sec("cover", T_("t"), body)
+
+
 def page_death(lang):
     D = G.DEATH
     xl, sl = D.get("XP_LOSS_FRACTION", 0.1), D.get("SKILL_XP_LOSS_FRACTION", 0.05)
@@ -2110,8 +2153,47 @@ def page_death(lang):
                 + table([(t("level", lang), "num"), (t("total_xp", lang), "num"), (t("xp_lost", lang), "num"), (t("level_after", lang), "num")], rows, sortable=False))
     hrows = [[e(h["name"]), lk(h["zone_id"]), e(t("yes", lang)) if h["id"] == HUBS.get("default_hub") else "—"] for h in HUBS.get("hubs", [])]
     body += sec("hubs", t("respawn_hubs", lang), f'<p>{e(t("hubs_lead", lang))}</p>' + table([(t("hub", lang), "text"), (t("zone", lang), "text"), (t("default", lang), "text")], hrows, sortable=False))
+    body += cover_section(lang)
     body += seealso(lang, [lk(D.get("REMAINS_ITEM_ID")), f'<a href="experience.html">{e(t("m_experience", lang))}</a>', f'<a href="skills.html">{e(t("m_skills", lang))}</a>'])
     return mech_article(lang, "death", t("death_lead", lang), body)
+
+
+PACE_T = {
+    "t": L("Kill training, catch-up and perks", "Entrenar matando, ponerse al día y mejoras"),
+    "kill": L("Every kill trains your weapon skills: {p} of the kill's XP, split by the damage each weapon family dealt. Drones count as Tech.",
+              "Cada muerte entrena tus habilidades de arma: el {p} de la XP de la muerte, repartido según el daño de cada familia. Los drones cuentan como Tecnología."),
+    "no": L("Quest XP never trains a skill. Shielding, Geology and Radio get no kill training.",
+            "La XP de misiones nunca entrena habilidades. Escudos, Geología y Radio no entrenan matando."),
+    "catch": L("A skill behind your level learns faster: each level behind adds {a}× to its gains, up to ×{m} in all.",
+               "Una habilidad atrasada respecto de tu nivel aprende más rápido: cada nivel de atraso suma {a}× a lo que gana, hasta ×{m} en total."),
+    "lv": L("Character level", "Nivel de personaje"), "sk": L("Skill level it expects", "Nivel de habilidad esperado"),
+    "perks": L("Each level above 1 gives a perk point. Spend it on a ×{b} training boost for one skill, or on a passive below.",
+               "Cada nivel arriba del 1 da un punto de mejora. Usalo en un impulso de entrenamiento ×{b} para una habilidad, o en una ventaja de abajo."),
+    "perk": L("Perk", "Mejora"), "what": L("Per rank", "Por rango"), "ranks": L("Ranks", "Rangos"),
+}
+PERK_ES = {"carry": "+3 % de peso que cargás por rango.", "energy_pool": "+4 % de reserva de energía por rango.",
+           "vehicle_use": "Tus vehículos gastan 5 % menos de combustible y carga por metro, por rango.",
+           "lantern_drain": "Tu linterna gasta 10 % menos de energía por rango.",
+           "field_mending": "Fuera de combate, curás 1 PV cada 5 s por rango (5 / 2,5 / 1,7 s).",
+           "sell_back": "Los comerciantes te pagan 2 % más por lo que vendés, por rango (siempre menos de lo que cobran)."}
+
+
+def pacing_section(lang):
+    """Skill pacing and level perks (0.17.0) from the synced data/progression/skill_pacing.json and perks.json."""
+    sp, pk = jload("progression/skill_pacing.json"), jload("progression/perks.json")
+    if not sp:
+        return ""
+    T_ = lambda k, **kw: PACE_T[k][lang].format(**kw) if kw else PACE_T[k][lang]  # noqa: E731
+    cu = sp.get("catch_up", {})
+    body = (f'<p>{e(T_("kill", p=pct(sp.get("kill_share", 0.5), lang)))} {e(T_("no"))}</p>'
+            f'<p>{e(T_("catch", a=n(cu.get("per_level_behind", 1), lang), m=n(cu.get("max", 3), lang)))}</p>')
+    body += table([(T_("lv"), "num"), (T_("sk"), "num")], [[n(a, lang), n(b, lang)] for a, b in cu.get("targets", [])], sortable=False)
+    if pk:
+        body += f'<p>{e(T_("perks", b=n(pk.get("boost", {}).get("multiplier", 2), lang)))}</p>'
+        rows = [[e(x["name"]), e(x["description"] if lang == "en" else PERK_ES.get(x.get("effect"), x["description"])), n(x.get("max_rank", 1), lang)]
+                for x in pk.get("perks", [])]
+        body += table([(T_("perk"), "text"), (T_("what"), "text"), (T_("ranks"), "num")], rows, sortable=False, cls="wrap-cells")
+    return sec("pacing", T_("t"), body)
 
 
 def page_skills(lang):
@@ -2144,6 +2226,7 @@ def page_skills(lang):
                      e("Q" if sid in C.get("MOBILITY", []) else "C"), secs(C.get("DASH_COOLDOWN") if sid == C.get("DASH") else C.get("POWER_COOLDOWNS", {}).get(sid, C.get("ABILITY_COOLDOWN", 12)), lang),
                      n(C.get("DASH_ENERGY_COST") if sid == C.get("DASH") else C.get("POWER_ENERGY_COSTS", {}).get(sid, C.get("ABILITY_ENERGY_COST", 15)), lang),
                      e(C.get("DESCRIPTIONS", {}).get(sid, "")) if lang == "en" else e(power_es(sid))])
+    body += pacing_section(lang)
     body += sec("powers", t("powers", lang), f'<p>{e(t("powers_lead", lang))}</p>' + table([(t("name", lang), ""), (t("chip_col", lang), ""), (t("key", lang), ""), (t("cooldown", lang), ""), (t("energy", lang), ""), (t("description", lang), "")], prow, sortable=False, cls="wrap-cells"))
     pas = [[chip_chip(cid, lang), f'<b>{e(OP.passive_name(ITEMS.get(cid, {}).get("chip", {}).get("passive", "")))}</b>', e(OP.CHIPS[cid]["passive_desc"][lang])]
            for cid in OP.CHIP_IDS]
