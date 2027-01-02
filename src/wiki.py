@@ -2021,7 +2021,9 @@ def quest_page(q, lang):
 def quests_index(lang):
     rows = [[lk(q["id"]), lk(q.get("giver")), lk(PEOPLE[q["giver"]]["zone"]) if q.get("giver") in PEOPLE and PEOPLE[q["giver"]].get("zone") else "—",
              n(len(q["steps"]), lang), n(q.get("reward", {}).get("xp", 0), lang)] for q in QUESTS]
-    body = sec("list", t("quests", lang), table([(t("quest", lang), "text"), (t("giver", lang), "text"), (t("zone", lang), "text"),
+    more = ("Filters, levels, rewards and your progress: the <a href=\"../quests.html\">Quests page</a>." if lang == "en"
+            else "Filtros, niveles, premios y tu progreso: la <a href=\"../quests.html\">página de Misiones</a>.")
+    body = f'<p class="note">{more}</p>' + sec("list", t("quests", lang), table([(t("quest", lang), "text"), (t("giver", lang), "text"), (t("zone", lang), "text"),
                                                  (t("steps", lang), "num"), (t("reward", lang) + " (XP)", "num")], rows))
     return article(lang, [(t("quests", lang), None)], e(t("category_k", lang)), t("quests", lang), e(t("quests_lead", lang)), "", body, secs_toc(body))
 
