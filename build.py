@@ -388,7 +388,7 @@ def search_chips(lang):
 def home_search(lang):
     """Search first on the home page (companion plan): a big box that opens the site search."""
     ph = "Search an item, creature, place, quest…" if lang == "en" else "Buscá un objeto, criatura, lugar, misión…"
-    quick = [("wiki/hunting-places.html", L("Hunting", "Caza")), ("wiki/quests.html", L("Quests", "Misiones")),
+    quick = [("guide.html", L("Guide", "Guía")), ("wiki/hunting-places.html", L("Hunting", "Caza")), ("quests.html", L("Quests", "Misiones")),
              ("wiki/trading.html", L("Shops", "Tiendas")), ("world.html#map", L("Map", "Mapa"))]
     links = "".join(f'<a class="chip" href="{h}">{e(lab[lang])}</a>' for h, lab in quick)
     return (f'<div class="home-search" role="search"><button type="button" class="hs-box" data-search-open>'
@@ -425,121 +425,141 @@ def section_title(anchor, kicker, title, lead=""):
 
 
 # --- Paginas -----------------------------------------------------------------
+# Home (0.17.0 redesign): a short hero, the latest update, then a scrollytelling descent (one big in-game picture and one
+# line per place, surface to Ironhaven's gate), a style picker into the guide, the arsenal with a 3D model, creatures,
+# captures and the call to play. Pictures: assets/img/home/ (frames of the v4 teaser and in-engine stills, webp).
+DESCENT = [
+    ("zone.salt_coast", "home/saltcoast", L("The surface", "La superficie"),
+     L("Salt, wind and a dead sea. Nothing up here wants you alive.", "Sal, viento y un mar muerto. Acá arriba nada te quiere vivo.")),
+    ("zone.outpost", "home/outpost", L("The Outpost", "The Outpost"),
+     L("Every operator arrives here, with a crate of gear and a lift down.", "Todo operador llega acá, con un cajón de equipo y un elevador.")),
+    ("zone.dustline", "home/dustline", L("Dustline", "Dustline"),
+     L("The trading city. Sell what you found, take a contract, buy cover.", "La ciudad del comercio. Vendé lo que encontraste, tomá un contrato.")),
+    ("zone.the_sump", "home/rootfall", L("The Sump", "The Sump"),
+     L("A drowned reservoir. Machines and spores fight over the marsh.", "Un embalse ahogado. Máquinas y esporas se pelean el pantano.")),
+    ("zone.fungal_depths", "home/fungal", L("The Fungal Depths", "The Fungal Depths"),
+     L("Under the Sump, the Bloom glows. Go with friends.", "Debajo del Sump brilla el Bloom. Andá con amigos.")),
+    ("zone.verdant_spillway_locks", "home/verdant_iris", L("Verdant Reach", "Verdant Reach"),
+     L("Scientists behind a living gate. They want clean water first.", "Científicos detrás de una puerta viva. Primero piden agua limpia.")),
+    ("zone.ironhaven_gate_terraces", "home/ironhaven", L("Ironhaven's gate", "La puerta de Ironhaven"),
+     L("A city of furnaces behind a sealed door. And more below.", "Una ciudad de hornos tras una puerta sellada. Y más abajo.")),
+]
+HOME_STYLES = [("melee", "item.weapon.strata_katana", L("Melee", "Cuerpo a cuerpo"), L("Blades and hammers. No ammo.", "Hojas y martillos. Sin balas.")),
+               ("firearms", "item.weapon.field_carbine", L("Firearms", "Armas de fuego"), L("Hit from range. Every shot costs.", "Pegá de lejos. Cada tiro cuesta.")),
+               ("tech", "item.weapon.arc_emitter", L("Tech", "Tecnología"), L("Energy and spores, on your battery.", "Energía y esporas, con tu batería.")),
+               ("tech", "item.drone.kestrel_ii", L("Drones", "Drones"), L("Fly it into the fight.", "Volalo hasta la pelea."))]
+HOME_MOBS = ["npc.rustbound_chopper", "npc.bloom_fungal_golem", "npc.greater_dragon", "npc.rustbound_picket_walker",
+             "npc.burrowborn_pit_wyrm", "npc.rustbound_sluice_maw"]
+HOME_3D = "item.weapon.wyrmtooth_saw"
+# How to join the closed test: set the invite link here when there is a public one; until then the button opens the manual.
+JOIN_URL = None
+
+
+def descent(lang):
+    en = lang == "en"
+    zones = {z["id"]: z for z in json.load(open(os.path.join(ROOT, "data", "world", "world_map.json")))["zones"]}
+    steps = ""
+    for i, (zid, img, name, line) in enumerate(DESCENT):
+        d = zones.get(zid, {}).get("depth_m", 0) or 0
+        depth = f"−{d} m" if d else ("0 m · surface" if en else "0 m · superficie")
+        last = i == len(DESCENT) - 1
+        steps += (f'<li class="dsc-step" data-i="{i}" data-img="../assets/img/{img}.webp" data-img-s="../assets/img/{img}_800.webp" data-depth="{e(depth)}">'
+                  f'<figure class="dsc-own">{shot(img)}</figure>'
+                  f'<div class="dsc-card"><p class="dsc-m">{e(depth)}</p><h2>{e(name[lang])}</h2><p>{e(line[lang])}</p>'
+                  f'<a class="textlink" href="world.html?zone={zid}#map">{"On the map" if en else "En el mapa"} {svg("arrow")}</a>'
+                  + (f' <a class="btn btn-solid dsc-go" href="guide.html">{"Start your path" if en else "Empezá tu camino"} {svg("arrow")}</a>' if last else "")
+                  + '</div></li>')
+    return (f'<section class="descent" id="descent" aria-label="{"The descent" if en else "El descenso"}">'
+            f'<div class="dsc-stage" aria-hidden="true"><div class="dsc-imgs"></div><div class="dsc-shade"></div>'
+            f'<div class="dsc-gauge"><span class="dsc-line"><i></i></span><b class="dsc-val">0 m</b></div></div>'
+            f'<ol class="dsc-steps">{steps}</ol></section>')
+
+
 def page_index(lang):
+    en = lang == "en"
     S = STORY[lang]
-    pillars = "".join(
-        f'<article class="pillar reveal">{svg(k, "pico")}<h3>{e(n[lang])}</h3><p>{e(d[lang])}</p></article>'
-        for k, n, d in TX.PILLARS)
-    loop = "".join(
-        f'<li class="reveal"><span class="loop-n">0{i + 1}</span><h3>{e(n[lang])}</h3><p>{e(d[lang])}</p></li>'
-        for i, (n, d) in enumerate(TX.LOOP))
-    # Operadores (0.10.0): una tarjeta por chip de poder, con el operador que lo lleva (el render del kit de su patron).
-    cards = ""
-    for cid in OP.CHIP_IDS:
-        ch, sp = OP.CHIPS[cid], OP.chip_spec(ITEMS, cid)
-        k, pw = ch["portrait"], ch["power"]
-        cards += f"""<a class="ccard reveal" href="operators.html#{ch['key']}" style="--c:{chip_color(cid)}">
-  <picture><source media="(max-width: 720px)" srcset="../assets/img/classes/class_{k}_600.webp"><img src="../assets/img/classes/class_{k}.webp" alt="{e(chip_name(cid))}" width="960" height="1200" loading="lazy" decoding="async"></picture>
-  <div class="ccard-body">
-    <p class="ccard-civ">{'Power chip' if lang == 'en' else 'Chip de poder'}</p>
-    <h3>{e(chip_name(cid).upper())}</h3>
-    <p class="ccard-role">{e(ch['role'][lang])}</p>
-    <p class="ccard-motto">{e(OP.passive_name(sp.get('passive', '')))}</p>
-    <dl class="ccard-stats"><div><dt>{u('energy', lang)}</dt><dd>{num(OP.power_cost(pw), lang)}</dd></div><div><dt>{u('cooldown', lang)}</dt><dd>{num(OP.power_cooldown(pw), lang)} s</dd></div><div><dt>{'Key' if lang == 'en' else 'Tecla'}</dt><dd>C</dd></div></dl>
-  </div>
-</a>"""
+    WK, _MX = _wk()
     wlist = sorted([w for w in WEAPONS if not w.get("planned") and "provisional" not in w["id"] and has_icon(w["id"])], key=lambda w: -base_damage(w))[:8]
     weapons = "".join(
         f'<a class="wthumb reveal" href="items.html#{e(w["id"])}">{icon(w["id"], alt=w["display_name"])}<span>{e(w["display_name"])}</span><b>{base_damage(w)}</b></a>'
         for w in wlist)
-    route = ""
-    for r in TX.REGIONS:
-        route += f'<li><a href="world.html#{r["id"]}"><span class="route-n">{r["depth"]}</span><span class="route-name">{e(r["name"])}</span><span class="route-kind">{e(r["kind"][lang])}</span></a></li>'
-    # Galeria (2026-10-10): capturas actuales del mundo en webp; las de interfaz siguen siendo las jpg de la UI.
-    gallery_imgs = ["shots/world_scarp", "shots/world_shallows", "shots/world_dustline_market",
-                    "shots/world_dustline_gate", "shots/skill_tree.jpg", "shots/world_outpost"]
-    gallery = "".join(f'<figure class="reveal"><img src="../assets/img/{g}" alt="" loading="lazy"></figure>' if g.endswith(".jpg")
-                      else f'<figure class="reveal">{shot(g)}</figure>' for g in gallery_imgs)
-    crawler = next(n for n in NPCS if n["id"] == "npc.burrowborn_crawler")
-    ravager = next(n for n in NPCS if n["id"] == "npc.burrowborn_ravager")
+    feat = ITEMS.get(HOME_3D)
+    model = ""
+    if feat and WK.has_model(HOME_3D):
+        label = "Rotate in 3D" if en else "Girar en 3D"
+        model = (f'<a class="home-3d-name" href="wiki/{SL.item(HOME_3D)[5:]}">{e(feat["display_name"])}</a>'
+                 f'<div class="home-3d"><div class="wk-3d" data-glb="../assets/models/{HOME_3D}.glb" data-poster="../assets/img/icons/{HOME_3D}.png"'
+                 f' data-alt="{e(feat["display_name"])}" data-src="{WK.MODEL_VIEWER_SRC}">{icon(HOME_3D, "wk-icon", feat["display_name"])}'
+                 f'<button type="button" class="wk-3d-btn" aria-label="{e(label)}: {e(feat["display_name"])}"><span>3D</span></button></div></div>')
+    styles = "".join(
+        f'<a class="style-card reveal" href="guide.html?style={k}">{icon(iid, "sc-ico", "") if has_icon(iid) else ""}'
+        f'<span class="sc-name">{e(name[lang])}</span><span class="sc-line">{e(line[lang])}</span></a>'
+        for k, iid, name, line in HOME_STYLES)
     mobs = ""
-    for m in (crawler, ravager):
-        mobs += f'<a class="mthumb reveal" href="bestiary.html#{m["id"]}">{icon(m["id"], alt=m["display_name"])}<div><h3>{e(m["display_name"])}</h3><p>{e(MOBS[m["id"]]["lore"][lang])}</p></div></a>'
-    intro_lines = [b[1] for ch in S["chapters"][:1] for b in ch[1] if b[0] in ("big", "beat")][:3]
-    intro = "".join(f'<p class="reveal">{e(x)}</p>' for x in intro_lines)
+    for mid in HOME_MOBS:
+        m = next((x for x in NPCS if x["id"] == mid), None)
+        if m and os.path.exists(os.path.join(ROOT, "assets", "img", "mobs", mid + ".webp")):
+            mobs += (f'<a class="mob-card reveal" href="wiki/{SL.mob(mid)[5:]}"><img src="../assets/img/mobs/{mid}.webp" alt="" width="320" height="320" loading="lazy" decoding="async">'
+                     f'<span>{e(m["display_name"])}</span></a>')
+    gallery_imgs = ["home/nursery", "home/westgate", "shots/world_salt_pit", "shots/world_dustline_market", "shots/world_underworks_wyrm_lair", "shots/world_floodlands"]
+    gallery = "".join(f'<figure class="reveal">{shot(g)}</figure>' for g in gallery_imgs)
+    join = JOIN_URL or "manual.html"
     body = f"""
-<section class="hero" data-lantern>
+<section class="hero hero-lite">
   <div class="hero-img" style="background-image:url(../assets/img/concept/hero.jpg)"></div>
   <div class="hero-dark"></div>
   <div class="hero-in">
     <p class="kicker hero-kicker">{e(u('early', lang))}</p>
     <h1 class="hero-logo"><img src="../assets/img/deepkin_logo.png" alt="DEEPKIN — What lies below" width="1356" height="559"></h1>
-    <p class="hero-tag">{e(u('tagline', lang))}</p>
-    <p class="hero-sub">{'A cooperative underground action RPG. Explore, drill, equip — and decide when to come back.' if lang == 'en' else 'Un RPG de acción cooperativo bajo tierra. Explorá, perforá, equipate… y decidí cuándo volver.'}</p>
+    <p class="hero-sub">{'A co-op action RPG under the ground. Dig, fight, trade, and decide when to come back.' if en else 'Un RPG de acción cooperativo bajo tierra. Cavá, peleá, comerciá y decidí cuándo volver.'}</p>
     {home_search(lang)}
     <div class="cta">
-      <a class="btn btn-solid" href="story.html">{u('read_story', lang)} {svg('arrow')}</a>
-      <a class="btn" href="operators.html">{u('meet_operators', lang)}</a>
+      <a class="btn btn-solid" href="guide.html">{'Start your path' if en else 'Empezá tu camino'} {svg('arrow')}</a>
+      <a class="btn" href="#descent">{'Go down' if en else 'Bajá'} ↓</a>
     </div>
   </div>
-  <p class="hero-hint">{'move your light' if lang == 'en' else 'mové tu luz'}</p>
 </section>
 
 {latest_card(lang)}
-<section class="intro wrap">
-  <div class="intro-text">{intro}<a class="textlink reveal" href="story.html">{u('read_story', lang)} {svg('arrow')}</a></div>
-</section>
+{descent(lang)}
 
 <section class="wrap block">
-  {section_title('pillars', '01', 'The expedition' if lang == 'en' else 'La expedición', 'Four ideas hold the whole game together.' if lang == 'en' else 'Cuatro ideas sostienen todo el juego.')}
-  <div class="pillars">{pillars}</div>
-  <ol class="loop">{loop}</ol>
+  {section_title('style', '01', 'Pick your style' if en else 'Elegí tu estilo', 'No classes: your gear decides. The guide takes it from there.' if en else 'No hay clases: decide tu equipo. La guía sigue desde ahí.')}
+  <div class="style-cards">{styles}</div>
 </section>
 
 <section class="block block-dark">
-  <div class="wrap">
-    {section_title('operators', '02', u('meet_operators', lang), 'Every operator goes down in the same body. Your gear sets how hard you hit and how fast you move; the power chip behind your ear sets what C does.' if lang == 'en' else 'Todo operador baja con el mismo cuerpo. Tu equipo define cuánto pegás y qué tan rápido te movés; el chip de poder detrás de la oreja define qué hace la C.')}
-    <div class="ccards">{cards}</div>
-  </div>
-</section>
-
-<section class="wrap block split">
-  <div>
-    {section_title('arsenal', '03', 'Arsenal', 'Hammers, scatterguns, spore projectors and relay blades. Anyone can carry any of them.' if lang == 'en' else 'Martillos, escopetas, proyectores de esporas y cuchillas de La Red. Cualquiera puede llevar cualquiera.')}
-    <a class="btn" href="items.html#weapons">{u('open_archive', lang)} {svg('arrow')}</a>
-  </div>
-  <div class="wthumbs">{weapons}</div>
-</section>
-
-<section class="block block-dark">
-  <div class="wrap split split-rev">
+  <div class="wrap split">
     <div>
-      {section_title('world', '04', 'Every layer hides a history' if lang == 'en' else 'Cada estrato esconde una historia', 'From the Outpost down the shaft, through the Shallows to the Deep Survey — and up to an open, dangerous sky.' if lang == 'en' else 'Del Outpost por el pozo, a través de The Shallows hasta The Deep Survey… y arriba, a un cielo abierto y peligroso.')}
-      <ol class="route">{route}</ol>
-      <a class="btn" href="world.html">{u('explore', lang)} {svg('arrow')}</a>
+      {section_title('arsenal', '02', 'Arsenal', 'Chainsaws, rifles, spore projectors and relay blades. Anyone can carry any of them.' if en else 'Motosierras, rifles, proyectores de esporas y cuchillas. Cualquiera puede llevar cualquiera.')}
+      {model}
+      <a class="btn" href="items.html#weapons">{u('open_archive', lang)} {svg('arrow')}</a>
     </div>
-    <figure class="world-fig reveal"><img src="../assets/img/concept/city.jpg" alt="" loading="lazy"></figure>
+    <div class="wthumbs">{weapons}</div>
   </div>
 </section>
 
 <section class="wrap block">
-  {section_title('bestiary', '05', 'The Burrowborn', 'They feel your footsteps through the stone long before they see you.' if lang == 'en' else 'Sienten tus pasos a través de la piedra mucho antes de verte.')}
-  <div class="mthumbs">{mobs}</div>
+  {section_title('bestiary', '03', 'What waits below' if en else 'Lo que espera abajo', 'They hit hard and they come back. Learn them first.' if en else 'Pegan fuerte y vuelven. Conocelos antes.')}
+  <div class="mob-cards">{mobs}</div>
+  <a class="btn" href="bestiary.html">{'Bestiary' if en else 'Bestiario'} {svg('arrow')}</a>
 </section>
 
 <section class="wrap block">
-  {section_title('gallery', '06', 'From the field' if lang == 'en' else 'Desde el campo', 'Captures from the current build.' if lang == 'en' else 'Capturas de la versión actual.')}
+  {section_title('gallery', '04', 'From the field' if en else 'Desde el campo', 'Captures from the current build.' if en else 'Capturas de la versión actual.')}
   <div class="gallery">{gallery}</div>
 </section>
 
 <section class="closing">
   <div class="wrap">
     <p class="closing-q">{e(S['ending'])}</p>
-    <a class="btn btn-solid" href="manual.html">{('Field Manual' if lang == 'en' else 'Manual de campo')} {svg('arrow')}</a>
+    <p class="closing-sub">{'DEEPKIN is in a closed test. Read the manual before your first shift.' if en else 'DEEPKIN está en prueba cerrada. Leé el manual antes de tu primer turno.'}</p>
+    <div class="cta"><a class="btn btn-solid" href="{join}">{'How to play' if en else 'Cómo jugar'} {svg('arrow')}</a>
+    <a class="btn" href="guide.html">{'The guide' if en else 'La guía'}</a></div>
   </div>
 </section>
 """
-    return page(lang, "index", "DEEPKIN", body, body_class="home")
+    return page(lang, "index", "DEEPKIN", body, body_class="home", extra_head='<script defer src="../assets/js/home.js"></script>')
 
 
 # --- Novedades (2026-12-25): notas de version para los jugadores, datos en src/news.py ------------------------

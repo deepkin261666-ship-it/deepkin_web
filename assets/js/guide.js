@@ -15,6 +15,9 @@
   if (!state || !state.path || !state.path.length || !state.path.every(function (id) { return steps[id]; })) {
     state = { path: [root.getAttribute("data-start")], vars: {} };
   }
+  // ?style=melee (the home page's style cards): start with that style picked, at the first hunts.
+  var pick = /[?&]style=(melee|firearms|tech)/.exec(location.search);
+  if (pick && steps.first) state = { path: [root.getAttribute("data-start"), "first"], vars: { style: pick[1] } };
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   function title(id) { return steps[id].querySelector("h2").textContent; }
   function paint(scroll) {
