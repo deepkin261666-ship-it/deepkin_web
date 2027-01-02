@@ -438,21 +438,24 @@ def section_title(anchor, kicker, title, lead=""):
 # Home (0.17.0 redesign): a short hero, the latest update, then a scrollytelling descent (one big in-game picture and one
 # line per place, surface to Ironhaven's gate), a style picker into the guide, the arsenal with a 3D model, creatures,
 # captures and the call to play. Pictures: assets/img/home/ (frames of the v4 teaser and in-engine stills, webp).
-DESCENT = [  # in depth order (the build also sorts by the map's depth_m, so the gauge only goes down)
+# The player's journey, set by hand (owner's choice, 2027-01-02): where a new operator goes, in order, not a sort by
+# depth. The map's depths do not fall steadily along it (Dustline and the Sump are on the surface, Verdant's locks sit
+# above the Fungal Depths), so each step is labelled by its stratum (the zone's map `level`), never by invented metres.
+DESCENT = [
     ("zone.salt_coast", "home/saltcoast", L("The surface", "La superficie"),
      L("Salt, wind and a dead sea. Nothing up here wants you alive.", "Sal, viento y un mar muerto. Acá arriba nada te quiere vivo.")),
+    ("zone.outpost", "home/outpost", L("The Outpost", "The Outpost"),
+     L("Every operator starts here, with a crate of gear and a lift down.", "Todo operador empieza acá, con un cajón de equipo y un elevador.")),
     ("zone.dustline", "home/dustline", L("Dustline", "Dustline"),
      L("The trading city. Sell what you found, take a contract, buy cover.", "La ciudad del comercio. Vendé lo que encontraste, tomá un contrato.")),
     ("zone.the_sump", "home/rootfall", L("The Sump", "The Sump"),
      L("A drowned reservoir. Machines and spores fight over the marsh.", "Un embalse ahogado. Máquinas y esporas se pelean el pantano.")),
+    ("zone.fungal_depths", "home/fungal", L("The Fungal Depths", "The Fungal Depths"),
+     L("Under the Sump, the Bloom glows. Go with friends.", "Debajo del Sump brilla el Bloom. Andá con amigos.")),
     ("zone.verdant_spillway_locks", "home/verdant_iris", L("Verdant Reach", "Verdant Reach"),
      L("Scientists behind a living gate. They want clean water first.", "Científicos detrás de una puerta viva. Primero piden agua limpia.")),
-    ("zone.outpost", "home/outpost", L("The Outpost", "The Outpost"),
-     L("The lift's end. Every operator starts here, with a crate of gear.", "Fin del elevador. Todo operador empieza acá, con un cajón de equipo.")),
     ("zone.ironhaven_gate_terraces", "home/ironhaven", L("Ironhaven's gate", "La puerta de Ironhaven"),
      L("A city of furnaces behind a sealed door. And more below.", "Una ciudad de hornos tras una puerta sellada. Y más abajo.")),
-    ("zone.fungal_depths", "home/fungal", L("The Fungal Depths", "The Fungal Depths"),
-     L("Deepest of all: under the Sump, the Bloom glows. Go with friends.", "Lo más hondo: debajo del Sump brilla el Bloom. Andá con amigos.")),
 ]
 HOME_STYLES = [("melee", "item.weapon.strata_katana", L("Melee", "Cuerpo a cuerpo"), L("Blades and hammers. No ammo.", "Hojas y martillos. Sin balas.")),
                ("firearms", "item.weapon.field_carbine", L("Firearms", "Armas de fuego"), L("Hit from range. Every shot costs.", "Pegá de lejos. Cada tiro cuesta.")),
@@ -469,11 +472,10 @@ def descent(lang):
     en = lang == "en"
     zones = {z["id"]: z for z in json.load(open(os.path.join(ROOT, "data", "world", "world_map.json")))["zones"]}
     steps = ""
-    order = sorted(DESCENT, key=lambda st: zones.get(st[0], {}).get("depth_m", 0) or 0)  # stable: ties keep DESCENT order
+    order = DESCENT  # journey order, hand-set above
     for i, (zid, img, name, line) in enumerate(order):
-        z = zones.get(zid, {})
-        d, lv = z.get("depth_m", 0) or 0, z.get("level", 0) or 0
-        depth = (f"−{d} m · {'level' if en else 'nivel'} {str(lv).replace('-', '−')}" if d
+        lv = zones.get(zid, {}).get("level", 0) or 0
+        depth = (f"{'Level' if en else 'Nivel'} {str(lv).replace('-', '−')}" if lv
                  else ("Surface" if en else "Superficie"))
         last = i == len(order) - 1
         steps += (f'<li class="dsc-step" data-i="{i}" data-img="../assets/img/{img}.webp" data-img-s="../assets/img/{img}_800.webp" data-depth="{e(depth)}">'
